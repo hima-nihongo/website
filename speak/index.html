@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はなせる｜hima-nihongo.com</title>
+<style>
+:root{--ink:#49382d;--muted:#78685d;--accent:#bd7940;--accent-soft:#fff2e3;--line:#eadfd4;--paper:#fffdfb;--panel:#f8f4ef}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f1ec;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;line-height:1.65}
+button{font:inherit}
+.wrap{max-width:900px;margin:28px auto;padding:0 16px}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 30px #4d38200c}
+.hero{padding:28px 30px;background:linear-gradient(135deg,#fff0dc,#fff8ef)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#805b3b;font-size:13px;font-weight:600}
+.pill{display:inline-block;padding:4px 11px;border-radius:99px;background:#e5f2e7;color:#376744;font-size:12px}
+h1{font-size:34px;line-height:1.2;margin:20px 0 8px;color:#593b2b}
+.lead{font-size:18px;font-weight:650;margin:0 0 8px}
+.intro{color:#75543d;margin:0}
+.content{padding:28px 30px}
+h2{font-size:20px;margin:0 0 14px}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.level{border:1px solid var(--line);border-radius:14px;padding:16px;background:white;text-align:left;cursor:pointer;color:inherit;transition:.15s}
+.level:hover{border-color:#d6a06e}
+.level.active{border:2px solid var(--accent);background:var(--accent-soft);padding:15px}
+.level strong{display:block;font-size:20px}
+.level small{display:block;color:var(--muted);margin-top:4px}
+.section{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.section-note{color:var(--muted);font-size:13px;margin:-7px 0 13px}
+.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.topic{border:1px solid var(--line);border-radius:14px;background:#fff;padding:17px;display:flex;flex-direction:column;align-items:flex-start;min-height:172px}
+.topic .tag{font-size:11px;color:#805b3b;background:#fff0dc;padding:4px 9px;border-radius:99px;margin-bottom:10px}
+.topic h3{font-size:18px;line-height:1.45;margin:0 0 7px}
+.topic p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.topic button{margin-top:auto;border:0;border-radius:10px;background:#a96732;color:white;padding:9px 14px;font-size:13px;font-weight:650;cursor:pointer}
+.topic button:hover{background:#8e5528}
+.detail{display:none;margin-top:16px;padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.detail.show{display:block}
+.detail h3{font-size:21px;margin:0 0 7px}
+.detail p{margin:5px 0;color:var(--muted);font-size:14px}
+.question{font-size:22px;font-weight:700;color:#593b2b;margin:10px 0}
+.answerbox{background:#fff;border:1px dashed #d9c8b8;border-radius:11px;padding:13px;color:var(--muted);font-size:14px;margin-top:12px}
+.flow{background:#f8f4ef;padding:22px 30px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.step{font-size:13px;font-weight:650}
+.step .ico{display:block;font-size:23px;margin-bottom:5px}
+.footnote{font-size:12px;color:var(--muted);margin-top:16px}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 22px}
+@media(max-width:560px){.wrap{margin:12px auto;padding:0 10px}.hero,.content{padding:22px 18px}.flow{padding:20px 16px}h1{font-size:29px}.lead{font-size:16px}.topic-list{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr);row-gap:18px}.topline{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="page">
+<header class="hero">
+  <div class="topline"><span class="pill">質問に答えて話す練習</span><span>hima-nihongo.com</span></div>
+  <h1>はなせる 🗣️</h1>
+  <p class="lead">質問に答えて、自分のことを日本語で話そう！</p>
+  <p class="intro">正解を覚えるだけではなく、自分で考えて、自分の言葉で答える練習をしましょう。</p>
+</header>
+
+<section class="content">
+  <h2>学習レベルを選んでください</h2>
+  <div class="levels" id="levels">
+    <button class="level active" data-level="0"><strong>N5 前半</strong><small>身近なことを短い文で答えよう</small></button>
+    <button class="level" data-level="1"><strong>N5 後半</strong><small>過去や予定について話してみよう</small></button>
+    <button class="level" data-level="2"><strong>N4 前半</strong><small>理由や経験を説明してみよう</small></button>
+    <button class="level" data-level="3"><strong>N4 後半</strong><small>自分の考えを詳しく伝えよう</small></button>
+  </div>
+
+  <section class="section">
+    <h2 id="topicHeading">N5 前半 の会話テーマ</h2>
+    <p class="section-note">練習したい質問を選んでください。</p>
+    <div class="topic-list" id="topicList"></div>
+    <div class="detail" id="detail" aria-live="polite">
+      <div style="font-size:12px;color:var(--muted);font-weight:650">今回の質問</div>
+      <h3 id="detailTitle"></h3>
+      <div class="question" id="detailQuestion"></div>
+      <p id="detailDescription"></p>
+      <div class="answerbox">まずは自分で答えてみましょう。ヒントや回答例は、練習ページで確認できるようにする予定です。</div>
+      <button class="topic-button" id="openButton" style="margin-top:14px;border:0;border-radius:10px;background:#a96732;color:white;padding:10px 15px;cursor:pointer">この質問で練習する →</button>
+    </div>
+  </section>
+  <p class="footnote">※デモ版です。質問テーマは各レベル2つずつ掲載しています。今後、同じ形式で教材を追加できます。</p>
+</section>
+
+<footer class="flow">
+  <h2 style="font-size:18px;margin-bottom:16px">「はなせる」の学習の流れ</h2>
+  <div class="steps">
+    <div class="step"><span class="ico">❓</span>質問を読む</div>
+    <div class="step"><span class="ico">💭</span>自分で考える</div>
+    <div class="step"><span class="ico">🗣️</span>日本語で答える</div>
+    <div class="step"><span class="ico">💡</span>ヒント・回答例を確認</div>
+  </div>
+</footer>
+<div class="footer">画面提案版｜教材内容・練習ページへの接続は今後追加予定</div>
+</main>
+</div>
+<script>
+// 教材を増やすときは、下の各レベルの items に項目を追加してください。
+const levels = [
+ {name:"N5 前半",items:[
+  {title:"自己紹介をしよう",question:"お名前は何ですか？",description:"名前や出身など、基本的な情報を答える練習です。"},
+  {title:"毎日の生活",question:"毎朝、何時に起きますか？",description:"時間と毎日の習慣について答える練習です。"}
+ ]},
+ {name:"N5 後半",items:[
+  {title:"今日の出来事",question:"今日は何をしましたか？",description:"今日したことを、過去形を使って答える練習です。"},
+  {title:"週末の予定",question:"週末、何をしますか？",description:"これからする予定や希望について答える練習です。"}
+ ]},
+ {name:"N4 前半",items:[
+  {title:"最近の経験",question:"最近、何かおもしろいことがありましたか？",description:"経験したことを具体的に説明する練習です。"},
+  {title:"理由を話そう",question:"どうして日本語を勉強しているんですか？",description:"理由や目的を加えて、自分のことを説明する練習です。"}
+ ]},
+ {name:"N4 後半",items:[
+  {title:"習慣について",question:"最近、何か新しく始めたことがありますか？",description:"始めたことや、その理由・変化について詳しく話す練習です。"},
+  {title:"これからの目標",question:"これから挑戦してみたいことは何ですか？",description:"自分の考えや目標を、理由と一緒に伝える練習です。"}
+ ]}
+];
+let selectedLevel=0, selectedItem=0;
+const list=document.getElementById("topicList");
+function render(){
+ const level=levels[selectedLevel];
+ document.getElementById("topicHeading").textContent=level.name+" の会話テーマ";
+ list.innerHTML="";
+ level.items.forEach((item,i)=>{
+  const card=document.createElement("article");
+  card.className="topic";
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=level.name+"・質問";
+  const title=document.createElement("h3");title.textContent=item.title;
+  const desc=document.createElement("p");desc.textContent=item.description;
+  const button=document.createElement("button");button.textContent="質問を見る →";
+  button.addEventListener("click",()=>{selectedItem=i;showDetail()});
+  card.append(tag,title,desc,button);list.appendChild(card);
+ });
+ document.getElementById("detail").classList.remove("show");
+}
+function showDetail(){
+ const item=levels[selectedLevel].items[selectedItem];
+ document.getElementById("detailTitle").textContent=item.title;
+ document.getElementById("detailQuestion").textContent=item.question;
+ document.getElementById("detailDescription").textContent=item.description;
+ document.getElementById("detail").classList.add("show");
+}
+document.querySelectorAll(".level").forEach(button=>button.addEventListener("click",()=>{
+ selectedLevel=Number(button.dataset.level);selectedItem=0;
+ document.querySelectorAll(".level").forEach(x=>x.classList.toggle("active",x===button));
+ render();
+}));
+document.getElementById("openButton").addEventListener("click",()=>{
+ const item=levels[selectedLevel].items[selectedItem];
+ alert("「"+item.question+"」\\n\\nここに、質問・回答入力・ヒント・回答例を含む練習ページを接続します。");
+});
+render();
+</script>
+</body>
+</html>
