@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hima-nihongo｜ならべる</title>
+<style>
+:root{--ink:#243047;--muted:#68758b;--line:#dce3ed;--bg:#f5f7fb;--blue:#315fbd;--green:#16845b;--red:#c44949}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Hiragino Sans",sans-serif}
+main{max-width:760px;margin:0 auto;padding:22px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{font-weight:800;font-size:20px;letter-spacing:.02em}
+.brand span{color:var(--blue)}
+.pill{background:#e8eefb;color:var(--blue);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 5px 22px #2538580a}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:12px}
+.track{height:8px;background:#e9edf4;border-radius:20px;overflow:hidden;margin-bottom:24px}
+.track>div{height:100%;background:var(--blue);width:0;transition:width .2s}
+h1{font-size:25px;margin:0 0 8px}
+.instruction{color:var(--muted);margin:0 0 22px;line-height:1.7}
+.sentence{font-size:23px;line-height:1.9;font-weight:700;margin:16px 0 20px}
+.slots{display:flex;flex-wrap:wrap;gap:9px;min-height:58px;align-items:center;padding:12px;background:#f7f9fc;border:1px dashed #b8c5d8;border-radius:14px}
+.word{border:1px solid #cbd6e5;background:white;color:var(--ink);padding:11px 13px;border-radius:11px;font-size:17px;font-weight:650;cursor:pointer;touch-action:manipulation}
+.word:active{transform:scale(.97)}
+.word.selected{background:#eaf0ff;border-color:#8ca8e8;color:#214d9f}
+.word:disabled{opacity:.45;cursor:default}
+.bank{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 20px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button.primary,button.secondary{border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:750;cursor:pointer}
+.primary{background:var(--blue);color:white;flex:1}
+.secondary{background:#edf1f7;color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.feedback{margin-top:18px;padding:16px;border-radius:14px;line-height:1.7}
+.feedback.good{background:#eaf7f1;border:1px solid #b9e4d0}
+.feedback.bad{background:#fff0f0;border:1px solid #efcaca}
+.feedback h3{margin:0 0 6px}
+.explain{margin-top:8px;color:#39465c}
+.result{text-align:center}
+.score{font-size:54px;font-weight:850;color:var(--green);margin:12px 0 0}
+.sub{color:var(--muted);margin:4px 0 20px}
+.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.stat{background:#f4f6fa;padding:16px;border-radius:14px}
+.stat strong{font-size:28px;display:block}
+.review{margin:18px 0;text-align:left}
+.review-item{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.small{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:#8a94a5;font-size:12px;margin-top:18px}
+@media(max-width:520px){main{padding:14px 12px 32px}.card{padding:18px}.sentence{font-size:21px}.word{font-size:16px;padding:10px 11px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Hima-<span>nihongo</span></div><div class="pill">ならべる · N5 前半</div></header>
+<section class="card" id="practice">
+  <div class="meta"><span id="progressText">第 1 問 / 10 問</span><span id="scoreText">目前答對 0 題</span></div>
+  <div class="track"><div id="progressBar"></div></div>
+  <h1>把單字排成正確的句子</h1>
+  <p class="instruction">請依照日文的語順，依序點選下方的詞語。選錯順序時，也可以點選已放入的詞語，將它移回去再重新排列。</p>
+  <div class="sentence" id="prompt"></div>
+  <div class="small">你的排列（點選詞語可取消）</div>
+  <div class="slots" id="slots" aria-label="已選擇的詞語"></div>
+  <div class="small" style="margin-top:16px">請選擇詞語</div>
+  <div class="bank" id="bank"></div>
+  <div class="actions">
+    <button class="secondary" id="resetBtn">清除重排</button>
+    <button class="primary" id="checkBtn" disabled>答案確認</button>
+  </div>
+  <div id="feedback" aria-live="polite"></div>
+</section>
+<section class="card result" id="result" hidden>
+  <div class="pill">練習完成</div>
+  <h1 style="margin-top:16px">這次的學習成果</h1>
+  <div class="score" id="finalScore">8 / 10</div>
+  <div class="sub" id="finalMessage">10 題中答對 8 題！</div>
+  <div class="track"><div id="finalBar"></div></div>
+  <div class="resultgrid">
+    <div class="stat"><strong id="correctCount" style="color:var(--green)">8</strong><span>答對</span></div>
+    <div class="stat"><strong id="wrongCount" style="color:var(--red)">2</strong><span>答錯</span></div>
+  </div>
+  <div class="review" id="review"></div>
+  <div class="actions">
+    <button class="secondary" id="retryWrong">只練習答錯的題目</button>
+    <button class="primary" id="restart">重新挑戰 10 題</button>
+  </div>
+</section>
+<footer>Hima-nihongo.com · 試作版（N5 前半・10 題）</footer>
+</main>
+<script>
+const allQuestions = [
+ {prompt:"わたしは（　　　）（　　　）（　　　）。",words:["学生です","台湾人","は"],answer:["台湾人","は","学生です"],explain:"「A は B です」是介紹身分或狀態的基本句型。助詞「は」放在主題後面。",translation:"我是台灣人。"},
+ {prompt:"毎朝（　　　）（　　　）（　　　）。",words:["を","飲みます","コーヒー"],answer:["コーヒー","を","飲みます"],explain:"日文基本語序通常是「主題／時間＋受詞＋動詞」。助詞「を」放在動作的對象後面。",translation:"每天早上喝咖啡。"},
+ {prompt:"田中さんは（　　　）（　　　）（　　　）。",words:["に","行きます","学校"],answer:["学校","に","行きます"],explain:"「場所＋に＋行きます」表示移動的目的地。「に」放在目的地後面。",translation:"田中先生／小姐去學校。"},
+ {prompt:"これは（　　　）（　　　）（　　　）。",words:["の","わたし","本です"],answer:["わたし","の","本です"],explain:"「A の B」表示所屬或關係，意思是「A 的 B」。",translation:"這是我的書。"},
+ {prompt:"きのう（　　　）（　　　）（　　　）。",words:["見ました","映画を","家で"],answer:["家で","映画を","見ました"],explain:"「場所＋で」表示動作發生的場所；「映画を」是動作的對象。",translation:"昨天在家看了電影。"},
+ {prompt:"日曜日に（　　　）（　　　）（　　　）。",words:["友だちと","行きます","公園へ"],answer:["友だちと","公園へ","行きます"],explain:"「人＋と」表示一起做某事；「場所＋へ」表示移動方向。",translation:"星期日和朋友去公園。"},
+ {prompt:"わたしは（　　　）（　　　）（　　　）。",words:["が","日本語","好きです"],answer:["日本語","が","好きです"],explain:"表示喜好時，常用「～が好きです」。「が」放在喜歡的對象後面。",translation:"我喜歡日語。"},
+ {prompt:"教室に（　　　）（　　　）（　　　）。",words:["います","先生が","一人"],answer:["先生が","一人","います"],explain:"表示人或動物存在時使用「います」。「が」標示存在的主體。",translation:"教室裡有一位老師。"},
+ {prompt:"これは（　　　）（　　　）（　　　）。",words:["です","いくら","か"],answer:["いくら","です","か"],explain:"詢問價格時使用「いくらですか」。「か」放在句尾表示疑問。",translation:"這個多少錢？"},
+ {prompt:"あした（　　　）（　　　）（　　　）。",words:["ません","学校へ","行き"],answer:["学校へ","行き","ません"],explain:"動詞ます形的否定是「ません」。「行きません」表示不去。",translation:"明天不去學校。"}
+];
+let questions=[], index=0, chosen=[], locked=false, results=[];
+const $=id=>document.getElementById(id);
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function start(qs=allQuestions){questions=qs.map(q=>({...q,displayWords:shuffle(q.words)}));index=0;chosen=[];locked=false;results=[];$("practice").hidden=false;$("result").hidden=true;render()}
+function render(){
+ const q=questions[index];$("progressText").textContent=`第 ${index+1} 問 / ${questions.length} 問`;
+ $("scoreText").textContent=`目前答對 ${results.filter(x=>x.correct).length} 題`;
+ $("progressBar").style.width=`${index/questions.length*100}%`;
+ $("prompt").textContent=q.prompt;
+ $("feedback").innerHTML="";chosen=[];locked=false;
+ renderChoices();
+}
+function renderChoices(){
+ const q=questions[index],slots=$("slots"),bank=$("bank");slots.innerHTML="";bank.innerHTML="";
+ chosen.forEach((word,i)=>{const b=document.createElement("button");b.className="word selected";b.textContent=word;b.title="點選以取消";b.onclick=()=>{if(!locked){chosen.splice(i,1);renderChoices()}};slots.appendChild(b)});
+ q.displayWords.forEach(word=>{const used=chosen.includes(word);const b=document.createElement("button");b.className="word";b.textContent=word;b.disabled=used||locked;b.onclick=()=>{chosen.push(word);renderChoices()};bank.appendChild(b)});
+ $("checkBtn").disabled=chosen.length!==q.answer.length||locked;
+ $("resetBtn").disabled=locked||chosen.length===0;
+}
+$("resetBtn").onclick=()=>{chosen=[];renderChoices()};
+$("checkBtn").onclick=()=>{
+ const q=questions[index],correct=chosen.every((w,i)=>w===q.answer[i]);locked=true;results.push({q,correct});
+ $("feedback").innerHTML=`<div class="feedback ${correct?"good":"bad"}"><h3>${correct?"✓ 正確！":"再加油！這題不正確。"}</h3><strong>正確句子：</strong><div style="font-size:19px;font-weight:750;margin:5px 0">${q.answer.join("")}</div><div>${q.translation}</div><div class="explain"><strong>文法解說：</strong>${q.explain}</div></div><div class="actions" style="margin-top:14px"><button class="primary" id="nextBtn">${index===questions.length-1?"查看練習結果":"下一題"}</button></div>`;
+ renderChoices();$("nextBtn").onclick=()=>{index++;if(index>=questions.length)showResult();else render()};
+};
+function showResult(){
+ $("practice").hidden=true;$("result").hidden=false;
+ const correct=results.filter(x=>x.correct).length,wrong=results.length-correct;
+ $("finalScore").textContent=`${correct} / ${results.length}`;$("finalMessage").textContent=`${results.length} 題中答對 ${correct} 題！`;
+ $("correctCount").textContent=correct;$("wrongCount").textContent=wrong;$("finalBar").style.width=`${correct/results.length*100}%`;
+ const missed=results.filter(x=>!x.correct);
+ $("review").innerHTML=missed.length?`<h3>再練習這些題目</h3>`+missed.map((r,i)=>`<div class="review-item"><strong>第 ${allQuestions.indexOf(r.q)+1} 題</strong><br>${r.q.prompt}<br><span style="color:var(--green)">正確答案：${r.q.answer.join(" ")}</span><br><span class="small">${r.q.explain}</span></div>`).join(""):`<h3 style="color:var(--green)">太棒了！全部答對！</h3>`;
+ $("retryWrong").disabled=missed.length===0;
+ $("retryWrong").onclick=()=>start(missed.map(x=>x.q));
+}
+$("restart").onclick=()=>start();
+start();
+</script>
+</body>
+</html>

@@ -4,167 +4,133 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Hima醬知道的日文。從排列句子、自己造句，到自然地用日文表達想法。">
+  <meta name="theme-color" content="#fbf8f1">
   <title>ひまちゃんのしっているにほんご｜Hima醬知道的日文</title>
   <style>
     :root {
-      --ink: #34342f;
-      --muted: #77776e;
-      --paper: #fffdf8;
-      --cream: #f7f2e7;
-      --yellow: #f4d66d;
-      --yellow-deep: #e7bd42;
-      --green: #6d8068;
-      --line: #e9e3d7;
+      --ink: #38382f;
+      --muted: #77766d;
+      --paper: #fffefa;
+      --cream: #f8f3e9;
+      --yellow: #f2d879;
+      --green: #74866f;
+      --pink: #e9c9bd;
+      --line: #eae4d8;
       --white: #fff;
-      --shadow: 0 12px 34px rgba(65, 55, 35, .07);
-      --radius: 22px;
+      --shadow: 0 14px 38px rgba(69, 58, 38, .08);
+      --radius: 24px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: system-ui, -apple-system, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.75;
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.8;
     }
     a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
-    .site-header {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(255,253,248,.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(233,227,215,.8);
-    }
-    .nav {
-      min-height: 76px; display: flex; align-items: center;
-      justify-content: space-between; gap: 24px;
-    }
-    .brand { display: flex; flex-direction: column; line-height: 1.35; }
-    .brand strong { font-size: 17px; letter-spacing: .03em; }
-    .brand span { color: var(--muted); font-size: 12px; }
-    .nav-links { display: flex; align-items: center; gap: 25px; font-size: 14px; }
-    .nav-links a:hover { color: var(--green); }
-    .nav-cta {
-      padding: 9px 17px; border-radius: 999px;
-      background: var(--yellow); font-weight: 700;
-    }
-    .menu-toggle { display: none; border: 0; background: transparent; font-size: 25px; cursor: pointer; }
-    .hero {
-      padding: 74px 0 66px;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(244,214,109,.19), transparent 23%),
-        radial-gradient(circle at 90% 80%, rgba(109,128,104,.10), transparent 25%),
-        var(--cream);
-    }
-    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 54px; }
-    .eyebrow { color: var(--green); font-size: 13px; font-weight: 800; letter-spacing: .14em; }
-    h1 { margin: 14px 0 10px; font-size: clamp(34px, 5vw, 56px); line-height: 1.22; letter-spacing: .02em; }
-    .tagline { margin: 0 0 20px; color: var(--green); font-family: Georgia, serif; font-size: clamp(19px, 2.4vw, 25px); }
-    .hero-copy { max-width: 540px; color: #5e5e55; font-size: 16px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn {
-      display: inline-flex; justify-content: center; align-items: center;
-      min-height: 48px; padding: 0 23px; border-radius: 999px;
-      font-size: 14px; font-weight: 750; transition: transform .2s, box-shadow .2s;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-    .btn-primary { background: var(--yellow); }
-    .btn-outline { border: 1px solid #cfc8b8; background: rgba(255,255,255,.55); }
-    .mascot-card {
-      min-height: 330px; display: grid; place-items: center;
-      position: relative; border-radius: 46% 46% 42% 42%;
-      background: rgba(255,255,255,.65); border: 1px solid rgba(255,255,255,.9);
-      box-shadow: var(--shadow); overflow: hidden;
-    }
-    .mascot-card::before, .mascot-card::after {
-      content: ""; position: absolute; border-radius: 50%; background: rgba(244,214,109,.22);
-    }
-    .mascot-card::before { width: 220px; height: 220px; top: -95px; right: -55px; }
-    .mascot-card::after { width: 150px; height: 150px; bottom: -70px; left: -35px; }
-    .mascot-image {
-      position: relative; z-index: 1; width: min(74%, 300px); height: 260px;
-      object-fit: contain;
-    }
-    .mascot-placeholder {
-      position: relative; z-index: 1; width: 220px; height: 220px;
-      display: grid; place-items: center; text-align: center;
-      border-radius: 48% 48% 45% 45%; background: #f7df91;
-      color: #66562c; padding: 24px; font-size: 14px;
-    }
-    .mascot-placeholder b { display: block; font-size: 42px; line-height: 1.2; }
-    section { padding: 76px 0; }
-    .section-head { margin-bottom: 30px; }
-    .section-kicker { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .15em; }
-    h2 { margin: 5px 0 8px; font-size: clamp(27px, 3vw, 36px); line-height: 1.3; }
-    .section-desc { margin: 0; color: var(--muted); }
-    .today-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
-    .article-card, .category-card, .service-card {
-      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
-      overflow: hidden; box-shadow: 0 5px 20px rgba(65,55,35,.035);
-    }
-    .article-art {
-      min-height: 190px; display: grid; place-items: center;
-      background: linear-gradient(135deg, #eee7d7, #dfe8dc);
-      color: #6c7665; font-size: 52px;
-    }
-    .article-body { padding: 24px; }
-    .pill { display: inline-block; padding: 4px 11px; border-radius: 999px; background: #f6f0df; color: #826c31; font-size: 12px; font-weight: 750; }
-    .article-body h3 { margin: 12px 0 7px; font-size: 21px; line-height: 1.45; }
-    .article-body p { margin: 0; color: var(--muted); font-size: 14px; }
-    .text-link { display: inline-block; margin-top: 17px; color: var(--green); font-size: 14px; font-weight: 800; }
-    .category-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .category-card { padding: 19px 15px; min-height: 115px; }
-    .category-card .symbol { font-size: 23px; }
-    .category-card strong { display: block; margin-top: 4px; }
-    .category-card span:last-child { color: var(--muted); font-size: 12px; }
-    .services { background: #f8f6ef; }
-    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .service-card { padding: 26px 23px; }
-    .service-card h3 { margin: 0 0 5px; font-size: 27px; }
-    .service-type { color: var(--green); font-size: 12px; font-weight: 800; }
-    .service-card p { min-height: 76px; color: #68685f; font-size: 14px; }
-    .service-card .text-link { margin-top: 5px; }
-    .closing { padding: 62px 0; text-align: center; }
-    .closing blockquote { margin: 0 auto 12px; font-family: Georgia, serif; font-size: clamp(22px, 3vw, 30px); color: var(--green); }
-    .closing p { color: var(--muted); margin: 0; }
-    footer { padding: 30px 0; background: #f2eee4; color: var(--muted); font-size: 12px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    @media (max-width: 760px) {
-      .wrap { width: min(100% - 30px, 560px); }
-      .nav { min-height: 68px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #9cae91; outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(255,254,250,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .brand { display: flex; flex-direction: column; line-height: 1.35; flex-shrink: 0; }
+    .brand strong { font-size: 16px; letter-spacing: .025em; }
+    .brand span { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 650; }
+    .nav-links a:not(.nav-contact):hover, .footer-links a:hover { color: var(--green); }
+    .nav-contact { padding: 9px 18px; background: var(--yellow); border-radius: 999px; }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 26px; cursor: pointer; }
+
+    .hero { overflow: hidden; padding: 76px 0 82px; background: radial-gradient(circle at 10% 15%, rgba(242,216,121,.23), transparent 24%), radial-gradient(circle at 88% 78%, rgba(116,134,111,.12), transparent 25%), var(--cream); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 66px; }
+    .eyebrow, .section-kicker { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .19em; }
+    h1 { margin: 15px 0 12px; font-size: clamp(34px, 5vw, 57px); line-height: 1.23; letter-spacing: .025em; }
+    .tagline { margin: 0 0 18px; color: #78896f; font-size: clamp(19px, 2.5vw, 25px); font-weight: 650; letter-spacing: .015em; }
+    .hero-copy { max-width: 540px; margin: 0; color: #66665d; font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 23px; border-radius: 999px; font-size: 14px; font-weight: 750; transition: transform .2s, box-shadow .2s; }
+    .button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .button-primary { background: var(--yellow); }
+    .button-ghost { border: 1px solid #d5cdbd; background: rgba(255,255,255,.55); }
+    .mascot-frame { min-height: 350px; display: grid; place-items: center; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.9); border-radius: 46% 46% 42% 42%; background: rgba(255,255,255,.72); box-shadow: var(--shadow); }
+    .mascot-frame::before, .mascot-frame::after { content: ""; position: absolute; border-radius: 50%; background: rgba(242,216,121,.25); }
+    .mascot-frame::before { width: 230px; height: 230px; top: -100px; right: -55px; }
+    .mascot-frame::after { width: 160px; height: 160px; bottom: -70px; left: -35px; background: rgba(233,201,189,.25); }
+    .mascot-image { position: relative; z-index: 1; display: block; width: min(76%, 330px); height: 290px; object-fit: contain; }
+    .mascot-fallback { position: relative; z-index: 1; display: none; width: 230px; height: 230px; place-items: center; text-align: center; padding: 25px; border-radius: 48%; background: #f7e4a8; color: #74613a; }
+    .mascot-fallback strong { display: block; font-size: 34px; }
+
+    section { padding: 78px 0; }
+    .section-head { margin-bottom: 34px; }
+    .section-head h2 { margin: 7px 0 8px; font-size: clamp(27px, 3.3vw, 37px); line-height: 1.35; }
+    .section-desc { margin: 0; color: var(--muted); font-size: 15px; }
+    .services { background: #faf8f2; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service-card { position: relative; display: flex; flex-direction: column; min-height: 310px; padding: 29px 27px 25px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 22px rgba(69,58,38,.035); transition: transform .2s, box-shadow .2s; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .service-number { display: inline-grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #f7efd8; color: #887342; font-family: Georgia, serif; font-size: 15px; }
+    .service-card:nth-child(2) .service-number { background: #f4e7e1; color: #9a7162; }
+    .service-card:nth-child(3) .service-number { background: #eaf0e6; color: #6e8269; }
+    .service-card h3 { margin: 17px 0 4px; font-size: 29px; letter-spacing: .04em; }
+    .service-subtitle { color: var(--green); font-size: 12px; font-weight: 750; }
+    .service-card p { margin: 14px 0 20px; color: #69695f; font-size: 14px; }
+    .service-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: var(--green); font-size: 14px; font-weight: 800; }
+    .service-link span { transition: transform .2s; }
+    .service-card:hover .service-link span { transform: translateX(4px); }
+
+    .message { padding: 66px 0; text-align: center; }
+    .message-mark { color: #c3a45b; font-size: 25px; }
+    .message h2 { margin: 7px 0 10px; font-size: clamp(23px, 3vw, 31px); }
+    .message p { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: 14px; }
+
+    .videos { padding: 0 0 78px; }
+    .video-panel { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 28px 34px; border: 1px solid var(--line); border-radius: 22px; background: #fff; }
+    .video-label { display: inline-block; margin-bottom: 5px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+    .video-panel h2 { margin: 0 0 4px; font-size: 24px; }
+    .video-panel p { margin: 0; color: var(--muted); font-size: 14px; }
+    .video-link { flex-shrink: 0; padding: 10px 19px; border: 1px solid #d9d2c5; border-radius: 999px; color: #596b55; font-size: 13px; font-weight: 750; }
+    .video-link:hover { background: #f7f6ef; }
+
+    footer { padding: 31px 0; background: #f2eee5; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+    .footer-brand { color: var(--ink); font-weight: 750; }
+    .footer-links { display: flex; gap: 23px; }
+    .copyright { width: 100%; margin-top: 2px; color: #99958a; }
+
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 34px, 600px); }
+      .nav { min-height: 70px; }
       .menu-toggle { display: block; }
-      .nav-links {
-        display: none; position: absolute; top: 68px; left: 0; right: 0;
-        padding: 18px 24px 22px; background: var(--paper); border-bottom: 1px solid var(--line);
-        flex-direction: column; align-items: stretch; gap: 13px;
-      }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 18px 24px 22px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 13px; }
       .nav-links.open { display: flex; }
-      .nav-cta { text-align: center; }
-      .hero { padding: 48px 0 45px; }
-      .hero-grid, .today-grid { grid-template-columns: 1fr; gap: 30px; }
+      .nav-contact { text-align: center; }
+      .hero { padding: 50px 0 52px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 35px; }
       .hero-copy { font-size: 15px; }
-      .mascot-card { min-height: 250px; max-width: 390px; width: 100%; margin: 0 auto; }
-      .mascot-image { height: 215px; }
-      section { padding: 57px 0; }
-      .service-grid { grid-template-columns: 1fr; }
-      .service-card p { min-height: 0; }
+      .mascot-frame { min-height: 270px; max-width: 420px; width: 100%; margin: 0 auto; }
+      .mascot-image { height: 235px; }
+      section { padding: 58px 0; }
+      .service-grid { grid-template-columns: 1fr; gap: 14px; }
+      .service-card { min-height: 0; padding: 24px; }
+      .service-card p { margin-bottom: 15px; }
+      .videos { padding: 0 0 58px; }
+      .video-panel { align-items: flex-start; flex-direction: column; padding: 24px; gap: 17px; }
     }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="#" aria-label="首頁">
+      <a class="brand" href="/" aria-label="首頁">
         <strong>ひまちゃんのしっているにほんご</strong>
         <span>Hima醬知道的日文</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
-      <nav class="nav-links" id="navLinks">
-        <a href="#today">きょうのにほんご</a>
-        <a href="#naraberu">ならべる</a>
-        <a href="#services">服務介紹</a>
-        <a class="nav-cta" href="#today">開始學習</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="主要導覽">
+        <a href="/reorder/">ならべる</a>
+        <a href="/create/">つくる</a>
+        <a href="/speak/">はなせる</a>
+        <a class="nav-contact" href="/contact.html">聯絡我們</a>
       </nav>
     </div>
   </header>
@@ -174,57 +140,19 @@
       <div class="wrap hero-grid">
         <div>
           <div class="eyebrow">HIMA NIHONGO</div>
-          <h1>ならべる。<br>つくる。<br>はなせる。</h1>
-          <p class="tagline">一歩一歩、自分の言葉で。</p>
-          <p class="hero-copy">
-            從排列句子開始，練習自己造句，慢慢學會用自然的日文表達自己的想法。
-            不只是記住單字和文法，更要一步一步，把日文變成自己的語言。
-          </p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#today">看看今天的日文</a>
-            <a class="btn btn-outline" href="#naraberu">認識句子排列練習</a>
+          <h1>ひまちゃんの<br>しっているにほんご</h1>
+          <p class="tagline">從知道日文，到真正會用日文。</p>
+          <p class="hero-copy">從排列句子開始，練習自己造句，再學會自然地用日文表達想法。一步一步累積，讓日文不只是課本上的知識，而是自己真正能使用的語言。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#services">認識學習方式</a>
+            <a class="button button-ghost" href="/reorder/">排列</a>
+	       <a class="button button-ghost" href="/create/">造句</a>
+	       <a class="button button-ghost" href="/speak/">會話</a>
           </div>
         </div>
-        <div class="mascot-card">
-          <!-- 將實際的ひまちゃん圖片放在 hima.jpeg -->
-          <img class="mascot-image" src="hima.jpeg" alt="ひまちゃん"
-               onerror="this.style.display='none';document.getElementById('mascotFallback').style.display='grid';">
-          <div class="mascot-placeholder" id="mascotFallback" style="display:none">
-            <div><b>ひまちゃん</b>請放入專案中的角色圖片</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="today">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-kicker">LEARN A LITTLE EVERY DAY</div>
-          <h2>きょうのにほんご</h2>
-          <p class="section-desc">每天學一點，讓日文慢慢融入生活。</p>
-        </div>
-        <div class="today-grid">
-          <article class="article-card">
-            <div class="article-art" aria-hidden="true">☕</div>
-            <div class="article-body">
-              <span class="pill">表現・会話</span>
-              <h3>「ちょっと待ってください」和「少々お待ちください」有什麼不同？</h3>
-              <p>同樣是請對方稍等，使用的場合和語氣卻不太一樣。透過例句學習更自然的日文。</p>
-              <a class="text-link" href="#categories">閱讀文章　→</a>
-            </div>
-          </article>
-          <div>
-            <div class="section-head" style="margin-bottom:14px">
-              <h3 style="margin:0;font-size:18px">從分類開始學習</h3>
-              <p class="section-desc" style="font-size:13px">選擇今天想學的內容。</p>
-            </div>
-            <div class="category-list" id="categories">
-              <a class="category-card" href="#today"><span class="symbol">📖</span><strong>単語</strong><span>單字・意思・用法</span></a>
-              <a class="category-card" href="#today"><span class="symbol">✏️</span><strong>文法</strong><span>文法・句型・組句</span></a>
-              <a class="category-card" href="#today"><span class="symbol">💬</span><strong>表現・会話</strong><span>自然表達・日常會話</span></a>
-              <a class="category-card" href="#today"><span class="symbol">🗾</span><strong>日本文化・地名</strong><span>文化・習俗・景點</span></a>
-            </div>
-          </div>
+        <div class="mascot-frame">
+          <img class="mascot-image" src="image/hima.jpeg" alt="ひまちゃん" onerror="this.style.display='none';document.getElementById('mascotFallback').style.display='grid';">
+          <div class="mascot-fallback" id="mascotFallback"><div><strong>ひまちゃん</strong>歡迎來到日文學習的小天地！</div></div>
         </div>
       </div>
     </section>
@@ -233,59 +161,80 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-kicker">LEARN BY DOING</div>
-          <h2>從理解到表達</h2>
-          <p class="section-desc">一步一步練習，讓自己真正能使用日文。</p>
+          <h2>從理解，到自己表達</h2>
+          <p class="section-desc">選擇適合自己的方式，慢慢把日文變成自己的語言。</p>
         </div>
         <div class="service-grid">
-          <article class="service-card" id="naraberu">
-            <div class="service-type">免費會員專屬服務</div>
+          <a class="service-card" href="/reorder/">
+            <span class="service-number">01</span>
             <h3>ならべる</h3>
-            <p>透過大量的句子排列練習，熟悉日文句子的組成方式，也能在練習中理解文法。</p>
-            <a class="text-link" href="#naraberu">了解練習內容　→</a>
-          </article>
-          <article class="service-card">
-            <div class="service-type">付費作文批改服務</div>
+            <span class="service-subtitle">句子排列練習</span>
+            <p>透過大量的句子排列練習，熟悉日文句子的組成方式，也在練習中理解文法與語序。</p>
+            <span class="service-link">看看練習內容 <span>→</span></span>
+          </a>
+          <a class="service-card" href="/create/">
+            <span class="service-number">02</span>
             <h3>つくる</h3>
-            <p>練習用自己的日文寫出想法，並由管理員協助修改，說明錯誤與更自然的表達方式。</p>
-            <a class="text-link" href="mailto:">請直接洽詢管理員　→</a>
-          </article>
-          <article class="service-card">
-            <div class="service-type">付費線上課程</div>
+            <span class="service-subtitle">文法・造句・作文</span>
+            <p>從文法與例句開始，練習自己組成句子。也可以進一步詢問作文批改服務。</p>
+            <span class="service-link">了解更多 <span>→</span></span>
+          </a>
+          <a class="service-card" href="/speak/">
+            <span class="service-number">03</span>
             <h3>はなせる</h3>
-            <p>把學過的日文運用在對話中，練習自然地表達自己的想法與生活經驗。</p>
-            <a class="text-link" href="mailto:">請直接洽詢管理員　→</a>
-          </article>
+            <span class="service-subtitle">自然日語・日常會話</span>
+            <p>認識生活中真正會用到的日語表達，學習更自然地說出自己的想法。</p>
+            <span class="service-link">了解更多 <span>→</span></span>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="closing">
+    <section class="message">
       <div class="wrap">
-        <blockquote>一歩一歩、自分の言葉で。</blockquote>
-        <p>從一句簡單的日文開始，慢慢說出自己的想法。</p>
+        <div class="message-mark">✿</div>
+        <h2>不用急，一步一步就好。</h2>
+        <p>學會日文，不只是記住單字和文法。試著排列句子、自己造句，再把學到的日文用在生活中。希望這裡能陪你慢慢進步。</p>
+      </div>
+    </section>
+
+    <section class="videos">
+      <div class="wrap">
+        <div class="video-panel">
+          <div>
+            <span class="video-label">A LITTLE BREAK</span>
+            <h2>影片</h2>
+            <p>想輕鬆接觸日文嗎？來看看日語相關影片吧！</p>
+          </div>
+          <a class="video-link" href="/movies/">觀看所有影片　→</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap footer-inner">
-      <span>ひまちゃんのしっているにほんご｜Hima醬知道的日文</span>
-      <span>hima-nihongo.com</span>
+      <div class="footer-brand">ひまちゃんのしっているにほんご</div>
+      <nav class="footer-links" aria-label="頁尾導覽">
+        <a href="/contact.html">聯絡我們</a>
+        <a href="/privacy-policy.html">隱私權政策</a>
+      </nav>
+      <div class="copyright">© Hima醬知道的日文</div>
     </div>
   </footer>
+
   <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-    menuToggle.addEventListener("click", () => {
-      const opened = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(opened));
-      menuToggle.textContent = opened ? "×" : "☰";
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? '關閉選單' : '開啟選單');
     });
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
       });
     });
   </script>
