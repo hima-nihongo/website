@@ -47,42 +47,42 @@ h2{font-size:20px;margin:0 0 14px}
 <div class="wrap">
 <main class="page">
   <header class="hero">
-    <div class="topline"><span class="pill">文法で文を作る</span><span>hima-nihongo.com</span></div>
+    <div class="topline"><span class="pill">運用日語文法造句</span><span>hima-nihongo.com</span></div>
     <h1>つくる ✏️</h1>
-    <p class="lead">文法を使って、自分の日本語を作ろう！</p>
-    <p class="intro">文法を覚えるだけでなく、実際に自分で文を作る練習をしましょう。</p>
+    <p class="lead">運用日語文法，寫出屬於自己的日文句子！</p>
+    <p class="intro">不只是記住文法，更要練習實際運用文法，自己動手造句。</p>
   </header>
 
   <section class="content">
-    <h2>学習レベルを選んでください</h2>
+    <h2>請選擇你的學習程度</h2>
     <div class="levels" id="levels">
-      <button class="level active" data-level="0"><strong>N5 前半</strong><small>基本的な文法で短い文を作ろう</small></button>
-      <button class="level" data-level="1"><strong>N5 後半</strong><small>少し長い文や、複数の動作を表そう</small></button>
-      <button class="level" data-level="2"><strong>N4 前半</strong><small>理由や状況を説明する文を作ろう</small></button>
-      <button class="level" data-level="3"><strong>N4 後半</strong><small>より自然で豊かな表現に挑戦しよう</small></button>
+      <button class="level active" data-level="0"><strong>N5 前半</strong><small>運用基礎文法，練習造簡單的句子</small></button>
+      <button class="level" data-level="1"><strong>N5 後半</strong><small>練習造較長的句子，以及表達多個動作</small></button>
+      <button class="level" data-level="2"><strong>N4 前半</strong><small>練習造句，說明原因和情境</small></button>
+      <button class="level" data-level="3"><strong>N4 後半</strong><small>挑戰更自然、更豐富的日語表達</small></button>
     </div>
 
     <section class="section">
-      <h2 id="grammarHeading">N5 前半 の文法</h2>
-      <p style="color:var(--muted);font-size:13px;margin:-7px 0 13px">練習したい文法を選んでください。</p>
+      <h2 id="grammarHeading">N5 前半 文法練習</h2>
+      <p style="color:var(--muted);font-size:13px;margin:-7px 0 13px">請選擇你想練習的文法。</p>
       <div class="grammar-list" id="grammarList"></div>
       <div class="detail">
-        <div style="font-size:12px;color:var(--muted);font-weight:650">今回の練習</div>
+        <div style="font-size:12px;color:var(--muted);font-weight:650">本次練習</div>
         <h3 id="selectedGrammar">～たいです</h3>
-        <p>文法の使い方を確認してから、問題に挑戦します。</p>
-        <button class="primary" id="practiceButton">この文法を練習する <span aria-hidden="true">→</span></button>
+        <p>先確認文法的用法，再來挑戰練習題。</p>
+        <button class="primary" id="practiceButton">練習這個文法<span aria-hidden="true">→</span></button>
       </div>
     </section>
-    <p class="footnote">※文法項目はデモ用の仮案です。実際の教材の進度に合わせて追加・変更できます。</p>
+ 
   </section>
 
   <footer class="flow">
-    <h2 style="font-size:18px;margin-bottom:16px">「つくる」の学習の流れ</h2>
+    <h2 style="font-size:18px;margin-bottom:16px">「つくる」的學習流程</h2>
     <div class="steps">
-      <div class="step"><span class="ico">📖</span>文法を確認</div>
-      <div class="step"><span class="ico">✏️</span>文を作る</div>
-      <div class="step"><span class="ico">💡</span>違いを学ぶ</div>
-      <div class="step"><span class="ico">📨</span>回答を送信</div>
+      <div class="step"><span class="ico">📖</span>確認文法</div>
+      <div class="step"><span class="ico">✏️</span>練習造句</div>
+      <div class="step"><span class="ico">💡</span>學習表達上的差異</div>
+      <div class="step"><span class="ico">📨</span>提交答案</div>
     </div>
   </footer>
 </main>
@@ -97,7 +97,7 @@ const levels = [
 let selectedLevel=0, selectedGrammar=levels[0].items[1];
 const list=document.getElementById("grammarList");
 function render(){
- document.getElementById("grammarHeading").textContent=levels[selectedLevel].name+" の文法";
+ document.getElementById("grammarHeading").textContent=levels[selectedLevel].name+" 的文法";
  list.innerHTML="";
  levels[selectedLevel].items.forEach((item,i)=>{
   const b=document.createElement("button");
@@ -116,7 +116,7 @@ document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{
  render();
 }));
 document.getElementById("practiceButton").addEventListener("click",()=>{
- alert("選択した文法："+levels[selectedLevel].name+"「"+selectedGrammar+"」\\n\\nここに、それぞれの文法練習ページへのリンクを設定します。");
+ alert("已選擇的文法："+levels[selectedLevel].name+"「"+selectedGrammar+"」\\n\\nここに、それぞれの文法練習ページへのリンクを設定します。");
 });
 render();
 </script>
