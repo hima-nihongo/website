@@ -53,44 +53,44 @@ h2{font-size:20px;margin:0 0 14px}
 <div class="wrap">
 <main class="page">
 <header class="hero">
-  <div class="topline"><span class="pill">質問に答えて話す練習</span><span>hima-nihongo.com</span></div>
+  <div class="topline"><span class="pill">練習開口說日文</span><span>hima-nihongo.com</span></div>
   <h1>はなせる 🗣️</h1>
-  <p class="lead">質問に答えて、自分のことを日本語で話そう！</p>
-  <p class="intro">正解を覚えるだけではなく、自分で考えて、自分の言葉で答える練習をしましょう。</p>
+  <p class="lead">回答問題，用日文介紹自己吧！</p>
+  <p class="intro">不只是記住標準答案，也要練習自己思考，並用自己的話回答問題。</p>
 </header>
 
 <section class="content">
-  <h2>学習レベルを選んでください</h2>
+  <h2>請選擇你的學習程度</h2>
   <div class="levels" id="levels">
-    <button class="level active" data-level="0"><strong>N5 前半</strong><small>身近なことを短い文で答えよう</small></button>
-    <button class="level" data-level="1"><strong>N5 後半</strong><small>過去や予定について話してみよう</small></button>
-    <button class="level" data-level="2"><strong>N4 前半</strong><small>理由や経験を説明してみよう</small></button>
-    <button class="level" data-level="3"><strong>N4 後半</strong><small>自分の考えを詳しく伝えよう</small></button>
+    <button class="level active" data-level="0"><strong>N5 前半</strong><small>用簡單的短句回答生活中的問題</small></button>
+    <button class="level" data-level="1"><strong>N5 後半</strong><small>談論過去發生的事和未來的計畫</small></button>
+    <button class="level" data-level="2"><strong>N4 前半</strong><small>說明理由和分享自己的經驗</small></button>
+    <button class="level" data-level="3"><strong>N4 後半</strong><small>更詳細地表達自己的想法</small></button>
   </div>
 
   <section class="section">
-    <h2 id="topicHeading">N5 前半 の会話テーマ</h2>
-    <p class="section-note">練習したい質問を選んでください。</p>
+    <h2 id="topicHeading">N5 前半的會話主題</h2>
+    <p class="section-note">請選擇你想練習的問題</p>
     <div class="topic-list" id="topicList"></div>
     <div class="detail" id="detail" aria-live="polite">
-      <div style="font-size:12px;color:var(--muted);font-weight:650">今回の質問</div>
+      <div style="font-size:12px;color:var(--muted);font-weight:650">本次練習題</div>
       <h3 id="detailTitle"></h3>
       <div class="question" id="detailQuestion"></div>
       <p id="detailDescription"></p>
       <div class="answerbox">まずは自分で答えてみましょう。ヒントや回答例は、練習ページで確認できるようにする予定です。</div>
-      <button class="topic-button" id="openButton" style="margin-top:14px;border:0;border-radius:10px;background:#a96732;color:white;padding:10px 15px;cursor:pointer">この質問で練習する →</button>
+      <button class="topic-button" id="openButton" style="margin-top:14px;border:0;border-radius:10px;background:#a96732;color:white;padding:10px 15px;cursor:pointer">用這個問題練習 →</button>
     </div>
   </section>
-  <p class="footnote">※デモ版です。質問テーマは各レベル2つずつ掲載しています。今後、同じ形式で教材を追加できます。</p>
+  
 </section>
 
 <footer class="flow">
-  <h2 style="font-size:18px;margin-bottom:16px">「はなせる」の学習の流れ</h2>
+  <h2 style="font-size:18px;margin-bottom:16px">「はなせる」的學習流程</h2>
   <div class="steps">
-    <div class="step"><span class="ico">❓</span>質問を読む</div>
-    <div class="step"><span class="ico">💭</span>自分で考える</div>
-    <div class="step"><span class="ico">🗣️</span>日本語で答える</div>
-    <div class="step"><span class="ico">💡</span>ヒント・回答例を確認</div>
+    <div class="step"><span class="ico">❓</span>閱讀問題</div>
+    <div class="step"><span class="ico">💭</span>自己思考答案</div>
+    <div class="step"><span class="ico">🗣️</span>用日文回答</div>
+    <div class="step"><span class="ico">💡</span>查看提示與參考答案</div>
   </div>
 </footer>
 <div class="footer">画面提案版｜教材内容・練習ページへの接続は今後追加予定</div>
@@ -100,35 +100,35 @@ h2{font-size:20px;margin:0 0 14px}
 // 教材を増やすときは、下の各レベルの items に項目を追加してください。
 const levels = [
  {name:"N5 前半",items:[
-  {title:"自己紹介をしよう",question:"お名前は何ですか？",description:"名前や出身など、基本的な情報を答える練習です。"},
-  {title:"毎日の生活",question:"毎朝、何時に起きますか？",description:"時間と毎日の習慣について答える練習です。"}
+  {title:"自己紹介をしよう",question:"お名前は何ですか？",description:"練習回答姓名、出生地等基本資訊。"},
+  {title:"每日の生活",question:"毎朝、何時に起きますか？",description:"時間と毎日の習慣について答える練習です。"}
  ]},
  {name:"N5 後半",items:[
-  {title:"今日の出来事",question:"今日は何をしましたか？",description:"今日したことを、過去形を使って答える練習です。"},
-  {title:"週末の予定",question:"週末、何をしますか？",description:"これからする予定や希望について答える練習です。"}
+  {title:"今日のできごと",question:"今日は何をしましたか？",description:"練習使用過去式，回答今天做了哪些事。"},
+  {title:"週末の計画",question:"週末、何をしますか？",description:"練習談論接下來的計畫和想做的事情。"}
  ]},
  {name:"N4 前半",items:[
-  {title:"最近の経験",question:"最近、何かおもしろいことがありましたか？",description:"経験したことを具体的に説明する練習です。"},
-  {title:"理由を話そう",question:"どうして日本語を勉強しているんですか？",description:"理由や目的を加えて、自分のことを説明する練習です。"}
+  {title:"最近の経験",question:"最近、何かおもしろいことがありましたか？",description:"練習具體說明自己曾經經歷過的事情。"},
+  {title:"理由を話そう",question:"どうして日本語を勉強しているんですか？",description:"練習加入原因和目的，介紹自己的事情。"}
  ]},
  {name:"N4 後半",items:[
-  {title:"習慣について",question:"最近、何か新しく始めたことがありますか？",description:"始めたことや、その理由・変化について詳しく話す練習です。"},
-  {title:"これからの目標",question:"これから挑戦してみたいことは何ですか？",description:"自分の考えや目標を、理由と一緒に伝える練習です。"}
+  {title:"習慣について",question:"最近、何か新しく始めたことがありますか？",description:"練習詳細說明自己開始做的事情、原因以及帶來的改變。"},
+  {title:"これからの目標",question:"これから挑戦してみたいことは何ですか？",description:"練習結合自己的想法和理由，表達未來的目標。"}
  ]}
 ];
 let selectedLevel=0, selectedItem=0;
 const list=document.getElementById("topicList");
 function render(){
  const level=levels[selectedLevel];
- document.getElementById("topicHeading").textContent=level.name+" の会話テーマ";
+ document.getElementById("topicHeading").textContent=level.name+" 會話主題";
  list.innerHTML="";
  level.items.forEach((item,i)=>{
   const card=document.createElement("article");
   card.className="topic";
-  const tag=document.createElement("span");tag.className="tag";tag.textContent=level.name+"・質問";
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=level.name+"・會話主題";
   const title=document.createElement("h3");title.textContent=item.title;
   const desc=document.createElement("p");desc.textContent=item.description;
-  const button=document.createElement("button");button.textContent="質問を見る →";
+  const button=document.createElement("button");button.textContent="查看問題 →";
   button.addEventListener("click",()=>{selectedItem=i;showDetail()});
   card.append(tag,title,desc,button);list.appendChild(card);
  });
