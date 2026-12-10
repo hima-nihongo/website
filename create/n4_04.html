@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つくる｜N4「～そうだ」</title>
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-dark:#985d30;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+  --cream:#f5f1ec;
+  --good:#eaf3e9;
+  --bad:#f9ece7;
+  --gold:#d7a64b;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:"Noto Sans TC","Noto Sans JP",sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.8;
+}
+
+header {
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  padding:18px 20px;
+}
+
+.header-inner {
+  max-width:1000px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.site-name {
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+
+.site-sub {
+  font-size:12px;
+  color:var(--muted);
+}
+
+nav {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  text-decoration:none;
+  color:var(--muted);
+  font-size:13px;
+  padding:7px 13px;
+  border-radius:20px;
+}
+
+nav a.active {
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  font-weight:700;
+}
+
+main {
+  max-width:900px;
+  margin:35px auto 70px;
+  padding:0 18px;
+}
+
+.hero {
+  background:linear-gradient(135deg,#fffaf4,#f8eadb);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:32px 28px;
+  margin-bottom:25px;
+}
+
+.level {
+  color:var(--accent-dark);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+
+.hero h1 {
+  font-size:clamp(26px,5vw,38px);
+  line-height:1.4;
+  margin:10px 0;
+}
+
+.hero .subtitle {
+  color:var(--muted);
+  margin:0;
+}
+
+.goal {
+  background:rgba(255,255,255,.75);
+  border-radius:14px;
+  padding:14px 18px;
+  margin-top:22px;
+  font-size:14px;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:25px 0;
+}
+
+.step-link {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:12px 7px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.step-link.active {
+  background:var(--accent);
+  color:white;
+  border-color:var(--accent);
+  font-weight:700;
+}
+
+.step-link span {
+  display:block;
+  font-size:19px;
+}
+
+.step-section {
+  display:none;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:28px;
+  margin-bottom:22px;
+}
+
+.step-section.active { display:block; }
+
+.section-heading {
+  margin:0 0 8px;
+  font-size:23px;
+}
+
+.section-sub {
+  color:var(--muted);
+  font-size:14px;
+  margin:0 0 22px;
+}
+
+.grammar-card {
+  background:var(--panel);
+  border-radius:16px;
+  padding:20px;
+  margin:17px 0;
+}
+
+.grammar-card h3 {
+  margin:0 0 8px;
+  font-size:18px;
+}
+
+.jp-example {
+  background:white;
+  border-left:4px solid var(--gold);
+  padding:12px 15px;
+  border-radius:8px;
+  margin-top:12px;
+  font-size:17px;
+}
+
+.formula {
+  text-align:center;
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  border-radius:12px;
+  padding:15px;
+  font-size:19px;
+  font-weight:800;
+  margin:15px 0;
+}
+
+.note {
+  font-size:13px;
+  color:var(--muted);
+  margin-top:10px;
+}
+
+.question {
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:17px;
+  margin:14px 0;
+  background:white;
+}
+
+.question-title {
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.question input,
+.question textarea {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:11px 12px;
+  font-size:16px;
+  color:var(--ink);
+  background:#fffdfb;
+  font-family:inherit;
+}
+
+.question input:focus,
+.question textarea:focus {
+  outline:2px solid #e6b88d;
+  border-color:var(--accent);
+}
+
+.question textarea {
+  min-height:75px;
+  resize:vertical;
+}
+
+.hint {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:6px;
+}
+
+.answer-box {
+  display:none;
+  background:var(--good);
+  color:#426342;
+  border-radius:9px;
+  padding:11px 13px;
+  margin-top:10px;
+  font-size:14px;
+}
+
+.answer-box.show { display:block; }
+
+.compare-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin:18px 0;
+}
+
+.compare-card {
+  padding:17px;
+  border-radius:14px;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+
+.compare-card h3 {
+  margin:0 0 8px;
+  color:var(--accent-dark);
+  font-size:17px;
+}
+
+.compare-card p { margin:5px 0; }
+
+.action-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+button {
+  border:0;
+  border-radius:25px;
+  padding:11px 23px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:inherit;
+  transition:.2s;
+}
+
+button:hover {
+  opacity:.85;
+  transform:translateY(-1px);
+}
+
+.btn-primary {
+  background:var(--accent);
+  color:white;
+}
+
+.btn-secondary {
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+
+.btn-light {
+  background:white;
+  color:var(--accent-dark);
+  border:1px solid var(--line);
+}
+
+.preview {
+  background:var(--panel);
+  border:1px dashed #d6c3b2;
+  border-radius:14px;
+  padding:20px;
+  margin-top:20px;
+}
+
+.preview h3 { margin-top:0; }
+
+.preview-item {
+  padding:9px 0;
+  border-bottom:1px solid var(--line);
+  white-space:pre-wrap;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:25px 15px;
+}
+
+@media(max-width:650px) {
+  .steps { grid-template-columns:repeat(2,1fr); }
+  .step-section { padding:20px 16px; }
+  .hero { padding:25px 20px; }
+  .compare-grid { grid-template-columns:1fr; }
+  .action-row button { flex:1; }
+}
+
+@media print {
+  body { background:white; }
+  header, .steps, .action-row, .no-print, footer {
+    display:none !important;
+  }
+  main {
+    max-width:100%;
+    margin:0;
+    padding:0;
+  }
+  .hero {
+    background:white;
+    border:1px solid #ccc;
+  }
+  .step-section {
+    display:block !important;
+    border:0;
+    padding:15px 0;
+    page-break-inside:avoid;
+  }
+  .question, .grammar-card, .compare-card {
+    page-break-inside:avoid;
+  }
+  .answer-box { display:none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      ひまちゃんのしっているにほんご
+      <small>hima-nihongo.com</small>
+    </div>
+
+    <nav>
+      <a href="http://hima-nihongo.com">首頁</a>
+      <a href="#">ならべる</a>
+      <a href="#" class="active">つくる</a>
+      <a href="#">はなせる</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="level">N4 後半・文法造句</div>
+
+    <h1>～そうだ</h1>
+
+    <p class="subtitle">
+      見た様子や聞いた情報を伝えてみましょう。<br>
+      練習表達眼前看到的樣子，以及聽到的消息。
+    </p>
+
+    <div class="goal">
+      🎯 <strong>本課目標</strong><br>
+      2つの「～そうだ」の使い方を理解し、
+      状況や情報を日本語で表現できるようになりましょう。
+      <br>
+      學習分辨兩種「～そうだ」的用法，並練習描述眼前的情況及轉述消息。
+    </div>
+  </section>
+
+  <div class="steps no-print">
+    <div class="step-link active" data-step="1" onclick="showStep(1)">
+      <span>📖</span> STEP 1<br>様態のそうだ
+    </div>
+    <div class="step-link" data-step="2" onclick="showStep(2)">
+      <span>✏️</span> STEP 2<br>練習造句
+    </div>
+    <div class="step-link" data-step="3" onclick="showStep(3)">
+      <span>💡</span> STEP 3<br>伝聞のそうだ
+    </div>
+    <div class="step-link" data-step="4" onclick="showStep(4)">
+      <span>📨</span> STEP 4<br>練習・提出答案
+    </div>
+  </div>
+
+  <!-- STEP 1：様態 -->
+  <section class="step-section active" id="step1">
+    <h2 class="section-heading">📖 STEP 1　「～そうだ」を確認しましょう</h2>
+    <p class="section-sub">
+      目で見た様子から、もうすぐ起こりそうなことを表します。<br>
+      根據眼前看到的情況，表示某件事情好像即將發生。
+    </p>
+
+    <div class="grammar-card">
+      <h3>① 動詞の「～そうだ」【様態】</h3>
+      <p>
+        動作や変化がもうすぐ起こるときに使います。
+      </p>
+      <p>
+        表示某個動作或變化「好像馬上就要發生了」。
+      </p>
+
+      <div class="formula">
+        動詞のます形 － ます ＋ そうだ
+      </div>
+
+      <div class="jp-example">
+        例：空が暗くなってきた。雨が降りそうだ。<br>
+        天空開始變暗了。好像快要下雨了。
+      </div>
+    </div>
+
+    <div class="grammar-card">
+      <h3>② 動詞の形を確認しましょう</h3>
+
+      <div class="jp-example">
+        泣きます → 泣きそうだ<br>
+        なくなります → なくなりそうだ<br>
+        休みになります → 休みになりそうだ<br>
+        降ります → 降りそうだ<br>
+        倒れます → 倒れそうだ
+      </div>
+
+      <p class="note">
+        ※「ます」を取って、「そうだ」を付けます。
+      </p>
+    </div>
+
+    <div class="grammar-card">
+      <h3>③ どんなときに使いますか。</h3>
+      <div class="jp-example">
+        あの子は今にも泣きそうだ。<br>
+        那個孩子看起來馬上就要哭了。
+        <br><br>
+        コップが落ちそうだ。<br>
+        杯子好像快要掉下去了。
+        <br><br>
+        木が倒れそうだ。<br>
+        樹好像快要倒下了。
+      </div>
+    </div>
+
+    <div class="action-row no-print">
+      <span></span>
+      <button class="btn-primary" onclick="showStep(2)">STEP 2 へ進む →</button>
+    </div>
+  </section>
+
+  <!-- STEP 2：様態練習 -->
+  <section class="step-section" id="step2">
+    <h2 class="section-heading">✏️ STEP 2　「様態の～そうだ」を練習しましょう</h2>
+    <p class="section-sub">
+      動詞を「～そうだ」の形にして、文を完成させましょう。<br>
+      請將動詞改成「～そうだ」的形式，完成句子。
+    </p>
+
+    <div class="question">
+      <div class="question-title">
+        (1) あの子は今にも（泣く）。<br>
+        → あの子は今にも（　　　　　　）。
+      </div>
+      <input id="m1" type="text" placeholder="答えを書いてください">
+      <button class="btn-light no-print" onclick="toggleAnswer('ma1')">模範解答を見る</button>
+      <div class="answer-box" id="ma1">泣きそうだ</div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (2) 車のガソリンが（なくなる）。<br>
+        → 車のガソリンが（　　　　　　）。
+      </div>
+      <input id="m2" type="text" placeholder="答えを書いてください">
+      <button class="btn-light no-print" onclick="toggleAnswer('ma2')">模範解答を見る</button>
+      <div class="answer-box" id="ma2">なくなりそうだ</div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (3) 台風が来ているので、今日の仕事は（休みになる）。<br>
+        → 台風が来ているので、今日の仕事は（　　　　　　）。
+      </div>
+      <input id="m3" type="text" placeholder="答えを書いてください">
+      <button class="btn-light no-print" onclick="toggleAnswer('ma3')">模範解答を見る</button>
+      <div class="answer-box" id="ma3">休みになりそうだ</div>
+    </div>
+
+    <div class="grammar-card">
+      <h3>2．「～そうだ」を使って、文を完成させてください。</h3>
+      <p>請使用「～そうだ」完成句子。</p>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (4) 電車が遅れています。<br>
+        → 約束の時間に（　　　　　　　）。
+      </div>
+      <input id="m4" type="text" placeholder="答えを書いてください">
+      <button class="btn-light no-print" onclick="toggleAnswer('ma4')">模範解答を見る</button>
+      <div class="answer-box" id="ma4">間に合わなさそうだ</div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (5) 風がとても強いです。<br>
+        → 木が（　　　　　　　　）。
+      </div>
+      <input id="m5" type="text" placeholder="答えを書いてください">
+      <button class="btn-light no-print" onclick="toggleAnswer('ma5')">模範解答を見る</button>
+      <div class="answer-box" id="ma5">倒れそうだ</div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (6) コップがテーブルの端にあります。<br>
+        → コップが（　　　　　　　　）。
+      </div>
+      <input id="m6" type="text" placeholder="答えを書いてください">
+      <button class="btn-light no-print" onclick="toggleAnswer('ma6')">模範解答を見る</button>
+      <div class="answer-box" id="ma6">落ちそうだ</div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (7) パソコンの画面が何度も止まっています。<br>
+        → パソコンが（　　　　　　）。
+      </div>
+      <input id="m7" type="text" placeholder="答えを書いてください">
+      <button class="btn-light no-print" onclick="toggleAnswer('ma7')">模範解答を見る</button>
+      <div class="answer-box" id="ma7">壊れそうだ</div>
+    </div>
+
+    <div class="grammar-card">
+      <h3>3．自分で文を3つ作ってください。</h3>
+      <p>請使用「～そうだ」，自己造三個句子。</p>
+      <p class="jp-example">例：雨が降りそうだ。</p>
+    </div>
+
+    <div class="question">
+      <div class="question-title">(8)</div>
+      <textarea id="m8" placeholder="自分で文を書いてください。"></textarea>
+    </div>
+
+    <div class="question">
+      <div class="question-title">(9)</div>
+      <textarea id="m9" placeholder="自分で文を書いてください。"></textarea>
+    </div>
+
+    <div class="question">
+      <div class="question-title">(10)</div>
+      <textarea id="m10" placeholder="自分で文を書いてください。"></textarea>
+    </div>
+
+    <div class="action-row no-print">
+      <button class="btn-secondary" onclick="showStep(1)">← 前へ</button>
+      <button class="btn-primary" onclick="showAllAnswers('ma')">模範解答を見る</button>
+      <button class="btn-light" onclick="showStep(3)">伝聞のそうだへ →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3：伝聞 -->
+  <section class="step-section" id="step3">
+    <h2 class="section-heading">💡 STEP 3　「～そうだ（伝聞）」を確認しましょう</h2>
+    <p class="section-sub">
+      聞いた情報をほかの人に伝える表現です。<br>
+      用來轉述從別人或其他資訊來源聽到的消息。
+    </p>
+
+    <div class="grammar-card">
+      <h3>① 「～そうだ」【伝聞】</h3>
+      <p>
+        テレビ・ニュース・インターネット・人の話などで聞いた情報を、
+        ほかの人に伝えるときに使います。
+      </p>
+      <p>
+        用來轉述從電視、新聞、網路或別人那裡得到的消息，表示「聽說～」。
+      </p>
+
+      <div class="formula">
+        普通形 ＋ そうだ
+      </div>
+
+      <div class="jp-example">
+        例：天気予報によると、明日は雨が降るそうだ。<br>
+        根據氣象預報，聽說明天會下雨。
+      </div>
+    </div>
+
+    <div class="grammar-card">
+      <h3>② 品詞ごとの接続</h3>
+
+      <div class="jp-example">
+        <strong>動詞：</strong>普通形 ＋ そうだ<br>
+        例：田中さんは来週来るそうだ。<br><br>
+
+        <strong>い形容詞：</strong>普通形 ＋ そうだ<br>
+        例：今年の夏は暑いそうだ。<br><br>
+
+        <strong>な形容詞：</strong>語幹 ＋ だそうだ<br>
+        例：この店は有名だそうだ。<br><br>
+
+        <strong>名詞：</strong>名詞 ＋ だそうだ<br>
+        例：明日は休みだそうだ。
+      </div>
+
+      <p class="note">
+        ※伝聞の「そうだ」は、聞いた情報をそのまま伝える表現です。
+        動詞の場合は「ます」を取るのではなく、普通形を使います。
+      </p>
+    </div>
+
+    <div class="grammar-card">
+      <h3>③ 情報の出どころを伝える表現</h3>
+      <div class="jp-example">
+        ニュースによると、今年の夏は暑いそうです。<br>
+        聽新聞說，今年夏天很熱。
+        <br><br>
+        天気予報によると、週末は台風が来るそうです。<br>
+        根據氣象預報，聽說週末颱風會來。
+        <br><br>
+        友達から聞きました。田中さんは引っ越すそうです。<br>
+        我從朋友那裡聽說，田中先生要搬家。
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <h3>様態の「そうだ」</h3>
+        <p>雨が降りそうだ。</p>
+        <p class="note">看起來快要下雨了。</p>
+        <p class="note">自分で見た様子・判断</p>
+      </div>
+
+      <div class="compare-card">
+        <h3>伝聞の「そうだ」</h3>
+        <p>雨が降るそうだ。</p>
+        <p class="note">聽說會下雨。</p>
+        <p class="note">人から聞いた情報</p>
+      </div>
+    </div>
+
+    <div class="action-row no-print">
+      <button class="btn-secondary" onclick="showStep(2)">← 前へ</button>
+      <button class="btn-primary" onclick="showStep(4)">STEP 4 へ進む →</button>
+    </div>
+  </section>
+
+  <!-- STEP 4：伝聞練習・まとめ -->
+  <section class="step-section" id="step4">
+    <h2 class="section-heading">📨 STEP 4　「伝聞の～そうだ」を練習しましょう</h2>
+    <p class="section-sub">
+      聞いた情報を「～そうだ」を使って伝えましょう。<br>
+      請使用「～そうだ」轉述聽到的消息。
+    </p>
+
+    <div class="grammar-card">
+      <h3>1．「～そうだ」の形にしてください。</h3>
+      <p>請將動詞改成「～そうだ」的形式。</p>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (1) ニュースによると、今年の夏はとても暑く（なる）。<br>
+        → ニュースによると、今年の夏はとても暑く（　　　　　　）。
+      </div>
+      <input id="h1" type="text" placeholder="答えを書いてください">
+      <button class="btn-light no-print" onclick="toggleAnswer('ha1')">模範解答を見る</button>
+      <div class="answer-box" id="ha1">なるそうです</div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (2) 天気予報によると、週末は台風が（来る）。<br>
+        → 天気予報によると、週末は台風が（　　　　　　）。
+      </div>
+      <input id="h2" type="text" placeholder="答えを書いてください">
+      <button class="btn-light no-print" onclick="toggleAnswer('ha2')">模範解答を見る</button>
+      <div class="answer-box" id="ha2">来るそうです</div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (3) 田中さんの話では、鈴木さんは来週会社を（辞める）。<br>
+        → 田中さんの話では、鈴木さんは来週会社を（　　　　　　）。
+      </div>
+      <input id="h3" type="text" placeholder="答えを書いてください">
+      <button class="btn-light no-print" onclick="toggleAnswer('ha3')">模範解答を見る</button>
+      <div class="answer-box" id="ha3">辞めるそうです</div>
+    </div>
+
+    <div class="grammar-card">
+      <h3>2．「～そうだ」を使って、文を完成させてください。</h3>
+      <p>請使用「～そうだ」完成句子。</p>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (4) ニュースで聞きました。来年、＿＿＿＿＿＿＿＿＿＿そうです。
+      </div>
+      <p class="hint">請說明你從新聞得知「明年會發生什麼事」。</p>
+      <textarea id="h4" placeholder="ニュースで聞いたことを書いてください。"></textarea>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (5) インターネットで知りました。＿＿＿＿＿＿＿＿＿＿そうです。
+      </div>
+      <p class="hint">請告訴我們你從網路上得知的消息，例如：新商品、活動、天氣等。</p>
+      <textarea id="h5" placeholder="インターネットで知ったことを書いてください。"></textarea>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (6) 会社の人から聞きました。来週、＿＿＿＿＿＿＿＿＿＿そうです。
+      </div>
+      <p class="hint">請說明你從公司的人那裡聽到的下週公司的消息。</p>
+      <textarea id="h6" placeholder="会社の人から聞いたことを書いてください。"></textarea>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (7) 友達から聞きました。〇〇さんは＿＿＿＿＿＿＿＿＿＿そうです。
+      </div>
+      <p class="hint">請說明你從朋友那裡聽到的〇〇先生／小姐的消息，例如：工作、旅行、搬家等。</p>
+      <textarea id="h7" placeholder="友達から聞いたことを書いてください。"></textarea>
+    </div>
+
+    <div class="grammar-card">
+      <h3>3．「～そうだ」を使って、自分で文を3つ作ってください。</h3>
+      <p>請使用「～そうだ」，自己造三個句子。</p>
+      <p class="jp-example">
+        例：天気予報によると、明日は雨が降るそうです。
+      </p>
+    </div>
+
+    <div class="question">
+      <div class="question-title">(8)</div>
+      <textarea id="h8" placeholder="自分で文を書いてください。"></textarea>
+    </div>
+
+    <div class="question">
+      <div class="question-title">(9)</div>
+      <textarea id="h9" placeholder="自分で文を書いてください。"></textarea>
+    </div>
+
+    <div class="question">
+      <div class="question-title">(10)</div>
+      <textarea id="h10" placeholder="自分で文を書いてください。"></textarea>
+    </div>
+
+    <div class="action-row no-print">
+      <button class="btn-secondary" onclick="showStep(3)">← 前へ</button>
+      <button class="btn-primary" onclick="makePreview()">回答を確認する</button>
+      <button class="btn-light" onclick="window.print()">印刷・PDF保存</button>
+    </div>
+
+    <div class="preview" id="preview">
+      <h3>📝 あなたの回答</h3>
+      <p class="note">入力した内容がここに表示されます。</p>
+      <div id="previewContent"></div>
+    </div>
+
+    <div class="action-row no-print">
+      <button class="btn-secondary" onclick="showStep(1)">最初に戻る</button>
+      <button class="btn-primary" onclick="window.print()">印刷・PDF保存</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ひまちゃんのしっているにほんご
+  <br>
+  hima-nihongo.com
+</footer>
+
+<script>
+function showStep(step) {
+  document.querySelectorAll(".step-section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.querySelectorAll(".step-link").forEach(link => {
+    link.classList.remove("active");
+  });
+
+  document.getElementById("step" + step).classList.add("active");
+
+  const activeLink = document.querySelector(
+    '.step-link[data-step="' + step + '"]'
+  );
+
+  if (activeLink) {
+    activeLink.classList.add("active");
+  }
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+function toggleAnswer(id) {
+  document.getElementById(id).classList.toggle("show");
+}
+
+function showAllAnswers(prefix) {
+  const ids = prefix === "ma"
+    ? ["ma1","ma2","ma3","ma4","ma5","ma6","ma7"]
+    : ["ha1","ha2","ha3"];
+
+  ids.forEach(id => {
+    document.getElementById(id).classList.add("show");
+  });
+}
+
+function makePreview() {
+  const previewContent = document.getElementById("previewContent");
+
+  const items = [
+    {id:"m8",label:"様態の文①"},
+    {id:"m9",label:"様態の文②"},
+    {id:"m10",label:"様態の文③"},
+    {id:"h4",label:"ニュースで聞いた情報"},
+    {id:"h5",label:"インターネットで知った情報"},
+    {id:"h6",label:"会社の人から聞いた情報"},
+    {id:"h7",label:"友達から聞いた情報"},
+    {id:"h8",label:"伝聞の文①"},
+    {id:"h9",label:"伝聞の文②"},
+    {id:"h10",label:"伝聞の文③"}
+  ];
+
+  previewContent.innerHTML = "";
+
+  items.forEach(item => {
+    const value = document.getElementById(item.id).value.trim();
+
+    const div = document.createElement("div");
+    div.className = "preview-item";
+
+    const title = document.createElement("strong");
+    title.textContent = item.label;
+
+    const answer = document.createElement("div");
+    answer.textContent = value || "（未入力）";
+
+    div.appendChild(title);
+    div.appendChild(answer);
+
+    previewContent.appendChild(div);
+  });
+
+  document.getElementById("preview").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+</script>
+
+</body>
+</html>

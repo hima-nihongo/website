@@ -68,7 +68,7 @@ h2{font-size:20px;margin:0 0 14px}
       <div class="grammar-list" id="grammarList"></div>
       <div class="detail">
         <div style="font-size:12px;color:var(--muted);font-weight:650">本次練習</div>
-        <h3 id="selectedGrammar">～たいです</h3>
+        <h3 id="selectedGrammar">「あります」「います」</h3>
         <p>先確認文法的用法，再來挑戰練習題。</p>
         <button class="primary" id="practiceButton">練習這個文法<span aria-hidden="true">→</span></button>
       </div>
@@ -91,38 +91,30 @@ h2{font-size:20px;margin:0 0 14px}
 
 <script>
 const levels = [
- {name:"N5 前半",items:["名詞＋の＋名詞","～たいです","～がほしいです","～ませんか"]},
- {name:"N5 後半",items:["～たり～たりします","～てください","～てもいいです","～なければなりません"]},
- {name:"N4 前半",items:["～と思います","～ので","～ながら","～てしまいます"]},
- {name:"N4 後半",items:["～ようにします","～ことにします","～はずです","～そうです"]}
+ {name:"N5 前半",items:["あります・います」","～たいです・～ほしいです"]},
+ {name:"N5 後半",items:["～ています","～ないでください・～てください"]},
+{name:"N4 前半",items:["～たことがある・～たことがない","～ところだ"]},
+ {name:"N4 後半",items:["～かもしれない","～そうだ"]}
 ];
 
 
 // 文法ごとの練習ページへのリンク
 const grammarLinks = {
- "名詞＋の＋名詞": "n5_01.html",
- "～たいです": "n5_02.html",
- "～がほしいです": "n5_03.html",
- "～ませんか": "n5_04.html",
+ "あります・います": "n5_01.html",
+ "～たいです・～ほしいです": "n5_02.html",
 
- "～たり～たりします": "n5_05.html",
- "～てください": "n5_06.html",
- "～てもいいです": "n5_07.html",
- "～なければなりません": "n5_08.html",
+ "～ています": "n5_03.html",
+ "～ないでください・～てください": "n5_04.html",
 
- "～と思います": "n4_01.html",
- "～ので": "n4_02.html",
- "～ながら": "n4_03.html",
- "～てしまいます": "n4_04.html",
+ "～なければならない": "n4_01.html",
+ "～ところだ": "n4_02.html",
+ "～かもしれない": "n4_03.html",
+ "～そうだ": "n4_04.html",
 
- "～ようにします": "n4_05.html",
- "～ことにします": "n4_06.html",
- "～はずです": "n4_07.html",
- "～そうです": "n4_08.html"
 };
 
 
-let selectedLevel=0, selectedGrammar=levels[0].items[1];
+let selectedLevel=0, selectedGrammar=levels[0].items[0];
 const list=document.getElementById("grammarList");
 function render(){
  document.getElementById("grammarHeading").textContent=levels[selectedLevel].name+" 的文法";
@@ -139,6 +131,9 @@ function render(){
 }
 document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{
  selectedLevel=Number(b.dataset.level);
+
+
+
  selectedGrammar=levels[selectedLevel].items[0];
  document.querySelectorAll(".level").forEach(x=>x.classList.toggle("active",x===b));
  render();

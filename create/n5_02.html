@@ -1,0 +1,1054 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つくる｜N5「したい・ほしい」</title>
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-dark:#985d30;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+  --cream:#f5f1ec;
+  --good:#eaf3e9;
+  --good-text:#42694a;
+  --bad:#f9ece7;
+  --bad-text:#965747;
+  --gold:#d7a64b;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans TC",
+  "PingFang TC",sans-serif;
+  line-height:1.7;
+}
+
+header {
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+
+.header-inner {
+  max-width:960px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.brand {
+  color:var(--ink);
+  font-weight:800;
+}
+
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-weight:400;
+}
+
+nav {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.85rem;
+}
+
+nav a.active {
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+main {
+  max-width:900px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.hero {
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.kicker {
+  color:var(--accent-dark);
+  font-weight:bold;
+  font-size:.8rem;
+}
+
+h1 {
+  font-size:2.2rem;
+  margin:5px 0;
+  color:#593b2b;
+}
+
+.subtitle {color:var(--muted)}
+
+.goal {
+  background:#ffffffc9;
+  border:1px solid #f0e2d3;
+  border-radius:12px;
+  padding:12px;
+  margin-top:15px;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:20px 0;
+}
+
+.step-link {
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:13px;
+  padding:12px 5px;
+  cursor:pointer;
+  color:var(--muted);
+  font:inherit;
+  font-size:.85rem;
+  transition:.15s;
+}
+
+.step-link strong {
+  display:block;
+  font-size:1.4rem;
+}
+
+.step-link:hover {
+  border-color:#d6a06e;
+  background:#fff8f0;
+}
+
+.step-link.active {
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+  padding:11px 4px;
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+.panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.panel-head {
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.step-icon {
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  display:grid;
+  place-items:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+
+h2 {font-size:1.25rem;margin:0}
+h3 {font-size:1rem;margin:20px 0 8px}
+
+.lead {
+  color:var(--muted);
+  margin:0;
+  font-size:.9rem;
+}
+
+.rule-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.rule {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  background:white;
+}
+
+.rule .form {
+  font-weight:bold;
+  color:var(--accent-dark);
+}
+
+.example {
+  background:#f8f4ef;
+  border:1px solid #f0e6dc;
+  padding:9px;
+  border-radius:9px;
+  font-size:.9rem;
+}
+
+.rule small {color:var(--muted)}
+
+.info-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin-top:14px;
+}
+
+.info-card b {color:var(--accent-dark)}
+
+.word-list {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+  margin-top:12px;
+}
+
+.word {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+}
+
+.word strong {
+  color:var(--accent-dark);
+}
+
+.word small {
+  display:block;
+  color:var(--muted);
+}
+
+.tip {
+  background:#fff7eb;
+  border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:12px;
+  margin-top:16px;
+  font-size:.9rem;
+}
+
+.question {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  margin:12px 0;
+  background:#fffefa;
+}
+
+.qtitle {
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.qjp {
+  color:var(--accent-dark);
+  font-weight:650;
+}
+
+.translation {
+  color:var(--muted);
+  font-size:.85rem;
+  margin:5px 0 10px;
+}
+
+input[type=text],textarea {
+  width:100%;
+  border:1px solid #ddcbbb;
+  border-radius:9px;
+  padding:10px;
+  font:inherit;
+  color:var(--ink);
+  background:white;
+  outline:none;
+}
+
+input[type=text]:focus,
+textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #bd79401c;
+}
+
+textarea {
+  min-height:85px;
+  resize:vertical;
+}
+
+button {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  font:inherit;
+  font-weight:bold;
+  transition:.15s;
+}
+
+button:hover {background:var(--accent-dark)}
+
+button.secondary {
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+}
+
+button.secondary:hover {background:#ecddcd}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
+}
+
+.compare {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.compare-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+}
+
+.compare-card b {color:var(--accent-dark)}
+.compare-card p {font-size:.9rem;margin-bottom:0}
+
+.feedback {
+  display:none;
+  padding:12px;
+  margin-top:12px;
+  border-radius:10px;
+  font-size:.9rem;
+}
+
+.feedback.show {display:block}
+.good {background:var(--good);color:var(--good-text)}
+.bad {background:var(--bad);color:var(--bad-text)}
+
+.result {
+  display:none;
+  background:var(--accent-soft);
+  border:1px solid #edddca;
+  padding:15px;
+  border-radius:12px;
+  margin-top:15px;
+}
+
+.result.show {display:block}
+
+.note {
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+.hidden {display:none}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:.8rem;
+}
+
+@media(max-width:650px) {
+  .header-inner {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .steps {grid-template-columns:repeat(2,1fr)}
+  .rule-grid,.compare,.word-list {grid-template-columns:1fr}
+  .panel {padding:17px}
+  h1 {font-size:1.8rem}
+  main {margin:18px auto;padding:0 12px}
+  .hero {padding:20px}
+}
+
+@media print {
+  header, .steps, .actions, footer {
+    display:none !important;
+  }
+
+  .step-panel {
+    display:none !important;
+  }
+
+  #step4 {
+    display:block !important;
+  }
+
+  .result {
+    display:block !important;
+  }
+
+  body {background:white}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      ひまちゃんのしっているにほんご
+      <small>hima-nihongo.com</small>
+    </div>
+
+    <nav>
+      <a href="http://hima-nihongo.com">首頁</a>
+      <a href="#">ならべる</a>
+      <a href="#" class="active">つくる</a>
+      <a href="#">はなせる</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="kicker">N5 前半・造句</div>
+
+  <h1>～したい・～ほしい</h1>
+
+  <p class="subtitle">
+    用日語表達自己想做的事情、想要的東西，以及自己的願望。
+  </p>
+
+  <div class="goal">
+    <b>🎯 本課目標</b><br>
+    學會使用「～したいです」、「～ほしいです」和「て形」，
+    表達自己現在想做的事，並將兩個動作連接起來。
+  </div>
+</section>
+
+<div class="steps">
+
+  <button class="step-link active" data-step="1">
+    <strong>📖</strong>確認文法
+  </button>
+
+  <button class="step-link" data-step="2">
+    <strong>✏️</strong>練習造句
+  </button>
+
+  <button class="step-link" data-step="3">
+    <strong>💡</strong>會話練習
+  </button>
+
+  <button class="step-link" data-step="4">
+    <strong>📨</strong>提交答案
+  </button>
+
+</div>
+
+<!-- STEP 1 -->
+
+<section class="panel step-panel" id="step1">
+
+  <div class="panel-head">
+    <div class="step-icon">📖</div>
+    <div>
+      <h2>STEP 1｜確認文法</h2>
+      <p class="lead">
+        先了解「したい」、「ほしい」和「て形」的使用方法。
+      </p>
+    </div>
+  </div>
+
+  <h3>① ～たいです（想做某件事）</h3>
+
+  <div class="rule-grid">
+
+    <article class="rule">
+      <b>基本句型</b>
+      <p class="form">動詞ます形去ます＋たいです</p>
+      <div class="example">
+        旅行します<br>
+        ↓<br>
+        <b>旅行したいです。</b>
+      </div>
+      <small>想去旅行。</small>
+    </article>
+
+    <article class="rule">
+      <b>否定形式</b>
+      <p class="form">～たくありません</p>
+      <div class="example">
+        買い物を<br>
+        <b>したくありません。</b>
+      </div>
+      <small>不想購物。</small>
+    </article>
+
+    <article class="rule">
+      <b>過去形式</b>
+      <p class="form">～たかったです</p>
+      <div class="example">
+        子どものころ、<br>
+        <b>日本へ行きたかったです。</b>
+      </div>
+      <small>以前想去日本。</small>
+    </article>
+
+  </div>
+
+  <div class="tip">
+    💡 「～たいです」表示自己想做某件事。
+    過去曾經想做某件事時，可以使用「～たかったです」。
+  </div>
+
+  <h3>② ～がほしいです（想要某個東西）</h3>
+
+  <div class="rule-grid">
+
+    <article class="rule">
+      <b>基本句型</b>
+      <p class="form">名詞＋がほしいです</p>
+      <div class="example">
+        新しいかばん<br>
+        <b>がほしいです。</b>
+      </div>
+      <small>想要一個新包包。</small>
+    </article>
+
+    <article class="rule">
+      <b>否定形式</b>
+      <p class="form">～がほしくありません</p>
+      <div class="example">
+        新しい服は<br>
+        <b>ほしくありません。</b>
+      </div>
+      <small>不想要新衣服。</small>
+    </article>
+
+    <article class="rule">
+      <b>比較記憶</b>
+      <p class="form">したい／ほしい</p>
+      <div class="example">
+        旅行を<b>したい</b>です。<br>
+        車が<b>ほしい</b>です。
+      </div>
+      <small>想做的事情／想要的東西。</small>
+    </article>
+
+  </div>
+
+  <div class="tip">
+    💡 記住：想做某件事使用「を～たいです」，
+    想要某個東西使用「がほしいです」。
+  </div>
+
+  <h3>③ て形（連接兩個動作）</h3>
+
+  <div class="info-card">
+    <b>動詞て形＋後面的動作</b>
+
+    <p>
+      使用「て形」可以把兩個動作連接起來，
+      表達先做一件事，再做另一件事。
+    </p>
+
+    <div class="example">
+      日本へ行きます。<br>
+      おいしいものを食べます。<br>
+      ↓<br>
+      <b>日本へ行って、おいしいものを食べます。</b>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <b>本課常用單字</b>
+
+    <div class="word-list">
+
+      <div class="word">
+        <strong>旅行する</strong>
+        <small>旅行</small>
+      </div>
+
+      <div class="word">
+        <strong>映画を見る</strong>
+        <small>看電影</small>
+      </div>
+
+      <div class="word">
+        <strong>日本へ行く</strong>
+        <small>去日本</small>
+      </div>
+
+      <div class="word">
+        <strong>買い物をする</strong>
+        <small>購物</small>
+      </div>
+
+      <div class="word">
+        <strong>食べる</strong>
+        <small>吃</small>
+      </div>
+
+      <div class="word">
+        <strong>休む</strong>
+        <small>休息</small>
+      </div>
+
+      <div class="word">
+        <strong>写真を撮る</strong>
+        <small>拍照</small>
+      </div>
+
+      <div class="word">
+        <strong>服を買う</strong>
+        <small>買衣服</small>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 今天要練習的是：不只說「想做什麼」，
+    還要練習把自己的想法連接起來，說出更完整的句子。
+  </div>
+
+  <div class="actions">
+    <button onclick="goStep(2)">下一步：練習造句 →</button>
+  </div>
+
+</section>
+
+<!-- STEP 2 -->
+
+<section class="panel step-panel hidden" id="step2">
+
+  <div class="panel-head">
+    <div class="step-icon">✏️</div>
+    <div>
+      <h2>STEP 2｜練習造句</h2>
+      <p class="lead">
+        使用今天學到的文法，回答問題並完成句子。
+      </p>
+    </div>
+  </div>
+
+  <h3>練習 A｜「したい」と「ほしい」</h3>
+
+  <div class="question">
+    <div class="qtitle">Q1 今、何がほしいですか。</div>
+    <p class="translation">現在想要什麼？</p>
+    <textarea id="q1" placeholder="例：新しいかばんがほしいです。"></textarea>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">Q2 今、何をしたいですか。</div>
+    <p class="translation">現在想做什麼？</p>
+    <textarea id="q2" placeholder="例：日本へ旅行したいです。"></textarea>
+  </div>
+
+  <h3>練習 B｜使用「～て、～たいです」</h3>
+
+  <div class="question">
+    <div class="qtitle">Q3 請完成句子。</div>
+
+    <p class="qjp">
+      私は、（　　　　　　　）へ行って、<br>
+      （　　　　　　　）たいです。
+    </p>
+
+    <p class="translation">
+      我想去（地點），然後想做（某件事）。
+    </p>
+
+    <textarea id="q3" placeholder="請寫出完整句子"></textarea>
+
+    <p class="note">
+      例：私は、日本へ行って、おいしいものを食べたいです。
+    </p>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">Q4 二つのことを「て形」でつなぎましょう。</div>
+    <p class="translation">請使用「て形」連接兩個想做的動作。</p>
+
+    <b>①</b>
+    <p class="qjp">
+      私は、日本へ行きたいです。写真を撮りたいです。
+    </p>
+    <textarea id="q4a" placeholder="→ 連接成一個句子"></textarea>
+
+    <div style="margin-top:18px"></div>
+
+    <b>②</b>
+    <p class="qjp">
+      私は、デパートへ行きたいです。服を買いたいです。
+    </p>
+    <textarea id="q4b" placeholder="→ 連接成一個句子"></textarea>
+  </div>
+
+  <div class="tip">
+    💡 提醒：連接兩個動作時，第一個動詞要使用「て形」。
+    例如：行きます → 行って、食べます → 食べて。
+  </div>
+
+  <div class="actions">
+    <button onclick="goStep(3)">下一步：會話練習 →</button>
+    <button class="secondary" onclick="clearStep2()">清除重填</button>
+  </div>
+
+</section>
+
+<!-- STEP 3 -->
+
+<section class="panel step-panel hidden" id="step3">
+
+  <div class="panel-head">
+    <div class="step-icon">💡</div>
+    <div>
+      <h2>STEP 3｜會話練習</h2>
+      <p class="lead">
+        透過問答練習，學習自然地表達自己的願望。
+      </p>
+    </div>
+  </div>
+
+  <h3>① 會話で練習しましょう</h3>
+
+  <div class="compare">
+
+    <div class="compare-card">
+      <b>A：今、何をしたいですか。</b>
+      <p>現在想做什麼？</p>
+    </div>
+
+    <div class="compare-card">
+      <b>B：旅行をしたいです。</b>
+      <p>我想去旅行。</p>
+    </div>
+
+    <div class="compare-card">
+      <b>A：どこへ行きたいですか。</b>
+      <p>想去哪裡？</p>
+    </div>
+
+    <div class="compare-card">
+      <b>B：日本へ行きたいです。</b>
+      <p>我想去日本。</p>
+    </div>
+
+    <div class="compare-card">
+      <b>A：そこで、何をしたいですか。</b>
+      <p>想在那裡做什麼？</p>
+    </div>
+
+    <div class="compare-card">
+      <b>B：おいしいものを食べたいです。</b>
+      <p>我想吃好吃的東西。</p>
+    </div>
+
+  </div>
+
+  <div class="info-card">
+    <b>まとめて話しましょう｜完整會話範例</b>
+
+    <p>
+      A：今、何をしたいですか。<br>
+      B：旅行をしたいです。<br><br>
+
+      A：どこへ行きたいですか。<br>
+      B：日本へ行きたいです。<br><br>
+
+      A：そこで、何をしたいですか。<br>
+      B：おいしいものを食べて、写真を撮りたいです。
+    </p>
+
+    <p class="translation">
+      我想去旅行。想去日本。在那裡想吃好吃的東西、拍照。
+    </p>
+  </div>
+
+  <h3>② Q5｜あなたのことを話しましょう</h3>
+
+  <div class="question">
+
+    <div class="qtitle">A：今、何をしたいですか。</div>
+    <p class="translation">現在想做什麼？</p>
+    <textarea id="q5a" placeholder="B：〇〇をしたいです。"></textarea>
+
+    <div class="qtitle" style="margin-top:18px">
+      A：どこへ行きたいですか。
+    </div>
+    <p class="translation">想去哪裡？</p>
+    <textarea id="q5b" placeholder="B：〇〇へ行きたいです。"></textarea>
+
+    <div class="qtitle" style="margin-top:18px">
+      A：そこで、何をしたいですか。
+    </div>
+    <p class="translation">想在那裡做什麼？</p>
+    <textarea id="q5c" placeholder="B：〇〇をしたいです。"></textarea>
+
+  </div>
+
+  <div class="tip">
+    💡 試著把三個回答連在一起，成為一段完整的對話。
+    可以使用「～て、～たいです」讓句子更自然。
+  </div>
+
+  <div class="actions">
+    <button class="secondary" onclick="goStep(2)">← 返回練習</button>
+    <button onclick="goStep(4)">下一步：應用練習 →</button>
+  </div>
+
+</section>
+
+<!-- STEP 4 -->
+
+<section class="panel step-panel hidden" id="step4">
+
+  <div class="panel-head">
+    <div class="step-icon">📨</div>
+    <div>
+      <h2>STEP 4｜應用・提交答案</h2>
+      <p class="lead">
+        運用今天學到的文法，介紹自己想做的事情。
+      </p>
+    </div>
+  </div>
+
+  <h3>Q6｜応用：四つの情報を入れて話しましょう</h3>
+
+  <div class="info-card">
+    <b>四個重要資訊</b>
+
+    <div class="word-list">
+      <div class="word">
+        <strong>いつ</strong>
+        <small>什麼時候？</small>
+      </div>
+
+      <div class="word">
+        <strong>だれと</strong>
+        <small>和誰一起？</small>
+      </div>
+
+      <div class="word">
+        <strong>どこへ</strong>
+        <small>去哪裡？</small>
+      </div>
+
+      <div class="word">
+        <strong>何をしたい</strong>
+        <small>想做什麼？</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="question">
+    <b>例：完整句子</b>
+
+    <p>
+      私は、夏休みに、友達と日本へ行きたいです。<br>
+      そこで、おいしいものを食べて、写真を撮りたいです。
+    </p>
+
+    <p class="translation">
+      我暑假想和朋友去日本。
+      我想在那裡吃好吃的東西、拍照。
+    </p>
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">① いつ（什麼時候）</div>
+    <input type="text" id="q6a" placeholder="例：夏休みに">
+
+    <div class="qtitle" style="margin-top:15px">
+      ② だれと（和誰一起）
+    </div>
+    <input type="text" id="q6b" placeholder="例：友達と">
+
+    <div class="qtitle" style="margin-top:15px">
+      ③ どこへ（去哪裡）
+    </div>
+    <input type="text" id="q6c" placeholder="例：日本へ">
+
+    <div class="qtitle" style="margin-top:15px">
+      ④ そこで何をしたいですか。（想做什麼）
+    </div>
+    <textarea id="q6d" placeholder="例：おいしいものを食べて、写真を撮りたいです。"></textarea>
+
+  </div>
+
+  <div class="tip">
+    💡 四個資訊都放進句子裡，試著說出一段完整的日語。
+    不只是回答問題，更要練習表達自己的想法。
+  </div>
+
+  <h3>自分の文章を完成させましょう</h3>
+
+  <div class="question">
+    <p class="qjp">
+      私は、（いつ）、（だれと）、（どこへ）行きたいです。
+    </p>
+
+    <p class="qjp">
+      そこで、（何を）したいです。
+    </p>
+
+    <textarea id="q6final" placeholder="請寫出完整的日文文章"></textarea>
+  </div>
+
+  <div class="actions">
+    <button onclick="submitAnswers()">📨 答案をまとめる</button>
+    <button class="secondary" onclick="goStep(3)">← 返回會話練習</button>
+  </div>
+
+  <div id="submitPreview" class="result">
+
+    <b>📨 答案已整理</b>
+
+    <p class="note">
+      目前這是前端展示版，尚未連接伺服器。
+      答案不會真的傳送給老師。
+    </p>
+
+    <div id="submittedText"></div>
+
+    <button class="secondary" onclick="window.print()">
+      列印／另存 PDF
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  ひまちゃんのしっているにほんご<br>hima-nihongo.com
+</footer>
+
+<script>
+
+// STEP切換
+function goStep(n) {
+
+  document.querySelectorAll(".step-panel").forEach(p => {
+    p.classList.add("hidden");
+  });
+
+  document.getElementById("step" + n).classList.remove("hidden");
+
+  document.querySelectorAll(".step-link").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.step) === n);
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".step-link").forEach(b => {
+  b.addEventListener("click", () => goStep(Number(b.dataset.step)));
+});
+
+// STEP 2 清除
+function clearStep2() {
+  ["q1","q2","q3","q4a","q4b"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+}
+
+// HTML安全處理
+function escapeHTML(s) {
+  return s.replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+// STEP 4 提交答案
+function submitAnswers() {
+
+  const fields = [
+    ["① Q1｜ほしいもの","q1"],
+    ["② Q2｜したいこと","q2"],
+    ["③ Q3｜～て、～たいです","q3"],
+    ["④ Q4-①｜て形の練習","q4a"],
+    ["⑤ Q4-②｜て形の練習","q4b"],
+    ["⑥ Q5｜したいこと","q5a"],
+    ["⑦ Q5｜行きたい場所","q5b"],
+    ["⑧ Q5｜そこで何をしたいか","q5c"],
+    ["⑨ Q6｜いつ","q6a"],
+    ["⑩ Q6｜だれと","q6b"],
+    ["⑪ Q6｜どこへ","q6c"],
+    ["⑫ Q6｜そこで何をしたいか","q6d"],
+    ["⑬ Q6｜完成した文章","q6final"]
+  ];
+
+  const missing = fields.filter(([label,id]) =>
+    !document.getElementById(id).value.trim()
+  );
+
+  if (missing.length > 0) {
+    alert(
+      "まだ記入されていない項目があります。\n" +
+      missing.map(x => x[0]).join("\n")
+    );
+    return;
+  }
+
+  const html = fields.map(([label,id]) => {
+    const value = document.getElementById(id).value.trim();
+
+    return "<p><b>" + escapeHTML(label) +
+      "</b><br>" + escapeHTML(value).replace(/\n/g,"<br>") +
+      "</p>";
+  }).join("");
+
+  document.getElementById("submittedText").innerHTML = html;
+
+  document.getElementById("submitPreview").classList.add("show");
+
+  document.getElementById("submitPreview").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+</script>
+
+</body>
+</html>

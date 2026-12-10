@@ -1,0 +1,869 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はなせる｜N5「～ないでください・～てください」</title>
+
+<style>
+:root {
+  --ink: #49382d;
+  --muted: #78685d;
+  --accent: #bd7940;
+  --accent-dark: #9f6030;
+  --accent-soft: #fff2e3;
+  --line: #eadfd4;
+  --paper: #fffdfb;
+  --panel: #f8f4ef;
+  --correct: #557c60;
+  --wrong: #b85b4c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "Noto Sans JP", sans-serif;
+  color: var(--ink);
+  background: #f5f1ec;
+  line-height: 1.8;
+}
+
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 20px;
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+nav a:hover { color: var(--accent-dark); }
+
+main {
+  max-width: 900px;
+  margin: 30px auto 70px;
+  padding: 0 18px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #fff8ef, #f5e5d3);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 30px 28px;
+  margin-bottom: 25px;
+}
+
+.level {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  border-radius: 20px;
+  padding: 3px 13px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  margin: 12px 0 5px;
+  font-size: 27px;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.hero-sub {
+  font-size: 15px;
+  margin-top: 8px !important;
+}
+
+.steps {
+  display: flex;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.step-button {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  border-radius: 12px;
+  padding: 11px 5px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.step-button.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.step-button.done {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.content-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(73,56,45,.035);
+}
+
+.step-panel { display: none; }
+.step-panel.active { display: block; }
+
+.section-title {
+  font-size: 21px;
+  margin: 0 0 5px;
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 22px;
+}
+
+.subheading {
+  font-size: 17px;
+  font-weight: bold;
+  margin: 24px 0 10px;
+  padding-left: 11px;
+  border-left: 4px solid var(--accent);
+}
+
+.explain-box {
+  background: var(--panel);
+  border-radius: 13px;
+  padding: 17px 20px;
+  margin: 15px 0;
+}
+
+.example {
+  background: var(--accent-soft);
+  border: 1px solid #f0dfcb;
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin: 12px 0;
+}
+
+.jp {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.cn {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.formula {
+  font-size: 19px;
+  font-weight: bold;
+  color: var(--accent-dark);
+  text-align: center;
+  padding: 13px;
+  background: #fff8ef;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.compare-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px;
+  background: white;
+}
+
+.compare-card h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+  color: var(--accent-dark);
+}
+
+.question {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.question:last-child { border-bottom: none; }
+
+.question-title {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.word {
+  display: inline-block;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 1px 9px;
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.answer-input {
+  width: 100%;
+  max-width: 390px;
+  border: 1px solid #d9cabe;
+  border-radius: 9px;
+  padding: 11px 13px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--ink);
+  background: white;
+  margin-top: 8px;
+}
+
+.answer-input:focus,
+textarea:focus {
+  outline: 2px solid #e9c39d;
+  border-color: var(--accent);
+}
+
+.answer-input.correct {
+  border: 2px solid var(--correct);
+  background: #f2f8f2;
+}
+
+.answer-input.incorrect {
+  border: 2px solid var(--wrong);
+  background: #fff5f3;
+}
+
+.result {
+  font-size: 13px;
+  margin-top: 5px;
+  min-height: 22px;
+}
+
+.correct-text {
+  color: var(--correct);
+  font-weight: bold;
+}
+
+.wrong-text {
+  color: var(--wrong);
+  font-weight: bold;
+}
+
+textarea {
+  width: 100%;
+  min-height: 75px;
+  resize: vertical;
+  border: 1px solid #d9cabe;
+  border-radius: 10px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: white;
+  margin-top: 8px;
+}
+
+textarea:focus {
+  outline: 2px solid #e9c39d;
+  border-color: var(--accent);
+}
+
+.question-number {
+  color: var(--accent-dark);
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.button-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 23px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-primary {
+  color: white;
+  background: var(--accent);
+}
+
+.btn-primary:hover { background: var(--accent-dark); }
+
+.btn-secondary {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border: 1px solid #ead5bd;
+}
+
+.score-box {
+  background: var(--panel);
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 18px;
+  display: none;
+  font-weight: bold;
+}
+
+.review-item {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin: 10px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 25px 15px;
+}
+
+@media (max-width: 600px) {
+  .header-inner { flex-direction: column; }
+  nav { justify-content: center; gap: 13px; }
+  .hero { padding: 23px 20px; }
+  .hero h1 { font-size: 23px; }
+  .content-card { padding: 20px 16px; }
+  .steps { gap: 5px; }
+  .step-button { font-size: 11px; padding: 9px 2px; }
+  .compare-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      ひまちゃんのしっているにほんご<br>
+      <small>hima-nihongo.com</small>
+    </div>
+
+    <nav>
+      <a href="http://hima-nihongo.com">首頁</a>
+      <a href="#">ならべる</a>
+      <a href="#" class="active">つくる</a>
+      <a href="#">はなせる</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <span class="level">N5 後半 造句</span>
+  <h1>～ないでください・～てください</h1>
+  <p class="hero-sub">相手にお願いすること、してはいけないことを伝えましょう。</p>
+  <p class="cn">學習如何表達「請不要做……」和「請做……」。</p>
+</section>
+
+<div class="steps">
+  <button class="step-button active" data-step="1">① 文法確認</button>
+  <button class="step-button" data-step="2">② 形を作る</button>
+  <button class="step-button" data-step="3">③ 文を完成</button>
+  <button class="step-button" data-step="4">④ まとめ</button>
+</div>
+
+<!-- STEP 1 -->
+<section class="step-panel active" id="step1">
+<div class="content-card">
+
+  <h2 class="section-title">① 文法を確認しましょう</h2>
+  <p class="section-description">「～てください」と「～ないでください」の使い方を確認します。</p>
+
+  <div class="subheading">1. ～てください</div>
+  <div class="formula">動詞のて形 ＋ ください</div>
+  <p>相手に何かをお願いするときに使います。</p>
+  <p class="cn">用來請對方做某件事情。</p>
+
+  <div class="example">
+    <div class="jp">ここに名前を書いてください。</div>
+    <div class="cn">請在這裡寫上名字。</div>
+  </div>
+
+  <div class="example">
+    <div class="jp">ゆっくり話してください。</div>
+    <div class="cn">請慢慢說。</div>
+  </div>
+
+  <div class="subheading">2. ～ないでください</div>
+  <div class="formula">動詞のない形 ＋ でください</div>
+  <p>相手に何かをしないようにお願いするときに使います。</p>
+  <p class="cn">用來請對方不要做某件事情。</p>
+
+  <div class="example">
+    <div class="jp">ここで写真を撮らないでください。</div>
+    <div class="cn">請不要在這裡拍照。</div>
+  </div>
+
+  <div class="example">
+    <div class="jp">電車の中で大きな声で話さないでください。</div>
+    <div class="cn">請不要在電車裡大聲說話。</div>
+  </div>
+
+  <div class="subheading">3. 二つの文型を比べましょう</div>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h3>～てください</h3>
+      <div class="jp">ここに座ってください。</div>
+      <div class="cn">請坐在這裡。</div>
+      <p class="hint">何かをしてほしいとき</p>
+    </div>
+
+    <div class="compare-card">
+      <h3>～ないでください</h3>
+      <div class="jp">ここに座らないでください。</div>
+      <div class="cn">請不要坐在這裡。</div>
+      <p class="hint">何かをしないでほしいとき</p>
+    </div>
+  </div>
+
+  <div class="subheading">4. 動詞の形を確認しましょう</div>
+  <div class="explain-box">
+    <p><strong>撮ります</strong> → 撮ってください ／ 撮らないでください</p>
+    <p><strong>入ります</strong> → 入ってください ／ 入らないでください</p>
+    <p><strong>話します</strong> → 話してください ／ 話さないでください</p>
+    <p><strong>見ます</strong> → 見てください ／ 見ないでください</p>
+    <p><strong>食べます</strong> → 食べてください ／ 食べないでください</p>
+  </div>
+
+  <div class="hint">
+    ポイント：「～てください」はて形、「～ないでください」はない形を使います。
+  </div>
+
+  <div class="button-row">
+    <span></span>
+    <button class="btn btn-primary" onclick="goStep(2)">次へ進む →</button>
+  </div>
+</div>
+</section>
+
+<!-- STEP 2 -->
+<section class="step-panel" id="step2">
+<div class="content-card">
+
+  <h2 class="section-title">② 正しい形を作りましょう</h2>
+  <p class="section-description">
+    （　　）に入る言葉を、【　】内の言葉を使って正しい形に直しなさい。
+    <br>請將【　】內的詞改成正確的形式，填入（　　）中。
+  </p>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（1）</span>ここで写真を（　　　）でください。</div>
+    <span class="word">【撮ります】</span><br>
+    <input class="answer-input" id="a1" placeholder="答えを入力してください">
+    <div class="result" id="r1"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（2）</span>この部屋に（　　　）でください。</div>
+    <span class="word">【入ります】</span><br>
+    <input class="answer-input" id="a2" placeholder="答えを入力してください">
+    <div class="result" id="r2"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（3）</span>電車の中で、大きな声で（　　　）でください。</div>
+    <span class="word">【話します】</span><br>
+    <input class="answer-input" id="a3" placeholder="答えを入力してください">
+    <div class="result" id="r3"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（4）</span>ここに荷物を（　　　）でください。</div>
+    <span class="word">【置きます】</span><br>
+    <input class="answer-input" id="a4" placeholder="答えを入力してください">
+    <div class="result" id="r4"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（5）</span>電車の中で、飲み物を（　　　）でください。</div>
+    <span class="word">【飲みます】</span><br>
+    <input class="answer-input" id="a5" placeholder="答えを入力してください">
+    <div class="result" id="r5"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（6）</span>テストですから、本を（　　　）でください。</div>
+    <span class="word">【見ます】</span><br>
+    <input class="answer-input" id="a6" placeholder="答えを入力してください">
+    <div class="result" id="r6"></div>
+  </div>
+
+  <div class="button-row">
+    <button class="btn btn-secondary" onclick="goStep(1)">← 前へ</button>
+    <button class="btn btn-primary" onclick="checkAnswers()">答え合わせ</button>
+  </div>
+
+  <div class="score-box" id="scoreBox"></div>
+
+  <div class="button-row">
+    <span></span>
+    <button class="btn btn-primary" onclick="goStep(3)">次へ進む →</button>
+  </div>
+</div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step-panel" id="step3">
+<div class="content-card">
+
+  <h2 class="section-title">③ 文を完成させましょう</h2>
+  <p class="section-description">
+    文の意味を考えて、「～ないでください」または「～てください」を使いましょう。
+    <br>請理解句子的意思，使用「～ないでください」或「～てください」完成句子。
+  </p>
+
+  <div class="subheading">A. ～ないでください</div>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（7）</span>電車に遅れそうです。危ないですから……</div>
+    <div class="cn">好像要趕不上電車了。但是很危險，所以……</div>
+    <span class="word">【走る】</span>
+    <input class="answer-input" id="a7" placeholder="（　　　　）でください">
+    <div class="result" id="r7"></div>
+    <div class="hint">ヒント：危ないですから、走らないでください。</div>
+  </div>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（8）</span>友達が仕事で忙しいです。</div>
+    <div class="cn">朋友工作很忙。</div>
+    <span class="word">【無理する】</span>
+    <input class="answer-input" id="a8" placeholder="（　　　　）でください">
+    <div class="result" id="r8"></div>
+    <div class="hint">ヒント：無理しないでください。</div>
+  </div>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（9）</span>家を出ます。かぎを……</div>
+    <div class="cn">要出門了。鑰匙……</div>
+    <span class="word">【忘れる】</span>
+    <input class="answer-input" id="a9" placeholder="（　　　　）でください">
+    <div class="result" id="r9"></div>
+    <div class="hint">ヒント：忘れないでください。</div>
+  </div>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（10）</span>バイクを運転中です。スマートフォンを……</div>
+    <div class="cn">正在騎機車。智慧型手機……</div>
+    <span class="word">【使う】</span>
+    <input class="answer-input" id="a10" placeholder="（　　　　）でください">
+    <div class="result" id="r10"></div>
+    <div class="hint">ヒント：使わないでください。</div>
+  </div>
+
+  <div class="button-row">
+    <button class="btn btn-secondary" onclick="goStep(2)">← 前へ</button>
+    <button class="btn btn-primary" onclick="checkNoAnswers()">答え合わせ</button>
+  </div>
+
+  <div class="score-box" id="scoreBox2"></div>
+
+  <div class="subheading">B. ～てください</div>
+  <p>今度は、相手に何かをお願いする文を作りましょう。</p>
+  <p class="cn">接下來，請練習請對方做某件事情。</p>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（11）</span>名前がわかりません。ここに名前を……</div>
+    <div class="cn">不知道名字。請在這裡……</div>
+    <span class="word">【書きます】</span>
+    <input class="answer-input" id="a11" placeholder="（　　　　）ください">
+    <div class="result" id="r11"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（12）</span>日本語がよくわかりません。もう一度……</div>
+    <div class="cn">不太懂日文。請再……一次。</div>
+    <span class="word">【言います】</span>
+    <input class="answer-input" id="a12" placeholder="（　　　　）ください">
+    <div class="result" id="r12"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（13）</span>暑いです。窓を……</div>
+    <div class="cn">很熱。請把窗戶……</div>
+    <span class="word">【開けます】</span>
+    <input class="answer-input" id="a13" placeholder="（　　　　）ください">
+    <div class="result" id="r13"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title"><span class="question-number">（14）</span>ここに住所を……</div>
+    <div class="cn">請在這裡……地址。</div>
+    <span class="word">【書きます】</span>
+    <input class="answer-input" id="a14" placeholder="（　　　　）ください">
+    <div class="result" id="r14"></div>
+  </div>
+
+  <div class="button-row">
+    <button class="btn btn-secondary" onclick="goStep(2)">← 前へ</button>
+    <button class="btn btn-primary" onclick="checkTeAnswers()">答え合わせ</button>
+  </div>
+
+  <div class="score-box" id="scoreBox3"></div>
+
+  <div class="button-row">
+    <span></span>
+    <button class="btn btn-primary" onclick="goStep(4)">次へ進む →</button>
+  </div>
+</div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step-panel" id="step4">
+<div class="content-card">
+
+  <h2 class="section-title">④ 学習のまとめ</h2>
+  <p class="section-description">
+    二つの文型を使って、自分で文を作ってみましょう。
+    <br>請使用這兩種句型，自己造句。
+  </p>
+
+  <div class="subheading">1. ～てください</div>
+  <p>誰かにお願いしたいことを一つ書いてください。</p>
+  <p class="cn">請寫下一件你想請別人幫忙做的事情。</p>
+  <div class="example">
+    <div class="jp">例：もう少しゆっくり話してください。</div>
+    <div class="cn">例：請再說慢一點。</div>
+  </div>
+  <textarea id="a15" placeholder="～てください を使って文を作りましょう。"></textarea>
+
+  <div class="subheading">2. ～ないでください</div>
+  <p>誰かにしてほしくないことを一つ書いてください。</p>
+  <p class="cn">請寫下一件你希望別人不要做的事情。</p>
+  <div class="example">
+    <div class="jp">例：ここでタバコを吸わないでください。</div>
+    <div class="cn">例：請不要在這裡抽菸。</div>
+  </div>
+  <textarea id="a16" placeholder="～ないでください を使って文を作りましょう。"></textarea>
+
+  <div class="subheading">3. 今日のポイント</div>
+  <div class="explain-box">
+    <p><strong>～てください</strong>：請做……</p>
+    <p><strong>～ないでください</strong>：請不要做……</p>
+    <p>「て形」と「ない形」を正しく使い分けましょう。</p>
+  </div>
+
+  <div class="button-row">
+    <button class="btn btn-secondary" onclick="goStep(3)">← 前へ</button>
+    <button class="btn btn-primary" onclick="updateReview()">回答を確認する</button>
+  </div>
+
+  <div class="subheading">あなたの回答</div>
+  <div id="reviewAnswers"></div>
+
+  <div class="hint">
+    ※ このページでは回答をブラウザ上に表示します。サーバーへの送信・保存機能はありません。
+  </div>
+
+  <div class="button-row">
+    <button class="btn btn-secondary" onclick="goStep(1)">最初から確認する</button>
+    <button class="btn btn-primary" onclick="window.print()">印刷する</button>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+  ひまちゃんのしっているにほんご<br>hima-nihongo.com
+</footer>
+
+<script>
+const noAnswers = {
+  1: "撮ら",
+  2: "入ら",
+  3: "話さ",
+  4: "置か",
+  5: "飲ま",
+  6: "見",
+  7: "走ら",
+  8: "無理し",
+  9: "忘れ",
+  10: "使わ"
+};
+
+const teAnswers = {
+  11: "書いて",
+  12: "言って",
+  13: "開けて",
+  14: "書いて"
+};
+
+function goStep(step) {
+  document.querySelectorAll(".step-panel").forEach(panel => {
+    panel.classList.remove("active");
+  });
+
+  document.querySelectorAll(".step-button").forEach(button => {
+    button.classList.remove("active");
+    if (Number(button.dataset.step) < step) {
+      button.classList.add("done");
+    }
+  });
+
+  document.getElementById("step" + step).classList.add("active");
+
+  const activeButton = document.querySelector(
+    '.step-button[data-step="' + step + '"]'
+  );
+
+  if (activeButton) activeButton.classList.add("active");
+
+  if (step === 4) updateReview();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function normalize(value) {
+  return value.trim().replace(/\s/g, "");
+}
+
+function checkGroup(answers, scoreBoxId) {
+  let score = 0;
+  const total = Object.keys(answers).length;
+
+  Object.keys(answers).forEach(key => {
+    const input = document.getElementById("a" + key);
+    const result = document.getElementById("r" + key);
+    const value = normalize(input.value);
+
+    input.classList.remove("correct", "incorrect");
+
+    if (value === answers[key]) {
+      score++;
+      input.classList.add("correct");
+      result.innerHTML = '<span class="correct-text">○ 正解です！</span>';
+    } else {
+      input.classList.add("incorrect");
+      result.innerHTML =
+        '<span class="wrong-text">もう一度考えてみましょう。正解：' +
+        answers[key] + '</span>';
+    }
+  });
+
+  const box = document.getElementById(scoreBoxId);
+  box.style.display = "block";
+  box.textContent = "あなたの得点：" + score + " / " + total + " 問正解";
+}
+
+function checkAnswers() {
+  checkGroup(
+    {1:noAnswers[1],2:noAnswers[2],3:noAnswers[3],
+     4:noAnswers[4],5:noAnswers[5],6:noAnswers[6]},
+    "scoreBox"
+  );
+}
+
+function checkNoAnswers() {
+  checkGroup(
+    {7:noAnswers[7],8:noAnswers[8],9:noAnswers[9],10:noAnswers[10]},
+    "scoreBox2"
+  );
+}
+
+function checkTeAnswers() {
+  checkGroup(teAnswers, "scoreBox3");
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+}
+
+function updateReview() {
+  const area = document.getElementById("reviewAnswers");
+  const ids = Array.from({length: 16}, (_, i) => i + 1);
+
+  let html = "";
+
+  ids.forEach(i => {
+    const input = document.getElementById("a" + i);
+    if (!input) return;
+
+    const value = input.value.trim();
+
+    html +=
+      '<div class="review-item"><strong>（' + i + '）</strong><br>' +
+      (value ? escapeHTML(value) : "未回答") +
+      '</div>';
+  });
+
+  area.innerHTML = html;
+}
+
+document.querySelectorAll(".step-button").forEach(button => {
+  button.addEventListener("click", () => {
+    goStep(Number(button.dataset.step));
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,942 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つくる｜N4「～たことがある・～たことがない」</title>
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-dark:#985d30;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+  --cream:#f5f1ec;
+  --good:#eaf3e9;
+  --bad:#f9ece7;
+  --gold:#d7a64b;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  font-family:"Noto Sans TC","Noto Sans JP",sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.8;
+}
+
+header {
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  padding:18px 20px;
+}
+
+.header-inner {
+  max-width:1000px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.site-name {
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+
+.site-sub {
+  font-size:12px;
+  color:var(--muted);
+}
+
+nav {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  text-decoration:none;
+  color:var(--muted);
+  font-size:13px;
+  padding:7px 13px;
+  border-radius:20px;
+}
+
+nav a.active {
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  font-weight:700;
+}
+
+main {
+  max-width:900px;
+  margin:35px auto 70px;
+  padding:0 18px;
+}
+
+.hero {
+  background:linear-gradient(135deg,#fffaf4,#f8eadb);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:32px 28px;
+  margin-bottom:25px;
+}
+
+.level {
+  color:var(--accent-dark);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+
+.hero h1 {
+  font-size:clamp(26px,5vw,38px);
+  line-height:1.4;
+  margin:10px 0;
+}
+
+.hero .subtitle {
+  color:var(--muted);
+  margin:0;
+}
+
+.goal {
+  background:rgba(255,255,255,.75);
+  border-radius:14px;
+  padding:14px 18px;
+  margin-top:22px;
+  font-size:14px;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:25px 0;
+}
+
+.step-link {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:12px 7px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.step-link.active {
+  background:var(--accent);
+  color:white;
+  border-color:var(--accent);
+  font-weight:700;
+}
+
+.step-link span {
+  display:block;
+  font-size:19px;
+}
+
+.step-section {
+  display:none;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:28px;
+  margin-bottom:22px;
+}
+
+.step-section.active {
+  display:block;
+}
+
+.section-heading {
+  margin:0 0 8px;
+  font-size:23px;
+}
+
+.section-sub {
+  color:var(--muted);
+  font-size:14px;
+  margin:0 0 22px;
+}
+
+.grammar-card {
+  background:var(--panel);
+  border-radius:16px;
+  padding:20px;
+  margin:17px 0;
+}
+
+.grammar-card h3 {
+  margin:0 0 8px;
+  font-size:18px;
+}
+
+.jp-example {
+  background:white;
+  border-left:4px solid var(--gold);
+  padding:12px 15px;
+  border-radius:8px;
+  margin-top:12px;
+  font-size:17px;
+}
+
+.formula {
+  text-align:center;
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  border-radius:12px;
+  padding:15px;
+  font-size:19px;
+  font-weight:800;
+  margin:15px 0;
+}
+
+.note {
+  font-size:13px;
+  color:var(--muted);
+  margin-top:10px;
+}
+
+.question {
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:17px;
+  margin:14px 0;
+  background:white;
+}
+
+.question-title {
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.question input {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:11px 12px;
+  font-size:16px;
+  color:var(--ink);
+  background:#fffdfb;
+}
+
+.question input:focus,
+textarea:focus {
+  outline:2px solid #e6b88d;
+  border-color:var(--accent);
+}
+
+.hint {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:6px;
+}
+
+.result {
+  display:none;
+  margin-top:10px;
+  padding:9px 12px;
+  border-radius:8px;
+  font-size:14px;
+}
+
+.result.correct {
+  display:block;
+  background:var(--good);
+  color:#426342;
+}
+
+.result.incorrect {
+  display:block;
+  background:var(--bad);
+  color:#9a503e;
+}
+
+.compare-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin:18px 0;
+}
+
+.compare-card {
+  padding:17px;
+  border-radius:14px;
+  background:var(--panel);
+  border:1px solid var(--line);
+}
+
+.compare-card h3 {
+  margin:0 0 8px;
+  color:var(--accent-dark);
+  font-size:17px;
+}
+
+.compare-card p {
+  margin:5px 0;
+}
+
+.choice-question {
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  margin:13px 0;
+}
+
+.choice-question label {
+  display:block;
+  margin:7px 0;
+  cursor:pointer;
+}
+
+.choice-question input {
+  accent-color:var(--accent);
+  margin-right:7px;
+}
+
+textarea {
+  width:100%;
+  min-height:75px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+  font-family:inherit;
+  font-size:16px;
+  resize:vertical;
+}
+
+.action-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+button {
+  border:0;
+  border-radius:25px;
+  padding:11px 23px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:inherit;
+  transition:.2s;
+}
+
+button:hover {
+  opacity:.85;
+  transform:translateY(-1px);
+}
+
+.btn-primary {
+  background:var(--accent);
+  color:white;
+}
+
+.btn-secondary {
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+
+.btn-light {
+  background:white;
+  color:var(--accent-dark);
+  border:1px solid var(--line);
+}
+
+.score {
+  background:var(--accent-soft);
+  border-radius:13px;
+  padding:15px;
+  margin-top:18px;
+  text-align:center;
+  font-weight:700;
+  color:var(--accent-dark);
+  display:none;
+}
+
+.preview {
+  background:var(--panel);
+  border:1px dashed #d6c3b2;
+  border-radius:14px;
+  padding:20px;
+  margin-top:20px;
+}
+
+.preview h3 {
+  margin-top:0;
+}
+
+.preview-item {
+  padding:9px 0;
+  border-bottom:1px solid var(--line);
+  white-space:pre-wrap;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:25px 15px;
+}
+
+@media(max-width:650px) {
+  .steps {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .step-section {
+    padding:20px 16px;
+  }
+
+  .hero {
+    padding:25px 20px;
+  }
+
+  .compare-grid {
+    grid-template-columns:1fr;
+  }
+
+  .action-row button {
+    flex:1;
+  }
+}
+
+@media print {
+  body {
+    background:white;
+  }
+
+  header,
+  .steps,
+  .action-row,
+  .no-print,
+  footer {
+    display:none !important;
+  }
+
+  main {
+    max-width:100%;
+    margin:0;
+    padding:0;
+  }
+
+  .hero {
+    background:white;
+    border:1px solid #ccc;
+  }
+
+  .step-section {
+    display:block !important;
+    border:0;
+    padding:15px 0;
+    page-break-inside:avoid;
+  }
+
+  .question,
+  .grammar-card,
+  .compare-card {
+    page-break-inside:avoid;
+  }
+
+  input,
+  textarea {
+    border:1px solid #aaa;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      ひまちゃんのしっているにほんご
+      <small>hima-nihongo.com</small>
+    </div>
+
+    <nav>
+      <a href="http://hima-nihongo.com">首頁</a>
+      <a href="#">ならべる</a>
+      <a href="#" class="active">つくる</a>
+      <a href="#">はなせる</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="level">N4 前半・文法造句</div>
+
+    <h1>～たことがある<br>～たことがない</h1>
+
+    <p class="subtitle">
+      過去の経験について話してみましょう。<br>
+      說說看自己曾經有過或沒有過的經驗。
+    </p>
+
+    <div class="goal">
+      🎯 <strong>本課目標</strong><br>
+      「～たことがある」「～たことがない」を使って、
+      自分の経験を日本語で表現できるようになりましょう。
+      <br>
+      學習使用「～たことがある」「～たことがない」，
+      表達自己曾經做過或從未做過的事情。
+    </div>
+  </section>
+
+  <div class="steps no-print">
+    <div class="step-link active" data-step="1" onclick="showStep(1)">
+      <span>📖</span> STEP 1<br>確認文法
+    </div>
+    <div class="step-link" data-step="2" onclick="showStep(2)">
+      <span>✏️</span> STEP 2<br>練習造句
+    </div>
+    <div class="step-link" data-step="3" onclick="showStep(3)">
+      <span>💡</span> STEP 3<br>表現の違い
+    </div>
+    <div class="step-link" data-step="4" onclick="showStep(4)">
+      <span>📨</span> STEP 4<br>提出答案
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="step-section active" id="step1">
+    <h2 class="section-heading">📖 STEP 1　文法を確認しましょう</h2>
+    <p class="section-sub">
+      文法の意味と形を確認しましょう。<br>
+      先確認文法的意思與句型。
+    </p>
+
+    <div class="grammar-card">
+      <h3>① ～たことがある</h3>
+      <p>
+        過去に何かをした経験があるときに使います。<br>
+        用於表示過去曾經有過某種經驗。
+      </p>
+
+      <div class="formula">
+        動詞のた形 ＋ ことがある
+      </div>
+
+      <div class="jp-example">
+        例：私は日本に行ったことがあります。<br>
+        我曾經去過日本。
+      </div>
+    </div>
+
+    <div class="grammar-card">
+      <h3>② ～たことがない</h3>
+      <p>
+        過去に何かをした経験がないときに使います。<br>
+        用於表示過去沒有過某種經驗。
+      </p>
+
+      <div class="formula">
+        動詞のた形 ＋ ことがない
+      </div>
+
+      <div class="jp-example">
+        例：私は日本に行ったことがありません。<br>
+        我沒有去過日本。
+      </div>
+    </div>
+
+    <div class="grammar-card">
+      <h3>③ 動詞のた形を確認しましょう</h3>
+
+      <p>動詞を「た形」に変えてから、「ことがある／ことがない」を続けます。</p>
+
+      <div class="jp-example">
+        行く → 行った<br>
+        登る → 登った<br>
+        勉強する → 勉強した<br>
+        着る → 着た<br>
+        入る → 入った<br>
+        乗る → 乗った
+      </div>
+
+      <p class="note">
+        ※「たことがありません」は丁寧な否定表現です。
+        「たことがない」は普通体の否定表現です。
+      </p>
+    </div>
+
+    <div class="action-row no-print">
+      <span></span>
+      <button class="btn-primary" onclick="showStep(2)">STEP 2 へ進む →</button>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step-section" id="step2">
+    <h2 class="section-heading">✏️ STEP 2　練習しましょう</h2>
+    <p class="section-sub">
+      動詞を「た形」に変えて、文を完成させましょう。<br>
+      請將動詞改成適當的形式，完成句子。
+    </p>
+
+    <div class="question">
+      <div class="question-title">
+        (1) 私は大阪に（　　　）ことがあります。【行く】
+      </div>
+      <input id="q1" type="text" placeholder="答えを書いてください">
+      <div class="hint">提示：行く → ？</div>
+      <div class="result" id="r1"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (2) 私は富士山に（　　　）ことがあります。【登る】
+      </div>
+      <input id="q2" type="text" placeholder="答えを書いてください">
+      <div class="hint">提示：登る → ？</div>
+      <div class="result" id="r2"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (3) 私は日本語を（　　　）ことがあります。【勉強する】
+      </div>
+      <input id="q3" type="text" placeholder="答えを書いてください">
+      <div class="hint">提示：勉強する → ？</div>
+      <div class="result" id="r3"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (4) 私は着物を（　　　）ことがありません。【着る】
+      </div>
+      <input id="q4" type="text" placeholder="答えを書いてください">
+      <div class="hint">提示：着る → ？</div>
+      <div class="result" id="r4"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (5) 私は温泉に（　　　）ことがありません。【入る】
+      </div>
+      <input id="q5" type="text" placeholder="答えを書いてください">
+      <div class="hint">提示：入る → ？</div>
+      <div class="result" id="r5"></div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">
+        (6) 私は飛行機に（　　　）ことがない。【乗る】
+      </div>
+      <input id="q6" type="text" placeholder="答えを書いてください">
+      <div class="hint">提示：乗る → ？</div>
+      <div class="result" id="r6"></div>
+    </div>
+
+    <div class="action-row no-print">
+      <button class="btn-secondary" onclick="showStep(1)">← 前へ</button>
+      <button class="btn-primary" onclick="checkAnswers()">答え合わせ</button>
+      <button class="btn-light" onclick="showStep(3)">STEP 3 へ →</button>
+    </div>
+
+    <div class="score" id="score"></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step-section" id="step3">
+    <h2 class="section-heading">💡 STEP 3　表現の違いを確認しましょう</h2>
+    <p class="section-sub">
+      「経験がある」と「経験がない」の違いを確認しましょう。<br>
+      確認「曾經有過經驗」與「沒有過經驗」的差異。
+    </p>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <h3>経験がある</h3>
+        <p><strong>～たことがある</strong></p>
+        <p>私は日本に行ったことがあります。</p>
+        <p class="note">我曾經去過日本。</p>
+      </div>
+
+      <div class="compare-card">
+        <h3>経験がない</h3>
+        <p><strong>～たことがない</strong></p>
+        <p>私は日本に行ったことがありません。</p>
+        <p class="note">我沒有去過日本。</p>
+      </div>
+    </div>
+
+    <div class="grammar-card">
+      <h3>ポイント</h3>
+      <p>
+        「～たことがある」は、過去の経験があることを表します。
+      </p>
+      <p>
+        「～たことがない」は、過去の経験がないことを表します。
+      </p>
+      <p class="note">
+        「行ったことがあります」と「行ったことがありません」のように、
+        「こと」の後ろを変えることで、経験の有無を表現できます。
+      </p>
+    </div>
+
+    <h3>次の文の意味を選びましょう。</h3>
+
+    <div class="choice-question">
+      <strong>① 私は韓国に行ったことがあります。</strong>
+      <label><input type="radio" name="c1" value="a"> 我曾經去過韓國。</label>
+      <label><input type="radio" name="c1" value="b"> 我從來沒有去過韓國。</label>
+    </div>
+
+    <div class="choice-question">
+      <strong>② 私は一度も飛行機に乗ったことがありません。</strong>
+      <label><input type="radio" name="c2" value="a"> 我曾經搭過飛機。</label>
+      <label><input type="radio" name="c2" value="b"> 我從來沒有搭過飛機。</label>
+    </div>
+
+    <div class="choice-question">
+      <strong>③ 「食べたことがない」の意味はどちらですか。</strong>
+      <label><input type="radio" name="c3" value="a"> 曾經吃過。</label>
+      <label><input type="radio" name="c3" value="b"> 沒有吃過。</label>
+    </div>
+
+    <div class="action-row no-print">
+      <button class="btn-secondary" onclick="showStep(2)">← 前へ</button>
+      <button class="btn-primary" onclick="checkChoices()">確認する</button>
+      <button class="btn-light" onclick="showStep(4)">STEP 4 へ →</button>
+    </div>
+
+    <div class="score" id="choiceScore"></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step-section" id="step4">
+    <h2 class="section-heading">📨 STEP 4　自分の経験を書きましょう</h2>
+    <p class="section-sub">
+      自分がしたことがあること、したことがないことを書きましょう。<br>
+      請寫出自己曾經做過的事情，以及從來沒有做過的事情。
+    </p>
+
+    <div class="grammar-card">
+      <h3>① あなたがしたことがあることを2つ書きなさい。</h3>
+      <p>請寫出兩件你曾經做過的事情。</p>
+      <p class="jp-example">例：私は日本に行ったことがあります。</p>
+    </div>
+
+    <div class="question">
+      <div class="question-title">(7)</div>
+      <textarea id="q7" placeholder="私は＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿。"></textarea>
+    </div>
+
+    <div class="question">
+      <div class="question-title">(8)</div>
+      <textarea id="q8" placeholder="私は＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿。"></textarea>
+    </div>
+
+    <div class="grammar-card">
+      <h3>② あなたがしたことがないことを2つ書きなさい。</h3>
+      <p>請寫出兩件你從來沒有做過的事情。</p>
+      <p class="jp-example">例：私は日本に行ったことがありません。</p>
+    </div>
+
+    <div class="question">
+      <div class="question-title">(9)</div>
+      <textarea id="q9" placeholder="私は＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿。"></textarea>
+    </div>
+
+    <div class="question">
+      <div class="question-title">(10)</div>
+      <textarea id="q10" placeholder="私は＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿。"></textarea>
+    </div>
+
+    <div class="action-row no-print">
+      <button class="btn-secondary" onclick="showStep(3)">← 前へ</button>
+      <button class="btn-primary" onclick="makePreview()">回答を確認する</button>
+      <button class="btn-light" onclick="window.print()">印刷・PDF保存</button>
+    </div>
+
+    <div class="preview" id="preview">
+      <h3>📝 あなたの回答</h3>
+      <p class="note">入力した内容がここに表示されます。</p>
+      <div id="previewContent"></div>
+    </div>
+
+    <div class="action-row no-print">
+      <button class="btn-secondary" onclick="showStep(1)">最初に戻る</button>
+      <button class="btn-primary" onclick="window.print()">印刷・PDF保存</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ひまちゃんのしっているにほんご
+  <br>
+  hima-nihongo.com
+</footer>
+
+<script>
+function showStep(step) {
+  document.querySelectorAll(".step-section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.querySelectorAll(".step-link").forEach(link => {
+    link.classList.remove("active");
+  });
+
+  document.getElementById("step" + step).classList.add("active");
+
+  const activeLink = document.querySelector(
+    '.step-link[data-step="' + step + '"]'
+  );
+
+  if (activeLink) {
+    activeLink.classList.add("active");
+  }
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+function normalizeAnswer(value) {
+  return value
+    .trim()
+    .replace(/\s+/g,"")
+    .replace(/。/g,"")
+    .replace(/、/g,"");
+}
+
+function checkAnswers() {
+  const answers = [
+    "行った",
+    "登った",
+    "勉強した",
+    "着た",
+    "入った",
+    "乗った"
+  ];
+
+  let correct = 0;
+
+  answers.forEach((answer,index) => {
+    const number = index + 1;
+    const input = document.getElementById("q" + number);
+    const result = document.getElementById("r" + number);
+
+    const userAnswer = normalizeAnswer(input.value);
+    const correctAnswer = normalizeAnswer(answer);
+
+    result.className = "result";
+
+    if (userAnswer === correctAnswer) {
+      correct++;
+      result.textContent = "○ 正解です！";
+      result.classList.add("correct");
+    } else {
+      result.textContent = "もう一度考えてみましょう。正解：" + answer;
+      result.classList.add("incorrect");
+    }
+  });
+
+  const score = document.getElementById("score");
+  score.style.display = "block";
+  score.textContent =
+    "あなたの得点：" + correct + " / 6 問正解";
+}
+
+function checkChoices() {
+  const answers = {
+    c1:"a",
+    c2:"b",
+    c3:"b"
+  };
+
+  let correct = 0;
+  let unanswered = 0;
+
+  Object.keys(answers).forEach(name => {
+    const selected = document.querySelector(
+      'input[name="' + name + '"]:checked'
+    );
+
+    if (!selected) {
+      unanswered++;
+    } else if (selected.value === answers[name]) {
+      correct++;
+    }
+  });
+
+  const score = document.getElementById("choiceScore");
+  score.style.display = "block";
+
+  if (unanswered > 0) {
+    score.textContent =
+      "まだ答えていない問題があります。すべて選んでください。";
+  } else {
+    score.textContent =
+      "あなたの得点：" + correct + " / 3 問正解";
+  }
+}
+
+function makePreview() {
+  const previewContent = document.getElementById("previewContent");
+
+  const items = [
+    {number:7,label:"経験があること①"},
+    {number:8,label:"経験があること②"},
+    {number:9,label:"経験がないこと①"},
+    {number:10,label:"経験がないこと②"}
+  ];
+
+  previewContent.innerHTML = "";
+
+  items.forEach(item => {
+    const value = document.getElementById(
+      "q" + item.number
+    ).value.trim();
+
+    const div = document.createElement("div");
+    div.className = "preview-item";
+
+    const title = document.createElement("strong");
+    title.textContent = "(" + item.number + ") " + item.label;
+
+    const answer = document.createElement("div");
+    answer.textContent = value || "（未入力）";
+
+    div.appendChild(title);
+    div.appendChild(answer);
+
+    previewContent.appendChild(div);
+  });
+
+  document.getElementById("preview").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+</script>
+
+</body>
+</html>

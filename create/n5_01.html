@@ -1,0 +1,1194 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つくる｜N5「あります・います」</title>
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-dark:#985d30;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+  --cream:#f5f1ec;
+  --good:#eaf3e9;
+  --good-text:#42694a;
+  --bad:#f9ece7;
+  --bad-text:#965747;
+  --gold:#d7a64b;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans TC",
+  "PingFang TC",sans-serif;
+  line-height:1.7;
+}
+
+header {
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+
+.header-inner {
+  max-width:960px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.brand {
+  color:var(--ink);
+  font-weight:800;
+}
+
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-weight:400;
+}
+
+nav {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.85rem;
+}
+
+nav a.active {
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+main {
+  max-width:900px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.hero {
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.kicker {
+  color:var(--accent-dark);
+  font-weight:bold;
+  font-size:.8rem;
+}
+
+h1 {
+  font-size:2.2rem;
+  margin:5px 0;
+  color:#593b2b;
+}
+
+.subtitle {color:var(--muted)}
+
+.goal {
+  background:#ffffffc9;
+  border:1px solid #f0e2d3;
+  border-radius:12px;
+  padding:12px;
+  margin-top:15px;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:20px 0;
+}
+
+.step-link {
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:13px;
+  padding:12px 5px;
+  cursor:pointer;
+  color:var(--muted);
+  font:inherit;
+  font-size:.85rem;
+  transition:.15s;
+}
+
+.step-link strong {
+  display:block;
+  font-size:1.4rem;
+}
+
+.step-link:hover {
+  border-color:#d6a06e;
+  background:#fff8f0;
+}
+
+.step-link.active {
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+  padding:11px 4px;
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+.panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.panel-head {
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.step-icon {
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  display:grid;
+  place-items:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+
+h2 {font-size:1.25rem;margin:0}
+h3 {font-size:1rem;margin:20px 0 8px}
+
+.lead {
+  color:var(--muted);
+  margin:0;
+  font-size:.9rem;
+}
+
+.rule-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.rule {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  background:white;
+}
+
+.rule .form {
+  font-weight:bold;
+  color:var(--accent-dark);
+}
+
+.example {
+  background:#f8f4ef;
+  border:1px solid #f0e6dc;
+  padding:9px;
+  border-radius:9px;
+  font-size:.9rem;
+  margin-top:10px;
+}
+
+.rule small {color:var(--muted)}
+
+.info-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin-top:14px;
+}
+
+.info-card b {color:var(--accent-dark)}
+
+.word-list {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+  margin-top:12px;
+}
+
+.word {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+}
+
+.word strong {
+  color:var(--accent-dark);
+}
+
+.word small {
+  display:block;
+  color:var(--muted);
+}
+
+.tip {
+  background:#fff7eb;
+  border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:12px;
+  margin-top:16px;
+  font-size:.9rem;
+}
+
+.question {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  margin:12px 0;
+  background:#fffefa;
+}
+
+.qtitle {
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.qjp {
+  color:var(--accent-dark);
+  font-weight:650;
+}
+
+.translation {
+  color:var(--muted);
+  font-size:.85rem;
+  margin:5px 0 10px;
+}
+
+input[type=text],textarea {
+  width:100%;
+  border:1px solid #ddcbbb;
+  border-radius:9px;
+  padding:10px;
+  font:inherit;
+  color:var(--ink);
+  background:white;
+  outline:none;
+}
+
+input[type=text]:focus,
+textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #bd79401c;
+}
+
+textarea {
+  min-height:85px;
+  resize:vertical;
+}
+
+.choice-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+
+.choice {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:#fffaf5;
+  cursor:pointer;
+}
+
+.choice input {
+  accent-color:var(--accent);
+}
+
+button {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  font:inherit;
+  font-weight:bold;
+  transition:.15s;
+}
+
+button:hover {background:var(--accent-dark)}
+
+button.secondary {
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+}
+
+button.secondary:hover {background:#ecddcd}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
+}
+
+.compare {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.compare-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+}
+
+.compare-card b {color:var(--accent-dark)}
+.compare-card p {font-size:.9rem;margin-bottom:0}
+
+.feedback {
+  display:none;
+  padding:12px;
+  margin-top:12px;
+  border-radius:10px;
+  font-size:.9rem;
+}
+
+.feedback.show {display:block}
+.good {background:var(--good);color:var(--good-text)}
+.bad {background:var(--bad);color:var(--bad-text)}
+
+.result {
+  display:none;
+  background:var(--accent-soft);
+  border:1px solid #edddca;
+  padding:15px;
+  border-radius:12px;
+  margin-top:15px;
+}
+
+.result.show {display:block}
+
+.note {
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+.hidden {display:none}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:.8rem;
+}
+
+@media(max-width:650px) {
+  .header-inner {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .steps {grid-template-columns:repeat(2,1fr)}
+  .rule-grid,.compare,.word-list {grid-template-columns:1fr}
+  .panel {padding:17px}
+  h1 {font-size:1.8rem}
+  main {margin:18px auto;padding:0 12px}
+  .hero {padding:20px}
+}
+
+@media print {
+  header, .steps, .actions, footer {
+    display:none !important;
+  }
+
+  .step-panel {
+    display:none !important;
+  }
+
+  #step4 {
+    display:block !important;
+  }
+
+  .result {
+    display:block !important;
+  }
+
+  body {background:white}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      ひまちゃんのしっているにほんご
+      <small>hima-nihongo.com</small>
+    </div>
+
+    <nav>
+      <a href="http://hima-nihongo.com">首頁</a>
+      <a href="#">ならべる</a>
+      <a href="#" class="active">つくる</a>
+      <a href="#">はなせる</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="kicker">N5 前半・造句</div>
+
+  <h1>「あります」「います」</h1>
+
+  <p class="subtitle">
+    用日語說明人、動物和物品的位置。
+  </p>
+
+  <div class="goal">
+    <b>🎯 本課目標</b><br>
+    學會使用「あります」和「います」，
+    說明物品、植物、人和動物的存在，
+    並練習使用「上、下、中、前、後ろ、隣」等位置表達。
+  </div>
+</section>
+
+<div class="steps">
+
+  <button class="step-link active" data-step="1">
+    <strong>📖</strong>確認文法
+  </button>
+
+  <button class="step-link" data-step="2">
+    <strong>✏️</strong>練習造句
+  </button>
+
+  <button class="step-link" data-step="3">
+    <strong>💡</strong>位置表達
+  </button>
+
+  <button class="step-link" data-step="4">
+    <strong>📨</strong>提交答案
+  </button>
+
+</div>
+
+<!-- STEP 1 -->
+
+<section class="panel step-panel" id="step1">
+
+  <div class="panel-head">
+    <div class="step-icon">📖</div>
+    <div>
+      <h2>STEP 1｜確認文法</h2>
+      <p class="lead">
+        先了解「あります」和「います」的使用方法。
+      </p>
+    </div>
+  </div>
+
+  <h3>① あります（物品、植物等）</h3>
+
+  <div class="rule-grid">
+
+    <article class="rule">
+      <b>基本用法</b>
+      <p class="form">物品・植物＋があります</p>
+
+      <div class="example">
+        机の上に本があります。<br>
+        桌子上有一本書。
+      </div>
+
+      <small>表示物品或植物的存在。</small>
+    </article>
+
+    <article class="rule">
+      <b>其他例句</b>
+      <p class="form">場所に＋物があります</p>
+
+      <div class="example">
+        公園に大きな木があります。<br>
+        公園裡有一棵大樹。
+      </div>
+
+      <small>用來說明某個地方有什麼。</small>
+    </article>
+
+  </div>
+
+  <div class="tip">
+    💡 「あります」主要用於物品和植物。
+    例如：本、机、テレビ、木、花等。
+  </div>
+
+  <h3>② います（人、動物）</h3>
+
+  <div class="rule-grid">
+
+    <article class="rule">
+      <b>基本用法</b>
+      <p class="form">人・動物＋がいます</p>
+
+      <div class="example">
+        教室に先生がいます。<br>
+        教室裡有老師。
+      </div>
+
+      <small>表示人或動物的存在。</small>
+    </article>
+
+    <article class="rule">
+      <b>其他例句</b>
+      <p class="form">場所に＋人・動物がいます</p>
+
+      <div class="example">
+        家に犬がいます。<br>
+        家裡有一隻狗。
+      </div>
+
+      <small>用來說明某個地方有誰或什麼動物。</small>
+    </article>
+
+  </div>
+
+  <div class="tip">
+    💡 「います」主要用於人和動物。
+    例如：先生、学生、子ども、犬、猫等。
+  </div>
+
+  <h3>③ 表示存在位置的基本句型</h3>
+
+  <div class="info-card">
+    <b>句型 A｜場所に＋物・人が＋あります／います</b>
+
+    <p>
+      用來說明某個地方有什麼東西或什麼人。
+    </p>
+
+    <div class="example">
+      机の上にペンがあります。<br>
+      桌子上有一支筆。<br><br>
+
+      教室に学生がいます。<br>
+      教室裡有學生。
+    </div>
+  </div>
+
+  <div class="info-card">
+    <b>句型 B｜物・人は＋場所に＋あります／います</b>
+
+    <p>
+      用來說明某個物品或人物的位置。
+    </p>
+
+    <div class="example">
+      ペンは机の上にあります。<br>
+      筆在桌子上。<br><br>
+
+      先生は教室にいます。<br>
+      老師在教室裡。
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 記住這兩個句型的差別：
+
+    <br>「場所に～があります／います」：某個地方有什麼。
+    <br>「～は場所にあります／います」：某個東西或人在什麼地方。
+  </div>
+
+  <h3>④ 常用的位置表達</h3>
+
+  <div class="info-card">
+    <b>位置を表す言葉｜表示位置的單字</b>
+
+    <div class="word-list">
+
+      <div class="word">
+        <strong>上（うえ）</strong>
+        <small>上面</small>
+      </div>
+
+      <div class="word">
+        <strong>下（した）</strong>
+        <small>下面</small>
+      </div>
+
+      <div class="word">
+        <strong>中（なか）</strong>
+        <small>裡面</small>
+      </div>
+
+      <div class="word">
+        <strong>前（まえ）</strong>
+        <small>前面</small>
+      </div>
+
+      <div class="word">
+        <strong>後ろ（うしろ）</strong>
+        <small>後面</small>
+      </div>
+
+      <div class="word">
+        <strong>右（みぎ）</strong>
+        <small>右邊</small>
+      </div>
+
+      <div class="word">
+        <strong>左（ひだり）</strong>
+        <small>左邊</small>
+      </div>
+
+      <div class="word">
+        <strong>隣（となり）</strong>
+        <small>隔壁、旁邊</small>
+      </div>
+
+      <div class="word">
+        <strong>近く（ちかく）</strong>
+        <small>附近</small>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 表示位置時，通常使用：
+
+    <br>名詞＋の＋位置表達
+
+    <br>例如：机の上、机の下、箱の中、学校の隣。
+  </div>
+
+  <div class="actions">
+    <button onclick="goStep(2)">下一步：練習造句 →</button>
+  </div>
+
+</section>
+
+<!-- STEP 2 -->
+
+<section class="panel step-panel hidden" id="step2">
+
+  <div class="panel-head">
+    <div class="step-icon">✏️</div>
+    <div>
+      <h2>STEP 2｜練習造句</h2>
+      <p class="lead">
+        使用今天學到的文法，選擇正確的表達方式並完成句子。
+      </p>
+    </div>
+  </div>
+
+  <h3>練習 A｜「あります」和「います」</h3>
+
+  <div class="question">
+
+    <div class="qtitle">Q1（1）正しい言葉を選びましょう。</div>
+
+    <p class="qjp">
+      机の上に本が（　　　）。
+    </p>
+
+    <p class="translation">
+      桌子上有一本書。
+    </p>
+
+    <div class="choice-row">
+      <label class="choice">
+        <input type="radio" name="q1" value="あります">
+        あります
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="q1" value="います">
+        います
+      </label>
+    </div>
+
+    <p class="note">提示：本は物です。</p>
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">Q1（2）正しい言葉を選びましょう。</div>
+
+    <p class="qjp">
+      教室に先生が（　　　）。
+    </p>
+
+    <p class="translation">
+      教室裡有老師。
+    </p>
+
+    <div class="choice-row">
+      <label class="choice">
+        <input type="radio" name="q2" value="あります">
+        あります
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="q2" value="います">
+        います
+      </label>
+    </div>
+
+    <p class="note">提示：先生は人です。</p>
+  </div>
+
+  <h3>練習 B｜人・物がどこにあるかを言いましょう</h3>
+
+  <div class="question">
+
+    <div class="qtitle">Q2（3）次の質問に答えましょう。</div>
+
+    <p class="qjp">A：机の上に何がありますか。</p>
+    <p class="qjp">B：（　　　　　　　　　）があります。</p>
+
+    <p class="translation">
+      桌子上有什麼？
+    </p>
+
+    <textarea id="q3" placeholder="例：本"></textarea>
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">Q2（4）次の質問に答えましょう。</div>
+
+    <p class="qjp">A：教室にだれがいますか。</p>
+    <p class="qjp">B：（　　　　　　　　　）がいます。</p>
+
+    <p class="translation">
+      教室裡有誰？
+    </p>
+
+    <textarea id="q4" placeholder="例：先生"></textarea>
+  </div>
+
+  <div class="tip">
+    💡 物品使用「あります」，人和動物使用「います」。
+    請注意選擇正確的動詞。
+  </div>
+
+  <div class="actions">
+    <button onclick="goStep(3)">下一步：位置表達 →</button>
+    <button class="secondary" onclick="clearStep2()">清除重填</button>
+  </div>
+
+</section>
+
+<!-- STEP 3 -->
+
+<section class="panel step-panel hidden" id="step3">
+
+  <div class="panel-head">
+    <div class="step-icon">💡</div>
+    <div>
+      <h2>STEP 3｜位置を説明する</h2>
+      <p class="lead">
+        使用位置單字，說明物品和人物所在的地方。
+      </p>
+    </div>
+  </div>
+
+  <h3>① 位置を表す言葉を確認しましょう</h3>
+
+  <div class="compare">
+
+    <div class="compare-card">
+      <b>上（うえ）</b>
+      <p>机の上</p>
+      <p>桌子上面</p>
+    </div>
+
+    <div class="compare-card">
+      <b>下（した）</b>
+      <p>机の下</p>
+      <p>桌子下面</p>
+    </div>
+
+    <div class="compare-card">
+      <b>中（なか）</b>
+      <p>箱の中</p>
+      <p>箱子裡面</p>
+    </div>
+
+    <div class="compare-card">
+      <b>隣（となり）</b>
+      <p>学校の隣</p>
+      <p>學校旁邊</p>
+    </div>
+
+  </div>
+
+  <div class="info-card">
+    <b>例文｜位置を説明する文</b>
+
+    <p>
+      スマートフォンは机の上にあります。<br>
+      智慧型手機在桌子上。
+    </p>
+
+    <p>
+      社長は会議室にいます。<br>
+      社長在會議室裡。
+    </p>
+  </div>
+
+  <h3>② 物の場所を説明しましょう</h3>
+
+  <div class="question">
+
+    <div class="qtitle">Q3（5）次の質問に答えましょう。</div>
+
+    <p class="qjp">
+      A：スマートフォンはどこにありますか。
+    </p>
+
+    <p class="qjp">
+      B：（　　　　　　　　　）にあります。
+    </p>
+
+    <p class="translation">
+      智慧型手機在哪裡？
+    </p>
+
+    <textarea id="q5" placeholder="例：机の上"></textarea>
+  </div>
+
+  <h3>③ 人の場所を説明しましょう</h3>
+
+  <div class="question">
+
+    <div class="qtitle">Q3（6）次の質問に答えましょう。</div>
+
+    <p class="qjp">
+      A：社長はどこにいますか。
+    </p>
+
+    <p class="qjp">
+      B：（　　　　　　　　　）にいます。
+    </p>
+
+    <p class="translation">
+      社長在哪裡？
+    </p>
+
+    <textarea id="q6" placeholder="例：会議室"></textarea>
+  </div>
+
+  <h3>④ 言葉を使って文を作りましょう</h3>
+
+  <div class="question">
+
+    <div class="qtitle">Q3（7）次の言葉を使って文を作りましょう。</div>
+
+    <p class="qjp">
+      「ねこ」「いすの下」「います」
+    </p>
+
+    <p class="translation">
+      請使用「貓」、「椅子下面」、「います」造一個句子。
+    </p>
+
+    <textarea id="q7" placeholder="例：ねこはいすの下にいます。"></textarea>
+  </div>
+
+  <div class="tip">
+    💡 可以使用以下兩種句型：
+
+    <br>場所に＋人・動物が＋います。
+
+    <br>人・動物は＋場所に＋います。
+
+    <br>例如：ねこはいすの下にいます。
+  </div>
+
+  <div class="actions">
+    <button class="secondary" onclick="goStep(2)">← 返回練習</button>
+    <button onclick="goStep(4)">下一步：應用練習 →</button>
+  </div>
+
+</section>
+
+<!-- STEP 4 -->
+
+<section class="panel step-panel hidden" id="step4">
+
+  <div class="panel-head">
+    <div class="step-icon">📨</div>
+    <div>
+      <h2>STEP 4｜應用・提交答案</h2>
+      <p class="lead">
+        運用今天學到的文法，用自己的日語介紹物品和人物的位置。
+      </p>
+    </div>
+  </div>
+
+  <h3>① ある場所に何があるか説明しましょう</h3>
+
+  <div class="question">
+
+    <div class="qtitle">Q4（8）ある場所に何があるかを説明しましょう。</div>
+
+    <p class="translation">
+      請造一個說明某個地方有什麼東西的句子。
+    </p>
+
+    <div class="example">
+      例：私の部屋にベッドがあります。
+    </div>
+
+    <textarea id="q8" placeholder="請寫出日文句子"></textarea>
+  </div>
+
+  <h3>② 物の場所を説明しましょう</h3>
+
+  <div class="question">
+
+    <div class="qtitle">Q4（9）物の場所を説明しましょう。</div>
+
+    <p class="translation">
+      請造一個說明物品位置的句子。
+    </p>
+
+    <div class="example">
+      例：かばんは机の下にあります。
+    </div>
+
+    <textarea id="q9" placeholder="請寫出日文句子"></textarea>
+  </div>
+
+  <h3>③ 人の場所を説明しましょう</h3>
+
+  <div class="question">
+
+    <div class="qtitle">Q4（10）人の場所を説明しましょう。</div>
+
+    <p class="translation">
+      請造一個說明人物位置的句子。
+    </p>
+
+    <div class="example">
+      例：母は台所にいます。
+    </div>
+
+    <textarea id="q10" placeholder="請寫出日文句子"></textarea>
+  </div>
+
+  <h3>最後のチャレンジ！</h3>
+
+  <div class="info-card">
+    <b>🌸 自分の部屋や学校の様子を説明しましょう。</b>
+
+    <p>
+      請同時使用「あります」和「います」，
+      介紹自己的房間或學校。
+    </p>
+
+    <div class="example">
+      例：
+
+      <br>私の部屋に机があります。
+
+      <br>机の上にパソコンがあります。
+
+      <br>部屋に猫がいます。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">Q5｜自分の文章を完成させましょう。</div>
+
+    <p class="translation">
+      請使用「あります」和「います」完成一段文章。
+    </p>
+
+    <textarea id="finalAnswer" placeholder="請寫出自己的日文文章"></textarea>
+  </div>
+
+  <div class="tip">
+    💡 寫完以後，請再確認一次：
+
+    <br>① 物品、植物使用「あります」。
+
+    <br>② 人、動物使用「います」。
+
+    <br>③ 位置表達使用「名詞＋の＋位置」。
+  </div>
+
+  <div class="actions">
+    <button onclick="submitAnswers()">📨 答案をまとめる</button>
+    <button class="secondary" onclick="goStep(3)">← 返回位置練習</button>
+  </div>
+
+  <div id="submitPreview" class="result">
+
+    <b>📨 答案已整理</b>
+
+    <p class="note">
+      目前這是前端展示版，尚未連接伺服器。
+      答案不會真的傳送給老師。
+    </p>
+
+    <div id="submittedText"></div>
+
+    <button class="secondary" onclick="window.print()">
+      列印／另存 PDF
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  ひまちゃんのしっているにほんご<br>
+  hima-nihongo.com
+</footer>
+
+<script>
+
+// STEP 切換
+function goStep(n) {
+
+  document.querySelectorAll(".step-panel").forEach(p => {
+    p.classList.add("hidden");
+  });
+
+  document.getElementById("step" + n).classList.remove("hidden");
+
+  document.querySelectorAll(".step-link").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.step) === n);
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// STEP 按鈕事件
+document.querySelectorAll(".step-link").forEach(b => {
+  b.addEventListener("click", () => goStep(Number(b.dataset.step)));
+});
+
+// STEP 2 清除
+function clearStep2() {
+
+  ["q1","q2"].forEach(name => {
+    document.querySelectorAll('input[name="' + name + '"]').forEach(input => {
+      input.checked = false;
+    });
+  });
+
+  ["q3","q4"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+}
+
+// HTML 安全處理
+function escapeHTML(s) {
+  return s.replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+// 取得 Radio Button 的答案
+function getRadioValue(name) {
+  const selected = document.querySelector('input[name="' + name + '"]:checked');
+  return selected ? selected.value : "";
+}
+
+// STEP 4 提交答案
+function submitAnswers() {
+
+  const fields = [
+    ["① Q1（1）｜あります・います","q1"],
+    ["② Q1（2）｜あります・います","q2"],
+    ["③ Q2（3）｜何がありますか","q3"],
+    ["④ Q2（4）｜だれがいますか","q4"],
+    ["⑤ Q3（5）｜物の場所","q5"],
+    ["⑥ Q3（6）｜人の場所","q6"],
+    ["⑦ Q3（7）｜文を作る","q7"],
+    ["⑧ Q4（8）｜ある場所に何があるか","q8"],
+    ["⑨ Q4（9）｜物の場所を説明する","q9"],
+    ["⑩ Q4（10）｜人の場所を説明する","q10"],
+    ["⑪ 最後のチャレンジ｜あります・います","finalAnswer"]
+  ];
+
+  const missing = fields.filter(([label,id]) => {
+
+    const value = (id === "q1" || id === "q2")
+      ? getRadioValue(id)
+      : document.getElementById(id).value.trim();
+
+    return !value;
+  });
+
+  if (missing.length > 0) {
+
+    alert(
+      "まだ記入されていない項目があります。\n" +
+      missing.map(x => x[0]).join("\n")
+    );
+
+    return;
+  }
+
+  const html = fields.map(([label,id]) => {
+
+    const value = (id === "q1" || id === "q2")
+      ? getRadioValue(id)
+      : document.getElementById(id).value.trim();
+
+    return "<p><b>" + escapeHTML(label) +
+      "</b><br>" + escapeHTML(value).replace(/\n/g,"<br>") +
+      "</p>";
+
+  }).join("");
+
+  document.getElementById("submittedText").innerHTML = html;
+
+  document.getElementById("submitPreview").classList.add("show");
+
+  document.getElementById("submitPreview").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,963 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つくる｜N4「～ところだ」</title>
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-dark:#985d30;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+  --cream:#f5f1ec;
+  --good:#eaf3e9;
+  --good-text:#42694a;
+  --bad:#f9ece7;
+  --bad-text:#965747;
+  --gold:#d7a64b;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans TC",
+  "PingFang TC",sans-serif;
+  line-height:1.7;
+}
+
+/* Header */
+header {
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+
+.header-inner {
+  max-width:960px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.brand {
+  color:var(--ink);
+  font-weight:800;
+}
+
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-weight:400;
+}
+
+nav {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.85rem;
+}
+
+nav a.active {
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+/* Main */
+main {
+  max-width:900px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+/* Hero */
+.hero {
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.kicker {
+  color:var(--accent-dark);
+  font-weight:bold;
+  font-size:.8rem;
+}
+
+h1 {
+  font-size:2.2rem;
+  margin:5px 0;
+  color:#593b2b;
+}
+
+.subtitle {
+  color:var(--muted);
+}
+
+.goal {
+  background:#ffffffc9;
+  border:1px solid #f0e2d3;
+  border-radius:12px;
+  padding:12px;
+  margin-top:15px;
+}
+
+/* Steps */
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:20px 0;
+}
+
+.step-link {
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:13px;
+  padding:12px 5px;
+  cursor:pointer;
+  color:var(--muted);
+  font:inherit;
+  font-size:.85rem;
+  transition:.15s;
+}
+
+.step-link strong {
+  display:block;
+  font-size:1.4rem;
+}
+
+.step-link:hover {
+  border-color:#d6a06e;
+  background:#fff8f0;
+}
+
+.step-link.active {
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+  padding:11px 4px;
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+/* Panels */
+.panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.panel-head {
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.step-icon {
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  display:grid;
+  place-items:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+
+h2 {
+  font-size:1.25rem;
+  margin:0;
+}
+
+h3 {
+  font-size:1rem;
+  margin:20px 0 8px;
+}
+
+.lead {
+  color:var(--muted);
+  margin:0;
+  font-size:.9rem;
+}
+
+/* Grammar rules */
+.rule-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.rule {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  background:white;
+}
+
+.rule .form {
+  font-weight:bold;
+  color:var(--accent-dark);
+}
+
+.example {
+  background:#f8f4ef;
+  border:1px solid #f0e6dc;
+  padding:9px;
+  border-radius:9px;
+  font-size:.9rem;
+}
+
+.rule small {
+  color:var(--muted);
+}
+
+/* Timeline */
+.timeline {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin-top:18px;
+}
+
+.track {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:5px;
+  margin:10px 0;
+}
+
+.track span {
+  height:8px;
+  border-radius:10px;
+}
+
+.labels {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  text-align:center;
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+/* Tips */
+.tip {
+  background:#fff7eb;
+  border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:12px;
+  margin-top:16px;
+  font-size:.9rem;
+}
+
+/* Questions */
+.question {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  margin:12px 0;
+  background:#fffefa;
+}
+
+.qtitle {
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+input[type=text],
+textarea {
+  width:100%;
+  border:1px solid #ddcbbb;
+  border-radius:9px;
+  padding:10px;
+  font:inherit;
+  color:var(--ink);
+  background:white;
+  outline:none;
+}
+
+input[type=text]:focus,
+textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #bd79401c;
+}
+
+textarea {
+  min-height:85px;
+  resize:vertical;
+}
+
+/* Buttons */
+button {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  font:inherit;
+  font-weight:bold;
+  transition:.15s;
+}
+
+button:hover {
+  background:var(--accent-dark);
+}
+
+button.secondary {
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+}
+
+button.secondary:hover {
+  background:#ecddcd;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
+}
+
+/* Feedback */
+.feedback {
+  display:none;
+  padding:12px;
+  margin-top:12px;
+  border-radius:10px;
+  font-size:.9rem;
+}
+
+.feedback.show {
+  display:block;
+}
+
+.good {
+  background:var(--good);
+  color:var(--good-text);
+}
+
+.bad {
+  background:var(--bad);
+  color:var(--bad-text);
+}
+
+/* Comparison */
+.compare {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.compare-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+}
+
+.compare-card b {
+  color:var(--accent-dark);
+}
+
+.compare-card p {
+  font-size:.9rem;
+  margin-bottom:0;
+}
+
+/* Choices */
+.choice {
+  display:block;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:8px 0;
+  cursor:pointer;
+  background:white;
+  transition:.15s;
+}
+
+.choice:hover {
+  background:var(--accent-soft);
+  border-color:#d6a06e;
+}
+
+.choice input {
+  accent-color:var(--accent);
+}
+
+/* Result */
+.result {
+  display:none;
+  background:var(--accent-soft);
+  border:1px solid #edddca;
+  padding:15px;
+  border-radius:12px;
+  margin-top:15px;
+}
+
+.result.show {
+  display:block;
+}
+
+.note {
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+.hidden {
+  display:none;
+}
+
+/* Footer */
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:.8rem;
+}
+
+/* Mobile */
+@media(max-width:650px) {
+  .header-inner {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .steps {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .rule-grid,
+  .compare {
+    grid-template-columns:1fr;
+  }
+
+  .panel {
+    padding:17px;
+  }
+
+  h1 {
+    font-size:1.8rem;
+  }
+
+  main {
+    margin:18px auto;
+    padding:0 12px;
+  }
+
+  .hero {
+    padding:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      ひまちゃんのしっているにほんご
+      <small>hima-nihongo.com</small>
+    </div>
+
+    <nav>
+      <a href="http://hima-nihongo.com">首頁</a>
+      <a href="#">ならべる</a>
+      <a href="#" class="active">つくる</a>
+      <a href="#">はなせる</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="kicker">N4 前半・文法造句</div>
+  <h1>～ところだ</h1>
+  <p class="subtitle">用日語說明「事情進行到哪個階段」。</p>
+
+  <div class="goal">
+    <b>🎯 本課目標</b><br>
+    學會分辨「正要做」、「正在做」和「剛做完」，
+    並使用「～ところだ」自己造句。
+  </div>
+</section>
+
+<div class="steps">
+  <button class="step-link active" data-step="1">
+    <strong>📖</strong>確認文法
+  </button>
+
+  <button class="step-link" data-step="2">
+    <strong>✏️</strong>練習造句
+  </button>
+
+  <button class="step-link" data-step="3">
+    <strong>💡</strong>學習表達上的差異
+  </button>
+
+  <button class="step-link" data-step="4">
+    <strong>📨</strong>提交答案
+  </button>
+</div>
+
+<!-- STEP 1 -->
+
+<section class="panel step-panel" id="step1">
+
+  <div class="panel-head">
+    <div class="step-icon">📖</div>
+    <div>
+      <h2>STEP 1｜確認文法</h2>
+      <p class="lead">先了解「～ところだ」的三種用法。</p>
+    </div>
+  </div>
+
+  <div class="rule-grid">
+
+    <article class="rule">
+      <b>① 正要開始</b>
+      <p class="form">動詞辞書形＋ところだ</p>
+
+      <div class="example">
+        今から昼ご飯を<br>
+        <b>食べるところです。</b>
+      </div>
+
+      <small>正要開始做某件事。</small>
+    </article>
+
+    <article class="rule">
+      <b>② 正在進行</b>
+      <p class="form">動詞て形＋いる＋ところだ</p>
+
+      <div class="example">
+        今、昼ご飯を<br>
+        <b>食べているところです。</b>
+      </div>
+
+      <small>正在做某件事。</small>
+    </article>
+
+    <article class="rule">
+      <b>③ 剛剛做完</b>
+      <p class="form">動詞た形＋ところだ</p>
+
+      <div class="example">
+        ちょうど昼ご飯を<br>
+        <b>食べたところです。</b>
+      </div>
+
+      <small>剛剛做完某件事。</small>
+    </article>
+
+  </div>
+
+  <div class="timeline">
+    <b>用時間順序來記憶</b>
+
+    <div class="track">
+      <span style="background:#d6a06e"></span>
+      <span style="background:#bd7940"></span>
+      <span style="background:#e5bd78"></span>
+    </div>
+
+    <div class="labels">
+      <span>これから<br>食べるところ</span>
+      <span>今<br>食べているところ</span>
+      <span>たった今<br>食べたところ</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 提醒：前面的動詞形式會改變句子的時間意義。
+    請特別注意辞書形、ている形和た形。
+  </div>
+
+  <div class="actions">
+    <button onclick="goStep(2)">下一步：練習造句 →</button>
+  </div>
+
+</section>
+
+<!-- STEP 2 -->
+
+<section class="panel step-panel hidden" id="step2">
+
+  <div class="panel-head">
+    <div class="step-icon">✏️</div>
+    <div>
+      <h2>STEP 2｜練習造句</h2>
+      <p class="lead">先練習正確的文法形式，再放進對話裡。</p>
+    </div>
+  </div>
+
+  <h3>練習 A｜請填入正確的動詞形式</h3>
+
+  <div class="question">
+    <div class="qtitle">
+      (1) 今から、昼ご飯を（　　）ところです。【食べる】
+    </div>
+    <input id="a1" type="text" placeholder="請輸入答案">
+  </div>
+
+  <div class="question">
+    <div class="qtitle">
+      (2) ちょうど今、昼ご飯を（　　）ところです。【食べる】
+    </div>
+    <input id="a2" type="text" placeholder="請輸入答案">
+  </div>
+
+  <div class="question">
+    <div class="qtitle">
+      (3) さっき、昼ご飯を（　　）ところです。【食べる】
+    </div>
+    <input id="a3" type="text" placeholder="請輸入答案">
+  </div>
+
+  <h3>練習 B｜請完成對話</h3>
+
+  <div class="question">
+    <div class="qtitle">
+      (4) A：今、何をしていますか。<br>
+      B：今、晩ご飯を食べている（　　）です。
+    </div>
+    <input id="a4" type="text" placeholder="請輸入答案">
+  </div>
+
+  <div class="question">
+    <div class="qtitle">
+      (5) A：もう宿題は終わりましたか。<br>
+      B：はい、ちょうど（　　）です。
+    </div>
+    <input id="a5" type="text" placeholder="請輸入答案">
+  </div>
+
+  <div class="question">
+    <div class="qtitle">
+      (6) A：これからどこへ行きますか。<br>
+      B：これから、（　　）です。
+    </div>
+    <input id="a6" type="text" placeholder="請輸入答案">
+  </div>
+
+  <div class="question">
+    <div class="qtitle">
+      (7) 友達から電話がかかってきました。
+      今、手が離せません。何と言いますか。
+    </div>
+    <input id="a7" type="text" placeholder="請輸入完整句子">
+  </div>
+
+  <div class="actions">
+    <button onclick="checkPractice()">確認答案</button>
+    <button class="secondary" onclick="clearPractice()">清除重填</button>
+    <button class="secondary" onclick="goStep(3)">下一步 →</button>
+  </div>
+
+  <div id="practiceFeedback" class="feedback"></div>
+
+  <p class="note">
+    參考答案：<br>
+    (1) 食べる　(2) 食べている　(3) 食べた<br>
+    (4) ところ　(5) 終わったところ<br>
+    (6) 行くところ（依情境可有其他答案）<br>
+    (7) すみません、今、食事をしているところです。<br>
+    ※部分題目可以有其他自然的答案。
+  </p>
+
+</section>
+
+<!-- STEP 3 -->
+
+<section class="panel step-panel hidden" id="step3">
+
+  <div class="panel-head">
+    <div class="step-icon">💡</div>
+    <div>
+      <h2>STEP 3｜學習表達上的差異</h2>
+      <p class="lead">比較相似的表達，學習自然的使用方式。</p>
+    </div>
+  </div>
+
+  <div class="compare">
+
+    <div class="compare-card">
+      <b>食べるところです</b>
+      <p>正要吃飯。動作還沒開始。</p>
+    </div>
+
+    <div class="compare-card">
+      <b>食べているところです</b>
+      <p>正在吃飯。動作進行中。</p>
+    </div>
+
+    <div class="compare-card">
+      <b>食べたところです</b>
+      <p>剛吃完飯。動作剛結束。</p>
+    </div>
+
+  </div>
+
+  <div class="question" style="margin-top:20px">
+
+    <div class="qtitle">
+      情境判斷：朋友問你「今、何をしますか。」
+      你想表達「我正準備要吃午餐」。哪一句最自然？
+    </div>
+
+    <label class="choice">
+      <input type="radio" name="compareQ" value="a">
+      A. 今、昼ご飯を食べたところです。
+    </label>
+
+    <label class="choice">
+      <input type="radio" name="compareQ" value="b">
+      B. 今から昼ご飯を食べるところです。
+    </label>
+
+    <label class="choice">
+      <input type="radio" name="compareQ" value="c">
+      C. 今、昼ご飯を食べているところです。
+    </label>
+
+    <div class="actions">
+      <button onclick="checkCompare()">確認答案</button>
+    </div>
+
+    <div id="compareFeedback" class="feedback"></div>
+
+  </div>
+
+  <div class="tip">
+    <b>再比較一個相似的表達</b><br>
+    「食べたところです」著重於剛剛完成；
+    「食べたばかりです」則表示說話者覺得事情才剛發生不久。
+    兩者意思接近，但使用感覺不完全相同。
+  </div>
+
+  <div class="actions">
+    <button class="secondary" onclick="goStep(2)">← 返回練習</button>
+    <button onclick="goStep(4)">下一步：提交答案 →</button>
+  </div>
+
+</section>
+
+<!-- STEP 4 -->
+
+<section class="panel step-panel hidden" id="step4">
+
+  <div class="panel-head">
+    <div class="step-icon">📨</div>
+    <div>
+      <h2>STEP 4｜提交答案</h2>
+      <p class="lead">使用今天學到的三種句型，寫出自己的句子。</p>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">① 動詞辞書形＋ところです</div>
+    <p class="note">請寫一句「正要開始做某件事」的句子。</p>
+    <textarea id="own1" placeholder="請在這裡寫下你的句子"></textarea>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">② 動詞た形＋ところです</div>
+    <p class="note">請寫一句「剛剛做完某件事」的句子。</p>
+    <textarea id="own2" placeholder="請在這裡寫下你的句子"></textarea>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">③ 動詞て形＋いる＋ところです</div>
+    <p class="note">請寫一句「現在正在做某件事」的句子。</p>
+    <textarea id="own3" placeholder="請在這裡寫下你的句子"></textarea>
+  </div>
+
+  <div class="tip">
+    提交前請確認：<br>
+    ① 動詞形式正確嗎？<br>
+    ② 符合想表達的時間嗎？<br>
+    ③ 句子自然、意思清楚嗎？
+  </div>
+
+  <div class="actions">
+    <button onclick="submitAnswers()">提交答案</button>
+    <button class="secondary" onclick="goStep(3)">← 返回比較</button>
+  </div>
+
+  <div id="submitPreview" class="result">
+    <b>📨 答案已整理</b>
+
+    <p class="note">
+      目前這是前端展示版，尚未連接伺服器。
+      答案不會真的傳送給老師。
+    </p>
+
+    <div id="submittedText"></div>
+
+    <button class="secondary" onclick="window.print()">
+      列印／另存 PDF
+    </button>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  ひまちゃんのしっているにほんご<br>hima-nihongo.com
+</footer>
+
+<script>
+function goStep(n) {
+  document.querySelectorAll(".step-panel").forEach(p => {
+    p.classList.add("hidden");
+  });
+
+  document.getElementById("step" + n).classList.remove("hidden");
+
+  document.querySelectorAll(".step-link").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.step) === n);
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".step-link").forEach(b => {
+  b.addEventListener("click", () => goStep(Number(b.dataset.step)));
+});
+
+function feedback(id, message, good) {
+  const el = document.getElementById(id);
+  el.textContent = message;
+  el.className = "feedback show " + (good ? "good" : "bad");
+}
+
+function checkPractice() {
+  const answers = [
+    ["a1",["食べる"]],
+    ["a2",["食べている","食べてる"]],
+    ["a3",["食べた"]],
+    ["a4",["ところ"]],
+    ["a5",["終わったところ","宿題が終わったところ"]],
+    ["a6",["学校へ行くところ","家へ帰るところ",
+           "これから出かけるところ","買い物に行くところ"]]
+  ];
+
+  let count = 0;
+  let filled = 0;
+
+  answers.forEach(([id,valid]) => {
+    const value = document.getElementById(id).value.trim();
+
+    if (value) filled++;
+    if (valid.includes(value)) count++;
+  });
+
+  if (!document.getElementById("a7").value.trim()) {
+    // 第7題為開放式回答，不列入自動判定。
+  } else {
+    filled++;
+  }
+
+  if (filled === 0) {
+    feedback("practiceFeedback","請先填寫答案，再確認喔！",false);
+    return;
+  }
+
+  feedback(
+    "practiceFeedback",
+    "符合參考答案的題目：" + count + "／6。第7題為自由回答，請參考下方範例。",
+    count >= 4
+  );
+}
+
+function clearPractice() {
+  ["a1","a2","a3","a4","a5","a6","a7"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  document.getElementById("practiceFeedback").className = "feedback";
+}
+
+function checkCompare() {
+  const chosen = document.querySelector(
+    'input[name="compareQ"]:checked'
+  );
+
+  if (!chosen) {
+    feedback("compareFeedback","請先選擇一個答案。",false);
+    return;
+  }
+
+  if (chosen.value === "b") {
+    feedback(
+      "compareFeedback",
+      "答對了！「食べるところです」表示正要開始吃。",
+      true
+    );
+  } else {
+    feedback(
+      "compareFeedback",
+      "再想一想：題目說的是「準備要吃」，動作還沒開始。",
+      false
+    );
+  }
+}
+
+function submitAnswers() {
+  const vals = [1,2,3].map(i =>
+    document.getElementById("own" + i).value.trim()
+  );
+
+  if (vals.some(v => !v)) {
+    alert("請完成三個句子後再提交。");
+    return;
+  }
+
+  const labels = ["①","②","③"];
+
+  document.getElementById("submittedText").innerHTML =
+    vals.map((v,i) =>
+      "<p><b>" + labels[i] + "</b> " + escapeHTML(v) + "</p>"
+    ).join("");
+
+  document.getElementById("submitPreview").classList.add("show");
+}
+
+function escapeHTML(s) {
+  return s.replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+</script>
+
+</body>
+</html>
