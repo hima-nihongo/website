@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひまちゃんのしっているにほんご</title>
+<style>
+:root{--ink:#49382d;--muted:#78685d;--accent:#bd7940;--accent-soft:#fff2e3;--line:#eadfd4;--paper:#fffdfb;--panel:#f8f4ef}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f1ec;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;line-height:1.65}
+button{font:inherit}
+.wrap{max-width:1100px;margin:28px auto;padding:0 16px}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 30px #4d38200c}
+.hero{padding:28px 30px;background:linear-gradient(135deg,#fff0dc,#fff8ef)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#805b3b;font-size:13px;font-weight:600}
+.pill{display:inline-block;padding:4px 11px;border-radius:99px;background:#fff0dc;color:#805b3b;font-size:12px;font-weight:700}
+h1{font-size:clamp(27px,5vw,34px);line-height:1.25;margin:20px 0 8px;color:#593b2b}
+.lead{font-size:16px;font-weight:600;margin:0;color:#593b2b}
+.content{padding:28px 30px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.section-head h2{font-size:20px;margin:0;color:#593b2b}
+#count{font-size:12px;color:#805b3b;background:#fff0dc;padding:5px 11px;border-radius:99px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.video-card{display:block;min-width:0;width:100%;border:1px solid var(--line);background:#fff;padding:0;text-align:left;border-radius:15px;overflow:hidden;box-shadow:0 4px 16px #4d382008;cursor:pointer;color:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.video-card:hover{border-color:#d6a06e;transform:translateY(-2px);box-shadow:0 7px 20px #4d382012}
+.thumb{aspect-ratio:9/14;background:#f0e9e1;position:relative;display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;width:48px;height:48px;border-radius:50%;background:#fffFf0;color:#a96732;display:grid;place-items:center;font-size:21px;padding-left:3px;box-shadow:0 3px 14px #38231225}
+.no-thumb{font-size:.8rem;color:#78685d}
+.card-title{padding:12px 13px 14px;font-weight:700;font-size:.95rem;line-height:1.5;overflow-wrap:anywhere}
+.card-title small{display:block;color:var(--muted);font-weight:400;font-size:.76rem;margin-top:4px}
+.empty{background:var(--panel);border:1px dashed #d9c8b8;padding:22px;border-radius:13px;color:var(--muted);text-align:center;grid-column:1/-1}
+.footer{background:#f8f4ef;text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.modal{display:none;position:fixed;inset:0;background:#24180fdb;z-index:10;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.dialog{width:min(440px,100%);background:#17120f;border:1px solid #ffffff24;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 15px 60px #0006}
+.dialog iframe{display:block;width:100%;aspect-ratio:9/16;border:0;max-height:82vh}
+.close{position:absolute;right:9px;top:9px;border:1px solid #eadfd4;border-radius:50%;width:38px;height:38px;background:#fffdfb;color:#49382d;font-size:22px;cursor:pointer;z-index:1;line-height:1}
+.close:hover{background:#fff0dc}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+@media(max-width:560px){
+ .wrap{margin:12px auto;padding:0 10px}
+ .hero,.content{padding:22px 18px}
+ .topline{align-items:flex-start}
+ .section-head{align-items:center}
+ .grid{gap:11px}
+ .card-title{padding:10px 11px 12px;font-size:.9rem}
+ .play{width:43px;height:43px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="page">
+<header class="hero">
+ <div class="topline"><span class="pill">hima-nihongo.com</span></div>
+ <h1>ひまちゃんのしっているにほんご</h1>
+ <p class="lead">YouTube 頻道「Hima醬Life」推出的「Hima醬知道的日文」系列影片。<br>歡迎大家有空來看看、放鬆一下！喜歡的話，別忘了訂閱喔！</p>
+</header>
+<section class="content">
+  <div class="section-head">
+    <h2>🎬 動画一覧</h2>
+    <span id="count"></span>
+  </div>
+  <div class="grid" id="videoGrid"></div>
+</section>
+<footer class="footer">ひまちゃんのしっているにほんご</footer>
+</main>
+</div>
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="dialog">
+    <button class="close" id="close" aria-label="閉じる">×</button>
+    <iframe id="player" src="" title="YouTube Shorts" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+</div>
+<script>
+/*
+  【動画の登録方法】
+  下の videos の中に、タイトルとYouTubeのURLを入力してください。
+  例：
+  { title: "〇〇からはじまる日本語", url: "https://www.youtube.com/shorts/動画ID" },
+
+  URLは YouTube Shorts のURLでも、通常の watch?v= のURLでも使えます。
+  動画を増やすときは行をコピーして追加してください。
+*/
+const videos = [
+  { title: "Hima醬知道的日文「ぬ」", url: "https://youtu.be/sz_O1CPEl5E?si=_AP1sYxkPlqk-pTM" },
+  { title: "Hima醬知道的日文「に」", url: "https://youtu.be/G3cXOvIMUjM?si=astjkxcQsW4T0die" },
+  { title: "Hima醬知道的日文「な」", url: "https://youtu.be/wcXVxqLhhms?si=qfn9BhGFIGiaFt4_" },
+  { title: "Hima醬知道的日文「と」", url: "https://youtu.be/mfWoD2jGE-U?si=NktaC0yKmvoqdBF_" },
+  { title: "Hima醬知道的日文「て」", url: "https://youtu.be/BhjC6m2UjLs?si=5Vvgr3u58nxZrlHk" },
+  { title: "Hima醬知道的日文「つ」", url: "https://youtu.be/T5odhNNT214?si=czUYjnBnWaGuXZtk" },
+  { title: "Hima醬知道的日文「ち」", url: "https://youtu.be/waDomniStqM?si=6Nzw9bvOZE_PHTos" },
+  { title: "Hima醬知道的日文「た」", url: "https://youtu.be/7LSRN9yf8V8?si=fqWKeNA4HRJ-Eb3E" },
+  { title: "Hima醬知道的日文「そ」", url: "https://youtu.be/_qwxoCHONfk?si=ZfpRddRcQuAAUUA0" },
+  { title: "Hima醬知道的日文「せ」", url: "https://youtu.be/K-5q9CWLE5Y?si=cNFXCbGh30ueIhjL" },
+  { title: "Hima醬知道的日文「す」", url: "https://youtu.be/Rjsc7REsjeo?si=xDWHCX_PwSH_sqkd" },
+  { title: "Hima醬知道的日文「し」", url: "https://youtu.be/YwsA-QZijnA?si=XI50UfzpDqonBjOl" },
+  { title: "Hima醬知道的日文「さ」", url: "https://youtu.be/8uJuUVCtNNQ?si=7xc8o05Od73v2_wL" },
+  { title: "Hima醬知道的日文「こ」", url: "https://youtu.be/7OkBoC6FuN8?si=cVyvikjEbIhQkEsp" },
+  { title: "Hima醬知道的日文「け」", url: "https://youtu.be/feQ_VSlioyw?si=PrMrnEqfNmQbtf_s" },
+  { title: "Hima醬知道的日文「く」", url: "https://youtu.be/Y-ubwd-kLtY?si=RDyi53PEvCkMQZj4" },
+  { title: "Hima醬知道的日文「き」", url: "https://youtu.be/8qJxcelbeaA?si=L_iftV4zL7gpEVea" },
+  { title: "Hima醬知道的日文「か」", url: "https://youtu.be/5pFeWqfleUI?si=qRhTPK2xWL6jbScK" },
+  { title: "Hima醬知道的日文「お」", url: "https://youtu.be/c0Tu7FzWup4?si=odPjjgYfxw10RnDE" },
+  { title: "Hima醬知道的日文「え」", url: "https://youtu.be/pNWC5XM3UKQ?si=tn8OiuWkpohjg6Km" },
+  { title: "Hima醬知道的日文「う」", url: "https://youtu.be/GRJI3I496rE?si=Mak64fAOUfSN1AiX" },
+  { title: "Hima醬知道的日文「い」", url: "https://youtu.be/gds1YznpOs0?si=tUly6_jXhsB2Gefj" },
+  { title: "Hima醬知道的日文「あ」", url: "https://youtu.be/dq8lptwdzsU?si=E8ZZjQDbgV2OC_fr" },
+
+  { title: "動画名111", url: "URLを記入" }
+];
+
+function getVideoId(url) {
+  if (!url || url === "アドレス1" || url === "アドレス2") return "";
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes("youtu.be")) return u.pathname.split("/").filter(Boolean)[0] || "";
+    if (u.pathname.includes("/shorts/")) return u.pathname.split("/shorts/")[1].split("/")[0];
+    if (u.pathname.includes("/embed/")) return u.pathname.split("/embed/")[1].split("/")[0];
+    return u.searchParams.get("v") || "";
+  } catch { return ""; }
+}
+const grid = document.getElementById("videoGrid");
+const activeVideos = videos.filter(v => getVideoId(v.url));
+document.getElementById("count").textContent = `${activeVideos.length} 本`;
+if (!activeVideos.length) {
+  grid.innerHTML = '<div class="empty">動画URLを登録すると、ここに一覧が表示されます。</div>';
+} else {
+  activeVideos.forEach((video, index) => {
+    const id = getVideoId(video.url);
+    const card = document.createElement("button");
+    card.className = "video-card";
+    card.type = "button";
+    const thumb = document.createElement("div");
+    thumb.className = "thumb";
+    const img = document.createElement("img");
+    img.src = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+    img.alt = "";
+    img.loading = "lazy";
+    img.onerror = () => { img.style.display = "none"; };
+    const play = document.createElement("span");
+    play.className = "play";
+    play.textContent = "▶";
+    thumb.append(img, play);
+    const title = document.createElement("div");
+    title.className = "card-title";
+    title.append(document.createTextNode(video.title || `動画 ${String(index+1).padStart(2,"0")}`));
+    const sub = document.createElement("small");
+    sub.textContent = "YouTube Shorts";
+    title.append(sub);
+    card.append(thumb, title);
+    card.addEventListener("click", () => openVideo(id));
+    grid.append(card);
+  });
+}
+const modal = document.getElementById("modal");
+const player = document.getElementById("player");
+function openVideo(id) {
+  player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1`;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden","false");
+}
+function closeVideo() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden","true");
+  player.src = "";
+}
+document.getElementById("close").addEventListener("click", closeVideo);
+modal.addEventListener("click", e => { if (e.target === modal) closeVideo(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeVideo(); });
+</script>
+</body>
+</html>
