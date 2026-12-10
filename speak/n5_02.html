@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はなせる｜毎日の生活</title>
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#f5f1ec;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",
+  "Noto Sans TC",sans-serif;
+  line-height:1.7;
+}
+
+button { font:inherit; }
+
+.wrap {
+  max-width:900px;
+  margin:28px auto;
+  padding:0 16px;
+}
+
+.page {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 8px 30px #4d38200c;
+}
+
+.hero {
+  padding:28px 30px;
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+}
+
+.topline {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  color:#805b3b;
+  font-size:13px;
+  font-weight:600;
+}
+
+.pill {
+  display:inline-block;
+  padding:4px 11px;
+  border-radius:99px;
+  background:#e5f2e7;
+  color:#376744;
+  font-size:12px;
+}
+
+h1 {
+  font-size:34px;
+  line-height:1.2;
+  margin:20px 0 8px;
+  color:#593b2b;
+}
+
+.lead {
+  font-size:18px;
+  font-weight:650;
+  margin:0 0 8px;
+}
+
+.intro {
+  color:#75543d;
+  margin:0;
+}
+
+.content { padding:28px 30px; }
+
+h2 {
+  font-size:20px;
+  margin:0 0 14px;
+  color:#593b2b;
+}
+
+.level-label {
+  color:#805b3b;
+  font-size:13px;
+  font-weight:650;
+  margin-bottom:8px;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  text-align:center;
+  margin:20px 0;
+}
+
+.step {
+  font-size:12px;
+  color:var(--muted);
+  background:var(--panel);
+  padding:10px 4px;
+  border-radius:11px;
+  border:1px solid var(--line);
+}
+
+.step.active {
+  background:var(--accent-soft);
+  color:#80502b;
+  border-color:#d6a06e;
+  font-weight:700;
+}
+
+.step .ico {
+  display:block;
+  font-size:21px;
+  margin-bottom:4px;
+}
+
+.progress {
+  display:flex;
+  gap:6px;
+  margin:18px 0;
+}
+
+.progress span {
+  height:7px;
+  background:#eadfd4;
+  flex:1;
+  border-radius:10px;
+}
+
+.progress span.active { background:#bd7940; }
+
+.counter {
+  text-align:right;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.question-number {
+  color:#805b3b;
+  font-size:13px;
+  font-weight:700;
+  margin-top:12px;
+}
+
+.question {
+  font-size:25px;
+  font-weight:700;
+  color:#593b2b;
+  margin:10px 0 22px;
+}
+
+.think-box {
+  background:#fff6e9;
+  border:1px solid #f0dfca;
+  padding:16px;
+  border-radius:12px;
+  margin-bottom:18px;
+}
+
+.answer-box {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:12px;
+}
+
+.section-title {
+  font-weight:700;
+  font-size:16px;
+  margin-bottom:8px;
+  color:#593b2b;
+}
+
+textarea {
+  width:100%;
+  min-height:105px;
+  padding:13px;
+  border:1px solid #d9c8b8;
+  border-radius:10px;
+  font-size:16px;
+  resize:vertical;
+  font-family:inherit;
+  color:var(--ink);
+  background:#fff;
+}
+
+textarea:focus {
+  outline:2px solid #e3bb92;
+  border-color:#bd7940;
+}
+
+textarea::placeholder { color:#b2a59a; }
+
+.hint {
+  background:#f1f7ee;
+  border:1px solid #dce9d6;
+  border-left:4px solid #83a77c;
+  padding:16px;
+  margin-top:16px;
+  border-radius:10px;
+  display:none;
+}
+
+.hint.show { display:block; }
+
+.hint .section-title { color:#496d43; }
+
+.hint p { margin:5px 0 15px; }
+
+.hint small { color:var(--muted); }
+
+.buttons {
+  display:flex;
+  gap:10px;
+  margin-top:22px;
+  flex-wrap:wrap;
+}
+
+button {
+  border:0;
+  padding:11px 18px;
+  border-radius:10px;
+  font-size:14px;
+  cursor:pointer;
+  font-weight:650;
+  transition:.15s;
+}
+
+button:hover { opacity:.85; }
+
+.primary {
+  background:#a96732;
+  color:white;
+}
+
+.secondary {
+  background:#eee5db;
+  color:#695344;
+}
+
+.hint-btn {
+  background:#e5f2e7;
+  color:#376744;
+}
+
+button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.final-box {
+  display:none;
+  margin:0 30px 28px;
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--panel);
+}
+
+.final-box.show { display:block; }
+
+.final-box li { margin-bottom:7px; }
+
+.final-box .think-box { background:#fff6e9; }
+
+.final-box textarea { min-height:180px; }
+
+.flow {
+  background:#f8f4ef;
+  padding:22px 30px;
+  border-top:1px solid var(--line);
+}
+
+.flow h2 {
+  font-size:18px;
+  margin-bottom:16px;
+}
+
+.footnote {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:16px;
+}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:0 20px 22px;
+}
+
+@media(max-width:560px) {
+  .wrap { margin:12px auto; padding:0 10px; }
+  .hero,.content { padding:22px 18px; }
+  .flow { padding:20px 16px; }
+  h1 { font-size:29px; }
+  .lead { font-size:16px; }
+  .question { font-size:22px; }
+  .steps { grid-template-columns:repeat(2,1fr); row-gap:10px; }
+  .topline { align-items:flex-start; }
+  .buttons button { flex:1; }
+  .final-box { margin:0 16px 20px; padding:18px; }
+}
+
+@media print {
+  body { background:white; }
+  .wrap { margin:0; padding:0; }
+  .page { box-shadow:none; }
+  header,.content,.flow,.footer { display:none !important; }
+  .final-box { display:block !important; margin:20px; }
+  .final-box button { display:none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+<main class="page">
+
+<header class="hero">
+  <div class="topline">
+    <span class="pill">練習開口說日文</span>
+    <span>hima-nihongo.com</span>
+  </div>
+  <h1>はなせる 🗣️</h1>
+  <p class="lead">毎日の生活について話そう！</p>
+  <p class="intro">
+    毎日の生活や時間について、
+    日本語で答えてみましょう。
+  </p>
+</header>
+
+<section class="content">
+
+  <div class="level-label">N5 前半 ・ 会話練習</div>
+  <h2>毎日の生活</h2>
+
+  <div class="steps">
+    <div class="step active">
+      <span class="ico">❓</span>閱讀問題
+    </div>
+    <div class="step">
+      <span class="ico">💭</span>自己思考答案
+    </div>
+    <div class="step">
+      <span class="ico">🗣️</span>用日文回答
+    </div>
+    <div class="step">
+      <span class="ico">💡</span>查看提示與參考答案
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <div class="counter" id="counter"></div>
+  <div class="question-number" id="questionNumber"></div>
+  <div class="question" id="question"></div>
+
+  <div class="think-box">
+    <div class="section-title">💭 自己で考えてみましょう</div>
+    この質問に、自分だったらどう答えますか？<br>
+    まずは頭の中で考えてみましょう。
+  </div>
+
+  <div class="answer-box">
+    <div class="section-title">🗣️ 日本語で答えてみましょう</div>
+    <p>自分の答えを日本語で入力してください。</p>
+    <textarea id="answer"
+      placeholder="ここに日本語で答えを書いてみましょう。"></textarea>
+    <p class="footnote">声に出して答えてみることも大切です。</p>
+  </div>
+
+  <div class="hint" id="hint">
+    <div class="section-title">💡 ヒント</div>
+    <p id="hintText"></p>
+    <div class="section-title">📝 参考答案</div>
+    <p id="sampleText"></p>
+    <small>※ 自分に合った内容に変えて答えましょう。</small>
+  </div>
+
+  <div class="buttons">
+    <button class="secondary" id="prevBtn"
+      onclick="changeQuestion(-1)">← 前の問題</button>
+    <button class="hint-btn"
+      onclick="toggleHint()">💡 ヒント・参考答案</button>
+    <button class="primary" id="nextBtn"
+      onclick="changeQuestion(1)">次の問題 →</button>
+  </div>
+
+</section>
+
+<section class="final-box" id="finalBox">
+  <span class="pill">FINAL CHALLENGE</span>
+  <h2>🎤 毎日の生活について話そう！</h2>
+
+  <p>
+    今まで練習したことを使って、
+    自分の毎日の生活について話してみましょう！
+  </p>
+
+  <div class="think-box">
+    <div class="section-title">話す内容のヒント</div>
+    <ul>
+      <li>朝、起きる時間</li>
+      <li>朝ごはんを食べる時間</li>
+      <li>学校や会社へ行く時間</li>
+      <li>昼ごはんを食べる時間</li>
+      <li>家に帰ってからすること</li>
+      <li>寝る時間</li>
+    </ul>
+  </div>
+
+  <div class="section-title">🗣️ 自分の毎日の生活を書いてみましょう</div>
+  <textarea id="finalAnswer"
+    placeholder="毎朝、7時に起きます。朝ごはんを食べて……"></textarea>
+
+  <p>🌸 書いた文章を声に出して読んでみましょう！</p>
+
+  <div class="buttons">
+    <button class="primary" onclick="window.print()">
+      印刷する
+    </button>
+    <button class="secondary" onclick="restart()">
+      もう一度練習する
+    </button>
+  </div>
+</section>
+
+<footer class="flow">
+  <h2>「はなせる」的學習流程</h2>
+  <div class="steps">
+    <div class="step"><span class="ico">❓</span>閱讀問題</div>
+    <div class="step"><span class="ico">💭</span>自己思考答案</div>
+    <div class="step"><span class="ico">🗣️</span>用日文回答</div>
+    <div class="step"><span class="ico">💡</span>查看提示與參考答案</div>
+  </div>
+</footer>
+
+<div class="footer">
+  はなせる ｜ hima-nihongo.com
+</div>
+
+</main>
+</div>
+
+<script>
+
+const questions = [
+  {
+    q:"毎朝、何時に起きますか。",
+    hint:"「～時に起きます。」を使ってみましょう。",
+    sample:"毎朝、7時に起きます。"
+  },
+  {
+    q:"朝ごはんは何時に食べますか。",
+    hint:"「～時に朝ごはんを食べます。」と答えてみましょう。",
+    sample:"7時半に朝ごはんを食べます。"
+  },
+  {
+    q:"朝、何を飲みますか。",
+    hint:"「～を飲みます。」を使ってみましょう。",
+    sample:"朝、水とコーヒーを飲みます。"
+  },
+  {
+    q:"毎日、何時に学校や会社へ行きますか。",
+    hint:"「～時に行きます。」を使ってみましょう。",
+    sample:"毎朝、8時に会社へ行きます。"
+  },
+  {
+    q:"学校や会社で何をしますか。",
+    hint:"「～をします。」を使ってみましょう。",
+    sample:"会社で仕事をします。"
+  },
+  {
+    q:"昼ごはんは何時に食べますか。",
+    hint:"「～時に昼ごはんを食べます。」と答えてみましょう。",
+    sample:"12時に昼ごはんを食べます。"
+  },
+  {
+    q:"家に帰ってから、何をしますか。",
+    hint:"「～てから、～ます。」を使ってみましょう。",
+    sample:"家に帰ってから、テレビを見ます。"
+  },
+  {
+    q:"夜、何時に晩ごはんを食べますか。",
+    hint:"「～時に晩ごはんを食べます。」と答えてみましょう。",
+    sample:"夜、7時に晩ごはんを食べます。"
+  },
+  {
+    q:"寝る前に、何をしますか。",
+    hint:"「～前に、～ます。」を使ってみましょう。",
+    sample:"寝る前に、本を読みます。"
+  },
+  {
+    q:"毎晩、何時に寝ますか。",
+    hint:"「～時に寝ます。」を使ってみましょう。",
+    sample:"毎晩、11時に寝ます。"
+  }
+];
+
+let current = 0;
+const answers = new Array(questions.length).fill("");
+
+const steps = document.querySelectorAll(".step");
+
+function render() {
+  const item = questions[current];
+
+  document.getElementById("questionNumber").textContent =
+    "QUESTION " + (current + 1);
+
+  document.getElementById("question").textContent = item.q;
+
+  document.getElementById("counter").textContent =
+    (current + 1) + " / " + questions.length;
+
+  document.getElementById("answer").value = answers[current];
+
+  document.getElementById("hintText").textContent = item.hint;
+  document.getElementById("sampleText").textContent = item.sample;
+
+  document.getElementById("hint").classList.remove("show");
+
+  steps.forEach((step,index) => {
+    step.classList.toggle("active",index === 0);
+  });
+
+  const progress = document.getElementById("progress");
+  progress.innerHTML = "";
+
+  questions.forEach((q,index) => {
+    const bar = document.createElement("span");
+    if(index <= current) bar.classList.add("active");
+    progress.appendChild(bar);
+  });
+
+  document.getElementById("prevBtn").disabled = current === 0;
+
+  document.getElementById("nextBtn").textContent =
+    current === questions.length - 1
+      ? "練習を終了する →"
+      : "次の問題 →";
+}
+
+document.getElementById("answer").addEventListener("input",function() {
+  answers[current] = this.value;
+});
+
+function toggleHint() {
+  const hint = document.getElementById("hint");
+  const opening = !hint.classList.contains("show");
+
+  hint.classList.toggle("show");
+
+  steps.forEach((step,index) => {
+    step.classList.toggle("active",opening ? index === 3 : index === 0);
+  });
+}
+
+function changeQuestion(direction) {
+  answers[current] = document.getElementById("answer").value;
+
+  if(direction === 1) {
+    if(current < questions.length - 1) {
+      current++;
+    } else {
+      document.querySelector(".content").style.display = "none";
+      document.getElementById("finalBox").classList.add("show");
+      window.scrollTo({top:0,behavior:"smooth"});
+      return;
+    }
+  } else {
+    if(current > 0) current--;
+  }
+
+  render();
+}
+
+function restart() {
+  current = 0;
+  answers.fill("");
+
+  document.getElementById("finalAnswer").value = "";
+
+  document.getElementById("finalBox").classList.remove("show");
+  document.querySelector(".content").style.display = "block";
+
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+render();
+
+</script>
+
+</body>
+</html>

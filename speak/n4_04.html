@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はなせる｜これからの目標</title>
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  padding:24px 16px;
+  background:#f5f1ec;
+  color:var(--ink);
+  font-family:Arial,"Noto Sans TC","Noto Sans JP",sans-serif;
+  line-height:1.7;
+}
+
+.wrap {
+  width:100%;
+  max-width:820px;
+  margin:0 auto;
+}
+
+.page {
+  overflow:hidden;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 8px 28px rgba(73,56,45,.06);
+}
+
+.hero {
+  padding:32px 28px;
+  text-align:center;
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+  border-bottom:1px solid var(--line);
+}
+
+.hero h1 {
+  margin:0 0 8px;
+  color:#593b2b;
+  font-size:28px;
+}
+
+.hero p {
+  margin:0;
+  color:var(--muted);
+  font-size:15px;
+}
+
+.content {
+  padding:28px;
+}
+
+.level {
+  display:inline-block;
+  margin-bottom:12px;
+  padding:5px 13px;
+  border-radius:20px;
+  background:var(--accent-soft);
+  color:#98602f;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.content h2 {
+  margin:0 0 8px;
+  color:#593b2b;
+  font-size:24px;
+}
+
+.description {
+  margin:0 0 24px;
+  color:var(--muted);
+  font-size:15px;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-bottom:24px;
+}
+
+.step {
+  padding:10px 5px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.progress {
+  height:8px;
+  overflow:hidden;
+  margin-bottom:10px;
+  border-radius:20px;
+  background:#eee7df;
+}
+
+.progress-bar {
+  width:10%;
+  height:100%;
+  border-radius:20px;
+  background:var(--accent);
+  transition:width .25s;
+}
+
+.counter {
+  margin-bottom:10px;
+  color:var(--muted);
+  font-size:13px;
+  text-align:right;
+}
+
+.questionNumber {
+  margin-bottom:10px;
+  color:var(--accent);
+  font-size:14px;
+  font-weight:bold;
+}
+
+.question {
+  margin:0 0 22px;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fffaf4;
+  color:#49382d;
+  font-size:22px;
+  font-weight:bold;
+  line-height:1.6;
+}
+
+.think-box {
+  margin-bottom:18px;
+  padding:16px 18px;
+  border-radius:12px;
+  background:var(--panel);
+}
+
+.think-box h3 {
+  margin:0 0 6px;
+  font-size:16px;
+}
+
+.think-box p {
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.answer-box {
+  margin-bottom:18px;
+}
+
+.answer-box label {
+  display:block;
+  margin-bottom:8px;
+  font-weight:bold;
+}
+
+textarea {
+  width:100%;
+  min-height:130px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+  font-size:15px;
+  resize:vertical;
+}
+
+textarea:focus {
+  outline:2px solid #e7bd91;
+  border-color:var(--accent);
+}
+
+.hint {
+  display:none;
+  margin:18px 0;
+  padding:18px;
+  border:1px solid #f0d9bd;
+  border-radius:12px;
+  background:#fff8ee;
+}
+
+.hint.show {
+  display:block;
+}
+
+.hint h3 {
+  margin:0 0 10px;
+  color:#98602f;
+  font-size:16px;
+}
+
+.hint p {
+  margin:8px 0;
+  font-size:14px;
+}
+
+.hint .sample {
+  padding:12px;
+  border-radius:8px;
+  background:#fff;
+  color:#49382d;
+}
+
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:22px;
+}
+
+button {
+  padding:11px 20px;
+  border:0;
+  border-radius:10px;
+  background:#a96732;
+  color:#fff;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:opacity .2s;
+}
+
+button:hover {
+  opacity:.85;
+}
+
+button:disabled {
+  background:#cfc5bb;
+  cursor:not-allowed;
+  opacity:1;
+}
+
+button.secondary {
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink);
+}
+
+button.hint-button {
+  background:#f1e2d1;
+  color:#744b2d;
+}
+
+.final-box {
+  display:none;
+  margin-top:24px;
+  padding:24px;
+  border:1px solid #f0d9bd;
+  border-radius:14px;
+  background:#fff8ee;
+}
+
+.final-box.show {
+  display:block;
+}
+
+.final-box h2 {
+  margin:0 0 12px;
+  color:#8d572c;
+  font-size:22px;
+}
+
+.final-box p {
+  margin:8px 0;
+}
+
+.final-box ul {
+  padding-left:22px;
+}
+
+.final-box textarea {
+  margin-top:10px;
+}
+
+.flow {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  padding:22px 28px;
+  border-top:1px solid var(--line);
+  background:#fcfaf7;
+}
+
+.flow div {
+  padding:8px 4px;
+  border-radius:8px;
+  background:#f5eee6;
+  color:var(--muted);
+  text-align:center;
+  font-size:12px;
+}
+
+footer {
+  padding:18px;
+  color:var(--muted);
+  text-align:center;
+  font-size:12px;
+}
+
+@media(max-width:600px) {
+  body {
+    padding:12px 8px;
+  }
+
+  .hero {
+    padding:26px 16px;
+  }
+
+  .hero h1 {
+    font-size:23px;
+  }
+
+  .content {
+    padding:20px 16px;
+  }
+
+  .content h2 {
+    font-size:21px;
+  }
+
+  .steps {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .question {
+    padding:18px;
+    font-size:19px;
+  }
+
+  .flow {
+    grid-template-columns:repeat(2,1fr);
+    padding:18px 16px;
+  }
+
+  .buttons button {
+    flex:1;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<div class="page">
+
+<header class="hero">
+  <h1>これからの目標を話そう！</h1>
+  <p>自分の将来について、目標や理由、これから努力したいことを日本語で話してみましょう。</p>
+</header>
+
+<main class="content">
+
+  <div class="level">N4 後半 ・ 會話練習</div>
+
+  <h2>これからの目標</h2>
+  <p class="description">
+    自分がこれから達成したい目標について、その理由や実現するための計画、努力したいことを具体的に説明する練習です。
+  </p>
+
+  <div class="steps">
+    <div class="step">❓ 閱讀問題</div>
+    <div class="step">💭 自己思考答案</div>
+    <div class="step">🗣️ 用日文回答</div>
+    <div class="step">💡 查看提示與參考答案</div>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="counter" id="counter"></div>
+
+  <div class="questionNumber" id="questionNumber"></div>
+  <div class="question" id="question"></div>
+
+  <div class="think-box">
+    <h3>💭 自分で考えてみましょう</h3>
+    <p>何を目標にしているのか、どうしてそう思うのか、実現するために何をしたいのかを考えてみましょう。</p>
+  </div>
+
+  <div class="answer-box">
+    <label for="answer">🗣️ あなたの答えを書いてみましょう</label>
+    <textarea id="answer" placeholder="自分の目標と、その理由や計画を日本語で答えてみましょう。"></textarea>
+  </div>
+
+  <div class="hint" id="hint">
+    <h3>💡 ヒントと参考答案</h3>
+    <p id="hintText"></p>
+    <p class="sample" id="sampleText"></p>
+  </div>
+
+  <div class="buttons">
+    <button class="secondary" id="prevButton" onclick="changeQuestion(-1)">前の問題</button>
+    <button class="hint-button" onclick="toggleHint()">💡 ヒントを見る</button>
+    <button id="nextButton" onclick="changeQuestion(1)">次の問題</button>
+  </div>
+
+  <div class="final-box" id="finalBox">
+    <h2>🎤 これからの目標を紹介しよう！</h2>
+    <p>
+      自分の将来の目標について、目標を持った理由や、
+      実現するためにこれから努力したいことを日本語で紹介してみましょう！
+    </p>
+
+    <p><strong>話すときのポイント：</strong></p>
+    <ul>
+      <li>これから達成したい目標</li>
+      <li>その目標を持った理由</li>
+      <li>目標を達成したら、何をしたいか</li>
+      <li>目標のために今していること</li>
+      <li>これから努力したいこと</li>
+      <li>将来どんな自分になりたいか</li>
+    </ul>
+
+    <textarea id="finalAnswer" placeholder="私の目標は、日本語を上手に話せるようになることです。日本人ともっと話したいので、毎日日本語を勉強しています。……"></textarea>
+
+    <div class="buttons">
+      <button onclick="restart()">もう一度チャレンジする</button>
+    </div>
+  </div>
+
+</main>
+
+<div class="flow">
+  <div>① 問題を読む</div>
+  <div>② 答えを考える</div>
+  <div>③ 日本語で話す</div>
+  <div>④ ヒントを確認する</div>
+</div>
+
+<footer>
+  「はなせる」的學習流程
+</footer>
+
+</div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "これから達成したい目標は何ですか。",
+    hint: "自分がこれから実現したいことを、具体的に説明してみましょう。「～ようになりたいです」も使えます。",
+    sample: "私の目標は、日本語を自然に話せるようになることです。"
+  },
+  {
+    q: "どうしてその目標を持つようになったんですか。",
+    hint: "目標を持つようになったきっかけや理由を説明してみましょう。「～ので」「～から」を使ってみましょう。",
+    sample: "日本へ旅行したとき、日本人ともっと話したいと思ったので、この目標を持つようになりました。"
+  },
+  {
+    q: "その目標を達成するために、今何をしていますか。",
+    hint: "「～ために」を使って、目標のために今していることを説明してみましょう。",
+    sample: "日本語を上手に話せるようになるために、毎日新しい言葉を覚えたり、会話の練習をしたりしています。"
+  },
+  {
+    q: "目標を達成するために、これから何を始めたいですか。",
+    hint: "これから始めたいことや、新しく挑戦したいことを具体的に話してみましょう。",
+    sample: "これから、日本人の友達と日本語で話す機会を増やしたいです。"
+  },
+  {
+    q: "目標を達成するまでに、どのくらい時間がかかると思いますか。",
+    hint: "目標を達成するまでの期間を考えてみましょう。その期間に何をするかも説明してみましょう。",
+    sample: "あと一年ぐらいかかると思います。その間、毎日勉強を続けて、少しずつ会話が上手になるように努力したいです。"
+  },
+  {
+    q: "目標を達成するために、難しいと思うことは何ですか。",
+    hint: "目標を達成するときに大変そうなことと、それをどう乗り越えたいかを話してみましょう。",
+    sample: "忙しいときに勉強を続けることが難しいと思います。でも、毎日少しでも勉強するようにしたいです。"
+  },
+  {
+    q: "もし目標を達成できたら、次に何をしたいですか。",
+    hint: "「もし～たら」を使って、目標を達成した後にしたいことを説明してみましょう。",
+    sample: "もし日本語が上手に話せるようになったら、日本で生活してみたいです。"
+  },
+  {
+    q: "あなたが目標を達成するために、大切だと思うことは何ですか。",
+    hint: "目標に向かって努力するときに大切だと思うことと、その理由を説明してみましょう。",
+    sample: "毎日少しずつ続けることが大切だと思います。一度にたくさん勉強するより、毎日続けたほうが身につくからです。"
+  },
+  {
+    q: "将来、どんな人になりたいですか。",
+    hint: "将来どんな自分になりたいのか、どんなことができるようになりたいのかを説明してみましょう。",
+    sample: "私は、いろいろな人と自分の考えを伝え合える人になりたいです。そのために、これからも勉強を続けたいです。"
+  },
+  {
+    q: "今の自分に一番必要な努力は何だと思いますか。",
+    hint: "今の自分に足りないと思うことや、これから特に頑張りたいことを理由と一緒に話してみましょう。",
+    sample: "今の私には、話す練習が一番必要だと思います。言葉を知っていても、すぐに話せないことがあるので、毎日声に出して練習したいです。"
+  }
+];
+
+let current = 0;
+const answers = new Array(questions.length).fill("");
+
+const questionElement = document.getElementById("question");
+const questionNumberElement = document.getElementById("questionNumber");
+const counterElement = document.getElementById("counter");
+const answerElement = document.getElementById("answer");
+const hintElement = document.getElementById("hint");
+const hintTextElement = document.getElementById("hintText");
+const sampleTextElement = document.getElementById("sampleText");
+const progressBar = document.getElementById("progressBar");
+const prevButton = document.getElementById("prevButton");
+const nextButton = document.getElementById("nextButton");
+const finalBox = document.getElementById("finalBox");
+
+function render() {
+  const item = questions[current];
+
+  questionNumberElement.textContent = "問題 " + (current + 1);
+  counterElement.textContent = (current + 1) + " / " + questions.length;
+  questionElement.textContent = item.q;
+
+  answerElement.value = answers[current];
+
+  hintTextElement.textContent = item.hint;
+  sampleTextElement.textContent = "参考答案：" + item.sample;
+
+  progressBar.style.width =
+    ((current + 1) / questions.length * 100) + "%";
+
+  prevButton.disabled = current === 0;
+
+  nextButton.textContent =
+    current === questions.length - 1 ? "最後のチャレンジへ" : "次の問題";
+
+  hintElement.classList.remove("show");
+  finalBox.classList.remove("show");
+}
+
+answerElement.addEventListener("input", function() {
+  answers[current] = answerElement.value;
+});
+
+function toggleHint() {
+  hintElement.classList.toggle("show");
+}
+
+function changeQuestion(direction) {
+  answers[current] = answerElement.value;
+
+  if (current === questions.length - 1 && direction === 1) {
+    finalBox.classList.add("show");
+    finalBox.scrollIntoView({ behavior:"smooth", block:"start" });
+    return;
+  }
+
+  current += direction;
+
+  if (current < 0) current = 0;
+  if (current >= questions.length) current = questions.length - 1;
+
+  render();
+}
+
+function restart() {
+  current = 0;
+  answers.fill("");
+  answerElement.value = "";
+  document.getElementById("finalAnswer").value = "";
+  render();
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
