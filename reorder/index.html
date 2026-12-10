@@ -1,241 +1,27 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ならべる｜hima-nihongo.com</title>
-<style>
-:root{--ink:#49382d;--muted:#78685d;--accent:#bd7940;--accent-soft:#fff2e3;--line:#eadfd4;--paper:#fffdfb;--panel:#f8f4ef;--good:#376744;--good-bg:#e5f2e7;--bad:#a64242;--bad-bg:#fff0ef}
-*{box-sizing:border-box}
-body{margin:0;background:#f5f1ec;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;line-height:1.65}
-button{font:inherit}
-.wrap{max-width:900px;margin:28px auto;padding:0 16px}
-.page{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 30px #4d38200c}
-.hero{padding:28px 30px;background:linear-gradient(135deg,#fff0dc,#fff8ef)}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#805b3b;font-size:13px;font-weight:600}
-.pill{display:inline-block;padding:4px 11px;border-radius:99px;background:#e5f2e7;color:#376744;font-size:12px;font-weight:700}
-h1{font-size:34px;line-height:1.2;margin:20px 0 8px;color:#593b2b}
-.lead{font-size:17px;font-weight:600;margin:0 0 8px;color:#593b2b}
-.intro{color:#75543d;margin:0}
-.content{padding:28px 30px}
-h2{font-size:20px;margin:0 0 14px}
-.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.level-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;text-align:left;cursor:pointer;color:inherit;transition:border-color .15s,background .15s,transform .15s;min-width:0}
-.level-card:hover{border-color:#d6a06e;transform:translateY(-1px)}
-.level-card.active{border:2px solid var(--accent);background:var(--accent-soft);padding:15px}
-.level-card strong{display:block;font-size:20px}
-.level-card small{display:block;color:var(--muted);margin-top:4px;font-size:13px}
-.section{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.section-note{color:var(--muted);font-size:13px;margin:-7px 0 13px}
-.count{font-size:12px;color:var(--muted);white-space:nowrap}
-.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.topic{border:1px solid var(--line);border-radius:14px;background:#fff;padding:17px;display:flex;flex-direction:column;align-items:flex-start;min-height:160px;min-width:0}
-.topic .tag{font-size:11px;color:#805b3b;background:#fff0dc;padding:4px 9px;border-radius:99px;margin-bottom:10px}
-.topic h3{font-size:18px;line-height:1.45;margin:0 0 7px}
-.topic p{font-size:13px;color:var(--muted);margin:0 0 12px}
-.topic button,.primary{border:0;border-radius:10px;background:#a96732;color:white;padding:10px 15px;font-size:14px;font-weight:700;cursor:pointer}
-.topic button{margin-top:auto}
-.topic button:hover,.primary:hover{background:#8e5528}
-.topic.unavailable{background:#faf8f5;border-style:dashed;color:var(--muted)}
-.topic.unavailable button{background:#e9e2da;color:#78685d;cursor:not-allowed}
-.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:18px;color:var(--muted);font-size:13px;line-height:1.7}
-.hidden{display:none!important}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:21px;box-shadow:0 5px 22px #4d382008}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
-.back,.secondary{border:0;background:#f0e9e1;color:#604a39;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
-.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin-bottom:12px}
-.track{height:8px;background:#eee8e1;border-radius:20px;overflow:hidden;margin-bottom:22px}
-.track div{height:100%;background:var(--accent);width:0;transition:width .2s}
-.instruction{color:var(--muted);font-size:14px;line-height:1.8}
-.sentence{font-size:22px;font-weight:750;line-height:2;margin:16px 0;color:#593b2b;overflow-wrap:anywhere}
-.small{font-size:13px;color:var(--muted)}
-.slots{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:11px;background:#faf7f3;border:1px dashed #d9c8b8;border-radius:13px}
-.word{border:1px solid #d9c8b8;background:white;color:var(--ink);padding:10px 12px;border-radius:10px;font-size:16px;font-weight:650;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.word.selected{background:var(--accent-soft);border-color:#d6a06e;color:#80502c}
-.word:disabled,button:disabled{opacity:.48;cursor:not-allowed}
-.bank,.actions{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0 19px}
-.primary{background:#a96732;color:white;flex:1}
-.secondary{font-size:14px}
-.feedback{padding:15px;border-radius:13px;line-height:1.8;margin-top:16px;font-size:14px}
-.good{background:var(--good-bg);border:1px solid #c9dfcc}
-.bad{background:var(--bad-bg);border:1px solid #efceca}
-.feedback strong{font-size:15px}
-.feedback .answer{font-size:19px;font-weight:750;color:#593b2b;margin:5px 0}
-.result{text-align:center}
-.score{font-size:48px;font-weight:850;color:var(--good);margin:10px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
-.stat{background:var(--panel);padding:15px;border-radius:13px;color:var(--muted);font-size:14px}
-.stat strong{display:block;font-size:28px;color:var(--ink)}
-.review{text-align:left;line-height:1.8;margin:18px 0}
-.review-item{padding:12px 0;border-bottom:1px solid var(--line)}
-.flow{background:#f8f4ef;padding:22px 30px}
-.flow h2{font-size:18px;margin-bottom:16px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
-.step{font-size:13px;font-weight:650}
-.step .ico{display:block;font-size:23px;margin-bottom:5px}
-.footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 22px}
-@media(max-width:560px){
- .wrap{margin:12px auto;padding:0 10px}
- .hero,.content{padding:22px 18px}
- .flow{padding:20px 16px}
- h1{font-size:29px}
- .lead{font-size:16px}
- .levels,.topic-list{grid-template-columns:1fr}
- .steps{grid-template-columns:repeat(2,1fr);row-gap:18px}
- .topline{align-items:flex-start}
- .card{padding:16px}
- .sentence{font-size:19px}
- .word{font-size:15px;padding:9px 10px}
- .nav{align-items:flex-start}
-}
-</style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ならべる｜hima-nihongo.com</title><link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="wrap">
-<main class="page">
-<header class="hero">
- <div class="topline"><span class="pill">日文句子排序練習</span><span>hima-nihongo.com</span></div>
- <h1>ならべる 🧩</h1>
- <p class="lead">排列單字，組成正確的日文句子！</p>
- <p class="intro">依照日文語順，把詞語排成完整句子。選擇四個學習單元之一，開始挑戰吧。</p>
-</header>
-
-<section class="content" id="home">
- <h2>選擇學習級別</h2>
- <div class="levels" id="levels" aria-label="學習級別"></div>
-
-
-</section>
-
-<section class="content hidden" id="quiz">
- <div class="nav"><button class="back" id="home1" type="button">← 返回課程列表</button><span class="pill" id="courseName"></span></div>
- <div class="card">
-  <div class="meta"><span id="progress"></span><span id="scoreNow"></span></div>
-  <div class="track"><div id="bar"></div></div>
-  <h2 style="font-size:19px">把單字排成正確的句子</h2>
-  <p class="instruction">請依照日文語順，依序點選下方4個詞語。要修改順序時，點選已放入的詞語即可取消，再重新選擇。</p>
-  <div class="sentence" id="prompt"></div>
-  <div class="small">你的排列（點選詞語可取消）</div>
-  <div class="slots" id="slots" aria-live="polite"></div>
-  <div class="small" style="margin-top:15px">請選擇詞語</div>
-  <div class="bank" id="bank"></div>
-  <div class="actions"><button class="secondary" id="clear" type="button">清除重排</button><button class="primary" id="check" type="button" disabled>確認答案</button></div>
-  <div id="feedback" aria-live="polite"></div>
- </div>
-</section>
-
-<section class="content hidden" id="result">
- <div class="card result">
-  <span class="pill">練習完成</span>
-  <h1 style="font-size:25px;margin-top:15px">本次學習成果</h1>
-  <div class="score" id="finalScore"></div><div class="muted" id="finalText"></div>
-  <div class="track" style="margin-top:20px"><div id="finalBar"></div></div>
-  <div class="stats"><div class="stat"><strong id="correct"></strong>答對</div><div class="stat"><strong id="wrong"></strong>答錯</div></div>
-  <div class="review" id="review"></div>
-  <div class="actions"><button class="secondary" id="retry" type="button">只練習答錯的題目</button><button class="primary" id="again" type="button">重新挑戰本單元</button></div>
-  <button class="back" id="home2" type="button">返回課程列表</button>
- </div>
-</section>
-
-<footer class="flow">
- <h2>「ならべる」的學習流程</h2>
- <div class="steps">
-  <div class="step"><span class="ico">📖</span>閱讀日文題目</div>
-  <div class="step"><span class="ico">🧩</span>排列4個詞語</div>
-  <div class="step"><span class="ico">✓</span>確認答案</div>
-  <div class="step"><span class="ico">💡</span>查看解說與複習</div>
- </div>
-</footer>
-<div class="footer">hima-nihongo.com｜ならべる</div>
-</main>
-</div>
-
-<script>
-// 原有教材資料：保留4個級別的全部40題，不改動題目、選項、文法解說與中文翻譯。
-const LEVELS=[["N5 前半", "基本語順・助詞・簡單句型", [["わたしは（　）（　）（　）（　）。", ["毎朝", "七時に", "朝ご飯を", "食べます"], "時間＋に、受詞＋を＋動詞。", "我每天早上七點吃早餐。"], ["田中さんは（　）（　）（　）（　）。", ["毎日", "電車で", "会社へ", "行きます"], "交通工具＋で；目的地＋へ。", "田中先生每天搭電車去公司。"], ["妹は（　）（　）（　）（　）。", ["自分の部屋で", "日本語を", "毎晩", "勉強します"], "場所＋で表示動作發生的場所。", "妹妹每天晚上在自己的房間讀日語。"], ["日曜日に（　）（　）（　）（　）。", ["友だちと", "公園へ", "散歩に", "行きます"], "人＋と表示一起；～へ行きます表示前往。", "星期日和朋友去公園散步。"], ["これは（　）（　）（　）（　）。", ["わたしの", "新しい", "日本語の", "本です"], "名詞＋の＋名詞表示所屬或關係。", "這是我的新日語書。"], ["母は（　）（　）（　）（　）。", ["台所で", "家族のために", "晩ご飯を", "作ります"], "場所＋で；～のために表示為了。", "媽媽在廚房為家人做晚餐。"], ["駅の前に（　）（　）（　）（　）。", ["大きい", "スーパーが", "一つ", "あります"], "表示物品存在使用あります，主體用が。", "車站前面有一間大型超市。"], ["わたしは（　）（　）（　）（　）。", ["コーヒーを", "一日に", "二回", "飲みます"], "次數表現放在動詞前；を標示動作對象。", "我一天喝兩次咖啡。"], ["きのう（　）（　）（　）（　）。", ["図書館で", "日本語の本を", "二冊", "借りました"], "場所＋で表示動作場所；二冊是書本量詞。", "昨天在圖書館借了兩本日語書。"], ["あの人は（　）（　）（　）（　）。", ["わたしの", "日本語の", "先生", "です"], "AはBです是基本判斷句。", "那個人是我的日語老師。"]]], ["N5 後半", "動詞變化・て形・過去與否定", [["朝ご飯を食べて（　）（　）（　）（　）。", ["顔を", "洗って", "学校へ", "行きます"], "て形可以連接先後發生的動作。", "吃完早餐，洗臉後去學校。"], ["きのうは雨が（　）（　）（　）（　）。", ["降って", "いたので", "うちで", "本を読みました"], "～ていたので在此表示原因；ので說明理由。", "昨天因為下雨，所以在家看書。"], ["ここで写真を（　）（　）（　）（　）。", ["撮っても", "いい", "です", "か"], "～てもいいですか用來詢問是否可以。", "可以在這裡拍照嗎？"], ["この部屋で（　）（　）（　）（　）。", ["たばこを", "吸っては", "いけません", "よ"], "～てはいけません表示禁止。", "這個房間不可以抽菸喔。"], ["わたしは（　）（　）（　）（　）。", ["日本へ", "行った", "ことが", "あります"], "動詞た形＋ことがあります表示經驗。", "我曾經去過日本。"], ["日曜日は（　）（　）（　）（　）。", ["どこへも", "行かない", "つもり", "です"], "ない形＋つもりです表示打算不做某事。", "星期日我打算哪裡也不去。"], ["宿題を（　）（　）（　）（　）。", ["してから", "テレビを", "見ます", "ね"], "て形＋から表示先做前項，再做後項。", "做完作業之後再看電視。"], ["この漢字は（　）（　）（　）（　）。", ["難しくて", "読む", "ことが", "できません"], "～ことができます表示能力；否定為できません。", "這個漢字很難，我讀不了。"], ["駅に着いたら（　）（　）（　）（　）。", ["電話を", "して", "ください", "ね"], "て形＋ください表示請求。", "到了車站之後，請打電話喔。"], ["きょうは（　）（　）（　）（　）。", ["早く", "寝なければ", "なりません", "ね"], "ない形去い＋ければなりません表示必須。", "今天必須早點睡。"]]], ["N4 前半", "普通形・理由・條件・比較", [["時間が（　）（　）（　）（　）。", ["あったら", "いっしょに", "映画を", "見ませんか"], "た形＋ら表示假設；ませんか用來邀請。", "如果有時間，要不要一起看電影？"], ["日本語が（　）（　）（　）（　）。", ["上手に", "話せる", "ように", "なりたいです"], "可能形＋ようになる表示能力或狀態改變。", "我想變得能流利地說日語。"], ["雨が（　）（　）（　）（　）。", ["降っている", "のに", "彼は", "出かけました"], "普通形＋のに表示與預期相反的結果。", "明明在下雨，他卻出門了。"], ["この店は（　）（　）（　）（　）。", ["安いし", "おいしいし", "よく", "来ます"], "～し、～し可以列舉理由或特點。", "這家店又便宜又好吃，所以我常來。"], ["日本へ行く（　）（　）（　）（　）。", ["前に", "パスポートを", "確認して", "ください"], "辞書形＋前に表示做某事之前。", "去日本之前，請確認護照。"], ["先生に（　）（　）（　）（　）。", ["聞いて", "みたら", "いいと", "思います"], "てみる表示試著做；たらいい可用來建議。", "我覺得可以試著問老師看看。"], ["電車が（　）（　）（　）（　）。", ["遅れた", "ために", "会議に", "間に合いませんでした"], "普通形＋ために表示原因；間に合う是趕得上。", "因為電車誤點，所以沒趕上會議。"], ["毎日練習すれば（　）（　）（　）（　）。", ["少しずつ", "話せる", "ように", "なります"], "ば形表示條件；少しずつ表示逐漸。", "只要每天練習，就會逐漸變得能說。"], ["兄はわたし（　）（　）（　）（　）。", ["より", "背が", "高い", "です"], "AはBより～用來比較兩者。", "哥哥比我高。"], ["忘れない（　）（　）（　）（　）。", ["ように", "メモを", "書いて", "おきます"], "ない形＋ように表示為了避免；ておく表示事先準備。", "為了不忘記，我先寫好備忘錄。"]]], ["N4 後半", "複句・修飾・推量・授受表現", [["友だちが（　）（　）（　）（　）。", ["貸して", "くれた", "本を", "読みました"], "てくれる表示別人為說話者一方做某事。", "我讀了朋友借給我的書。"], ["駅に着いた（　）（　）（　）（　）。", ["とたんに", "雨が", "降り", "始めました"], "た形＋とたんに表示某事剛發生，另一件事立刻發生。", "一到車站，雨就開始下了。"], ["この薬を（　）（　）（　）（　）。", ["飲めば", "よくなる", "かも", "しれません"], "ば形表示條件；かもしれません表示可能性。", "如果吃這個藥，或許會好轉。"], ["忙しくても（　）（　）（　）（　）。", ["毎日", "日本語を", "勉強する", "ようにしています"], "辞書形＋ようにしています表示持續努力做某事。", "即使很忙，我也盡量每天讀日語。"], ["先生に（　）（　）（　）（　）。", ["作文を", "直して", "いただき", "ました"], "ていただく是禮貌地表達接受對方為自己做事。", "請老師幫我修改了作文。"], ["説明を（　）（　）（　）（　）。", ["聞いた", "おかげで", "よく", "分かりました"], "普通形＋おかげで表示多虧某個原因，產生好的結果。", "多虧聽了解說，我才充分理解了。"], ["約束した（　）（　）（　）（　）。", ["以上", "最後まで", "守らなければ", "なりません"], "た形＋以上表示既然如此，就應該負起責任。", "既然約好了，就必須遵守到底。"], ["窓が（　）（　）（　）（　）。", ["開いて", "いる", "ので", "寒いです"], "自動詞て形＋いる表示狀態持續；ので說明原因。", "因為窗戶開著，所以很冷。"], ["日本に住む（　）（　）（　）（　）。", ["ように", "なってから", "日本語を", "使う機会が増えました"], "ようになってから表示狀態改變之後。", "開始住在日本之後，使用日語的機會增加了。"], ["彼は（　）（　）（　）（　）。", ["忙しい", "はずなのに", "いつも", "手伝ってくれます"], "はずなのに表示按理說如此，實際卻相反。", "他明明應該很忙，卻總是幫忙。"]]]];
-
-const LEVEL_DESCRIPTIONS=[
- "基本語順與助詞，練習簡單句型",
- "動詞變化、て形、過去式與否定形",
- "普通形、理由、條件與比較",
- "複句、修飾、推量與授受表現"
-];
-const $=id=>document.getElementById(id);
-let levelIndex=0,qs=[],n=0,chosen=[],locked=false,records=[];
-
-function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function page(id){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
-
-function renderLevels(){
- const container=$("levels");container.innerHTML="";
- LEVELS.forEach((level,i)=>{
-  const b=document.createElement("button");b.type="button";
-  b.className="level-card"+(i===levelIndex?" active":"");
-  const strong=document.createElement("strong");strong.textContent=level[0];
-  const small=document.createElement("small");small.textContent=LEVEL_DESCRIPTIONS[i];
-  b.append(strong,small);
-  b.setAttribute("aria-pressed",String(i===levelIndex));
-  b.addEventListener("click",()=>start(i));
-  container.appendChild(b);
- });
-}
-
-function renderHome(){renderLevels();page("home")}
-
-function start(i,subset=null){
- levelIndex=i;
- const source=subset||LEVELS[i][2];
- if(!source.length)return;
- qs=source.map(q=>({prompt:q[0],words:q[1],explain:q[2],translation:q[3],display:shuffle(q[1])}));
- n=0;records=[];$("courseName").textContent=LEVELS[i][0];
- page("quiz");render();
-}
-function render(){
- let q=qs[n];chosen=[];locked=false;
- $("progress").textContent=`第 ${n+1} 題 / ${qs.length} 題`;
- $("scoreNow").textContent=`目前答對 ${records.filter(r=>r.ok).length} 題`;
- $("bar").style.width=`${n/qs.length*100}%`;
- $("prompt").textContent=q.prompt;$("feedback").innerHTML="";draw();
-}
-function draw(){
- let q=qs[n];$("slots").innerHTML="";$("bank").innerHTML="";
- chosen.forEach((w,i)=>{
-  let b=document.createElement("button");b.type="button";b.className="word selected";b.textContent=w;
-  b.setAttribute("aria-label","取消選取 "+w);
-  b.onclick=()=>{if(!locked){chosen.splice(i,1);draw()}};
-  $("slots").appendChild(b);
- });
- q.display.forEach(w=>{
-  let b=document.createElement("button");b.type="button";b.className="word";b.textContent=w;
-  b.disabled=chosen.includes(w)||locked;
-  b.onclick=()=>{chosen.push(w);draw()};
-  $("bank").appendChild(b);
- });
- $("check").disabled=chosen.length!==4||locked;
- $("clear").disabled=!chosen.length||locked;
-}
-$("clear").onclick=()=>{chosen=[];draw()};
-$("check").onclick=()=>{
- let q=qs[n],ok=chosen.every((w,i)=>w===q.words[i]);locked=true;records.push({q,ok});
- $("feedback").innerHTML=`<div class="feedback ${ok?"good":"bad"}"><strong>${ok?"✓ 答對了！":"再接再厲！這題不正確。"}</strong><br><b>正確句子：</b><div class="answer">${q.words.join("")}</div>${q.translation}<div style="margin-top:8px"><b>文法解說：</b>${q.explain}</div></div><div class="actions"><button class="primary" id="next" type="button">${n===qs.length-1?"查看練習結果":"下一題"}</button></div>`;
- draw();
- $("next").onclick=()=>{n++;n===qs.length?result():render()};
-};
-function result(){
- page("result");
- let c=records.filter(r=>r.ok).length,w=records.length-c,m=records.filter(r=>!r.ok);
- $("finalScore").textContent=`${c} / ${records.length}`;
- $("finalText").textContent=`共 ${records.length} 題，答對 ${c} 題！`;
- $("correct").textContent=c;$("wrong").textContent=w;
- $("finalBar").style.width=`${c/records.length*100}%`;
- $("review").innerHTML=m.length?"<h3>錯題複習</h3>"+m.map((r,i)=>`<div class="review-item"><b>錯題 ${i+1}</b><br>${r.q.prompt}<br><span style="color:var(--good)">正確答案：${r.q.words.join(" ")}</span><br><span class="small">${r.q.explain}</span></div>`).join(""):"<h3 style='color:var(--good)'>太棒了！全部答對！</h3>";
- $("retry").disabled=!m.length;
- $("retry").onclick=()=>start(levelIndex,m.map(r=>[r.q.prompt,r.q.words,r.q.explain,r.q.translation]));
-}
-$("home1").onclick=$("home2").onclick=renderHome;
-$("again").onclick=()=>start(levelIndex);
-renderHome();
-</script>
-</body>
-</html>
+<body><div class="wrap"><main class="page">
+<header class="hero"><div class="topline"><span class="pill">日文句子排序練習</span><span>hima-nihongo.com</span></div>
+<h1>ならべる 🧩</h1><p class="lead">排列單字，組成正確的日文句子！</p>
+<p class="intro">依照日文語順，把詞語排成完整句子。選擇學習級別，再選擇問題集或隨機挑戰。</p></header>
+<section class="content" id="home"><h2>選擇學習級別</h2><div class="levels" id="levels"></div>
+<div class="section"><div class="section-head"><h2 id="setTitle">選擇問題集</h2><span class="count" id="availableCount"></span></div>
+<p class="section-note">每個問題集有10題。尚未加入問題的集數會顯示「準備中」。</p>
+<div class="topic-list" id="sets"></div>
+<div class="note">也可以使用「隨機10題」：系統會從這個級別目前已登錄的所有題目中，不重複抽出最多10題。</div></div></section>
+<section class="content hidden" id="quiz"><div class="nav"><button class="back" id="home1">← 返回課程列表</button><span class="pill" id="courseName"></span></div>
+<div class="card"><div class="meta"><span id="progress"></span><span id="scoreNow"></span></div><div class="track"><div id="bar"></div></div>
+<h2 style="font-size:19px">把單字排成正確的句子</h2><p class="instruction">請依照日文語順，依序點選下方4個詞語。要修改順序時，點選已放入的詞語即可取消，再重新選擇。</p>
+<div class="sentence" id="prompt"></div><div class="small">你的排列（點選詞語可取消）</div><div class="slots" id="slots" aria-live="polite"></div>
+<div class="small" style="margin-top:15px">請選擇詞語</div><div class="bank" id="bank"></div>
+<div class="actions"><button class="secondary" id="clear">清除重排</button><button class="primary" id="check" disabled>確認答案</button></div><div id="feedback" aria-live="polite"></div></div></section>
+<section class="content hidden" id="result"><div class="card result"><span class="pill">練習完成</span><h1 style="font-size:25px;margin-top:15px">本次學習成果</h1>
+<div class="score" id="finalScore"></div><div id="finalText" class="small"></div><div class="track" style="margin-top:20px"><div id="finalBar"></div></div>
+<div class="stats"><div class="stat"><strong id="correct"></strong>答對</div><div class="stat"><strong id="wrong"></strong>答錯</div></div><div class="review" id="review"></div>
+<div class="actions"><button class="secondary" id="retry">只練習答錯的題目</button><button class="primary" id="again">重新挑戰本單元</button></div><button class="back" id="home2">返回課程列表</button></div></section>
+<footer class="flow"><h2>「ならべる」的學習流程</h2><div class="steps"><div class="step"><span class="ico">📖</span>閱讀日文題目</div><div class="step"><span class="ico">🧩</span>排列4個詞語</div><div class="step"><span class="ico">✓</span>確認答案</div><div class="step"><span class="ico">💡</span>查看解說與複習</div></div></footer>
+<div class="footer">hima-nihongo.com｜ならべる</div></main></div><script src="common.js"></script></body></html>
