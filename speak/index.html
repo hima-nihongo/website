@@ -77,7 +77,7 @@ h2{font-size:20px;margin:0 0 14px}
       <h3 id="detailTitle"></h3>
       <div class="question" id="detailQuestion"></div>
       <p id="detailDescription"></p>
-      <div class="answerbox">まずは自分で答えてみましょう。ヒントや回答例は、練習ページで確認できるようにする予定です。</div>
+      <div class="answerbox">まずは自分で答えてみましょう。ヒントや回答例は、練習ページで確認できます。</div>
       <button class="topic-button" id="openButton" style="margin-top:14px;border:0;border-radius:10px;background:#a96732;color:white;padding:10px 15px;cursor:pointer">用這個問題練習 →</button>
     </div>
   </section>
@@ -96,61 +96,152 @@ h2{font-size:20px;margin:0 0 14px}
 <div class="footer">画面提案版｜教材内容・練習ページへの接続は今後追加予定</div>
 </main>
 </div>
+
+
 <script>
 // 教材を増やすときは、下の各レベルの items に項目を追加してください。
+// link には、それぞれの練習ページのファイル名を設定します。
+
 const levels = [
  {name:"N5 前半",items:[
-  {title:"自己紹介をしよう",question:"お名前は何ですか？",description:"練習回答姓名、出生地等基本資訊。"},
-  {title:"每日の生活",question:"毎朝、何時に起きますか？",description:"時間と毎日の習慣について答える練習です。"}
+  {
+   title:"自己紹介をしよう",
+   question:"お名前は何ですか？",
+   description:"練習回答姓名、出生地等基本資訊。",
+   link:"n5_01.html"
+  },
+  {
+   title:"每日の生活",
+   question:"毎朝、何時に起きますか？",
+   description:"時間と毎日の習慣について答える練習です。",
+   link:"n5_02.html"
+  }
  ]},
+
  {name:"N5 後半",items:[
-  {title:"今日のできごと",question:"今日は何をしましたか？",description:"練習使用過去式，回答今天做了哪些事。"},
-  {title:"週末の計画",question:"週末、何をしますか？",description:"練習談論接下來的計畫和想做的事情。"}
+  {
+   title:"今日のできごと",
+   question:"今日は何をしましたか？",
+   description:"練習使用過去式，回答今天做了哪些事。",
+   link:"n5_03.html"
+  },
+  {
+   title:"週末の計画",
+   question:"週末、何をしますか？",
+   description:"練習談論接下來的計畫和想做的事情。",
+   link:"n5_04.html"
+  }
  ]},
+
  {name:"N4 前半",items:[
-  {title:"最近の経験",question:"最近、何かおもしろいことがありましたか？",description:"練習具體說明自己曾經經歷過的事情。"},
-  {title:"理由を話そう",question:"どうして日本語を勉強しているんですか？",description:"練習加入原因和目的，介紹自己的事情。"}
+  {
+   title:"最近の経験",
+   question:"最近、何かおもしろいことがありましたか？",
+   description:"練習具體說明自己曾經經歷過的事情。",
+   link:"n4_01.html"
+  },
+  {
+   title:"理由を話そう",
+   question:"どうして日本語を勉強しているんですか？",
+   description:"練習加入原因和目的，介紹自己的事情。",
+   link:"n4_02.html"
+  }
  ]},
+
  {name:"N4 後半",items:[
-  {title:"習慣について",question:"最近、何か新しく始めたことがありますか？",description:"練習詳細說明自己開始做的事情、原因以及帶來的改變。"},
-  {title:"これからの目標",question:"これから挑戦してみたいことは何ですか？",description:"練習結合自己的想法和理由，表達未來的目標。"}
+  {
+   title:"習慣について",
+   question:"最近、何か新しく始めたことがありますか？",
+   description:"練習詳細說明自己開始做的事情、原因以及帶來的改變。",
+   link:"n4_03.html"
+  },
+  {
+   title:"これからの目標",
+   question:"これから挑戦してみたいことは何ですか？",
+   description:"練習結合自己的想法和理由，表達未來的目標。",
+   link:"n4_04.html"
+  }
  ]}
 ];
+
 let selectedLevel=0, selectedItem=0;
+
 const list=document.getElementById("topicList");
+
 function render(){
  const level=levels[selectedLevel];
- document.getElementById("topicHeading").textContent=level.name+" 會話主題";
+
+ document.getElementById("topicHeading").textContent=
+  level.name+" 會話主題";
+
  list.innerHTML="";
+
  level.items.forEach((item,i)=>{
   const card=document.createElement("article");
   card.className="topic";
-  const tag=document.createElement("span");tag.className="tag";tag.textContent=level.name+"・會話主題";
-  const title=document.createElement("h3");title.textContent=item.title;
-  const desc=document.createElement("p");desc.textContent=item.description;
-  const button=document.createElement("button");button.textContent="查看問題 →";
-  button.addEventListener("click",()=>{selectedItem=i;showDetail()});
-  card.append(tag,title,desc,button);list.appendChild(card);
+
+  const tag=document.createElement("span");
+  tag.className="tag";
+  tag.textContent=level.name+"・會話主題";
+
+  const title=document.createElement("h3");
+  title.textContent=item.title;
+
+  const desc=document.createElement("p");
+  desc.textContent=item.description;
+
+  const button=document.createElement("button");
+  button.textContent="查看問題 →";
+
+  button.addEventListener("click",()=>{
+   selectedItem=i;
+   showDetail();
+  });
+
+  card.append(tag,title,desc,button);
+  list.appendChild(card);
  });
+
  document.getElementById("detail").classList.remove("show");
 }
+
 function showDetail(){
  const item=levels[selectedLevel].items[selectedItem];
+
  document.getElementById("detailTitle").textContent=item.title;
  document.getElementById("detailQuestion").textContent=item.question;
  document.getElementById("detailDescription").textContent=item.description;
+
  document.getElementById("detail").classList.add("show");
 }
-document.querySelectorAll(".level").forEach(button=>button.addEventListener("click",()=>{
- selectedLevel=Number(button.dataset.level);selectedItem=0;
- document.querySelectorAll(".level").forEach(x=>x.classList.toggle("active",x===button));
- render();
-}));
+
+// N5・N4 レベル選択
+document.querySelectorAll(".level").forEach(button=>
+ button.addEventListener("click",()=>{
+  selectedLevel=Number(button.dataset.level);
+  selectedItem=0;
+
+  document.querySelectorAll(".level").forEach(x=>
+   x.classList.toggle("active",x===button)
+  );
+
+  render();
+ })
+);
+
+// 練習ページへの移動
 document.getElementById("openButton").addEventListener("click",()=>{
  const item=levels[selectedLevel].items[selectedItem];
- alert("「"+item.question+"」\\n\\nここに、質問・回答入力・ヒント・回答例を含む練習ページを接続します。");
+
+ if(item.link){
+  window.location.href=item.link;
+ }else{
+  alert("この会話練習ページは準備中です。");
+ }
 });
+
 render();
 </script>
+
 </body>
 </html>
