@@ -87,6 +87,8 @@ h2{font-size:20px;margin:0 0 14px}
   </footer>
 </main>
 </div>
+
+
 <script>
 const levels = [
  {name:"N5 前半",items:["名詞＋の＋名詞","～たいです","～がほしいです","～ませんか"]},
@@ -94,6 +96,32 @@ const levels = [
  {name:"N4 前半",items:["～と思います","～ので","～ながら","～てしまいます"]},
  {name:"N4 後半",items:["～ようにします","～ことにします","～はずです","～そうです"]}
 ];
+
+
+// 文法ごとの練習ページへのリンク
+const grammarLinks = {
+ "名詞＋の＋名詞": "n5_01.html",
+ "～たいです": "n5_02.html",
+ "～がほしいです": "n5_03.html",
+ "～ませんか": "n5_04.html",
+
+ "～たり～たりします": "n5_05.html",
+ "～てください": "n5_06.html",
+ "～てもいいです": "n5_07.html",
+ "～なければなりません": "n5_08.html",
+
+ "～と思います": "n4_01.html",
+ "～ので": "n4_02.html",
+ "～ながら": "n4_03.html",
+ "～てしまいます": "n4_04.html",
+
+ "～ようにします": "n4_05.html",
+ "～ことにします": "n4_06.html",
+ "～はずです": "n4_07.html",
+ "～そうです": "n4_08.html"
+};
+
+
 let selectedLevel=0, selectedGrammar=levels[0].items[1];
 const list=document.getElementById("grammarList");
 function render(){
@@ -115,10 +143,24 @@ document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{
  document.querySelectorAll(".level").forEach(x=>x.classList.toggle("active",x===b));
  render();
 }));
+
+
 document.getElementById("practiceButton").addEventListener("click",()=>{
- alert("已選擇的文法："+levels[selectedLevel].name+"「"+selectedGrammar+"」\\n\\nここに、それぞれの文法練習ページへのリンクを設定します。");
+ const link = grammarLinks[selectedGrammar];
+
+ if(link){
+   window.location.href = link;
+ }else{
+   alert("この文法の練習ページは準備中です。");
+ }
 });
+
 render();
+
+
+
 </script>
+
+
 </body>
 </html>
