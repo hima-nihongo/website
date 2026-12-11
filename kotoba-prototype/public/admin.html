@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>単語管理｜ひまちゃん</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <span class="mark">ひ</span>
+  <div><strong>単語管理</strong><small>管理者用・試作品</small></div>
+  <a class="head-link" href="/">学習画面へ</a>
+</header>
+<main class="wrap">
+  <section id="admin-login" class="panel">
+    <h1>管理画面</h1>
+    <p class="notice">この管理画面を公開環境で使う前に、Cloudflare Accessで管理者だけがアクセスできるよう設定してください。</p>
+    <button id="load-admin" class="primary">単語一覧を読み込む</button>
+    <p id="admin-status" role="status"></p>
+  </section>
+  <section id="admin-work" class="panel hidden">
+    <h2>単語を追加・編集</h2>
+    <form id="word-form" class="form-grid">
+      <input type="hidden" id="word-id">
+      <label>読み方<input id="f-reading" required placeholder="あめ"></label>
+      <label>漢字・表記<input id="f-written" required placeholder="雨"></label>
+      <label>繁體中文の意味<input id="f-meaning" required placeholder="下雨"></label>
+      <label>繁體中文の説明<textarea id="f-explanation" required placeholder="天空中落下來的水。"></textarea></label>
+      <label>レベル<select id="f-level"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></label>
+      <label>文字分類<select id="f-group"><option>清音</option><option>濁音</option><option>半濁音</option><option>拗音</option></select></label>
+      <label>最初の文字<input id="f-initial" required placeholder="あ"></label>
+      <div class="form-actions">
+        <button class="primary" type="submit">保存</button>
+        <button class="secondary" type="button" id="clear-form">入力をクリア</button>
+      </div>
+    </form>
+    <hr>
+    <h2>Excel・CSV・コピー貼り付けで一括登録</h2>
+    <p>列順：読み方、漢字・表記、繁體中文の意味、繁體中文の説明、レベル、文字分類、最初の文字。</p>
+    <div class="import-tools">
+      <input type="file" id="file-input" accept=".xlsx,.xls,.csv,.tsv">
+      <button id="paste-toggle" class="secondary" type="button">表を貼り付ける</button>
+    </div>
+    <textarea id="paste-area" class="paste-area hidden" placeholder="Excelの表をコピーして、ここに貼り付けてください"></textarea>
+    <button id="parse-paste" class="secondary hidden" type="button">貼り付け内容を確認</button>
+    <div id="import-preview"></div>
+    <hr>
+    <h2>登録済み単語</h2>
+    <div class="filters">
+      <input id="search" placeholder="読み方・表記・意味で検索">
+      <select id="filter-level"><option value="">全レベル</option><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select>
+      <select id="filter-group"><option value="">全分類</option><option>清音</option><option>濁音</option><option>半濁音</option><option>拗音</option></select>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>読み方</th><th>表記</th><th>意味</th><th>レベル</th><th>操作</th></tr></thead><tbody id="word-rows"></tbody></table></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="/assets/admin.js"></script>
+</body>
+</html>
