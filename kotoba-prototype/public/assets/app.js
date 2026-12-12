@@ -1,5 +1,18 @@
 
+
 const $ = id => document.getElementById(id);
+
+// =====================================
+// ひまちゃんのセリフ表示
+// =====================================
+
+function setHimachanLine(message) {
+  const line = $("himachan-line");
+
+  if (line) {
+    line.textContent = message;
+  }
+}
 
 // =====================================
 // かなグループ
@@ -117,8 +130,7 @@ async function loadWords() {
 
   console.error(message);
 
-  $("himachan-line").textContent =
-    "単語データを読み込めませんでした。";
+  setHimachanLine("単語データを読み込めませんでした。");
 
   return false;
 }
@@ -198,12 +210,10 @@ function choose(letter, item) {
 
   selected = letter;
 
-  // 以前の確認表示をすべて削除
   document.querySelectorAll(".kana-confirm").forEach(el => {
     el.remove();
   });
 
-  // 確認メッセージ
   const confirmArea = document.createElement("div");
 
   confirmArea.className = "kana-confirm";
@@ -213,12 +223,10 @@ function choose(letter, item) {
   message.textContent =
     `「${letter}」ではじまるにほんごだね！「${letter}」開始的日文對嗎？`;
 
-  // ボタンをまとめる場所
   const buttons = document.createElement("div");
 
   buttons.className = "confirm-buttons";
 
-  // 是ボタン
   const yes = document.createElement("button");
 
   yes.type = "button";
@@ -227,7 +235,6 @@ function choose(letter, item) {
 
   yes.addEventListener("click", startLesson);
 
-  // 不是ボタン
   const no = document.createElement("button");
 
   no.type = "button";
@@ -246,10 +253,8 @@ function choose(letter, item) {
 
   confirmArea.append(message, buttons);
 
-  // 選択したかなが属するグループを取得
   const groupSection = item.closest(".kana-group");
 
-  // グループの一番下に確認表示を配置
   groupSection.append(confirmArea);
 
 }
@@ -261,8 +266,9 @@ function choose(letter, item) {
 function startLesson() {
 
   if (!dataLoaded) {
-    $("himachan-line").textContent =
-      "単語データがまだ読み込まれていません。";
+    setHimachanLine(
+      "単語データがまだ読み込まれていません。"
+    );
     return;
   }
 
@@ -274,8 +280,9 @@ function startLesson() {
 
   show("lesson");
 
-  $("himachan-line").textContent =
-    `「${selected}」ではじまるにほんご～開始！`;
+  setHimachanLine(
+    `「${selected}」ではじまるにほんご～開始！`
+  );
 
   $("word-card").classList.add("hidden");
 
@@ -305,8 +312,9 @@ $("hello").addEventListener("click", () => {
 
   if (!dataLoaded) {
 
-    $("himachan-line").textContent =
-      "単語データを読み込めませんでした。";
+    setHimachanLine(
+      "単語データを読み込めませんでした。"
+    );
 
     return;
   }
@@ -323,7 +331,7 @@ $("hello").addEventListener("click", () => {
 
 function finish(message) {
 
-  $("himachan-line").textContent = message;
+  setHimachanLine(message);
 
   $("word-card").classList.add("hidden");
 
@@ -341,8 +349,9 @@ function finish(message) {
 
   end.addEventListener("click", () => {
 
-    $("himachan-line").textContent =
-      "ありがとうございました！謝謝！";
+    setHimachanLine(
+      "ありがとうございました！謝謝！"
+    );
 
     window.setTimeout(() => {
       show("welcome");
@@ -396,7 +405,7 @@ function nextWord() {
     `${current.reading}|${current.written}`
   );
 
-  $("himachan-line").textContent = "うーん……";
+  setHimachanLine("うーん……");
 
   $("reading").textContent = current.reading;
 
@@ -444,20 +453,23 @@ function nextWord() {
 
 async function initialize() {
 
-  $("himachan-line").textContent =
-    "単語データを読み込んでいます……";
+  setHimachanLine(
+    "単語データを読み込んでいます……"
+  );
 
   const success = await loadWords();
 
   if (success) {
 
-    $("himachan-line").textContent =
-      "準備ができました！";
+    setHimachanLine(
+      "準備ができました！"
+    );
 
   } else {
 
-    $("himachan-line").textContent =
-      "単語データの読み込みに失敗しました。";
+    setHimachanLine(
+      "単語データの読み込みに失敗しました。"
+    );
 
   }
 
