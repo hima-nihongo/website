@@ -1,3 +1,6 @@
+
+const BASE_PATH = "/kotoba-prototype";
+
 const json = (data, status = 200, headers = {}) =>
   Response.json(data, { status, headers });
 
@@ -8,19 +11,20 @@ const validWord = value => columns.every(key => value[key]);
 async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
+
   if (path === "/api/words" && request.method === "GET") {
     if (!env.DB) return json({ error: "Database is not configured" }, 503);
+
     const initial = url.searchParams.get("initial");
     const query = initial
       ? env.DB.prepare("SELECT id, reading, written, meaning, explanation, level, group_name AS 'group', initial FROM words WHERE initial = ? ORDER BY reading").bind(initial)
       : env.DB.prepare("SELECT id, reading, written, meaning, explanation, level, group_name AS 'group', initial FROM words ORDER BY reading");
+
     const result = await query.all();
     return json(result.results || [], 200, { "Cache-Control": "public, max-age=60" });
   }
 
   if (path.startsWith("/api/admin/")) {
-    // Cloudflare Access must protect /admin.html and /api/admin/*.
-    // The Worker also checks the identity header as a second safeguard.
     if (!request.headers.get("cf-access-authenticated-user-email")) {
       return json({ error: "管理者としてログインしてください。" }, 403);
     }
@@ -71,15 +75,18 @@ async function handleApi(request, env) {
       const { words } = await request.json();
       if (!Array.isArray(words) || words.length < 1 || words.length > 500)
         return json({ error: "一度に登録できるのは1〜500語です" }, 400);
+
       const cleaned = words.map(cleanWord);
       for (let i = 0; i < cleaned.length; i++) {
         if (!validWord(cleaned[i])) return json({ error: `${i + 1}行目に空欄があります` }, 400);
       }
+
       const statements = cleaned.map(w =>
         env.DB.prepare(
           "INSERT INTO words (reading,written,meaning,explanation,level,group_name,initial) VALUES (?,?,?,?,?,?,?)"
         ).bind(w.reading, w.written, w.meaning, w.explanation, w.level, w.group, w.initial)
       );
+
       try {
         await env.DB.batch(statements);
         return json({ ok: true, count: cleaned.length });
@@ -88,18 +95,30 @@ async function handleApi(request, env) {
       }
     }
   }
+
   return json({ error: "Not found" }, 404);
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const pathname = url.pathname;
 
-    if (url.pathname.startsWith("/api/")) {
-      return handleApi(request, env);
+    if (pathname !== BASE_PATH && !pathname.startsWith(BASE_PATH + "/")) {
+      return env.ASSETS.fetch(request);
     }
 
-    if (url.pathname === "/admin.html" || url.pathname.startsWith("/admin/")) {
+    const normalizedPath = pathname.slice(BASE_PATH.length) || "/";
+    const normalizedUrl = new URL(url);
+    normalizedUrl.pathname = normalizedPath;
+
+    const normalizedRequest = new Request(normalizedUrl.toString(), request);
+
+    if (normalizedPath.startsWith("/api/")) {
+      return handleApi(normalizedRequest, env);
+    }
+
+    if (normalizedPath === "/admin.html" || normalizedPath.startsWith("/admin/")) {
       if (!request.headers.get("cf-access-authenticated-user-email")) {
         return new Response("管理者ログインが必要です。Cloudflare Accessを設定してください。", {
           status: 403,
@@ -108,6 +127,6 @@ export default {
       }
     }
 
-    return env.ASSETS.fetch(request);
+    return env.ASSETS.fetch(normalizedRequest);
   }
 };
