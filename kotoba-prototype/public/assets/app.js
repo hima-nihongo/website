@@ -166,12 +166,9 @@ function buildPicker() {
 
     letters.forEach(letter => {
 
-      // かな1文字ごとの入れ物
       const item = document.createElement("div");
-
       item.className = "kana-item";
 
-      // かなボタン
       const button = document.createElement("button");
 
       button.type = "button";
@@ -183,13 +180,11 @@ function buildPicker() {
       });
 
       item.append(button);
-
       grid.append(item);
 
     });
 
     section.append(heading, grid);
-
     root.append(section);
 
   });
@@ -251,8 +246,11 @@ function choose(letter, item) {
 
   confirmArea.append(message, buttons);
 
-  // 選択したかなボタンの直下に表示
-  item.append(confirmArea);
+  // 選択したかなが属するグループを取得
+  const groupSection = item.closest(".kana-group");
+
+  // グループの一番下に確認表示を配置
+  groupSection.append(confirmArea);
 
 }
 
@@ -362,7 +360,6 @@ function finish(message) {
 
 function nextWord() {
 
-  // 10個表示したら終了
   if (introduced.length >= 10) {
 
     finish("もう、おわり(結束了)");
@@ -370,7 +367,6 @@ function nextWord() {
     return;
   }
 
-  // 選択した文字で始まる未出題の単語
   const candidates = words.filter(word =>
 
     word.initial === selected &&
@@ -381,7 +377,6 @@ function nextWord() {
 
   );
 
-  // 該当する単語がない場合
   if (!candidates.length) {
 
     finish(
@@ -393,7 +388,6 @@ function nextWord() {
     return;
   }
 
-  // ランダムに単語を選択
   current = candidates[
     Math.floor(Math.random() * candidates.length)
   ];
@@ -419,7 +413,6 @@ function nextWord() {
 
   actions.replaceChildren();
 
-  // 次の単語
   const more = document.createElement("button");
 
   more.type = "button";
@@ -428,11 +421,11 @@ function nextWord() {
 
   more.addEventListener("click", nextWord);
 
-  // 終了
   const end = document.createElement("button");
 
   end.type = "button";
   end.className = "secondary";
+
   end.textContent = "結束(おわる)";
 
   end.addEventListener("click", () => {
