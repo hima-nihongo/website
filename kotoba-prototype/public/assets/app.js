@@ -44,7 +44,7 @@ function buildPicker() {
 }
 function choose(letter) {
   selected = letter;
-  $("chosen-text").textContent = `「${letter}」開始的日文嗎？確定嗎？`;
+  $("chosen-text").textContent = `「${letter}」ではじまるにほんごだね！この文字でいい？`;
   $("confirm").classList.remove("hidden");
 }
 $("hello").addEventListener("click", () => { buildPicker(); show("picker"); });
@@ -52,14 +52,14 @@ $("yes").addEventListener("click", () => {
   introduced = [];
   $("confirm").classList.add("hidden");
   show("lesson");
-  $("himachan-line").textContent = `「${selected}」開始的日文，開始喔！`;
+  $("himachan-line").textContent = `「${selected}」ではじまる日本語だね！それじゃあ、はじめよう！`;
   $("word-card").classList.add("hidden");
   $("counter").textContent = "";
   const actions = $("lesson-actions");
   actions.replaceChildren();
   const start = document.createElement("button");
   start.className = "primary";
-  start.textContent = "開始 スタート！";
+  start.textContent = "スタート";
   start.addEventListener("click", nextWord);
   actions.append(start);
 });
@@ -87,7 +87,7 @@ function nextWord() {
     !introduced.includes(`${word.reading}|${word.written}`)
   );
   if (!candidates.length) {
-    finish(introduced.length ? "もう、おわり" : `「${selected}」ではじまることばは、まだしらないよ。不知道喔！`);
+    finish(introduced.length ? "もう、おわり" : `「${selected}」ではじまる言葉は、まだ知らないよ。`);
     return;
   }
   current = candidates[Math.floor(Math.random() * candidates.length)];
@@ -103,7 +103,7 @@ function nextWord() {
   actions.replaceChildren();
   const more = document.createElement("button");
   more.className = "primary";
-  more.textContent = introduced.length === 10 ? "つづける" : "つづける";
+  more.textContent = introduced.length === 10 ? "まだきく" : "もっときく";
   more.addEventListener("click", nextWord);
   const end = document.createElement("button");
   end.className = "secondary";
