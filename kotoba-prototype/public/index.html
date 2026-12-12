@@ -3,38 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ひまちゃんのしっているにほんご ことば</title>
-  <link rel="stylesheet" href="/kotoba/assets/style.css">
+  <title>ひまちゃんのしっているにほんご｜試作品</title>
+  <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <header class="site-head">
   <span class="mark">ひ</span>
-  <div>
-    <strong>ひまちゃんのしっているにほんご</strong>
-    <small>試作版・功能測試用</small>
-  </div>
-  <a class="head-link" href="/kotoba/admin.html">管理頁面</a>
+  <div><strong>ひまちゃんのしっているにほんご</strong><small>試作品・動作確認用</small></div>
+  <a class="head-link" href="/admin.html">管理画面</a>
 </header>
-
 <main class="wrap">
   <section id="welcome" class="panel center">
     <div class="mascot" aria-hidden="true">🌻</div>
     <h1>ひまちゃんのしっているにほんご</h1>
-    <p>按下方按鈕，和Hima醬打聲招呼吧！</p>
+    <p>下のボタンを押して、ひまちゃんにあいさつしてね！</p>
     <button id="hello" class="primary">ひまちゃん、こんにちは！</button>
   </section>
-
   <section id="picker" class="panel hidden">
-    <div class="bubble">你好！謝謝你來玩！今天想認識哪個日語詞彙呢？</div>
-    <h2>請選擇第一個假名</h2>
+    <div class="bubble">こんにちは！来てくれてありがとう！今日はどんな日本語を知りたい？</div>
+    <h2>最初の文字を選んでね</h2>
     <div id="kana-groups"></div>
     <div id="confirm" class="hidden center">
       <p id="chosen-text"></p>
-      <button id="yes" class="primary">是</button>
-      <button id="no" class="secondary">不是</button>
+      <button id="yes" class="primary">はい</button>
+      <button id="no" class="secondary">いいえ</button>
     </div>
   </section>
-
   <section id="lesson" class="panel hidden center">
     <div class="bubble" id="himachan-line"></div>
     <div id="word-card" class="word-card hidden">
@@ -47,10 +41,7 @@
     <div id="lesson-actions"></div>
   </section>
 </main>
-
-<footer>ひまちゃんのしっているにほんご ことば</footer>
-
-<script src="/kotoba/assets/app.js"></script>
+<footer>ひまちゃんのしっているにほんご・試作品</footer>
+<script src="/assets/app.js"></script>
 </body>
-</html>
 </html>
