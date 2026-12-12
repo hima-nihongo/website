@@ -1,3 +1,4 @@
+
 const $ = id => document.getElementById(id);
 const groups = {
   "清音": [..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"],
@@ -9,11 +10,11 @@ let words = [], selected = "", introduced = [], current = null;
 
 async function loadWords() {
   try {
-    const response = await fetch("/api/words");
+    const response = await fetch("api/words");
     if (!response.ok) throw new Error("API unavailable");
     words = await response.json();
   } catch {
-    const response = await fetch("/assets/seed-words.json");
+    const response = await fetch("assets/seed-words.json");
     words = await response.json();
   }
 }
