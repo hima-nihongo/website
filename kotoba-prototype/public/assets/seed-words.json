@@ -1,1819 +1,272 @@
 [
-  {"reading":"あめ","written":"雨","meaning":"雨","explanation":"","level":"N5","group":"清音","initial":"あ"},
-  {"reading":"あさ","written":"朝","meaning":"早上","explanation":"","level":"N5","group":"清音","initial":"あ"},
-  {"reading":"あか","written":"赤","meaning":"紅色","explanation":"","level":"N5","group":"清音","initial":"あ"},
-  {"reading":"いぬ","written":"犬","meaning":"狗","explanation":"","level":"N5","group":"清音","initial":"い"},
-  {"reading":"いえ","written":"家","meaning":"家","explanation":"","level":"N5","group":"清音","initial":"い"},
-  {"reading":"いす","written":"椅子","meaning":"椅子","explanation":"","level":"N5","group":"清音","initial":"い"},
-  {"reading":"うみ","written":"海","meaning":"海","explanation":"","level":"N5","group":"清音","initial":"う"},
-  {"reading":"うし","written":"牛","meaning":"牛","explanation":"","level":"N5","group":"清音","initial":"う"},
-  {"reading":"うた","written":"歌","meaning":"歌曲","explanation":"","level":"N5","group":"清音","initial":"う"},
-  {"reading":"えき","written":"駅","meaning":"車站","explanation":"","level":"N5","group":"清音","initial":"え"},
-  {"reading":"えんぴつ","written":"鉛筆","meaning":"鉛筆","explanation":"","level":"N5","group":"清音","initial":"え"},
-  {"reading":"おかね","written":"お金","meaning":"錢","explanation":"","level":"N5","group":"清音","initial":"お"},
-  {"reading":"おちゃ","written":"お茶","meaning":"茶","explanation":"","level":"N5","group":"清音","initial":"お"},
-  {"reading":"かさ","written":"傘","meaning":"雨傘","explanation":"","level":"N5","group":"清音","initial":"か"},
-  {"reading":"かばん","written":"鞄","meaning":"包包","explanation":"","level":"N5","group":"清音","initial":"か"},
-  {"reading":"きつね","written":"狐","meaning":"狐狸","explanation":"","level":"N4","group":"清音","initial":"き"},
-  {"reading":"くるま","written":"車","meaning":"汽車","explanation":"","level":"N5","group":"清音","initial":"く"},
-  {"reading":"けさ","written":"今朝","meaning":"今天早上","explanation":"","level":"N5","group":"清音","initial":"け"},
-  {"reading":"こども","written":"子供","meaning":"小孩","explanation":"","level":"N5","group":"清音","initial":"こ"},
-  {"reading":"さかな","written":"魚","meaning":"魚","explanation":"","level":"N5","group":"清音","initial":"さ"},
-  {"reading":"しごと","written":"仕事","meaning":"工作","explanation":"","level":"N5","group":"清音","initial":"し"},
-  {"reading":"すし","written":"寿司","meaning":"壽司","explanation":"","level":"N5","group":"清音","initial":"す"},
-  {"reading":"せんせい","written":"先生","meaning":"老師","explanation":"","level":"N5","group":"清音","initial":"せ"},
-  {"reading":"そら","written":"空","meaning":"天空","explanation":"","level":"N5","group":"清音","initial":"そ"},
-  {"reading":"たまご","written":"卵","meaning":"雞蛋","explanation":"","level":"N5","group":"清音","initial":"た"},
-  {"reading":"ちず","written":"地図","meaning":"地圖","explanation":"","level":"N5","group":"清音","initial":"ち"},
-  {"reading":"つくえ","written":"机","meaning":"書桌","explanation":"","level":"N5","group":"清音","initial":"つ"},
-  {"reading":"てがみ","written":"手紙","meaning":"信","explanation":"","level":"N5","group":"清音","initial":"て"},
-  {"reading":"ともだち","written":"友達","meaning":"朋友","explanation":"","level":"N5","group":"清音","initial":"と"},
-  {"reading":"なつ","written":"夏","meaning":"夏天","explanation":"","level":"N5","group":"清音","initial":"な"},
-
-  {"reading":"あい","written":"愛","meaning":"愛","explanation":"","level":"N4","group":"清音","initial":"あ"},
-  {"reading":"あし","written":"足","meaning":"腳；腿","explanation":"","level":"N5","group":"清音","initial":"あ"},
-  {"reading":"あたま","written":"頭","meaning":"頭","explanation":"","level":"N5","group":"清音","initial":"あ"},
-  {"reading":"あに","written":"兄","meaning":"哥哥","explanation":"","level":"N5","group":"清音","initial":"あ"},
-  {"reading":"あね","written":"姉","meaning":"姊姊","explanation":"","level":"N5","group":"清音","initial":"あ"},
-  {"reading":"あぶら","written":"油","meaning":"油","explanation":"","level":"N4","group":"清音","initial":"あ"},
-  {"reading":"あめ","written":"飴","meaning":"糖果","explanation":"","level":"N5","group":"清音","initial":"あ"},
-  {"reading":"あんしん","written":"安心","meaning":"安心；放心","explanation":"","level":"N4","group":"清音","initial":"あ"},
-
-  {"reading":"いし","written":"石","meaning":"石頭","explanation":"","level":"N5","group":"清音","initial":"い"},
-  {"reading":"いと","written":"糸","meaning":"線","explanation":"","level":"N4","group":"清音","initial":"い"},
-  {"reading":"いろ","written":"色","meaning":"顏色","explanation":"","level":"N5","group":"清音","initial":"い"},
-  {"reading":"いみ","written":"意味","meaning":"意思；意義","explanation":"","level":"N5","group":"清音","initial":"い"},
-  {"reading":"いもうと","written":"妹","meaning":"妹妹","explanation":"","level":"N5","group":"清音","initial":"い"},
-  {"reading":"いそがしい","written":"忙しい","meaning":"忙碌","explanation":"","level":"N5","group":"清音","initial":"い"},
-  {"reading":"いたい","written":"痛い","meaning":"痛","explanation":"","level":"N5","group":"清音","initial":"い"},
-
-  {"reading":"うえ","written":"上","meaning":"上面","explanation":"","level":"N5","group":"清音","initial":"う"},
-  {"reading":"うしろ","written":"後ろ","meaning":"後面","explanation":"","level":"N5","group":"清音","initial":"う"},
-  {"reading":"うで","written":"腕","meaning":"手臂","explanation":"","level":"N4","group":"清音","initial":"う"},
-  {"reading":"うま","written":"馬","meaning":"馬","explanation":"","level":"N5","group":"清音","initial":"う"},
-  {"reading":"うち","written":"家","meaning":"家；自己家裡","explanation":"","level":"N5","group":"清音","initial":"う"},
-  {"reading":"うんどう","written":"運動","meaning":"運動","explanation":"","level":"N5","group":"清音","initial":"う"},
-  {"reading":"うつくしい","written":"美しい","meaning":"美麗","explanation":"","level":"N4","group":"清音","initial":"う"},
-
-  {"reading":"え","written":"絵","meaning":"圖畫","explanation":"","level":"N5","group":"清音","initial":"え"},
-  {"reading":"えいが","written":"映画","meaning":"電影","explanation":"","level":"N5","group":"清音","initial":"え"},
-  {"reading":"えだ","written":"枝","meaning":"樹枝","explanation":"","level":"N4","group":"清音","initial":"え"},
-  {"reading":"えらぶ","written":"選ぶ","meaning":"選擇","explanation":"","level":"N4","group":"清音","initial":"え"},
-  {"reading":"えん","written":"円","meaning":"日圓；圓形","explanation":"","level":"N5","group":"清音","initial":"え"},
-  {"reading":"えんそく","written":"遠足","meaning":"遠足；戶外教學","explanation":"","level":"N4","group":"清音","initial":"え"},
-  {"reading":"えんりょ","written":"遠慮","meaning":"客氣；顧慮","explanation":"","level":"N4","group":"清音","initial":"え"},
-
-  {"reading":"おいしい","written":"美味しい","meaning":"好吃","explanation":"","level":"N5","group":"清音","initial":"お"},
-  {"reading":"おおきい","written":"大きい","meaning":"大","explanation":"","level":"N5","group":"清音","initial":"お"},
-  {"reading":"おかしい","written":"可笑しい","meaning":"奇怪；好笑","explanation":"","level":"N4","group":"清音","initial":"お"},
-  {"reading":"おく","written":"奥","meaning":"裡面；深處","explanation":"","level":"N4","group":"清音","initial":"お"},
-  {"reading":"おと","written":"音","meaning":"聲音","explanation":"","level":"N5","group":"清音","initial":"お"},
-  {"reading":"おとな","written":"大人","meaning":"大人；成年人","explanation":"","level":"N5","group":"清音","initial":"お"},
-  {"reading":"おもい","written":"重い","meaning":"重","explanation":"","level":"N5","group":"清音","initial":"お"},
-
-  {"reading":"かお","written":"顔","meaning":"臉","explanation":"","level":"N5","group":"清音","initial":"か"},
-  {"reading":"かぎ","written":"鍵","meaning":"鑰匙","explanation":"","level":"N5","group":"清音","initial":"か"},
-  {"reading":"かぜ","written":"風邪","meaning":"感冒","explanation":"","level":"N5","group":"清音","initial":"か"},
-  {"reading":"かぞく","written":"家族","meaning":"家人；家庭","explanation":"","level":"N5","group":"清音","initial":"か"},
-  {"reading":"かた","written":"肩","meaning":"肩膀","explanation":"","level":"N4","group":"清音","initial":"か"},
-  {"reading":"かみ","written":"紙","meaning":"紙","explanation":"","level":"N5","group":"清音","initial":"か"},
-  {"reading":"からだ","written":"体","meaning":"身體","explanation":"","level":"N5","group":"清音","initial":"か"},
-
-  {"reading":"き","written":"木","meaning":"樹木","explanation":"","level":"N5","group":"清音","initial":"き"},
-  {"reading":"きいろ","written":"黄色","meaning":"黃色","explanation":"","level":"N5","group":"清音","initial":"き"},
-  {"reading":"きた","written":"北","meaning":"北方","explanation":"","level":"N5","group":"清音","initial":"き"},
-  {"reading":"きって","written":"切手","meaning":"郵票","explanation":"","level":"N5","group":"清音","initial":"き"},
-  {"reading":"きのう","written":"昨日","meaning":"昨天","explanation":"","level":"N5","group":"清音","initial":"き"},
-  {"reading":"きもち","written":"気持ち","meaning":"心情；感受","explanation":"","level":"N4","group":"清音","initial":"き"},
-  {"reading":"きもの","written":"着物","meaning":"和服","explanation":"","level":"N4","group":"清音","initial":"き"},
-
-  {"reading":"くち","written":"口","meaning":"嘴巴","explanation":"","level":"N5","group":"清音","initial":"く"},
-  {"reading":"くつ","written":"靴","meaning":"鞋子","explanation":"","level":"N5","group":"清音","initial":"く"},
-  {"reading":"くに","written":"国","meaning":"國家","explanation":"","level":"N5","group":"清音","initial":"く"},
-  {"reading":"くも","written":"雲","meaning":"雲","explanation":"","level":"N5","group":"清音","initial":"く"},
-  {"reading":"くもり","written":"曇り","meaning":"陰天","explanation":"","level":"N5","group":"清音","initial":"く"},
-  {"reading":"くらい","written":"暗い","meaning":"暗","explanation":"","level":"N5","group":"清音","initial":"く"},
-  {"reading":"くろ","written":"黒","meaning":"黑色","explanation":"","level":"N5","group":"清音","initial":"く"},
-
-  {"reading":"け","written":"毛","meaning":"毛；毛髮","explanation":"","level":"N4","group":"清音","initial":"け"},
-  {"reading":"けいかく","written":"計画","meaning":"計畫","explanation":"","level":"N4","group":"清音","initial":"け"},
-  {"reading":"けいけん","written":"経験","meaning":"經驗","explanation":"","level":"N4","group":"清音","initial":"け"},
-  {"reading":"けっこん","written":"結婚","meaning":"結婚","explanation":"","level":"N5","group":"清音","initial":"け"},
-  {"reading":"けんか","written":"喧嘩","meaning":"吵架；打架","explanation":"","level":"N4","group":"清音","initial":"け"},
-  {"reading":"けんこう","written":"健康","meaning":"健康","explanation":"","level":"N4","group":"清音","initial":"け"},
-  {"reading":"けしき","written":"景色","meaning":"景色","explanation":"","level":"N4","group":"清音","initial":"け"},
-
-  {"reading":"こえ","written":"声","meaning":"聲音；嗓音","explanation":"","level":"N5","group":"清音","initial":"こ"},
-  {"reading":"ここ","written":"ここ","meaning":"這裡","explanation":"","level":"N5","group":"清音","initial":"こ"},
-  {"reading":"こころ","written":"心","meaning":"心；內心","explanation":"","level":"N4","group":"清音","initial":"こ"},
-  {"reading":"こと","written":"事","meaning":"事情","explanation":"","level":"N5","group":"清音","initial":"こ"},
-  {"reading":"ことば","written":"言葉","meaning":"話語；詞語","explanation":"","level":"N5","group":"清音","initial":"こ"},
-  {"reading":"こまる","written":"困る","meaning":"困擾；為難","explanation":"","level":"N4","group":"清音","initial":"こ"},
-  {"reading":"こわい","written":"怖い","meaning":"可怕；害怕","explanation":"","level":"N5","group":"清音","initial":"こ"},
-
-  {"reading":"さ","written":"差","meaning":"差異；差距","explanation":"","level":"N4","group":"清音","initial":"さ"},
-  {"reading":"さがす","written":"探す","meaning":"尋找","explanation":"","level":"N5","group":"清音","initial":"さ"},
-  {"reading":"さく","written":"咲く","meaning":"開花","explanation":"","level":"N5","group":"清音","initial":"さ"},
-  {"reading":"さとう","written":"砂糖","meaning":"砂糖","explanation":"","level":"N5","group":"清音","initial":"さ"},
-  {"reading":"さら","written":"皿","meaning":"盤子","explanation":"","level":"N5","group":"清音","initial":"さ"},
-  {"reading":"さんぽ","written":"散歩","meaning":"散步","explanation":"","level":"N5","group":"清音","initial":"さ"},
-  {"reading":"さむい","written":"寒い","meaning":"寒冷","explanation":"","level":"N5","group":"清音","initial":"さ"},
-
-  {"reading":"しか","written":"鹿","meaning":"鹿","explanation":"","level":"N4","group":"清音","initial":"し"},
-  {"reading":"した","written":"下","meaning":"下面","explanation":"","level":"N5","group":"清音","initial":"し"},
-  {"reading":"しつもん","written":"質問","meaning":"問題；提問","explanation":"","level":"N5","group":"清音","initial":"し"},
-  {"reading":"しま","written":"島","meaning":"島嶼","explanation":"","level":"N4","group":"清音","initial":"し"},
-  {"reading":"しめる","written":"閉める","meaning":"關閉","explanation":"","level":"N5","group":"清音","initial":"し"},
-  {"reading":"しろ","written":"白","meaning":"白色","explanation":"","level":"N5","group":"清音","initial":"し"},
-  {"reading":"しんぶん","written":"新聞","meaning":"報紙","explanation":"","level":"N5","group":"清音","initial":"し"},
-
-  {"reading":"す","written":"酢","meaning":"醋","explanation":"","level":"N4","group":"清音","initial":"す"},
-  {"reading":"すき","written":"好き","meaning":"喜歡","explanation":"","level":"N5","group":"清音","initial":"す"},
-  {"reading":"すくない","written":"少ない","meaning":"少","explanation":"","level":"N5","group":"清音","initial":"す"},
-  {"reading":"すぐ","written":"直ぐ","meaning":"馬上；立刻","explanation":"","level":"N5","group":"清音","initial":"す"},
-  {"reading":"すな","written":"砂","meaning":"沙子","explanation":"","level":"N4","group":"清音","initial":"す"},
-  {"reading":"すむ","written":"住む","meaning":"居住","explanation":"","level":"N5","group":"清音","initial":"す"},
-  {"reading":"すわる","written":"座る","meaning":"坐","explanation":"","level":"N5","group":"清音","initial":"す"},
-
-  {"reading":"せかい","written":"世界","meaning":"世界","explanation":"","level":"N5","group":"清音","initial":"せ"},
-  {"reading":"せき","written":"席","meaning":"座位","explanation":"","level":"N5","group":"清音","initial":"せ"},
-  {"reading":"せなか","written":"背中","meaning":"背部","explanation":"","level":"N4","group":"清音","initial":"せ"},
-  {"reading":"せまい","written":"狭い","meaning":"狹窄","explanation":"","level":"N5","group":"清音","initial":"せ"},
-  {"reading":"せん","written":"線","meaning":"線","explanation":"","level":"N4","group":"清音","initial":"せ"},
-  {"reading":"せんたく","written":"洗濯","meaning":"洗衣服","explanation":"","level":"N5","group":"清音","initial":"せ"},
-  {"reading":"せんもん","written":"専門","meaning":"專業；專門領域","explanation":"","level":"N4","group":"清音","initial":"せ"},
-
-  {"reading":"そうじ","written":"掃除","meaning":"打掃","explanation":"","level":"N5","group":"清音","initial":"そ"},
-  {"reading":"そと","written":"外","meaning":"外面","explanation":"","level":"N5","group":"清音","initial":"そ"},
-  {"reading":"そば","written":"蕎麦","meaning":"蕎麥麵","explanation":"","level":"N5","group":"清音","initial":"そ"},
-  {"reading":"そら","written":"空","meaning":"天空","explanation":"","level":"N5","group":"清音","initial":"そ"},
-  {"reading":"それ","written":"それ","meaning":"那個","explanation":"","level":"N5","group":"清音","initial":"そ"},
-  {"reading":"そろそろ","written":"そろそろ","meaning":"差不多該；快要","explanation":"","level":"N4","group":"清音","initial":"そ"},
-  {"reading":"そん","written":"損","meaning":"損失；吃虧","explanation":"","level":"N4","group":"清音","initial":"そ"}
-
-
-  {"reading":"たかい","written":"高い","meaning":"高；貴","explanation":"","level":"N5","group":"清音","initial":"た"},
-  {"reading":"たくさん","written":"沢山","meaning":"很多；大量","explanation":"","level":"N5","group":"清音","initial":"た"},
-  {"reading":"たつ","written":"立つ","meaning":"站立","explanation":"","level":"N5","group":"清音","initial":"た"},
-  {"reading":"たて","written":"縦","meaning":"縱向","explanation":"","level":"N4","group":"清音","initial":"た"},
-  {"reading":"たのしい","written":"楽しい","meaning":"快樂；有趣","explanation":"","level":"N5","group":"清音","initial":"た"},
-  {"reading":"たのしみ","written":"楽しみ","meaning":"期待；樂趣","explanation":"","level":"N4","group":"清音","initial":"た"},
-  {"reading":"たま","written":"玉","meaning":"球；珠子","explanation":"","level":"N4","group":"清音","initial":"た"},
-  {"reading":"たまに","written":"たまに","meaning":"偶爾","explanation":"","level":"N4","group":"清音","initial":"た"},
-  {"reading":"たより","written":"便り","meaning":"消息；信件","explanation":"","level":"N4","group":"清音","initial":"た"},
-  {"reading":"たりる","written":"足りる","meaning":"足夠","explanation":"","level":"N4","group":"清音","initial":"た"},
-
-  {"reading":"ちいさい","written":"小さい","meaning":"小","explanation":"","level":"N5","group":"清音","initial":"ち"},
-  {"reading":"ちかい","written":"近い","meaning":"近","explanation":"","level":"N5","group":"清音","initial":"ち"},
-  {"reading":"ちかく","written":"近く","meaning":"附近","explanation":"","level":"N5","group":"清音","initial":"ち"},
-  {"reading":"ちから","written":"力","meaning":"力量；力氣","explanation":"","level":"N4","group":"清音","initial":"ち"},
-  {"reading":"ちきゅう","written":"地球","meaning":"地球","explanation":"","level":"N4","group":"清音","initial":"ち"},
-  {"reading":"ちこく","written":"遅刻","meaning":"遲到","explanation":"","level":"N4","group":"清音","initial":"ち"},
-  {"reading":"ちち","written":"父","meaning":"父親","explanation":"","level":"N5","group":"清音","initial":"ち"},
-  {"reading":"ちゅうい","written":"注意","meaning":"注意；小心","explanation":"","level":"N4","group":"清音","initial":"ち"},
-  {"reading":"ちょうど","written":"丁度","meaning":"剛好；正好","explanation":"","level":"N5","group":"清音","initial":"ち"},
-  {"reading":"ちょっと","written":"ちょっと","meaning":"稍微；一下子","explanation":"","level":"N5","group":"清音","initial":"ち"},
-
-  {"reading":"つかう","written":"使う","meaning":"使用","explanation":"","level":"N5","group":"清音","initial":"つ"},
-  {"reading":"つかれる","written":"疲れる","meaning":"疲累","explanation":"","level":"N5","group":"清音","initial":"つ"},
-  {"reading":"つき","written":"月","meaning":"月亮；月份","explanation":"","level":"N5","group":"清音","initial":"つ"},
-  {"reading":"つぎ","written":"次","meaning":"下一個；接下來","explanation":"","level":"N5","group":"清音","initial":"つ"},
-  {"reading":"つく","written":"着く","meaning":"抵達","explanation":"","level":"N5","group":"清音","initial":"つ"},
-  {"reading":"つくる","written":"作る","meaning":"製作；做","explanation":"","level":"N5","group":"清音","initial":"つ"},
-  {"reading":"つける","written":"付ける","meaning":"附上；打開（電器）","explanation":"","level":"N4","group":"清音","initial":"つ"},
-  {"reading":"つとめる","written":"勤める","meaning":"任職；工作","explanation":"","level":"N4","group":"清音","initial":"つ"},
-  {"reading":"つま","written":"妻","meaning":"妻子","explanation":"","level":"N5","group":"清音","initial":"つ"},
-  {"reading":"つよい","written":"強い","meaning":"強；強壯","explanation":"","level":"N5","group":"清音","initial":"つ"},
-
-  {"reading":"て","written":"手","meaning":"手","explanation":"","level":"N5","group":"清音","initial":"て"},
-  {"reading":"ていねい","written":"丁寧","meaning":"有禮貌；仔細","explanation":"","level":"N4","group":"清音","initial":"て"},
-  {"reading":"てきとう","written":"適当","meaning":"適當；隨便","explanation":"","level":"N4","group":"清音","initial":"て"},
-  {"reading":"てつだう","written":"手伝う","meaning":"幫忙","explanation":"","level":"N5","group":"清音","initial":"て"},
-  {"reading":"てら","written":"寺","meaning":"寺廟","explanation":"","level":"N4","group":"清音","initial":"て"},
-  {"reading":"てんき","written":"天気","meaning":"天氣","explanation":"","level":"N5","group":"清音","initial":"て"},
-  {"reading":"てんらんかい","written":"展覧会","meaning":"展覽會","explanation":"","level":"N4","group":"清音","initial":"て"},
-  {"reading":"てんぷら","written":"天ぷら","meaning":"天婦羅","explanation":"","level":"N4","group":"清音","initial":"て"},
-  {"reading":"てん","written":"点","meaning":"點；分數","explanation":"","level":"N5","group":"清音","initial":"て"},
-  {"reading":"てんじ","written":"展示","meaning":"展示","explanation":"","level":"N4","group":"清音","initial":"て"},
-
-  {"reading":"とおい","written":"遠い","meaning":"遠","explanation":"","level":"N5","group":"清音","initial":"と"},
-  {"reading":"とおる","written":"通る","meaning":"通過；經過","explanation":"","level":"N4","group":"清音","initial":"と"},
-  {"reading":"とき","written":"時","meaning":"時候；時間","explanation":"","level":"N5","group":"清音","initial":"と"},
-  {"reading":"とけい","written":"時計","meaning":"時鐘；手錶","explanation":"","level":"N5","group":"清音","initial":"と"},
-  {"reading":"ところ","written":"所","meaning":"地方；場所","explanation":"","level":"N5","group":"清音","initial":"と"},
-  {"reading":"とし","written":"年","meaning":"年；歲數","explanation":"","level":"N5","group":"清音","initial":"と"},
-  {"reading":"としょかん","written":"図書館","meaning":"圖書館","explanation":"","level":"N5","group":"清音","initial":"と"},
-  {"reading":"とても","written":"とても","meaning":"非常；很","explanation":"","level":"N5","group":"清音","initial":"と"},
-  {"reading":"とぶ","written":"飛ぶ","meaning":"飛；跳","explanation":"","level":"N4","group":"清音","initial":"と"},
-  {"reading":"とまる","written":"止まる","meaning":"停止；停下","explanation":"","level":"N5","group":"清音","initial":"と"},
-
-  {"reading":"なか","written":"中","meaning":"裡面；中間","explanation":"","level":"N5","group":"清音","initial":"な"},
-  {"reading":"ながい","written":"長い","meaning":"長","explanation":"","level":"N5","group":"清音","initial":"な"},
-  {"reading":"ながす","written":"流す","meaning":"沖走；流動","explanation":"","level":"N4","group":"清音","initial":"な"},
-  {"reading":"なく","written":"泣く","meaning":"哭","explanation":"","level":"N5","group":"清音","initial":"な"},
-  {"reading":"なくす","written":"なくす","meaning":"弄丟；遺失","explanation":"","level":"N4","group":"清音","initial":"な"},
-  {"reading":"なげる","written":"投げる","meaning":"投擲；丟","explanation":"","level":"N4","group":"清音","initial":"な"},
-  {"reading":"なつかしい","written":"懐かしい","meaning":"令人懷念","explanation":"","level":"N4","group":"清音","initial":"な"},
-  {"reading":"なべ","written":"鍋","meaning":"鍋子；火鍋","explanation":"","level":"N4","group":"清音","initial":"な"},
-  {"reading":"なまえ","written":"名前","meaning":"名字","explanation":"","level":"N5","group":"清音","initial":"な"},
-  {"reading":"ならう","written":"習う","meaning":"學習","explanation":"","level":"N5","group":"清音","initial":"な"},
-
-  {"reading":"に","written":"二","meaning":"二","explanation":"","level":"N5","group":"清音","initial":"に"},
-  {"reading":"におい","written":"匂い","meaning":"氣味","explanation":"","level":"N4","group":"清音","initial":"に"},
-  {"reading":"にく","written":"肉","meaning":"肉","explanation":"","level":"N5","group":"清音","initial":"に"},
-  {"reading":"にし","written":"西","meaning":"西方","explanation":"","level":"N5","group":"清音","initial":"に"},
-  {"reading":"にちようび","written":"日曜日","meaning":"星期日","explanation":"","level":"N5","group":"清音","initial":"に"},
-  {"reading":"にっき","written":"日記","meaning":"日記","explanation":"","level":"N4","group":"清音","initial":"に"},
-  {"reading":"にる","written":"似る","meaning":"相似","explanation":"","level":"N4","group":"清音","initial":"に"},
-  {"reading":"にわ","written":"庭","meaning":"庭院","explanation":"","level":"N5","group":"清音","initial":"に"},
-  {"reading":"にんぎょう","written":"人形","meaning":"人偶","explanation":"","level":"N4","group":"清音","initial":"に"},
-  {"reading":"にんじん","written":"人参","meaning":"紅蘿蔔","explanation":"","level":"N5","group":"清音","initial":"に"},
-
-  {"reading":"ぬぐ","written":"脱ぐ","meaning":"脫下（衣物、鞋子）","explanation":"","level":"N5","group":"清音","initial":"ぬ"},
-  {"reading":"ぬる","written":"塗る","meaning":"塗抹","explanation":"","level":"N4","group":"清音","initial":"ぬ"},
-  {"reading":"ぬの","written":"布","meaning":"布","explanation":"","level":"N4","group":"清音","initial":"ぬ"},
-  {"reading":"ぬま","written":"沼","meaning":"沼澤","explanation":"","level":"N4","group":"清音","initial":"ぬ"},
-  {"reading":"ぬすむ","written":"盗む","meaning":"偷竊","explanation":"","level":"N4","group":"清音","initial":"ぬ"},
-  {"reading":"ぬく","written":"抜く","meaning":"拔出；抽掉","explanation":"","level":"N4","group":"清音","initial":"ぬ"},
-  {"reading":"ぬくい","written":"温い","meaning":"溫暖（方言用法）","explanation":"","level":"N4","group":"清音","initial":"ぬ"},
-  {"reading":"ぬりえ","written":"塗り絵","meaning":"著色畫","explanation":"","level":"N4","group":"清音","initial":"ぬ"},
-  {"reading":"ぬか","written":"糠","meaning":"米糠","explanation":"","level":"N4","group":"清音","initial":"ぬ"},
-  {"reading":"ぬし","written":"主","meaning":"主人；主宰者","explanation":"","level":"N4","group":"清音","initial":"ぬ"},
-
-  {"reading":"ね","written":"根","meaning":"根；根部","explanation":"","level":"N4","group":"清音","initial":"ね"},
-  {"reading":"ねこ","written":"猫","meaning":"貓","explanation":"","level":"N5","group":"清音","initial":"ね"},
-  {"reading":"ねつ","written":"熱","meaning":"發燒；熱度","explanation":"","level":"N4","group":"清音","initial":"ね"},
-  {"reading":"ねだん","written":"値段","meaning":"價格","explanation":"","level":"N5","group":"清音","initial":"ね"},
-  {"reading":"ねむい","written":"眠い","meaning":"想睡；睏","explanation":"","level":"N5","group":"清音","initial":"ね"},
-  {"reading":"ねむる","written":"眠る","meaning":"睡覺","explanation":"","level":"N4","group":"清音","initial":"ね"},
-  {"reading":"ねらう","written":"狙う","meaning":"瞄準；鎖定目標","explanation":"","level":"N4","group":"清音","initial":"ね"},
-  {"reading":"ねん","written":"年","meaning":"年","explanation":"","level":"N5","group":"清音","initial":"ね"},
-  {"reading":"ねんど","written":"粘土","meaning":"黏土","explanation":"","level":"N4","group":"清音","initial":"ね"},
-  {"reading":"ねんれい","written":"年齢","meaning":"年齡","explanation":"","level":"N4","group":"清音","initial":"ね"},
-
-  {"reading":"の","written":"野","meaning":"原野；田野","explanation":"","level":"N4","group":"清音","initial":"の"},
-  {"reading":"のこす","written":"残す","meaning":"留下；剩下","explanation":"","level":"N4","group":"清音","initial":"の"},
-  {"reading":"のこる","written":"残る","meaning":"剩下；留下","explanation":"","level":"N4","group":"清音","initial":"の"},
-  {"reading":"のせる","written":"乗せる","meaning":"讓人搭乘；放上","explanation":"","level":"N4","group":"清音","initial":"の"},
-  {"reading":"のど","written":"喉","meaning":"喉嚨","explanation":"","level":"N4","group":"清音","initial":"の"},
-  {"reading":"のばす","written":"伸ばす","meaning":"伸展；延長","explanation":"","level":"N4","group":"清音","initial":"の"},
-  {"reading":"のびる","written":"伸びる","meaning":"伸長；增長","explanation":"","level":"N4","group":"清音","initial":"の"},
-  {"reading":"のぼる","written":"登る","meaning":"攀登；爬上","explanation":"","level":"N5","group":"清音","initial":"の"},
-  {"reading":"のむ","written":"飲む","meaning":"喝","explanation":"","level":"N5","group":"清音","initial":"の"},
-  {"reading":"のり","written":"海苔","meaning":"海苔","explanation":"","level":"N4","group":"清音","initial":"の"}
-
-
-
-  {"reading":"は","written":"葉","meaning":"葉子","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はいる","written":"入る","meaning":"進入；進去","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はこ","written":"箱","meaning":"箱子","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はし","written":"箸","meaning":"筷子","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はし","written":"橋","meaning":"橋","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はじ","written":"恥","meaning":"羞恥；丟臉","explanation":"","level":"N4","group":"清音","initial":"は"},
-  {"reading":"はじまる","written":"始まる","meaning":"開始","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はじめ","written":"初め","meaning":"開始；最初","explanation":"","level":"N4","group":"清音","initial":"は"},
-  {"reading":"はた","written":"旗","meaning":"旗子","explanation":"","level":"N4","group":"清音","initial":"は"},
-  {"reading":"はたけ","written":"畑","meaning":"旱田；菜園","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はな","written":"花","meaning":"花","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はな","written":"鼻","meaning":"鼻子","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はなす","written":"話す","meaning":"說話","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はなれる","written":"離れる","meaning":"離開；分開","explanation":"","level":"N4","group":"清音","initial":"は"},
-  {"reading":"はやい","written":"早い","meaning":"早","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はやい","written":"速い","meaning":"快","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はやし","written":"林","meaning":"樹林","explanation":"","level":"N4","group":"清音","initial":"は"},
-  {"reading":"はら","written":"腹","meaning":"肚子","explanation":"","level":"N4","group":"清音","initial":"は"},
-  {"reading":"はる","written":"春","meaning":"春天","explanation":"","level":"N5","group":"清音","initial":"は"},
-  {"reading":"はれる","written":"晴れる","meaning":"放晴","explanation":"","level":"N5","group":"清音","initial":"は"},
-
-  {"reading":"ひ","written":"日","meaning":"日子；太陽","explanation":"","level":"N5","group":"清音","initial":"ひ"},
-  {"reading":"ひ","written":"火","meaning":"火","explanation":"","level":"N5","group":"清音","initial":"ひ"},
-  {"reading":"ひえる","written":"冷える","meaning":"變冷；著涼","explanation":"","level":"N4","group":"清音","initial":"ひ"},
-  {"reading":"ひかり","written":"光","meaning":"光；光線","explanation":"","level":"N4","group":"清音","initial":"ひ"},
-  {"reading":"ひく","written":"引く","meaning":"拉；抽；減去","explanation":"","level":"N5","group":"清音","initial":"ひ"},
-  {"reading":"ひくい","written":"低い","meaning":"低；矮","explanation":"","level":"N5","group":"清音","initial":"ひ"},
-  {"reading":"ひこうき","written":"飛行機","meaning":"飛機","explanation":"","level":"N5","group":"清音","initial":"ひ"},
-  {"reading":"ひさしぶり","written":"久しぶり","meaning":"好久不見","explanation":"","level":"N4","group":"清音","initial":"ひ"},
-  {"reading":"ひだり","written":"左","meaning":"左邊","explanation":"","level":"N5","group":"清音","initial":"ひ"},
-  {"reading":"ひと","written":"人","meaning":"人","explanation":"","level":"N5","group":"清音","initial":"ひ"},
-  {"reading":"ひとつ","written":"一つ","meaning":"一個","explanation":"","level":"N5","group":"清音","initial":"ひ"},
-  {"reading":"ひとり","written":"一人","meaning":"一個人","explanation":"","level":"N5","group":"清音","initial":"ひ"},
-  {"reading":"ひま","written":"暇","meaning":"空閒","explanation":"","level":"N5","group":"清音","initial":"ひ"},
-  {"reading":"ひみつ","written":"秘密","meaning":"秘密","explanation":"","level":"N4","group":"清音","initial":"ひ"},
-  {"reading":"ひろい","written":"広い","meaning":"寬廣；寬敞","explanation":"","level":"N5","group":"清音","initial":"ひ"},
-  {"reading":"ひろう","written":"拾う","meaning":"撿起","explanation":"","level":"N4","group":"清音","initial":"ひ"},
-
-  {"reading":"ふく","written":"服","meaning":"衣服","explanation":"","level":"N5","group":"清音","initial":"ふ"},
-  {"reading":"ふく","written":"吹く","meaning":"吹","explanation":"","level":"N5","group":"清音","initial":"ふ"},
-  {"reading":"ふえる","written":"増える","meaning":"增加","explanation":"","level":"N4","group":"清音","initial":"ふ"},
-  {"reading":"ふかい","written":"深い","meaning":"深","explanation":"","level":"N4","group":"清音","initial":"ふ"},
-  {"reading":"ふくろ","written":"袋","meaning":"袋子","explanation":"","level":"N5","group":"清音","initial":"ふ"},
-  {"reading":"ふた","written":"蓋","meaning":"蓋子","explanation":"","level":"N4","group":"清音","initial":"ふ"},
-  {"reading":"ふたり","written":"二人","meaning":"兩個人","explanation":"","level":"N5","group":"清音","initial":"ふ"},
-  {"reading":"ふつう","written":"普通","meaning":"普通；一般","explanation":"","level":"N4","group":"清音","initial":"ふ"},
-  {"reading":"ふとい","written":"太い","meaning":"粗；胖","explanation":"","level":"N5","group":"清音","initial":"ふ"},
-  {"reading":"ふる","written":"降る","meaning":"下（雨、雪）","explanation":"","level":"N5","group":"清音","initial":"ふ"},
-  {"reading":"ふるい","written":"古い","meaning":"舊","explanation":"","level":"N5","group":"清音","initial":"ふ"},
-  {"reading":"ふれる","written":"触れる","meaning":"碰觸；接觸","explanation":"","level":"N4","group":"清音","initial":"ふ"},
-
-  {"reading":"へ","written":"辺","meaning":"附近；一帶","explanation":"","level":"N4","group":"清音","initial":"へ"},
-  {"reading":"へた","written":"下手","meaning":"不擅長","explanation":"","level":"N5","group":"清音","initial":"へ"},
-  {"reading":"へや","written":"部屋","meaning":"房間","explanation":"","level":"N5","group":"清音","initial":"へ"},
-  {"reading":"へる","written":"減る","meaning":"減少","explanation":"","level":"N4","group":"清音","initial":"へ"},
-  {"reading":"へん","written":"辺","meaning":"附近；周圍","explanation":"","level":"N4","group":"清音","initial":"へ"},
-
-  {"reading":"ほ","written":"穂","meaning":"穗","explanation":"","level":"N4","group":"清音","initial":"ほ"},
-  {"reading":"ほう","written":"方","meaning":"方向；方面","explanation":"","level":"N5","group":"清音","initial":"ほ"},
-  {"reading":"ほか","written":"他","meaning":"其他；另外","explanation":"","level":"N5","group":"清音","initial":"ほ"},
-  {"reading":"ほしい","written":"欲しい","meaning":"想要","explanation":"","level":"N5","group":"清音","initial":"ほ"},
-  {"reading":"ほそい","written":"細い","meaning":"細；瘦","explanation":"","level":"N5","group":"清音","initial":"ほ"},
-  {"reading":"ほとんど","written":"殆ど","meaning":"幾乎；大部分","explanation":"","level":"N4","group":"清音","initial":"ほ"},
-  {"reading":"ほね","written":"骨","meaning":"骨頭","explanation":"","level":"N4","group":"清音","initial":"ほ"},
-  {"reading":"ほる","written":"掘る","meaning":"挖掘","explanation":"","level":"N4","group":"清音","initial":"ほ"},
-  {"reading":"ほめる","written":"褒める","meaning":"稱讚","explanation":"","level":"N4","group":"清音","initial":"ほ"},
-  {"reading":"ほる","written":"彫る","meaning":"雕刻","explanation":"","level":"N4","group":"清音","initial":"ほ"},
-
-  {"reading":"ま","written":"間","meaning":"空間；時間","explanation":"","level":"N4","group":"清音","initial":"ま"},
-  {"reading":"まえ","written":"前","meaning":"前面；之前","explanation":"","level":"N5","group":"清音","initial":"ま"},
-  {"reading":"まがる","written":"曲がる","meaning":"轉彎；彎曲","explanation":"","level":"N5","group":"清音","initial":"ま"},
-  {"reading":"まける","written":"負ける","meaning":"輸；敗北","explanation":"","level":"N5","group":"清音","initial":"ま"},
-  {"reading":"まじめ","written":"真面目","meaning":"認真；踏實","explanation":"","level":"N4","group":"清音","initial":"ま"},
-  {"reading":"まつ","written":"待つ","meaning":"等待","explanation":"","level":"N5","group":"清音","initial":"ま"},
-  {"reading":"まつ","written":"松","meaning":"松樹","explanation":"","level":"N4","group":"清音","initial":"ま"},
-  {"reading":"まど","written":"窓","meaning":"窗戶","explanation":"","level":"N5","group":"清音","initial":"ま"},
-  {"reading":"まる","written":"丸","meaning":"圓形；圈","explanation":"","level":"N4","group":"清音","initial":"ま"},
-  {"reading":"まるい","written":"丸い","meaning":"圓的","explanation":"","level":"N5","group":"清音","initial":"ま"},
-  {"reading":"まわす","written":"回す","meaning":"轉動；傳遞","explanation":"","level":"N4","group":"清音","initial":"ま"},
-  {"reading":"まわる","written":"回る","meaning":"旋轉；繞行","explanation":"","level":"N4","group":"清音","initial":"ま"},
-
-  {"reading":"み","written":"実","meaning":"果實；成果","explanation":"","level":"N4","group":"清音","initial":"み"},
-  {"reading":"みえる","written":"見える","meaning":"看得見","explanation":"","level":"N5","group":"清音","initial":"み"},
-  {"reading":"みぎ","written":"右","meaning":"右邊","explanation":"","level":"N5","group":"清音","initial":"み"},
-  {"reading":"みじかい","written":"短い","meaning":"短","explanation":"","level":"N5","group":"清音","initial":"み"},
-  {"reading":"みず","written":"水","meaning":"水","explanation":"","level":"N5","group":"清音","initial":"み"},
-  {"reading":"みせ","written":"店","meaning":"店","explanation":"","level":"N5","group":"清音","initial":"み"},
-  {"reading":"みせる","written":"見せる","meaning":"給人看；展示","explanation":"","level":"N5","group":"清音","initial":"み"},
-  {"reading":"みち","written":"道","meaning":"道路；路","explanation":"","level":"N5","group":"清音","initial":"み"},
-  {"reading":"みどり","written":"緑","meaning":"綠色","explanation":"","level":"N5","group":"清音","initial":"み"},
-  {"reading":"みな","written":"皆","meaning":"大家；所有人","explanation":"","level":"N4","group":"清音","initial":"み"},
-  {"reading":"みなみ","written":"南","meaning":"南方","explanation":"","level":"N5","group":"清音","initial":"み"},
-  {"reading":"みみ","written":"耳","meaning":"耳朵","explanation":"","level":"N5","group":"清音","initial":"み"},
-
-  {"reading":"むかう","written":"向かう","meaning":"前往；朝向","explanation":"","level":"N4","group":"清音","initial":"む"},
-  {"reading":"むかし","written":"昔","meaning":"以前；從前","explanation":"","level":"N5","group":"清音","initial":"む"},
-  {"reading":"むく","written":"向く","meaning":"朝向；面向","explanation":"","level":"N4","group":"清音","initial":"む"},
-  {"reading":"むし","written":"虫","meaning":"蟲","explanation":"","level":"N5","group":"清音","initial":"む"},
-  {"reading":"むしろ","written":"寧ろ","meaning":"倒不如；反而","explanation":"","level":"N4","group":"清音","initial":"む"},
-  {"reading":"むすこ","written":"息子","meaning":"兒子","explanation":"","level":"N5","group":"清音","initial":"む"},
-  {"reading":"むすめ","written":"娘","meaning":"女兒；年輕女子","explanation":"","level":"N5","group":"清音","initial":"む"},
-  {"reading":"むね","written":"胸","meaning":"胸部","explanation":"","level":"N4","group":"清音","initial":"む"},
-  {"reading":"むら","written":"村","meaning":"村莊","explanation":"","level":"N5","group":"清音","initial":"む"},
-  {"reading":"むり","written":"無理","meaning":"勉強；不可能","explanation":"","level":"N4","group":"清音","initial":"む"},
-
-  {"reading":"め","written":"目","meaning":"眼睛","explanation":"","level":"N5","group":"清音","initial":"め"},
-  {"reading":"め","written":"芽","meaning":"芽；嫩芽","explanation":"","level":"N4","group":"清音","initial":"め"},
-  {"reading":"めい","written":"姪","meaning":"姪女","explanation":"","level":"N4","group":"清音","initial":"め"},
-  {"reading":"めがね","written":"眼鏡","meaning":"眼鏡","explanation":"","level":"N5","group":"清音","initial":"め"},
-  {"reading":"めし","written":"飯","meaning":"飯；餐食","explanation":"","level":"N4","group":"清音","initial":"め"},
-  {"reading":"めずらしい","written":"珍しい","meaning":"稀奇；少見","explanation":"","level":"N4","group":"清音","initial":"め"},
-  {"reading":"めだつ","written":"目立つ","meaning":"顯眼；引人注目","explanation":"","level":"N4","group":"清音","initial":"め"},
-  {"reading":"めちゃくちゃ","written":"滅茶苦茶","meaning":"亂七八糟；非常","explanation":"","level":"N4","group":"清音","initial":"め"},
-
-  {"reading":"も","written":"藻","meaning":"藻類","explanation":"","level":"N4","group":"清音","initial":"も"},
-  {"reading":"もう","written":"もう","meaning":"已經；再","explanation":"","level":"N5","group":"清音","initial":"も"},
-  {"reading":"もえる","written":"燃える","meaning":"燃燒","explanation":"","level":"N4","group":"清音","initial":"も"},
-  {"reading":"もく","written":"木","meaning":"木；星期四的簡稱","explanation":"","level":"N4","group":"清音","initial":"も"},
-  {"reading":"もし","written":"もし","meaning":"如果；假如","explanation":"","level":"N4","group":"清音","initial":"も"},
-  {"reading":"もしもし","written":"もしもし","meaning":"喂（電話用語）","explanation":"","level":"N5","group":"清音","initial":"も"},
-  {"reading":"もち","written":"餅","meaning":"麻糬","explanation":"","level":"N5","group":"清音","initial":"も"},
-  {"reading":"もちろん","written":"もちろん","meaning":"當然","explanation":"","level":"N4","group":"清音","initial":"も"},
-  {"reading":"もつ","written":"持つ","meaning":"拿；持有","explanation":"","level":"N5","group":"清音","initial":"も"},
-  {"reading":"もと","written":"元","meaning":"原本；根源","explanation":"","level":"N4","group":"清音","initial":"も"},
-  {"reading":"もどる","written":"戻る","meaning":"返回；恢復","explanation":"","level":"N4","group":"清音","initial":"も"},
-  {"reading":"もらう","written":"もらう","meaning":"收到；得到","explanation":"","level":"N5","group":"清音","initial":"も"}
-
-
-
-
   {
-    "reading": "やさい",
-    "written": "野菜",
-    "meaning": "蔬菜",
-    "explanation": "",
+    "reading": "あめ",
+    "written": "雨",
+    "meaning": "下雨",
+    "explanation": "天空中落下來的水。",
     "level": "N5",
     "group": "清音",
-    "initial": "や"
+    "initial": "あ"
   },
   {
-    "reading": "やすい",
-    "written": "安い",
-    "meaning": "便宜的",
-    "explanation": "",
+    "reading": "あさ",
+    "written": "朝",
+    "meaning": "早上",
+    "explanation": "一天剛開始的時間。",
     "level": "N5",
     "group": "清音",
-    "initial": "や"
+    "initial": "あ"
   },
   {
-    "reading": "やすみ",
-    "written": "休み",
-    "meaning": "休息、休假",
-    "explanation": "",
+    "reading": "あか",
+    "written": "赤",
+    "meaning": "紅色",
+    "explanation": "一種顏色。",
     "level": "N5",
     "group": "清音",
-    "initial": "や"
+    "initial": "あ"
   },
   {
-    "reading": "やま",
-    "written": "山",
-    "meaning": "山",
-    "explanation": "",
+    "reading": "いぬ",
+    "written": "犬",
+    "meaning": "狗",
+    "explanation": "常見的寵物，會汪汪叫。",
     "level": "N5",
     "group": "清音",
-    "initial": "や"
+    "initial": "い"
   },
   {
-    "reading": "やね",
-    "written": "屋根",
-    "meaning": "屋頂",
-    "explanation": "",
-    "level": "N4",
-    "group": "清音",
-    "initial": "や"
-  },
-  {
-    "reading": "やくそく",
-    "written": "約束",
-    "meaning": "約定、約會",
-    "explanation": "",
+    "reading": "いえ",
+    "written": "家",
+    "meaning": "家",
+    "explanation": "人們生活、休息的地方。",
     "level": "N5",
     "group": "清音",
-    "initial": "や"
+    "initial": "い"
   },
   {
-    "reading": "やく",
-    "written": "焼く",
-    "meaning": "烤、燒",
-    "explanation": "",
-    "level": "N4",
-    "group": "清音",
-    "initial": "や"
-  },
-  {
-    "reading": "やおや",
-    "written": "八百屋",
-    "meaning": "蔬果店",
-    "explanation": "",
-    "level": "N4",
-    "group": "清音",
-    "initial": "や"
-  },
-  {
-    "reading": "ゆき",
-    "written": "雪",
-    "meaning": "雪",
-    "explanation": "",
+    "reading": "いす",
+    "written": "椅子",
+    "meaning": "椅子",
+    "explanation": "坐下來休息時使用的家具。",
     "level": "N5",
     "group": "清音",
-    "initial": "ゆ"
+    "initial": "い"
   },
   {
-    "reading": "ゆび",
-    "written": "指",
-    "meaning": "手指、腳趾",
-    "explanation": "",
+    "reading": "うみ",
+    "written": "海",
+    "meaning": "海",
+    "explanation": "廣大的鹹水水域。",
     "level": "N5",
     "group": "清音",
-    "initial": "ゆ"
+    "initial": "う"
   },
   {
-    "reading": "ゆめ",
-    "written": "夢",
-    "meaning": "夢",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "ゆ"
-  },
-  {
-    "reading": "ゆか",
-    "written": "床",
-    "meaning": "地板",
-    "explanation": "",
-    "level": "N4",
-    "group": "清音",
-    "initial": "ゆ"
-  },
-  {
-    "reading": "ゆうがた",
-    "written": "夕方",
-    "meaning": "傍晚",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "ゆ"
-  },
-  {
-    "reading": "ゆうべ",
-    "written": "昨夜",
-    "meaning": "昨晚",
-    "explanation": "",
-    "level": "N4",
-    "group": "清音",
-    "initial": "ゆ"
-  },
-  {
-    "reading": "ゆのみ",
-    "written": "湯飲み",
-    "meaning": "茶杯",
-    "explanation": "",
-    "level": "N4",
-    "group": "清音",
-    "initial": "ゆ"
-  },
-  {
-    "reading": "ゆげ",
-    "written": "湯気",
-    "meaning": "蒸氣",
-    "explanation": "",
-    "level": "N4",
-    "group": "清音",
-    "initial": "ゆ"
-  },
-  {
-    "reading": "よる",
-    "written": "夜",
-    "meaning": "晚上、夜晚",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "よ"
-  },
-  {
-    "reading": "よむ",
-    "written": "読む",
-    "meaning": "讀、閱讀",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "よ"
-  },
-  {
-    "reading": "よぶ",
-    "written": "呼ぶ",
-    "meaning": "叫、呼喚",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "よ"
-  },
-  {
-    "reading": "よい",
-    "written": "良い",
-    "meaning": "好、良好",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "よ"
-  },
-  {
-    "reading": "よこ",
-    "written": "横",
-    "meaning": "旁邊、側面",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "よ"
-  },
-  {
-    "reading": "ようふく",
-    "written": "洋服",
-    "meaning": "西式服裝",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "よ"
-  },
-  {
-    "reading": "ようす",
-    "written": "様子",
-    "meaning": "情況、樣子",
-    "explanation": "",
-    "level": "N4",
-    "group": "清音",
-    "initial": "よ"
-  },
-  {
-    "reading": "よける",
-    "written": "避ける",
-    "meaning": "避開、閃躲",
-    "explanation": "",
-    "level": "N4",
-    "group": "清音",
-    "initial": "よ"
-  },
-  {
-    "reading": "わたし",
-    "written": "私",
-    "meaning": "我",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "わ"
-  },
-  {
-    "reading": "わかい",
-    "written": "若い",
-    "meaning": "年輕的",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "わ"
-  },
-  {
-    "reading": "わかる",
-    "written": "分かる",
-    "meaning": "了解、明白",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "わ"
-  },
-  {
-    "reading": "わらう",
-    "written": "笑う",
-    "meaning": "笑",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "わ"
-  },
-  {
-    "reading": "わすれる",
-    "written": "忘れる",
-    "meaning": "忘記",
-    "explanation": "",
-    "level": "N5",
-    "group": "清音",
-    "initial": "わ"
-  },
-  {
-    "reading": "わける",
-    "written": "分ける",
-    "meaning": "分開、分配",
-    "explanation": "",
-    "level": "N4",
-    "group": "清音",
-    "initial": "わ"
-  }
-
-
-  {
-    "reading": "がいこく",
-    "written": "外国",
-    "meaning": "外國",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "が"
-  },
-  {
-    "reading": "がいこくじん",
-    "written": "外国人",
-    "meaning": "外國人",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "が"
-  },
-  {
-    "reading": "がくせい",
-    "written": "学生",
-    "meaning": "學生",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "が"
-  },
-  {
-    "reading": "がっこう",
-    "written": "学校",
-    "meaning": "學校",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "が"
-  },
-  {
-    "reading": "がか",
-    "written": "画家",
-    "meaning": "畫家",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "が"
-  },
-  {
-    "reading": "がくぶ",
-    "written": "学部",
-    "meaning": "學院、學系",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "が"
-  },
-  {
-    "reading": "がまん",
-    "written": "我慢",
-    "meaning": "忍耐",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "が"
-  },
-  {
-    "reading": "ぎんこう",
-    "written": "銀行",
-    "meaning": "銀行",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ぎ"
-  },
-  {
-    "reading": "ぎゅうにく",
-    "written": "牛肉",
-    "meaning": "牛肉",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ぎ"
-  },
-  {
-    "reading": "ぎゅう",
+    "reading": "うし",
     "written": "牛",
     "meaning": "牛",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ぎ"
-  },
-  {
-    "reading": "ぎじゅつ",
-    "written": "技術",
-    "meaning": "技術",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ぎ"
-  },
-  {
-    "reading": "ぎもん",
-    "written": "疑問",
-    "meaning": "疑問",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ぎ"
-  },
-  {
-    "reading": "ぐあい",
-    "written": "具合",
-    "meaning": "狀況、身體狀態",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ぐ"
-  },
-  {
-    "reading": "ぐち",
-    "written": "愚痴",
-    "meaning": "抱怨、牢騷",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ぐ"
-  },
-  {
-    "reading": "ぐうぜん",
-    "written": "偶然",
-    "meaning": "偶然",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ぐ"
-  },
-  {
-    "reading": "ぐん",
-    "written": "軍",
-    "meaning": "軍隊",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ぐ"
-  },
-  {
-    "reading": "げんき",
-    "written": "元気",
-    "meaning": "健康、有精神",
-    "explanation": "",
+    "explanation": "提供牛奶，也常見於農場的動物。",
     "level": "N5",
-    "group": "濁音",
-    "initial": "げ"
+    "group": "清音",
+    "initial": "う"
   },
   {
-    "reading": "げつようび",
-    "written": "月曜日",
-    "meaning": "星期一",
-    "explanation": "",
+    "reading": "うた",
+    "written": "歌",
+    "meaning": "歌",
+    "explanation": "有旋律，可以唱出來的音樂。",
     "level": "N5",
-    "group": "濁音",
-    "initial": "げ"
+    "group": "清音",
+    "initial": "う"
   },
   {
-    "reading": "げんかん",
-    "written": "玄関",
-    "meaning": "玄關",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "げ"
-  },
-  {
-    "reading": "ごご",
-    "written": "午後",
-    "meaning": "下午",
-    "explanation": "",
+    "reading": "えき",
+    "written": "駅",
+    "meaning": "車站",
+    "explanation": "搭乘電車或火車的地方。",
     "level": "N5",
-    "group": "濁音",
-    "initial": "ご"
+    "group": "清音",
+    "initial": "え"
   },
   {
-    "reading": "ごぜん",
-    "written": "午前",
-    "meaning": "上午",
-    "explanation": "",
+    "reading": "えんぴつ",
+    "written": "鉛筆",
+    "meaning": "鉛筆",
+    "explanation": "用來寫字或畫圖的文具。",
     "level": "N5",
-    "group": "濁音",
-    "initial": "ご"
+    "group": "清音",
+    "initial": "え"
   },
-
   {
-    "reading": "ざっし",
-    "written": "雑誌",
-    "meaning": "雜誌",
-    "explanation": "",
+    "reading": "おかね",
+    "written": "お金",
+    "meaning": "錢",
+    "explanation": "買東西或支付費用時使用。",
     "level": "N5",
-    "group": "濁音",
-    "initial": "ざ"
+    "group": "清音",
+    "initial": "お"
   },
   {
-    "reading": "ざせき",
-    "written": "座席",
-    "meaning": "座位",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ざ"
-  },
-  {
-    "reading": "ざいりょう",
-    "written": "材料",
-    "meaning": "材料",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ざ"
-  },
-  {
-    "reading": "ざる",
-    "written": "ざる",
-    "meaning": "竹製瀝水籃",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ざ"
-  },
-  {
-    "reading": "じかん",
-    "written": "時間",
-    "meaning": "時間",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "じ"
-  },
-  {
-    "reading": "じしょ",
-    "written": "辞書",
-    "meaning": "字典",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "じ"
-  },
-  {
-    "reading": "じてんしゃ",
-    "written": "自転車",
-    "meaning": "腳踏車",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "じ"
-  },
-  {
-    "reading": "じゅぎょう",
-    "written": "授業",
-    "meaning": "課程、上課",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "じ"
-  },
-  {
-    "reading": "じどうしゃ",
-    "written": "自動車",
-    "meaning": "汽車",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "じ"
-  },
-  {
-    "reading": "じぶん",
-    "written": "自分",
-    "meaning": "自己",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "じ"
-  },
-  {
-    "reading": "じゆう",
-    "written": "自由",
-    "meaning": "自由",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "じ"
-  },
-  {
-    "reading": "じょうず",
-    "written": "上手",
-    "meaning": "擅長、拿手",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "じ"
-  },
-  {
-    "reading": "じょうぶ",
-    "written": "丈夫",
-    "meaning": "結實、堅固",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "じ"
-  },
-  {
-    "reading": "ずっと",
-    "written": "ずっと",
-    "meaning": "一直、始終",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ず"
-  },
-  {
-    "reading": "ずつ",
-    "written": "ずつ",
-    "meaning": "每次、各自",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ず"
-  },
-  {
-    "reading": "ぜんぶ",
-    "written": "全部",
-    "meaning": "全部",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ぜ"
-  },
-  {
-    "reading": "ぜいきん",
-    "written": "税金",
-    "meaning": "稅金",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ぜ"
-  },
-  {
-    "reading": "ぞう",
-    "written": "象",
-    "meaning": "大象",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ぞ"
-  },
-  {
-    "reading": "ぞうきん",
-    "written": "雑巾",
-    "meaning": "抹布",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ぞ"
-  },
-  {
-    "reading": "ぞく",
-    "written": "族",
-    "meaning": "族、家族",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ぞ"
-  },
-
-  {
-    "reading": "だいがく",
-    "written": "大学",
-    "meaning": "大學",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "だ"
-  },
-  {
-    "reading": "だいじ",
-    "written": "大事",
-    "meaning": "重要、要緊",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "だ"
-  },
-  {
-    "reading": "だいすき",
-    "written": "大好き",
-    "meaning": "非常喜歡",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "だ"
-  },
-  {
-    "reading": "だいどころ",
-    "written": "台所",
-    "meaning": "廚房",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "だ"
-  },
-  {
-    "reading": "だれ",
-    "written": "誰",
-    "meaning": "誰",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "だ"
-  },
-  {
-    "reading": "だめ",
-    "written": "駄目",
-    "meaning": "不行、不可以",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "だ"
-  },
-  {
-    "reading": "だんだん",
-    "written": "だんだん",
-    "meaning": "漸漸地",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "だ"
-  },
-  {
-    "reading": "でんわ",
-    "written": "電話",
-    "meaning": "電話",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "で"
-  },
-  {
-    "reading": "でぐち",
-    "written": "出口",
-    "meaning": "出口",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "で"
-  },
-  {
-    "reading": "でんき",
-    "written": "電気",
-    "meaning": "電、電燈",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "で"
-  },
-  {
-    "reading": "でかける",
-    "written": "出かける",
-    "meaning": "外出",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "で"
-  },
-  {
-    "reading": "であう",
-    "written": "出会う",
-    "meaning": "相遇、遇見",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "で"
-  },
-  {
-    "reading": "どあ",
-    "written": "ドア",
-    "meaning": "門",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ど"
-  },
-  {
-    "reading": "どこ",
-    "written": "どこ",
-    "meaning": "哪裡",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ど"
-  },
-  {
-    "reading": "どちら",
-    "written": "どちら",
-    "meaning": "哪一邊、哪一位",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ど"
-  },
-  {
-    "reading": "どようび",
-    "written": "土曜日",
-    "meaning": "星期六",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ど"
-  },
-  {
-    "reading": "どろ",
-    "written": "泥",
-    "meaning": "泥巴",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ど"
-  },
-  {
-    "reading": "どく",
-    "written": "毒",
-    "meaning": "毒",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ど"
-  },
-  {
-    "reading": "どくしょ",
-    "written": "読書",
-    "meaning": "閱讀",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ど"
-  },
-  {
-    "reading": "どりょく",
-    "written": "努力",
-    "meaning": "努力",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ど"
-  },
-  {
-    "reading": "どんどん",
-    "written": "どんどん",
-    "meaning": "接連不斷地、越來越",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ど"
-  },
-
-  {
-    "reading": "ばしょ",
-    "written": "場所",
-    "meaning": "場所、地點",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ば"
-  },
-  {
-    "reading": "ばす",
-    "written": "バス",
-    "meaning": "公車",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ば"
-  },
-  {
-    "reading": "ばたー",
-    "written": "バター",
-    "meaning": "奶油",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ば"
-  },
-  {
-    "reading": "ばいく",
-    "written": "バイク",
-    "meaning": "機車",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ば"
-  },
-  {
-    "reading": "ばいと",
-    "written": "バイト",
-    "meaning": "打工、兼職",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ば"
-  },
-  {
-    "reading": "ばら",
-    "written": "バラ",
-    "meaning": "玫瑰",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ば"
-  },
-  {
-    "reading": "びょういん",
-    "written": "病院",
-    "meaning": "醫院",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "び"
-  },
-  {
-    "reading": "びじゅつ",
-    "written": "美術",
-    "meaning": "美術",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "び"
-  },
-  {
-    "reading": "びよういん",
-    "written": "美容院",
-    "meaning": "美容院",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "び"
-  },
-  {
-    "reading": "びん",
-    "written": "瓶",
-    "meaning": "瓶子",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "び"
-  },
-  {
-    "reading": "ぶた",
-    "written": "豚",
-    "meaning": "豬",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ぶ"
-  },
-  {
-    "reading": "ぶどう",
-    "written": "ぶどう",
-    "meaning": "葡萄",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ぶ"
-  },
-  {
-    "reading": "ぶんか",
-    "written": "文化",
-    "meaning": "文化",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ぶ"
-  },
-  {
-    "reading": "ぶんぼうぐ",
-    "written": "文房具",
-    "meaning": "文具",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "ぶ"
-  },
-  {
-    "reading": "べんり",
-    "written": "便利",
-    "meaning": "方便",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "べ"
-  },
-  {
-    "reading": "べつ",
-    "written": "別",
-    "meaning": "不同、另外",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "べ"
-  },
-  {
-    "reading": "べんとう",
-    "written": "弁当",
-    "meaning": "便當",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "べ"
-  },
-  {
-    "reading": "べると",
-    "written": "ベルト",
-    "meaning": "皮帶",
-    "explanation": "",
-    "level": "N4",
-    "group": "濁音",
-    "initial": "べ"
-  },
-  {
-    "reading": "ぼうし",
-    "written": "帽子",
-    "meaning": "帽子",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ぼ"
-  },
-  {
-    "reading": "ぼたん",
-    "written": "ボタン",
-    "meaning": "鈕扣",
-    "explanation": "",
-    "level": "N5",
-    "group": "濁音",
-    "initial": "ぼ"
-  },
-
-  {
-    "reading": "ぱん",
-    "written": "パン",
-    "meaning": "麵包",
-    "explanation": "",
-    "level": "N5",
-    "group": "半濁音",
-    "initial": "ぱ"
-  },
-  {
-    "reading": "ぱんだ",
-    "written": "パンダ",
-    "meaning": "熊貓",
-    "explanation": "",
-    "level": "N5",
-    "group": "半濁音",
-    "initial": "ぱ"
-  },
-  {
-    "reading": "ぱいぷ",
-    "written": "パイプ",
-    "meaning": "管子",
-    "explanation": "",
-    "level": "N4",
-    "group": "半濁音",
-    "initial": "ぱ"
-  },
-  {
-    "reading": "ぴあの",
-    "written": "ピアノ",
-    "meaning": "鋼琴",
-    "explanation": "",
-    "level": "N5",
-    "group": "半濁音",
-    "initial": "ぴ"
-  },
-  {
-    "reading": "ぴんく",
-    "written": "ピンク",
-    "meaning": "粉紅色",
-    "explanation": "",
-    "level": "N4",
-    "group": "半濁音",
-    "initial": "ぴ"
-  },
-  {
-    "reading": "ぴかぴか",
-    "written": "ぴかぴか",
-    "meaning": "閃閃發亮",
-    "explanation": "",
-    "level": "N4",
-    "group": "半濁音",
-    "initial": "ぴ"
-  },
-  {
-    "reading": "ぷーる",
-    "written": "プール",
-    "meaning": "游泳池",
-    "explanation": "",
-    "level": "N5",
-    "group": "半濁音",
-    "initial": "ぷ"
-  },
-  {
-    "reading": "ぷらす",
-    "written": "プラス",
-    "meaning": "加、正數",
-    "explanation": "",
-    "level": "N4",
-    "group": "半濁音",
-    "initial": "ぷ"
-  },
-  {
-    "reading": "ぷりん",
-    "written": "プリン",
-    "meaning": "布丁",
-    "explanation": "",
-    "level": "N4",
-    "group": "半濁音",
-    "initial": "ぷ"
-  },
-  {
-    "reading": "ぺーじ",
-    "written": "ページ",
-    "meaning": "頁",
-    "explanation": "",
-    "level": "N5",
-    "group": "半濁音",
-    "initial": "ぺ"
-  },
-  {
-    "reading": "ぺん",
-    "written": "ペン",
-    "meaning": "筆",
-    "explanation": "",
-    "level": "N5",
-    "group": "半濁音",
-    "initial": "ぺ"
-  },
-  {
-    "reading": "ぺっと",
-    "written": "ペット",
-    "meaning": "寵物",
-    "explanation": "",
-    "level": "N5",
-    "group": "半濁音",
-    "initial": "ぺ"
-  },
-  {
-    "reading": "ぽけっと",
-    "written": "ポケット",
-    "meaning": "口袋",
-    "explanation": "",
-    "level": "N5",
-    "group": "半濁音",
-    "initial": "ぽ"
-  },
-  {
-    "reading": "ぽすと",
-    "written": "ポスト",
-    "meaning": "郵筒、郵箱",
-    "explanation": "",
-    "level": "N4",
-    "group": "半濁音",
-    "initial": "ぽ"
-  },
-  {
-    "reading": "ぽーず",
-    "written": "ポーズ",
-    "meaning": "姿勢、姿態",
-    "explanation": "",
-    "level": "N4",
-    "group": "半濁音",
-    "initial": "ぽ"
-  }
-
-
-
-  {
-    "reading": "きゃく",
-    "written": "客",
-    "meaning": "客人",
-    "explanation": "",
-    "level": "N5",
-    "group": "拗音",
-    "initial": "きゃ"
-  },
-  {
-    "reading": "きゃくしつ",
-    "written": "客室",
-    "meaning": "客房",
-    "explanation": "",
-    "level": "N4",
-    "group": "拗音",
-    "initial": "きゃ"
-  },
-  {
-    "reading": "きゃべつ",
-    "written": "キャベツ",
-    "meaning": "高麗菜",
-    "explanation": "",
-    "level": "N5",
-    "group": "拗音",
-    "initial": "きゃ"
-  },
-  {
-    "reading": "きゅう",
-    "written": "九",
-    "meaning": "九",
-    "explanation": "",
-    "level": "N5",
-    "group": "拗音",
-    "initial": "きゅ"
-  },
-  {
-    "reading": "きゅうり",
-    "written": "きゅうり",
-    "meaning": "小黃瓜",
-    "explanation": "",
-    "level": "N5",
-    "group": "拗音",
-    "initial": "きゅ"
-  },
-  {
-    "reading": "きゅうけい",
-    "written": "休憩",
-    "meaning": "休息",
-    "explanation": "",
-    "level": "N4",
-    "group": "拗音",
-    "initial": "きゅ"
-  },
-  {
-    "reading": "きょう",
-    "written": "今日",
-    "meaning": "今天",
-    "explanation": "",
-    "level": "N5",
-    "group": "拗音",
-    "initial": "きょ"
-  },
-  {
-    "reading": "きょうしつ",
-    "written": "教室",
-    "meaning": "教室",
-    "explanation": "",
-    "level": "N5",
-    "group": "拗音",
-    "initial": "きょ"
-  },
-  {
-    "reading": "きょうだい",
-    "written": "兄弟",
-    "meaning": "兄弟姊妹",
-    "explanation": "",
-    "level": "N5",
-    "group": "拗音",
-    "initial": "きょ"
-  },
-  {
-    "reading": "しゃしん",
-    "written": "写真",
-    "meaning": "照片",
-    "explanation": "",
-    "level": "N5",
-    "group": "拗音",
-    "initial": "しゃ"
-  },
-  {
-    "reading": "しゃかい",
-    "written": "社会",
-    "meaning": "社會",
-    "explanation": "",
-    "level": "N4",
-    "group": "拗音",
-    "initial": "しゃ"
-  },
-  {
-    "reading": "しゃちょう",
-    "written": "社長",
-    "meaning": "社長、總經理",
-    "explanation": "",
-    "level": "N4",
-    "group": "拗音",
-    "initial": "しゃ"
-  },
-  {
-    "reading": "しゅみ",
-    "written": "趣味",
-    "meaning": "興趣",
-    "explanation": "",
-    "level": "N5",
-    "group": "拗音",
-    "initial": "しゅ"
-  },
-  {
-    "reading": "しゅくだい",
-    "written": "宿題",
-    "meaning": "作業、功課",
-    "explanation": "",
-    "level": "N5",
-    "group": "拗音",
-    "initial": "しゅ"
-  },
-  {
-    "reading": "しゅっぱつ",
-    "written": "出発",
-    "meaning": "出發",
-    "explanation": "",
-    "level": "N4",
-    "group": "拗音",
-    "initial": "しゅ"
-  },
-  {
-    "reading": "しゅうまつ",
-    "written": "週末",
-    "meaning": "週末",
-    "explanation": "",
-    "level": "N4",
-    "group": "拗音",
-    "initial": "しゅ"
-  },
-  {
-    "reading": "しょくじ",
-    "written": "食事",
-    "meaning": "用餐、吃飯",
-    "explanation": "",
-    "level": "N5",
-    "group": "拗音",
-    "initial": "しょ"
-  },
-  {
-    "reading": "しょくどう",
-    "written": "食堂",
-    "meaning": "餐廳、食堂",
-    "explanation": "",
-    "level": "N5",
-    "group": "拗音",
-    "initial": "しょ"
-  },
-  {
-    "reading": "しょくひん",
-    "written": "食品",
-    "meaning": "食品",
-    "explanation": "",
-    "level": "N4",
-    "group": "拗音",
-    "initial": "しょ"
-  },
-  {
-    "reading": "ちゃ",
-    "written": "茶",
+    "reading": "おちゃ",
+    "written": "お茶",
     "meaning": "茶",
-    "explanation": "",
+    "explanation": "用茶葉沖泡的飲料。",
     "level": "N5",
-    "group": "拗音",
-    "initial": "ちゃ"
+    "group": "清音",
+    "initial": "お"
   },
   {
-    "reading": "ちゃいろ",
-    "written": "茶色",
-    "meaning": "咖啡色",
-    "explanation": "",
+    "reading": "かさ",
+    "written": "傘",
+    "meaning": "雨傘",
+    "explanation": "下雨時用來遮雨的用品。",
     "level": "N5",
-    "group": "拗音",
-    "initial": "ちゃ"
+    "group": "清音",
+    "initial": "か"
   },
   {
-    "reading": "ちゃわん",
-    "written": "茶碗",
-    "meaning": "飯碗",
-    "explanation": "",
+    "reading": "かばん",
+    "written": "鞄",
+    "meaning": "包包",
+    "explanation": "用來裝書本或隨身物品。",
+    "level": "N5",
+    "group": "清音",
+    "initial": "か"
+  },
+  {
+    "reading": "きつね",
+    "written": "狐",
+    "meaning": "狐狸",
+    "explanation": "耳朵尖尖、尾巴蓬鬆的動物。",
     "level": "N4",
-    "group": "拗音",
-    "initial": "ちゃ"
+    "group": "清音",
+    "initial": "き"
   },
   {
-    "reading": "ちゅうい",
-    "written": "注意",
-    "meaning": "注意、小心",
-    "explanation": "",
-    "level": "N4",
-    "group": "拗音",
-    "initial": "ちゅ"
-  },
-  {
-    "reading": "ちゅうしゃ",
-    "written": "駐車",
-    "meaning": "停車、停車入庫",
-    "explanation": "",
-    "level": "N4",
-    "group": "拗音",
-    "initial": "ちゅ"
-  },
-  {
-    "reading": "ちゅうがく",
-    "written": "中学",
-    "meaning": "國中",
-    "explanation": "",
+    "reading": "くるま",
+    "written": "車",
+    "meaning": "汽車",
+    "explanation": "在道路上行駛的交通工具。",
     "level": "N5",
-    "group": "拗音",
-    "initial": "ちゅ"
+    "group": "清音",
+    "initial": "く"
   },
   {
-    "reading": "ちょきん",
-    "written": "貯金",
-    "meaning": "存錢、儲蓄",
-    "explanation": "",
-    "level": "N4",
-    "group": "拗音",
-    "initial": "ちょ"
-  },
-  {
-    "reading": "ちょうし",
-    "written": "調子",
-    "meaning": "狀態、情況",
-    "explanation": "",
-    "level": "N4",
-    "group": "拗音",
-    "initial": "ちょ"
-  },
-  {
-    "reading": "ちょうど",
-    "written": "ちょうど",
-    "meaning": "剛好、正好",
-    "explanation": "",
+    "reading": "けさ",
+    "written": "今朝",
+    "meaning": "今天早上",
+    "explanation": "今天的早晨。",
     "level": "N5",
-    "group": "拗音",
-    "initial": "ちょ"
+    "group": "清音",
+    "initial": "け"
   },
   {
-    "reading": "りょこう",
-    "written": "旅行",
-    "meaning": "旅行",
-    "explanation": "",
+    "reading": "こども",
+    "written": "子供",
+    "meaning": "小孩",
+    "explanation": "年紀還小的人。",
     "level": "N5",
-    "group": "拗音",
-    "initial": "りょ"
+    "group": "清音",
+    "initial": "こ"
   },
   {
-    "reading": "りょうり",
-    "written": "料理",
-    "meaning": "料理、烹飪",
-    "explanation": "",
+    "reading": "さかな",
+    "written": "魚",
+    "meaning": "魚",
+    "explanation": "生活在水中的動物。",
     "level": "N5",
-    "group": "拗音",
-    "initial": "りょ"
+    "group": "清音",
+    "initial": "さ"
+  },
+  {
+    "reading": "しごと",
+    "written": "仕事",
+    "meaning": "工作",
+    "explanation": "為了生活或目標而做的事情。",
+    "level": "N5",
+    "group": "清音",
+    "initial": "し"
+  },
+  {
+    "reading": "すし",
+    "written": "寿司",
+    "meaning": "壽司",
+    "explanation": "日本料理之一，常以醋飯搭配魚類等食材。",
+    "level": "N5",
+    "group": "清音",
+    "initial": "す"
+  },
+  {
+    "reading": "せんせい",
+    "written": "先生",
+    "meaning": "老師",
+    "explanation": "教導學生知識或技能的人。",
+    "level": "N5",
+    "group": "清音",
+    "initial": "せ"
+  },
+  {
+    "reading": "そら",
+    "written": "空",
+    "meaning": "天空",
+    "explanation": "我們抬頭時看到的廣大空間。",
+    "level": "N5",
+    "group": "清音",
+    "initial": "そ"
+  },
+  {
+    "reading": "たまご",
+    "written": "卵",
+    "meaning": "蛋",
+    "explanation": "雞等動物生下來的卵，也常用來料理。",
+    "level": "N5",
+    "group": "清音",
+    "initial": "た"
+  },
+  {
+    "reading": "ちず",
+    "written": "地図",
+    "meaning": "地圖",
+    "explanation": "用圖畫表示道路、地點或地形的資料。",
+    "level": "N5",
+    "group": "清音",
+    "initial": "ち"
+  },
+  {
+    "reading": "つくえ",
+    "written": "机",
+    "meaning": "書桌",
+    "explanation": "可以在上面讀書、寫字或工作的家具。",
+    "level": "N5",
+    "group": "清音",
+    "initial": "つ"
+  },
+  {
+    "reading": "てがみ",
+    "written": "手紙",
+    "meaning": "信",
+    "explanation": "寫好後寄給別人的文字。",
+    "level": "N5",
+    "group": "清音",
+    "initial": "て"
+  },
+  {
+    "reading": "ともだち",
+    "written": "友達",
+    "meaning": "朋友",
+    "explanation": "彼此熟悉、願意一起相處的人。",
+    "level": "N5",
+    "group": "清音",
+    "initial": "と"
+  },
+  {
+    "reading": "なつ",
+    "written": "夏",
+    "meaning": "夏天",
+    "explanation": "一年中比較炎熱的季節。",
+    "level": "N5",
+    "group": "清音",
+    "initial": "な"
   }
 ]
