@@ -60,7 +60,7 @@ $("yes").addEventListener("click", () => {
   actions.replaceChildren();
   const start = document.createElement("button");
   start.className = "primary";
-  start.textContent = "スタート";
+  start.textContent = "開始";
   start.addEventListener("click", nextWord);
   actions.append(start);
 });
