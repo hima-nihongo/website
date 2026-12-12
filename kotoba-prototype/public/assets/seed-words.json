@@ -150,9 +150,8 @@
   {"reading":"それ","written":"それ","meaning":"那個","explanation":"","level":"N5","group":"清音","initial":"そ"},
   {"reading":"そろそろ","written":"そろそろ","meaning":"差不多該；快要","explanation":"","level":"N4","group":"清音","initial":"そ"},
   {"reading":"そん","written":"損","meaning":"損失；吃虧","explanation":"","level":"N4","group":"清音","initial":"そ"}
-]
 
-[
+
   {"reading":"たかい","written":"高い","meaning":"高；貴","explanation":"","level":"N5","group":"清音","initial":"た"},
   {"reading":"たくさん","written":"沢山","meaning":"很多；大量","explanation":"","level":"N5","group":"清音","initial":"た"},
   {"reading":"たつ","written":"立つ","meaning":"站立","explanation":"","level":"N5","group":"清音","initial":"た"},
@@ -262,9 +261,9 @@
   {"reading":"のぼる","written":"登る","meaning":"攀登；爬上","explanation":"","level":"N5","group":"清音","initial":"の"},
   {"reading":"のむ","written":"飲む","meaning":"喝","explanation":"","level":"N5","group":"清音","initial":"の"},
   {"reading":"のり","written":"海苔","meaning":"海苔","explanation":"","level":"N4","group":"清音","initial":"の"}
-]
 
-[
+
+
   {"reading":"は","written":"葉","meaning":"葉子","explanation":"","level":"N5","group":"清音","initial":"は"},
   {"reading":"はいる","written":"入る","meaning":"進入；進去","explanation":"","level":"N5","group":"清音","initial":"は"},
   {"reading":"はこ","written":"箱","meaning":"箱子","explanation":"","level":"N5","group":"清音","initial":"は"},
@@ -391,10 +390,10 @@
   {"reading":"もと","written":"元","meaning":"原本；根源","explanation":"","level":"N4","group":"清音","initial":"も"},
   {"reading":"もどる","written":"戻る","meaning":"返回；恢復","explanation":"","level":"N4","group":"清音","initial":"も"},
   {"reading":"もらう","written":"もらう","meaning":"收到；得到","explanation":"","level":"N5","group":"清音","initial":"も"}
-]
 
 
-[
+
+
   {
     "reading": "やさい",
     "written": "野菜",
@@ -665,9 +664,8 @@
     "group": "清音",
     "initial": "わ"
   }
-]
 
-[
+
   {
     "reading": "がいこく",
     "written": "外国",
@@ -1545,9 +1543,9 @@
     "group": "半濁音",
     "initial": "ぽ"
   }
-]
 
-[
+
+
   {
     "reading": "きゃく",
     "written": "客",
