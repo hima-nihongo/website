@@ -45,7 +45,7 @@ function buildPicker() {
 }
 function choose(letter) {
   selected = letter;
-  $("chosen-text").textContent = `「${letter}」ではじまるにほんごだね！この文字でいい？`;
+  $("chosen-text").textContent = `「${letter}」ではじまるにほんごだね！「${letter}」開始的日文對嗎？`;
   $("confirm").classList.remove("hidden");
 }
 $("hello").addEventListener("click", () => { buildPicker(); show("picker"); });
@@ -53,7 +53,7 @@ $("yes").addEventListener("click", () => {
   introduced = [];
   $("confirm").classList.add("hidden");
   show("lesson");
-  $("himachan-line").textContent = `「${selected}」ではじまる日本語だね！それじゃあ、はじめよう！`;
+  $("himachan-line").textContent = `「${selected}」ではじまるにほんご～開始！、`;
   $("word-card").classList.add("hidden");
   $("counter").textContent = "";
   const actions = $("lesson-actions");
@@ -76,19 +76,19 @@ function finish(message) {
   end.className = "primary";
   end.textContent = "おわる";
   end.addEventListener("click", () => {
-    $("himachan-line").textContent = "ありがとうございました！";
+    $("himachan-line").textContent = "ありがとうございました！謝謝！";
     window.setTimeout(() => show("welcome"), 700);
   });
   actions.append(end);
 }
 function nextWord() {
-  if (introduced.length >= 10) { finish("もう、おわり"); return; }
+  if (introduced.length >= 10) { finish("もう、おわり(結束了)"); return; }
   const candidates = words.filter(word =>
     word.initial === selected &&
     !introduced.includes(`${word.reading}|${word.written}`)
   );
   if (!candidates.length) {
-    finish(introduced.length ? "もう、おわり" : `「${selected}」ではじまる言葉は、まだ知らないよ。`);
+    finish(introduced.length ? "もう、おわり（結束了）" : `「${selected}」ではじまることばは、しらないよ。（不知道～）`);
     return;
   }
   current = candidates[Math.floor(Math.random() * candidates.length)];
@@ -104,12 +104,12 @@ function nextWord() {
   actions.replaceChildren();
   const more = document.createElement("button");
   more.className = "primary";
-  more.textContent = introduced.length === 10 ? "まだきく" : "もっときく";
+  more.textContent = introduced.length === 10 ? "繼續(つづける)" : "繼續(つづける)";
   more.addEventListener("click", nextWord);
   const end = document.createElement("button");
   end.className = "secondary";
-  end.textContent = "おわる";
-  end.addEventListener("click", () => finish("ありがとうございました！"));
+  end.textContent = "結束(おわる)";
+  end.addEventListener("click", () => finish("ありがとうございました！謝謝！"));
   actions.append(more, end);
 }
 loadWords();
