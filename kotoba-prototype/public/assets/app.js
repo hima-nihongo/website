@@ -142,7 +142,6 @@ function nextWord() {
   $("reading").textContent = current.reading;
   $("written").textContent = current.written;
   $("meaning").textContent = current.meaning;
-  $("explanation").textContent = current.explanation;
 
   $("word-card").classList.remove("hidden");
   $("counter").textContent = `${introduced.length} / 10`;
