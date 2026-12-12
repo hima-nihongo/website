@@ -64,7 +64,8 @@
     .section-head h2 { margin: 7px 0 8px; font-size: clamp(27px, 3.3vw, 37px); line-height: 1.35; }
     .section-desc { margin: 0; color: var(--muted); font-size: 15px; }
     .services { background: #faf8f2; }
-    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .service-card:first-child .service-number { background: #f7efd8; color: #887342; }
     .service-card { position: relative; display: flex; flex-direction: column; min-height: 310px; padding: 29px 27px 25px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 22px rgba(69,58,38,.035); transition: transform .2s, box-shadow .2s; }
     .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
     .service-number { display: inline-grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #f7efd8; color: #887342; font-family: Georgia, serif; font-size: 15px; }
@@ -127,9 +128,11 @@
       </a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks">☰</button>
       <nav class="nav-links" id="navLinks" aria-label="主要導覽">
+        <a href="https://himajiang-kotoba.himajiang.workers.dev/">ことば</a>
         <a href="/reorder/">ならべる</a>
         <a href="/create/">つくる</a>
         <a href="/speak/">はなせる</a>
+        <a href="/movies/">動画</a>
         <a class="nav-contact" href="/contact.html">聯絡我們</a>
       </nav>
     </div>
@@ -145,9 +148,10 @@
           <p class="hero-copy">從排列句子開始，練習自己造句，再學會自然地用日文表達想法。一步一步累積，讓日文不只是課本上的知識，而是自己真正能使用的語言。</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#services">認識學習方式</a>
+            <a class="button button-ghost" href="#kotoba">單字</a>
             <a class="button button-ghost" href="/reorder/">排列</a>
-	       <a class="button button-ghost" href="/create/">造句</a>
-	       <a class="button button-ghost" href="/speak/">會話</a>
+            <a class="button button-ghost" href="/create/">造句</a>
+            <a class="button button-ghost" href="/speak/">會話</a>
           </div>
         </div>
         <div class="mascot-frame">
@@ -165,22 +169,29 @@
           <p class="section-desc">選擇適合自己的方式，慢慢把日文變成自己的語言。</p>
         </div>
         <div class="service-grid">
-          <a class="service-card" href="/reorder/">
+          <a class="service-card" id="kotoba" href="PASTE_WORKERS_URL_HERE">
             <span class="service-number">01</span>
+            <h3>ことば</h3>
+            <span class="service-subtitle">日文單字學習</span>
+            <p>跟著Hima醬一起學習日文單字！選擇平假名，看看有哪些日文單字，並學習中文意思。</p>
+            <span class="service-link">開始探索單字 <span>→</span></span>
+          </a>
+          <a class="service-card" href="/reorder/">
+            <span class="service-number">02</span>
             <h3>ならべる</h3>
             <span class="service-subtitle">句子排列練習</span>
-            <p>透過大量的句子排列練習，熟悉日文句子的組成方式，也在練習中理解文法與語序。</p>
+            <p>透過句子排列練習，熟悉日文句子的組成方式，也在練習中理解文法與語序。</p>
             <span class="service-link">看看練習內容 <span>→</span></span>
           </a>
           <a class="service-card" href="/create/">
-            <span class="service-number">02</span>
+            <span class="service-number">03</span>
             <h3>つくる</h3>
             <span class="service-subtitle">文法・造句・作文</span>
             <p>從文法與例句開始，練習自己組成句子。也可以進一步詢問作文批改服務。</p>
             <span class="service-link">了解更多 <span>→</span></span>
           </a>
           <a class="service-card" href="/speak/">
-            <span class="service-number">03</span>
+            <span class="service-number">04</span>
             <h3>はなせる</h3>
             <span class="service-subtitle">自然日語・日常會話</span>
             <p>認識生活中真正會用到的日語表達，學習更自然地說出自己的想法。</p>
@@ -202,11 +213,11 @@
       <div class="wrap">
         <div class="video-panel">
           <div>
-            <span class="video-label">A LITTLE BREAK</span>
-            <h2>影片</h2>
+            <span class="video-label">05　A LITTLE BREAK</span>
+            <h2>動画</h2>
             <p>想輕鬆接觸日文嗎？來看看日語相關影片吧！</p>
           </div>
-          <a class="video-link" href="/movies/">觀看所有影片　→</a>
+          <a class="video-link" href="movies.html/">觀看所有影片　→</a>
         </div>
       </div>
     </section>
