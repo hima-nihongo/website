@@ -1,5 +1,4 @@
 
-
 const $ = id => document.getElementById(id);
 
 // =====================================
@@ -447,7 +446,21 @@ function nextWord() {
     `${current.reading}|${current.written}`
   );
 
-  setHimachanLine("うーん……");
+  // 単語の順番によってセリフを変更
+  const dialogues = [
+    "うーん……",
+    "えーと……",
+    "あとは……",
+    "うーん……",
+    "えーと……",
+    "あとは……",
+    "うーん……",
+    "あとは……",
+    "えーと……",
+    "うーん……"
+  ];
+
+  setHimachanLine(dialogues[introduced.length - 1]);
 
   $("reading").textContent = current.reading;
 
