@@ -6,7 +6,12 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/admin.html"]
+    "base_path": "/kotoba-prototype",
+    "run_worker_first": [
+      "/kotoba-prototype/api/*",
+      "/kotoba-prototype/admin.html",
+      "/kotoba-prototype/admin/*"
+    ]
   },
   "observability": {
     "enabled": true
