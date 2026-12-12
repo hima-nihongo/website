@@ -53,14 +53,14 @@ $("yes").addEventListener("click", () => {
   introduced = [];
   $("confirm").classList.add("hidden");
   show("lesson");
-  $("himachan-line").textContent = `「${selected}」ではじまるにほんご～開始！、`;
+  $("himachan-line").textContent = `「${selected}」ではじまるにほんご～開始！`;
   $("word-card").classList.add("hidden");
   $("counter").textContent = "";
   const actions = $("lesson-actions");
   actions.replaceChildren();
   const start = document.createElement("button");
   start.className = "primary";
-  start.textContent = "開始";
+  start.textContent = "スタート！開始！";
   start.addEventListener("click", nextWord);
   actions.append(start);
 });
@@ -74,7 +74,7 @@ function finish(message) {
   actions.replaceChildren();
   const end = document.createElement("button");
   end.className = "primary";
-  end.textContent = "おわる";
+  end.textContent = "おわる(結束)";
   end.addEventListener("click", () => {
     $("himachan-line").textContent = "ありがとうございました！謝謝！";
     window.setTimeout(() => show("welcome"), 700);
