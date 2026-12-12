@@ -3,15 +3,47 @@
 const $ = id => document.getElementById(id);
 
 // =====================================
-// ひまちゃんのセリフ表示
+// ひまちゃん画像
 // =====================================
 
+const HIMACHAN_IMAGE = "https://hima-nihongo.com/image/hima.jpeg";
+
+// ひまちゃんの画像を表示してからセリフを表示
 function setHimachanLine(message) {
+
   const line = $("himachan-line");
 
-  if (line) {
-    line.textContent = message;
+  if (!line) {
+    console.error("himachan-line が見つかりません。");
+    return;
   }
+
+  line.replaceChildren();
+
+  line.style.display = "flex";
+  line.style.alignItems = "center";
+  line.style.gap = "12px";
+
+  const image = document.createElement("img");
+
+  image.src = HIMACHAN_IMAGE;
+  image.alt = "ひまちゃん";
+
+  // 画像サイズは幅55px
+  image.width = 55;
+  image.style.width = "55px";
+  image.style.height = "auto";
+  image.style.flexShrink = "0";
+
+  image.onerror = () => {
+    console.error("ひまちゃんの画像を読み込めませんでした。", HIMACHAN_IMAGE);
+    image.remove();
+  };
+
+  const text = document.createElement("span");
+  text.textContent = message;
+
+  line.append(image, text);
 }
 
 // =====================================
@@ -50,6 +82,7 @@ let dataLoaded = false;
 // =====================================
 
 function validateWords(data) {
+
   if (!Array.isArray(data)) {
     throw new Error("単語データが配列ではありません。");
   }
@@ -89,6 +122,7 @@ async function loadWords() {
   for (const source of sources) {
 
     try {
+
       const response = await fetch(source, {
         cache: "no-store"
       });
@@ -215,16 +249,33 @@ function choose(letter, item) {
   });
 
   const confirmArea = document.createElement("div");
-
   confirmArea.className = "kana-confirm";
 
   const message = document.createElement("div");
 
-  message.textContent =
+  message.style.display = "flex";
+  message.style.alignItems = "center";
+  message.style.gap = "12px";
+
+  const image = document.createElement("img");
+
+  image.src = HIMACHAN_IMAGE;
+  image.alt = "ひまちゃん";
+  image.width = 55;
+  image.style.width = "55px";
+  image.style.height = "auto";
+  image.style.flexShrink = "0";
+
+  image.onerror = () => image.remove();
+
+  const messageText = document.createElement("span");
+
+  messageText.textContent =
     `「${letter}」ではじまるにほんごだね！「${letter}」開始的日文對嗎？`;
 
-  const buttons = document.createElement("div");
+  message.append(image, messageText);
 
+  const buttons = document.createElement("div");
   buttons.className = "confirm-buttons";
 
   const yes = document.createElement("button");
@@ -244,7 +295,6 @@ function choose(letter, item) {
   no.addEventListener("click", () => {
 
     confirmArea.remove();
-
     selected = "";
 
   });
@@ -266,9 +316,7 @@ function choose(letter, item) {
 function startLesson() {
 
   if (!dataLoaded) {
-    setHimachanLine(
-      "単語データがまだ読み込まれていません。"
-    );
+    setHimachanLine("単語データがまだ読み込まれていません。");
     return;
   }
 
@@ -280,9 +328,7 @@ function startLesson() {
 
   show("lesson");
 
-  setHimachanLine(
-    `「${selected}」ではじまるにほんご～開始！`
-  );
+  setHimachanLine(`「${selected}」ではじまるにほんご～開始！`);
 
   $("word-card").classList.add("hidden");
 
@@ -312,9 +358,7 @@ $("hello").addEventListener("click", () => {
 
   if (!dataLoaded) {
 
-    setHimachanLine(
-      "単語データを読み込めませんでした。"
-    );
+    setHimachanLine("単語データを読み込めませんでした。");
 
     return;
   }
@@ -349,9 +393,7 @@ function finish(message) {
 
   end.addEventListener("click", () => {
 
-    setHimachanLine(
-      "ありがとうございました！謝謝！"
-    );
+    setHimachanLine("ありがとうございました！謝謝！");
 
     window.setTimeout(() => {
       show("welcome");
@@ -371,7 +413,7 @@ function nextWord() {
 
   if (introduced.length >= 10) {
 
-    finish("もう、おわり(結束了)");
+    finish("もう、おわり(結束)");
 
     return;
   }
@@ -434,7 +476,6 @@ function nextWord() {
 
   end.type = "button";
   end.className = "secondary";
-
   end.textContent = "結束(おわる)";
 
   end.addEventListener("click", () => {
@@ -453,23 +494,17 @@ function nextWord() {
 
 async function initialize() {
 
-  setHimachanLine(
-    "単語データを読み込んでいます……"
-  );
+  setHimachanLine("単語データを読み込んでいます……");
 
   const success = await loadWords();
 
   if (success) {
 
-    setHimachanLine(
-      "準備ができました！"
-    );
+    setHimachanLine("準備ができました！");
 
   } else {
 
-    setHimachanLine(
-      "単語データの読み込みに失敗しました。"
-    );
+    setHimachanLine("単語データの読み込みに失敗しました。");
 
   }
 
