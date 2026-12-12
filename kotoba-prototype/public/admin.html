@@ -28,7 +28,7 @@
       <label>読み方<input id="f-reading" required placeholder="あめ"></label>
       <label>漢字・表記<input id="f-written" required placeholder="雨"></label>
       <label>繁體中文の意味<input id="f-meaning" required placeholder="下雨"></label>
-      <label>繁體中文の説明<textarea id="f-explanation" required placeholder="天空中落下來的水。"></textarea></label>
+     
       <label>レベル<select id="f-level"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></label>
       <label>文字分類<select id="f-group"><option>清音</option><option>濁音</option><option>半濁音</option><option>拗音</option></select></label>
       <label>最初の文字<input id="f-initial" required placeholder="あ"></label>
@@ -39,7 +39,7 @@
     </form>
     <hr>
     <h2>Excel・CSV・コピー貼り付けで一括登録</h2>
-    <p>列順：読み方、漢字・表記、繁體中文の意味、繁體中文の説明、レベル、文字分類、最初の文字。</p>
+    <p>列順：読み方、漢字・表記、繁體中文の意味、レベル、文字分類、最初の文字。</p>
     <div class="import-tools">
       <input type="file" id="file-input" accept=".xlsx,.xls,.csv,.tsv">
       <button id="paste-toggle" class="secondary" type="button">表を貼り付ける</button>
@@ -54,7 +54,7 @@
       <select id="filter-level"><option value="">全レベル</option><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select>
       <select id="filter-group"><option value="">全分類</option><option>清音</option><option>濁音</option><option>半濁音</option><option>拗音</option></select>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>読み方</th><th>表記</th><th>意味</th><th>レベル</th><th>操作</th></tr></thead><tbody id="word-rows"></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>読み方</th><th>表記</th><th>レベル</th><th>操作</th></tr></thead><tbody id="word-rows"></tbody></table></div>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
