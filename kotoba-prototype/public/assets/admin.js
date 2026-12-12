@@ -40,9 +40,9 @@ $("word-form").addEventListener("submit", async event => {
   const data = formData();
   try {
     const id = $("word-id").value;
-    if (id) await api("/api/admin/words", {method:"PUT", body:JSON.stringify({...data,id:Number(id)})});
-    else await api("/api/admin/words", {method:"POST", body:JSON.stringify(data)});
-    words = await api("/api/admin/words");
+    if (id) await api("api/admin/words", {method:"PUT", body:JSON.stringify({...data,id:Number(id)})});
+    else await api("api/admin/words", {method:"POST", body:JSON.stringify(data)});
+    words = await api("api/admin/words");
     renderWords(); clearForm(); status("保存しました。");
   } catch (error) { status(`保存できませんでした：${error.message}`); }
 });
@@ -66,7 +66,7 @@ function renderWords() {
       if (!confirm(`${word.reading}（${word.written}）を削除しますか？`)) return;
       try {
         await api("/api/admin/words", {method:"DELETE",body:JSON.stringify({id:word.id})});
-        words = await api("/api/admin/words"); renderWords(); status("削除しました。");
+        words = await api("api/admin/words"); renderWords(); status("削除しました。");
       } catch (error) { status(`削除できませんでした：${error.message}`); }
     });
     actions.append(edit,remove); tr.append(actions); body.append(tr);
