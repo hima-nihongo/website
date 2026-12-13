@@ -2,47 +2,24 @@
 const $ = id => document.getElementById(id);
 
 // =====================================
-// ひまちゃん画像
+// ひまちゃん画像・セリフ
 // =====================================
 
 const HIMACHAN_IMAGE = "https://hima-nihongo.com/image/hima.jpeg";
 
-// ひまちゃんの画像を表示してからセリフを表示
+// HTMLに配置済みの画像とテキストを利用する
 function setHimachanLine(message) {
 
-  const line = $("himachan-line");
+  const image = $("himachan-dialogue-image");
+  const text = $("himachan-dialogue-text");
 
-  if (!line) {
-    console.error("himachan-line が見つかりません。");
+  if (!image || !text) {
+    console.error("ひまちゃんの画像またはセリフ欄が見つかりません。");
     return;
   }
 
-  line.replaceChildren();
-
-  line.style.display = "flex";
-  line.style.alignItems = "center";
-  line.style.gap = "12px";
-
-  const image = document.createElement("img");
-
-  image.src = HIMACHAN_IMAGE;
-  image.alt = "ひまちゃん";
-
-  // 画像サイズは幅55px
-  image.width = 55;
-  image.style.width = "55px";
-  image.style.height = "auto";
-  image.style.flexShrink = "0";
-
-  image.onerror = () => {
-    console.error("ひまちゃんの画像を読み込めませんでした。", HIMACHAN_IMAGE);
-    image.remove();
-  };
-
-  const text = document.createElement("span");
+  // 画像は再生成せず、セリフだけ変更する
   text.textContent = message;
-
-  line.append(image, text);
 }
 
 // =====================================
@@ -256,23 +233,24 @@ function choose(letter, item) {
   message.style.alignItems = "center";
   message.style.gap = "12px";
 
-  const image = document.createElement("img");
+  // かな選択画面の画像を再利用する
+  const pickerImage = $("picker").querySelector("img");
 
-  image.src = HIMACHAN_IMAGE;
-  image.alt = "ひまちゃん";
-  image.width = 55;
-  image.style.width = "55px";
-  image.style.height = "auto";
-  image.style.flexShrink = "0";
-
-  image.onerror = () => image.remove();
+  if (pickerImage) {
+    const image = pickerImage.cloneNode(true);
+    image.width = 55;
+    image.style.width = "55px";
+    image.style.height = "auto";
+    image.style.flexShrink = "0";
+    message.append(image);
+  }
 
   const messageText = document.createElement("span");
 
   messageText.textContent =
     `「${letter}」ではじまるにほんごだね！「${letter}」開始的日文對嗎？`;
 
-  message.append(image, messageText);
+  message.append(messageText);
 
   const buttons = document.createElement("div");
   buttons.className = "confirm-buttons";
@@ -289,6 +267,7 @@ function choose(letter, item) {
 
   no.type = "button";
   no.className = "secondary";
+
   no.textContent = "不是";
 
   no.addEventListener("click", () => {
@@ -489,6 +468,7 @@ function nextWord() {
 
   end.type = "button";
   end.className = "secondary";
+
   end.textContent = "結束(おわる)";
 
   end.addEventListener("click", () => {
