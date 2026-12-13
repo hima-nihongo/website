@@ -7,7 +7,6 @@ const $ = id => document.getElementById(id);
 
 const HIMACHAN_IMAGE = "https://hima-nihongo.com/image/hima.jpeg";
 
-// HTMLに配置済みの画像とテキストを利用する
 function setHimachanLine(message) {
 
   const image = $("himachan-dialogue-image");
@@ -18,7 +17,6 @@ function setHimachanLine(message) {
     return;
   }
 
-  // 画像は再生成せず、セリフだけ変更する
   text.textContent = message;
 }
 
@@ -233,7 +231,6 @@ function choose(letter, item) {
   message.style.alignItems = "center";
   message.style.gap = "12px";
 
-  // かな選択画面の画像を再利用する
   const pickerImage = $("picker").querySelector("img");
 
   if (pickerImage) {
@@ -267,7 +264,6 @@ function choose(letter, item) {
 
   no.type = "button";
   no.className = "secondary";
-
   no.textContent = "不是";
 
   no.addEventListener("click", () => {
@@ -303,6 +299,8 @@ function startLesson() {
   }
 
   introduced = [];
+
+  current = null;
 
   show("lesson");
 
@@ -348,6 +346,78 @@ $("hello").addEventListener("click", () => {
 });
 
 // =====================================
+// 学習終了後の選択肢
+// =====================================
+
+function showCompletionChoices() {
+
+  setHimachanLine("ありがとうございました！謝謝！");
+
+  $("word-card").classList.add("hidden");
+
+  $("counter").textContent = "";
+
+  const actions = $("lesson-actions");
+
+  actions.replaceChildren();
+
+  const message = document.createElement("p");
+
+  message.textContent = "接下來想做什麼呢？";
+  actions.append(message);
+
+  // もう一度学ぶ
+  const repeat = document.createElement("button");
+
+  repeat.type = "button";
+  repeat.className = "primary";
+  repeat.textContent = "再次學習";
+
+  repeat.addEventListener("click", () => {
+    startLesson();
+  });
+
+  // 他の頭文字
+  const change = document.createElement("button");
+
+  change.type = "button";
+  change.className = "secondary";
+  change.textContent = "學習其他";
+
+  change.addEventListener("click", () => {
+
+    selected = "";
+
+    buildPicker();
+
+    show("picker");
+
+  });
+
+  // 終わる
+  const end = document.createElement("button");
+
+  end.type = "button";
+  end.className = "secondary";
+  end.textContent = "おわる(結束)";
+
+  end.addEventListener("click", () => {
+
+    selected = "";
+
+    introduced = [];
+
+    current = null;
+
+    show("welcome");
+
+  });
+
+  actions.append(repeat, change, end);
+
+}
+
+// =====================================
 // 終了処理
 // =====================================
 
@@ -367,17 +437,9 @@ function finish(message) {
 
   end.type = "button";
   end.className = "primary";
-  end.textContent = "おわる(結束)";
+  end.textContent = "つぎへ";
 
-  end.addEventListener("click", () => {
-
-    setHimachanLine("ありがとうございました！謝謝！");
-
-    window.setTimeout(() => {
-      show("welcome");
-    }, 700);
-
-  });
+  end.addEventListener("click", showCompletionChoices);
 
   actions.append(end);
 
@@ -425,7 +487,6 @@ function nextWord() {
     `${current.reading}|${current.written}`
   );
 
-  // 単語の順番によってセリフを変更
   const dialogues = [
     "うーん……",
     "えーと……",
@@ -468,7 +529,6 @@ function nextWord() {
 
   end.type = "button";
   end.className = "secondary";
-
   end.textContent = "結束(おわる)";
 
   end.addEventListener("click", () => {
