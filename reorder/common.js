@@ -1,9 +1,9 @@
 
 const LEVELS=[
- {name:"N5 前半",desc:"基本語順・助詞・簡單句型",key:"n5-first"},
- {name:"N5 後半",desc:"動詞變化・て形・過去與否定",key:"n5-second"},
- {name:"N4 前半",desc:"普通形・理由・條件・比較",key:"n4-first"},
- {name:"N4 後半",desc:"複句・修飾・推量・授受表現",key:"n4-second"}
+ {name:"N5 前半",desc:"",key:"n5-first"},
+ {name:"N5 後半",desc:"",key:"n5-second"},
+ {name:"N4 前半",desc:"",key:"n4-first"},
+ {name:"N4 後半",desc:"",key:"n4-second"}
 ];
 
 const $=id=>document.getElementById(id);
