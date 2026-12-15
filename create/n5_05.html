@@ -1,0 +1,1766 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つくる｜N5「て形・ですが」</title>
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-dark:#985d30;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+  --cream:#f5f1ec;
+  --good:#eaf3e9;
+  --good-text:#42694a;
+  --bad:#f9ece7;
+  --bad-text:#965747;
+  --gold:#d7a64b;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans TC",
+  "PingFang TC",sans-serif;
+  line-height:1.7;
+}
+
+header {
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+
+.header-inner {
+  max-width:960px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.brand {
+  color:var(--ink);
+  font-weight:800;
+}
+
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-weight:400;
+}
+
+nav {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.85rem;
+}
+
+nav a.active {
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+main {
+  max-width:900px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.hero {
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.kicker {
+  color:var(--accent-dark);
+  font-weight:bold;
+  font-size:.8rem;
+}
+
+h1 {
+  font-size:2.2rem;
+  margin:5px 0;
+  color:#593b2b;
+}
+
+.subtitle {color:var(--muted)}
+
+.goal {
+  background:#ffffffc9;
+  border:1px solid #f0e2d3;
+  border-radius:12px;
+  padding:12px;
+  margin-top:15px;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:20px 0;
+}
+
+.step-link {
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:13px;
+  padding:12px 5px;
+  cursor:pointer;
+  color:var(--muted);
+  font:inherit;
+  font-size:.85rem;
+  transition:.15s;
+}
+
+.step-link strong {
+  display:block;
+  font-size:1.4rem;
+}
+
+.step-link:hover {
+  border-color:#d6a06e;
+  background:#fff8f0;
+}
+
+.step-link.active {
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+  padding:11px 4px;
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+.panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.panel-head {
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.step-icon {
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  display:grid;
+  place-items:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+
+h2 {font-size:1.25rem;margin:0}
+h3 {font-size:1rem;margin:20px 0 8px}
+
+.lead {
+  color:var(--muted);
+  margin:0;
+  font-size:.9rem;
+}
+
+.rule-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.rule {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  background:white;
+}
+
+.rule .form {
+  font-weight:bold;
+  color:var(--accent-dark);
+}
+
+.example {
+  background:#f8f4ef;
+  border:1px solid #f0e6dc;
+  padding:9px;
+  border-radius:9px;
+  font-size:.9rem;
+  margin-top:10px;
+}
+
+.rule small {color:var(--muted)}
+
+.info-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin-top:14px;
+}
+
+.info-card b {color:var(--accent-dark)}
+
+.word-list {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+  margin-top:12px;
+}
+
+.word {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+}
+
+.word strong {
+  color:var(--accent-dark);
+}
+
+.word small {
+  display:block;
+  color:var(--muted);
+}
+
+.tip {
+  background:#fff7eb;
+  border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:12px;
+  margin-top:16px;
+  font-size:.9rem;
+}
+
+.question {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  margin:12px 0;
+  background:#fffefa;
+}
+
+.qtitle {
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.qjp {
+  color:var(--accent-dark);
+  font-weight:650;
+}
+
+.translation {
+  color:var(--muted);
+  font-size:.85rem;
+  margin:5px 0 10px;
+}
+
+input[type=text],textarea {
+  width:100%;
+  border:1px solid #ddcbbb;
+  border-radius:9px;
+  padding:10px;
+  font:inherit;
+  color:var(--ink);
+  background:white;
+  outline:none;
+}
+
+input[type=text]:focus,
+textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #bd79401c;
+}
+
+textarea {
+  min-height:85px;
+  resize:vertical;
+}
+
+.choice-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+
+.choice {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:#fffaf5;
+  cursor:pointer;
+}
+
+.choice input {
+  accent-color:var(--accent);
+}
+
+button {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  font:inherit;
+  font-weight:bold;
+  transition:.15s;
+}
+
+button:hover {background:var(--accent-dark)}
+
+button.secondary {
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+}
+
+button.secondary:hover {background:#ecddcd}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
+}
+
+.compare {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.compare-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+}
+
+.compare-card b {color:var(--accent-dark)}
+.compare-card p {font-size:.9rem;margin-bottom:0}
+
+.note {
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+.hidden {display:none}
+
+/* 復習表 */
+
+.review-table {
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0;
+  background:white;
+  font-size:.9rem;
+}
+
+.review-table th,
+.review-table td {
+  border:1px solid var(--line);
+  padding:9px 7px;
+  text-align:center;
+}
+
+.review-table th {
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+}
+
+.review-table td:first-child {
+  font-weight:bold;
+  color:var(--accent-dark);
+}
+
+.review-table input {
+  min-width:80px;
+  text-align:center;
+}
+
+.review-table .print-answer {
+  min-height:24px;
+  border-bottom:1px solid #888;
+  margin:5px 2px;
+}
+
+@media(max-width:650px) {
+  .header-inner {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .steps {grid-template-columns:repeat(2,1fr)}
+  .rule-grid,.compare,.word-list {grid-template-columns:1fr}
+  .panel {padding:17px}
+  h1 {font-size:1.8rem}
+  main {margin:18px auto;padding:0 12px}
+
+  .hero {padding:20px}
+
+  .review-table {
+    font-size:.75rem;
+  }
+
+  .review-table th,
+  .review-table td {
+    padding:6px 3px;
+  }
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:.8rem;
+}
+
+/* 印刷用 */
+
+.print-header {
+  display:none;
+}
+
+.print-answer {
+  display:none;
+}
+
+@page {
+  size:A4;
+  margin:15mm;
+}
+
+@media print {
+
+  body {
+    background:white !important;
+    color:#222 !important;
+    font-size:11pt;
+    line-height:1.65;
+  }
+
+  header,
+  footer,
+  .steps,
+  .hero,
+  .actions,
+  .tip,
+  .panel-head,
+  .step-icon,
+  .note {
+    display:none !important;
+  }
+
+  main {
+    max-width:100%;
+    margin:0;
+    padding:0;
+  }
+
+  .step-panel {
+    display:block !important;
+    background:white !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+
+  #step1 {
+    display:none !important;
+  }
+
+  .print-header {
+    display:block !important;
+    margin-bottom:20px;
+    padding-bottom:12px;
+    border-bottom:2px solid #999;
+  }
+
+  .print-header h1 {
+    color:#222;
+    font-size:20pt;
+    margin:5px 0;
+  }
+
+  .print-header p {
+    margin:3px 0;
+    font-size:10pt;
+  }
+
+  .print-name {
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    gap:20px;
+  }
+
+  .print-name span {
+    border-bottom:1px solid #555;
+    flex:1;
+    padding-bottom:4px;
+  }
+
+  h3 {
+    color:#222 !important;
+    font-size:13pt;
+    margin:18px 0 8px;
+    break-after:avoid;
+  }
+
+  .question {
+    background:white !important;
+    border:1px solid #aaa !important;
+    border-radius:5px;
+    padding:12px;
+    margin:10px 0;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+
+  .qtitle,
+  .qjp {
+    color:#222 !important;
+  }
+
+  .translation {
+    color:#444 !important;
+  }
+
+  textarea,
+  input[type=text] {
+    display:none !important;
+  }
+
+  .print-answer {
+    display:block !important;
+    min-height:35px;
+    border-bottom:1px solid #888;
+    margin-top:8px;
+  }
+
+  .print-answer.large {
+    min-height:90px;
+  }
+
+  .print-answer.final {
+    min-height:160px;
+  }
+
+  .review-table {
+    font-size:9pt;
+    break-inside:auto;
+  }
+
+  .review-table tr {
+    break-inside:avoid;
+  }
+
+  .review-table th,
+  .review-table td {
+    border:1px solid #888 !important;
+    color:#222 !important;
+    background:white !important;
+  }
+
+  .review-table .print-answer {
+    min-height:25px;
+  }
+
+  .example,
+  .info-card,
+  .compare-card,
+  .rule {
+    background:white !important;
+    border-color:#bbb !important;
+    color:#222 !important;
+  }
+
+  .info-card,
+  .rule {
+    break-inside:avoid;
+  }
+
+  .compare {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <div class="brand">
+      ひまちゃんのしっているにほんご
+      <small>hima-nihongo.com</small>
+    </div>
+
+    <nav>
+      <a href="http://hima-nihongo.com">首頁</a>
+      <a href="../reorder/index.html">ならべる</a>
+      <a href="../create/index.html" class="active">つくる</a>
+      <a href="../speak/index.html">はなせる</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<!-- 印刷タイトル -->
+
+<div class="print-header">
+
+  <p>ひまちゃんのしっているにほんご｜hima-nihongo.com</p>
+
+  <h1>N5・造句</h1>
+
+  <h2>「て形」「ですが」</h2>
+
+  <p>練習プリント｜請完成以下練習題。</p>
+
+  <div class="print-name">
+    <span>姓名：</span>
+    <span>日期：</span>
+  </div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="kicker">N5・造句</div>
+
+  <h1>「て形」「ですが」</h1>
+
+  <p class="subtitle">
+    學習如何變化形容詞與名詞，並使用「て形」和「ですが」連接句子。
+  </p>
+
+  <div class="goal">
+    <b>🎯 本課目標</b><br>
+    ① 認識い形容詞、な形容詞和名詞。<br>
+    ② 學會現在肯定形與現在否定形。<br>
+    ③ 學會將丁寧形改成「て形」。<br>
+    ④ 使用「て形」和「ですが」連接兩個句子。
+  </div>
+
+</section>
+
+<!-- STEP NAVIGATION -->
+
+<div class="steps">
+
+  <button class="step-link active" data-step="1">
+    <strong>📖</strong>確認文法
+  </button>
+
+  <button class="step-link" data-step="2">
+    <strong>✏️</strong>基本復習
+  </button>
+
+  <button class="step-link" data-step="3">
+    <strong>📝</strong>て形練習
+  </button>
+
+  <button class="step-link" data-step="4">
+    <strong>📄</strong>句子接續
+  </button>
+
+</div>
+
+
+<!-- =================================
+STEP 1 文法確認
+================================= -->
+
+<section class="panel step-panel" id="step1">
+
+  <div class="panel-head">
+
+    <div class="step-icon">📖</div>
+
+    <div>
+      <h2>STEP 1｜確認文法</h2>
+      <p class="lead">
+        先了解形容詞和名詞的變化方式。
+      </p>
+    </div>
+
+  </div>
+
+  <h3>① い形容詞</h3>
+
+  <div class="rule-grid">
+
+    <article class="rule">
+
+      <b>現在肯定形</b>
+
+      <p class="form">い形容詞＋です</p>
+
+      <div class="example">
+        大きいです。<br>
+        很大。
+      </div>
+
+    </article>
+
+    <article class="rule">
+
+      <b>現在否定形</b>
+
+      <p class="form">い → くないです</p>
+
+      <div class="example">
+        大きくないです。<br>
+        不大。
+      </div>
+
+    </article>
+
+  </div>
+
+  <div class="info-card">
+
+    <b>い形容詞的「て形」</b>
+
+    <div class="example">
+      大きいです → 大きくて<br>
+      大きくないです → 大きくなくて
+    </div>
+
+    <p>
+      將い形容詞的最後一個「い」改成「くて」。
+      否定形則將「ない」改成「なくて」。
+    </p>
+
+  </div>
+
+  <h3>② な形容詞</h3>
+
+  <div class="rule-grid">
+
+    <article class="rule">
+
+      <b>現在肯定形</b>
+
+      <p class="form">な形容詞＋です</p>
+
+      <div class="example">
+        静かです。<br>
+        很安靜。
+      </div>
+
+    </article>
+
+    <article class="rule">
+
+      <b>現在否定形</b>
+
+      <p class="form">な形容詞＋じゃないです</p>
+
+      <div class="example">
+        静かじゃないです。<br>
+        不安靜。
+      </div>
+
+    </article>
+
+  </div>
+
+  <div class="info-card">
+
+    <b>な形容詞的「て形」</b>
+
+    <div class="example">
+      静かです → 静かで<br>
+      静かじゃありません → 静かじゃなくて
+    </div>
+
+    <p>
+      肯定形將「です」改成「で」。
+      否定形則使用「じゃなくて」。
+    </p>
+
+  </div>
+
+  <div class="tip">
+    💡 注意！「きれい」「有名」「嫌い」雖然以「い」結尾，但是な形容詞。
+  </div>
+
+  <h3>③ 名詞</h3>
+
+  <div class="rule-grid">
+
+    <article class="rule">
+
+      <b>現在肯定形</b>
+
+      <p class="form">名詞＋です</p>
+
+      <div class="example">
+        雨です。<br>
+        是雨天。
+      </div>
+
+    </article>
+
+    <article class="rule">
+
+      <b>現在否定形</b>
+
+      <p class="form">名詞＋じゃないです</p>
+
+      <div class="example">
+        雨じゃないです。<br>
+        不是雨天。
+      </div>
+
+    </article>
+
+  </div>
+
+  <div class="info-card">
+
+    <b>名詞的「て形」</b>
+
+    <div class="example">
+      雨です → 雨で<br>
+      雨じゃありません → 雨じゃなくて
+    </div>
+
+  </div>
+
+  <h3>④ 三種詞性的變化比較</h3>
+
+  <div class="compare">
+
+    <div class="compare-card">
+      <b>い形容詞</b>
+      <p>大きいです</p>
+      <p>大きくないです</p>
+      <p>大きくて</p>
+      <p>大きくなくて</p>
+    </div>
+
+    <div class="compare-card">
+      <b>な形容詞</b>
+      <p>静かです</p>
+      <p>静かじゃないです</p>
+      <p>静かで</p>
+      <p>静かじゃなくて</p>
+    </div>
+
+    <div class="compare-card">
+      <b>名詞</b>
+      <p>雨です</p>
+      <p>雨じゃないです</p>
+      <p>雨で</p>
+      <p>雨じゃなくて</p>
+    </div>
+
+  </div>
+
+  <h3>⑤ 「て形」和「ですが」的使用方法</h3>
+
+  <div class="info-card">
+
+    <b>て形：連接兩個相關的內容</b>
+
+    <div class="example">
+      このかばんは軽くて、丈夫です。<br>
+      這個包包很輕，而且很耐用。
+    </div>
+
+  </div>
+
+  <div class="info-card">
+
+    <b>ですが：表示轉折</b>
+
+    <div class="example">
+      このパソコンは便利ですが、高いです。<br>
+      這台電腦很方便，但是很貴。
+    </div>
+
+  </div>
+
+  <div class="tip">
+    💡 「て形」可以連接兩個相關的描述。
+    「ですが」則用來表達前後相反或有轉折的內容。
+  </div>
+
+  <div class="actions">
+    <button onclick="goStep(2)">
+      下一步：基本復習 →
+    </button>
+  </div>
+
+</section>
+
+
+<!-- =================================
+STEP 2 基本復習
+================================= -->
+
+<section class="panel step-panel hidden" id="step2">
+
+  <div class="panel-head">
+
+    <div class="step-icon">✏️</div>
+
+    <div>
+      <h2>STEP 2｜基本復習</h2>
+      <p class="lead">
+        請寫出日文單字的中文意思、現在肯定形與現在否定形。
+      </p>
+    </div>
+
+  </div>
+
+  <h3>① い形容詞</h3>
+
+  <div class="info-card">
+    <b>い形容詞</b>
+
+    <p>
+      以「い」結尾的形容詞。
+    </p>
+
+    <div class="example">
+      例：大きい<br>
+      中文意思：大<br>
+      現在肯定形：大きいです<br>
+      現在否定形：大きくないです
+    </div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      請完成下列表格。
+    </div>
+
+    <div style="overflow-x:auto">
+
+      <table class="review-table">
+
+        <thead>
+          <tr>
+            <th>日文</th>
+            <th>中文意思</th>
+            <th>現在肯定形</th>
+            <th>現在否定形</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>新しい</td>
+            <td>
+              <input type="text" id="r1a">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r1b">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r1c">
+              <div class="print-answer"></div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>暑い</td>
+            <td>
+              <input type="text" id="r2a">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r2b">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r2c">
+              <div class="print-answer"></div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>おいしい</td>
+            <td>
+              <input type="text" id="r3a">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r3b">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r3c">
+              <div class="print-answer"></div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>忙しい</td>
+            <td>
+              <input type="text" id="r4a">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r4b">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r4c">
+              <div class="print-answer"></div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <h3>② な形容詞</h3>
+
+  <div class="info-card">
+
+    <b>な形容詞</b>
+
+    <p>
+      後面可以接「だ」的形容詞。
+    </p>
+
+    <div class="example">
+      例：きれい<br>
+      中文意思：漂亮、乾淨<br>
+      現在肯定形：きれいです<br>
+      現在否定形：きれいじゃないです
+    </div>
+
+  </div>
+
+  <div class="tip">
+    💡 注意！「きれい」「有名」「嫌い」雖然結尾是「い」，但都是な形容詞。
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      請完成下列表格。
+    </div>
+
+    <div style="overflow-x:auto">
+
+      <table class="review-table">
+
+        <thead>
+          <tr>
+            <th>日文</th>
+            <th>中文意思</th>
+            <th>現在肯定形</th>
+            <th>現在否定形</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>親切</td>
+            <td>
+              <input type="text" id="r5a">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r5b">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r5c">
+              <div class="print-answer"></div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>有名</td>
+            <td>
+              <input type="text" id="r6a">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r6b">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r6c">
+              <div class="print-answer"></div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>好き</td>
+            <td>
+              <input type="text" id="r7a">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r7b">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r7c">
+              <div class="print-answer"></div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>嫌い</td>
+            <td>
+              <input type="text" id="r8a">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r8b">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r8c">
+              <div class="print-answer"></div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <h3>③ 名詞</h3>
+
+  <div class="question">
+
+    <div class="qtitle">
+      請完成下列表格。
+    </div>
+
+    <div style="overflow-x:auto">
+
+      <table class="review-table">
+
+        <thead>
+          <tr>
+            <th>日文</th>
+            <th>中文意思</th>
+            <th>現在肯定形</th>
+            <th>現在否定形</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>雨</td>
+            <td>
+              <input type="text" id="r9a">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r9b">
+              <div class="print-answer"></div>
+            </td>
+            <td>
+              <input type="text" id="r9c">
+              <div class="print-answer"></div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <div class="tip">
+    💡 完成後，請確認自己是否能分辨い形容詞、な形容詞和名詞。
+  </div>
+
+  <div class="actions">
+
+    <button class="secondary" onclick="goStep(1)">
+      ← 返回文法
+    </button>
+
+    <button onclick="goStep(3)">
+      下一步：て形練習 →
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =================================
+STEP 3 て形練習
+================================= -->
+
+<section class="panel step-panel hidden" id="step3">
+
+  <div class="panel-head">
+
+    <div class="step-icon">📝</div>
+
+    <div>
+      <h2>STEP 3｜て形練習</h2>
+      <p class="lead">
+        請將下列丁寧形改成「て形」。
+      </p>
+    </div>
+
+  </div>
+
+  <h3>① い形容詞</h3>
+
+  <div class="info-card">
+    <b>變化規則</b>
+
+    <div class="example">
+      大きいです → 大きくて<br>
+      大きくないです → 大きくなくて<br><br>
+      いいです → よくて
+    </div>
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (1) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">大きいです</p>
+
+    <input type="text" id="t1" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (2) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">大きくないです</p>
+
+    <input type="text" id="t2" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (3) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">新しいです</p>
+
+    <input type="text" id="t3" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (4) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">新しくないです</p>
+
+    <input type="text" id="t4" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (5) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">おいしいです</p>
+
+    <input type="text" id="t5" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (6) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">おいしくないです</p>
+
+    <input type="text" id="t6" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (7) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">いいです</p>
+
+    <input type="text" id="t7" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <h3>② な形容詞</h3>
+
+  <div class="info-card">
+    <b>變化規則</b>
+
+    <div class="example">
+      静かです → 静かで<br>
+      静かじゃありません → 静かじゃなくて
+    </div>
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (8) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">静かです</p>
+
+    <input type="text" id="t8" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (9) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">静かじゃありません</p>
+
+    <input type="text" id="t9" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (10) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">きれいです</p>
+
+    <input type="text" id="t10" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (11) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">きれいじゃありません</p>
+
+    <input type="text" id="t11" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (12) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">親切です</p>
+
+    <input type="text" id="t12" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (13) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">親切じゃありません</p>
+
+    <input type="text" id="t13" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <h3>③ 名詞</h3>
+
+  <div class="info-card">
+
+    <b>變化規則</b>
+
+    <div class="example">
+      雨です → 雨で<br>
+      雨じゃありません → 雨じゃなくて
+    </div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (14) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">雨です</p>
+
+    <input type="text" id="t14" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">
+      (15) 次の言葉を「て形」に直しなさい。
+    </div>
+
+    <p class="qjp">雨じゃありません</p>
+
+    <input type="text" id="t15" placeholder="請寫出て形">
+    <div class="print-answer"></div>
+
+  </div>
+
+  <div class="tip">
+    💡 請注意不同詞性的變化方式，不要將い形容詞和な形容詞混淆。
+  </div>
+
+  <div class="actions">
+
+    <button class="secondary" onclick="goStep(2)">
+      ← 返回基本復習
+    </button>
+
+    <button onclick="goStep(4)">
+      下一步：句子接續 →
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =================================
+STEP 4 句子接續
+================================= -->
+
+<section class="panel step-panel hidden" id="step4">
+
+  <div class="panel-head">
+
+    <div class="step-icon">📄</div>
+
+    <div>
+      <h2>STEP 4｜句子接續</h2>
+      <p class="lead">
+        請使用「て形」或「ですが」，將兩個句子合併成一個句子。
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="info-card">
+
+    <b>問題說明</b>
+
+    <p>
+      「て形」あるいは「ですが」を使って、
+      次の文を一つにしなさい。
+    </p>
+
+    <p>
+      請使用「て形」或「ですが」，將兩個句子合併成一個句子。
+    </p>
+
+  </div>
+
+  <h3>① て形・ですがを使って文をつなぎましょう</h3>
+
+  <div class="question">
+
+    <div class="qtitle">(1) 次の二つの文を一つにしなさい。</div>
+
+    <p class="qjp">
+      このかばんは軽いです。<br>
+      丈夫です。
+    </p>
+
+    <p class="translation">
+      這個包包很輕。很耐用。
+    </p>
+
+    <textarea id="q1" placeholder="請寫出合併後的日文句子"></textarea>
+
+    <div class="print-answer large"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">(2) 次の二つの文を一つにしなさい。</div>
+
+    <p class="qjp">
+      台湾は食べ物がおいしいです。<br>
+      交通が便利です。
+    </p>
+
+    <p class="translation">
+      台灣的食物很好吃。交通很方便。
+    </p>
+
+    <textarea id="q2" placeholder="請寫出合併後的日文句子"></textarea>
+
+    <div class="print-answer large"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">(3) 次の二つの文を一つにしなさい。</div>
+
+    <p class="qjp">
+      私の部屋はきれいです。<br>
+      広いです。
+    </p>
+
+    <p class="translation">
+      我的房間很乾淨。很寬敞。
+    </p>
+
+    <textarea id="q3" placeholder="請寫出合併後的日文句子"></textarea>
+
+    <div class="print-answer large"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">(4) 次の二つの文を一つにしなさい。</div>
+
+    <p class="qjp">
+      このパソコンは便利です。<br>
+      高いです。
+    </p>
+
+    <p class="translation">
+      這台電腦很方便。但是很貴。
+    </p>
+
+    <textarea id="q4" placeholder="請寫出合併後的日文句子"></textarea>
+
+    <div class="print-answer large"></div>
+
+  </div>
+
+  <div class="question">
+
+    <div class="qtitle">(5) 次の二つの文を一つにしなさい。</div>
+
+    <p class="qjp">
+      私の先生は日本人です。<br>
+      とても親切です。
+    </p>
+
+    <p class="translation">
+      我的老師是日本人。非常親切。
+    </p>
+
+    <textarea id="q5" placeholder="請寫出合併後的日文句子"></textarea>
+
+    <div class="print-answer large"></div>
+
+  </div>
+
+  <div class="tip">
+    💡 提醒：
+    <br>① い形容詞：軽い → 軽くて
+    <br>② な形容詞：きれい → きれいで
+    <br>③ 名詞：日本人 → 日本人で
+    <br>④ 表示轉折時使用「ですが」。
+  </div>
+
+  <h3>🌸 最後の確認</h3>
+
+  <div class="info-card">
+
+    <b>完成後，請確認以下內容：</b>
+
+    <p>
+      ① 能夠分辨い形容詞和な形容詞。<br>
+      ② 能夠寫出現在肯定形和現在否定形。<br>
+      ③ 能夠將丁寧形改成「て形」。<br>
+      ④ 能夠使用「て形」連接兩個句子。<br>
+      ⑤ 能夠使用「ですが」表示轉折。
+    </p>
+
+  </div>
+
+  <div class="actions">
+
+    <button onclick="window.print()">
+      📄 列印本單元練習題（PDF）
+    </button>
+
+    <button class="secondary" onclick="goStep(3)">
+      ← 返回て形練習
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <a href="https://hima-nihongo.com">
+    ひまちゃんのしっているにほんご<br>
+    hima-nihongo.com
+  </a>
+</footer>
+
+
+<script>
+
+// STEP 切換
+
+function goStep(n) {
+
+  document.querySelectorAll(".step-panel").forEach(p => {
+    p.classList.add("hidden");
+  });
+
+  document.getElementById("step" + n).classList.remove("hidden");
+
+  document.querySelectorAll(".step-link").forEach(b => {
+    b.classList.toggle(
+      "active",
+      Number(b.dataset.step) === n
+    );
+  });
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+
+// STEP 按鈕事件
+
+document.querySelectorAll(".step-link").forEach(b => {
+
+  b.addEventListener("click", () => {
+    goStep(Number(b.dataset.step));
+  });
+
+});
+
+
+// 清除 STEP 2
+
+function clearStep2() {
+
+  document.querySelectorAll("#step2 input[type=text]").forEach(input => {
+    input.value = "";
+  });
+
+}
+
+
+// 列印前更新空白欄位
+
+window.addEventListener("beforeprint", () => {
+
+  document.querySelectorAll("input[type=text], textarea").forEach(input => {
+
+    const answer = input.nextElementSibling;
+
+    if (answer && answer.classList.contains("print-answer")) {
+      answer.textContent = "";
+    }
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
