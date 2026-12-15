@@ -1,46 +1,81 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>つくる｜hima-nihongo.com</title>
+
 <style>
-:root{--ink:#49382d;--muted:#78685d;--accent:#bd7940;--accent-soft:#fff2e3;--line:#eadfd4;--paper:#fffdfb;--panel:#f8f4ef}
-*{box-sizing:border-box}
-body{margin:0;background:#f5f1ec;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.65}
-.wrap{max-width:900px;margin:28px auto;padding:0 16px}
-.page{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 30px #4d38200c}
-.hero{padding:28px 30px;background:linear-gradient(135deg,#fff0dc,#fff8ef)}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#805b3b;font-size:13px;font-weight:600}
-.pill{display:inline-block;padding:4px 11px;border-radius:99px;background:#e5f2e7;color:#376744;font-size:12px}
-h1{font-size:34px;line-height:1.2;margin:20px 0 8px;color:#593b2b}
-.lead{font-size:18px;font-weight:650;margin:0 0 8px}
-.intro{color:#75543d;margin:0}
-.content{padding:28px 30px}
-h2{font-size:20px;margin:0 0 14px}
-.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.level{border:1px solid var(--line);border-radius:14px;padding:16px;background:white;text-align:left;cursor:pointer;color:inherit;transition:.15s}
-.level:hover{border-color:#d6a06e}
-.level.active{border:2px solid var(--accent);background:var(--accent-soft);padding:15px}
-.level strong{display:block;font-size:20px}
-.level small{display:block;color:var(--muted);margin-top:4px}
-.section{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
-.grammar-list{display:grid;gap:9px}
-.grammar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;font-size:16px}
-.grammar.active{border:2px solid var(--accent);background:var(--accent-soft);padding:12px 14px}
-.grammar .num{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#eee7df;color:#705c4c;font-size:12px;margin-right:9px}
-.grammar.active .num{background:#e4c19e;color:#613c1f}
-.detail{margin-top:16px;padding:18px;border-radius:14px;background:var(--panel)}
-.detail h3{font-size:21px;margin:0 0 5px}
-.detail p{margin:0;color:var(--muted);font-size:14px}
-.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:15px;padding:12px 18px;border:0;border-radius:10px;background:#a96732;color:white;font-size:15px;font-weight:650;cursor:pointer}
-.primary:hover{background:#8e5528}
-.flow{background:#f8f4ef;padding:22px 30px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
-.step{font-size:13px;font-weight:650}
-.step .ico{display:block;font-size:23px;margin-bottom:5px}
-.footnote{font-size:12px;color:var(--muted);margin-top:14px}
-@media(max-width:560px){.wrap{margin:12px auto;padding:0 10px}.hero,.content{padding:22px 18px}.flow{padding:20px 16px}h1{font-size:29px}.lead{font-size:16px}.steps{grid-template-columns:repeat(2,1fr);row-gap:18px}}
+
+/* =========================
+   基本設定
+========================= */
+
+:root {
+  --ink: #49382d;
+  --muted: #78685d;
+  --accent: #bd7940;
+  --accent-soft: #fff2e3;
+  --line: #eadfd4;
+  --paper: #fffdfb;
+  --panel: #f8f4ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f1ec;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+  line-height: 1.65;
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+.page {
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 8px 30px #4d38200c;
+}
+
+
+/* =========================
+   ヘッダー
+========================= */
+
+.hero {
+  padding: 28px 30px;
+  background: linear-gradient(135deg, #fff0dc, #fff8ef);
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #805b3b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: #a96732;
+  color: white;
+  font-size: 12px;
+}
 
 .brand {
   display: flex;
@@ -49,141 +84,520 @@ h2{font-size:20px;margin:0 0 14px}
 }
 
 .brand img {
+  display: block;
   width: 75px;
   height: auto;
-  display: block;
 }
 
-@media(max-width:560px) {
+h1 {
+  margin: 20px 0 8px;
+  color: #593b2b;
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.lead {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.intro {
+  margin: 0;
+  color: #75543d;
+}
+
+
+/* =========================
+   メインコンテンツ
+========================= */
+
+.content {
+  padding: 28px 30px;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+
+/* =========================
+   学習レベル選択
+========================= */
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.level {
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.level:hover {
+  border-color: #d6a06e;
+}
+
+.level.active {
+  padding: 15px;
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+}
+
+.level strong {
+  display: block;
+  font-size: 20px;
+}
+
+.level small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+
+/* =========================
+   文法一覧
+========================= */
+
+.section {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.section-note {
+  margin: -7px 0 13px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.grammar-list {
+  display: grid;
+  gap: 9px;
+}
+
+.grammar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 15px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.15s;
+}
+
+.grammar:hover {
+  border-color: #d6a06e;
+  background: var(--accent-soft);
+}
+
+.grammar .num {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  margin-right: 9px;
+  background: #eee7df;
+  border-radius: 50%;
+  color: #705c4c;
+  font-size: 12px;
+}
+
+
+/* =========================
+   学習の流れ
+========================= */
+
+.flow {
+  padding: 22px 30px;
+  background: var(--panel);
+}
+
+.flow h2 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.step {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.step .ico {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 23px;
+}
+
+
+/* =========================
+   スマートフォン表示
+========================= */
+
+@media (max-width: 560px) {
+
+  .wrap {
+    margin: 12px auto;
+    padding: 0 10px;
+  }
+
+  .hero,
+  .content {
+    padding: 22px 18px;
+  }
+
+  .flow {
+    padding: 20px 16px;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
   .brand img {
     width: 55px;
   }
-}
 
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 18px;
+  }
+
+}
 
 </style>
 </head>
+
+
 <body>
+
 <div class="wrap">
+
 <main class="page">
+
+
+  <!-- =====================
+       ヘッダー
+  ====================== -->
+
   <header class="hero">
 
-  <div class="topline">
-    <span class="pill">運用日語文法造句</span>
-    <span class="brand">
-      <span>hima-nihongo.com</span>
-      <img src="https://hima-nihongo.com/image/hima.jpeg" alt="ひまちゃん">
-    </span>
-  </div>
+    <div class="topline">
+
+      <span class="pill">運用日語文法造句</span>
+
+      <span class="brand">
+	<a href="https://hima-nihongo.com">
+        <span>hima-nihongo.com</span>
+        <img
+          src="https://hima-nihongo.com/image/hima.jpeg"
+          alt="ひまちゃん"
+        >
+      </span></a>
+
+    </div>
 
     <h1>つくる ✏️</h1>
-    <p class="lead">運用日語文法，寫出屬於自己的日文句子！</p>
-    <p class="intro">不只是記住文法，更要練習實際運用文法，自己動手造句。</p>
+
+    <p class="lead">
+      運用日語文法，寫出屬於自己的日文句子！
+    </p>
+
+    <p class="intro">
+      不只是記住文法，更要練習實際運用文法，自己動手造句。
+    </p>
+
   </header>
 
+
+  <!-- =====================
+       学習レベル・文法選択
+  ====================== -->
+
   <section class="content">
+
     <h2>請選擇你的學習程度</h2>
+
+    <!-- 学習レベル -->
+
     <div class="levels" id="levels">
-      <button class="level active" data-level="0"><strong>N5 前半</strong><small>運用基礎文法，練習造簡單的句子</small></button>
-      <button class="level" data-level="1"><strong>N5 後半</strong><small>練習造較長的句子，以及表達多個動作</small></button>
-      <button class="level" data-level="2"><strong>N4 前半</strong><small>練習造句，說明原因和情境</small></button>
-      <button class="level" data-level="3"><strong>N4 後半</strong><small>挑戰更自然、更豐富的日語表達</small></button>
+
+      <button class="level active" data-level="0">
+        <strong>N5 前半</strong>
+        <small>運用基礎文法，練習造簡單的句子</small>
+      </button>
+
+      <button class="level" data-level="1">
+        <strong>N5 後半</strong>
+        <small>練習造較長的句子，以及表達多個動作</small>
+      </button>
+
+      <button class="level" data-level="2">
+        <strong>N4 前半</strong>
+        <small>練習造句，說明原因和情境</small>
+      </button>
+
+      <button class="level" data-level="3">
+        <strong>N4 後半</strong>
+        <small>挑戰更自然、更豐富的日語表達</small>
+      </button>
+
     </div>
+
+
+    <!-- 文法一覧 -->
 
     <section class="section">
+
       <h2 id="grammarHeading">N5 前半 文法練習</h2>
-      <p style="color:var(--muted);font-size:13px;margin:-7px 0 13px">請選擇你想練習的文法。</p>
+
+      <p class="section-note">
+        請選擇你想練習的文法。
+      </p>
+
       <div class="grammar-list" id="grammarList"></div>
-      <div class="detail">
-        <div style="font-size:12px;color:var(--muted);font-weight:650">本次練習</div>
-        <h3 id="selectedGrammar">あります・います</h3>
-        <p>先確認文法的用法，再來挑戰練習題。</p>
-        <button class="primary" id="practiceButton">練習這個文法<span aria-hidden="true">→</span></button>
-      </div>
+
     </section>
- 
+
   </section>
 
+
+  <!-- =====================
+       学習の流れ
+  ====================== -->
+
   <footer class="flow">
-    <h2 style="font-size:18px;margin-bottom:16px">「つくる」的學習流程</h2>
+
+    <h2>「つくる」的學習流程</h2>
+
     <div class="steps">
-      <div class="step"><span class="ico">📖</span>確認文法</div>
-      <div class="step"><span class="ico">✏️</span>練習造句</div>
-      <div class="step"><span class="ico">💡</span>學習表達上的差異</div>
-      <div class="step"><span class="ico">📨</span>提交答案</div>
+
+      <div class="step">
+        <span class="ico">📖</span>
+        確認文法
+      </div>
+
+      <div class="step">
+        <span class="ico">✏️</span>
+        練習造句
+      </div>
+
+      <div class="step">
+        <span class="ico">💡</span>
+        學習表達上的差異
+      </div>
+
+      <div class="step">
+        <span class="ico">📨</span>
+        提交答案
+      </div>
+
     </div>
+
   </footer>
+
+
 </main>
 </div>
 
 
 <script>
+
+/* =========================
+   1. 学習レベルと文法一覧
+========================= */
+
 const levels = [
- {name:"N5 前半",items:["あります・います","～たいです・～ほしいです"]},
- {name:"N5 後半",items:["～ています","～ないでください・～てください"]},
-{name:"N4 前半",items:["～たことがある・～たことがない","～ところだ"]},
- {name:"N4 後半",items:["～かもしれない","～そうだ"]}
+
+  {
+    name: "N5 前半",
+    items: [
+      "あります・います",
+      "～たいです・～ほしいです"
+    ]
+  },
+
+  {
+    name: "N5 後半",
+    items: [
+      "～ています",
+      "～ないでください・～てください"
+    ]
+  },
+
+  {
+    name: "N4 前半",
+    items: [
+      "～たことがある・～たことがない",
+      "～ところだ"
+    ]
+  },
+
+  {
+    name: "N4 後半",
+    items: [
+      "～かもしれない",
+      "～そうだ"
+    ]
+  }
+
 ];
 
 
-// 文法ごとの練習ページへのリンク
+/* =========================
+   2. 文法ごとの練習ページ
+========================= */
+
 const grammarLinks = {
- "あります・います": "n5_01.html",
- "～たいです・～ほしいです": "n5_02.html",
 
- "～ています": "n5_03.html",
- "～ないでください・～てください": "n5_04.html",
+  "あります・います": "n5_01.html",
 
- "～なければならない": "n4_01.html",
- "～ところだ": "n4_02.html",
- "～かもしれない": "n4_03.html",
- "～そうだ": "n4_04.html",
+  "～たいです・～ほしいです": "n5_02.html",
+
+  "～ています": "n5_03.html",
+
+  "～ないでください・～てください": "n5_04.html",
+
+  "～たことがある・～たことがない": "n4_01.html",
+
+  "～ところだ": "n4_02.html",
+
+  "～かもしれない": "n4_03.html",
+
+  "～そうだ": "n4_04.html"
 
 };
 
 
-let selectedLevel=0, selectedGrammar=levels[0].items[0];
-const list=document.getElementById("grammarList");
-function render(){
- document.getElementById("grammarHeading").textContent=levels[selectedLevel].name+" 的文法";
- list.innerHTML="";
- levels[selectedLevel].items.forEach((item,i)=>{
-  const b=document.createElement("button");
-  b.className="grammar"+(item===selectedGrammar?" active":"");
-  b.innerHTML='<span><span class="num">'+(i+1)+'</span><strong></strong></span><span aria-hidden="true">›</span>';
-  b.querySelector("strong").textContent=item;
-  b.addEventListener("click",()=>{selectedGrammar=item;render()});
-  list.appendChild(b);
- });
- document.getElementById("selectedGrammar").textContent=selectedGrammar;
+/* =========================
+   3. 現在の選択レベル
+========================= */
+
+let selectedLevel = 0;
+
+const grammarList = document.getElementById("grammarList");
+
+
+/* =========================
+   4. 文法一覧を表示
+========================= */
+
+function render() {
+
+  const currentLevel = levels[selectedLevel];
+
+  // 見出しを更新
+  document.getElementById("grammarHeading").textContent =
+    currentLevel.name + " 的文法";
+
+  // 文法一覧をクリア
+  grammarList.innerHTML = "";
+
+  // 文法ボタンを作成
+  currentLevel.items.forEach((item, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "grammar";
+
+    button.innerHTML =
+      '<span><span class="num">' +
+      (index + 1) +
+      '</span><strong></strong></span>' +
+      '<span aria-hidden="true">›</span>';
+
+    button.querySelector("strong").textContent = item;
+
+
+    // 文法をクリックしたら練習ページへ移動
+    button.addEventListener("click", () => {
+
+      const link = grammarLinks[item];
+
+      if (link) {
+
+        window.location.href = link;
+
+      } else {
+
+        alert("この文法の練習ページは準備中です。");
+
+      }
+
+    });
+
+    grammarList.appendChild(button);
+
+  });
+
 }
-document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{
- selectedLevel=Number(b.dataset.level);
 
 
+/* =========================
+   5. 学習レベルの選択
+========================= */
 
- selectedGrammar=levels[selectedLevel].items[0];
- document.querySelectorAll(".level").forEach(x=>x.classList.toggle("active",x===b));
- render();
-}));
+document.querySelectorAll(".level").forEach(button => {
 
+  button.addEventListener("click", () => {
 
-document.getElementById("practiceButton").addEventListener("click",()=>{
- const link = grammarLinks[selectedGrammar];
+    // 選択されたレベルを取得
+    selectedLevel = Number(button.dataset.level);
 
- if(link){
-   window.location.href = link;
- }else{
-   alert("この文法の練習ページは準備中です。");
- }
+    // 選択中のレベル表示を更新
+    document.querySelectorAll(".level").forEach(levelButton => {
+
+      levelButton.classList.toggle(
+        "active",
+        levelButton === button
+      );
+
+    });
+
+    // 文法一覧を更新
+    render();
+
+  });
+
 });
+
+
+/* =========================
+   6. 初期表示
+========================= */
 
 render();
 
-
-
 </script>
-
 
 </body>
 </html>
+
