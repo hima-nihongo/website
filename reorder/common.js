@@ -1,4 +1,5 @@
 
+
 const LEVELS=[
  {name:"N5 前半",desc:"",key:"n5-first"},
  {name:"N5 後半",desc:"",key:"n5-second"},
@@ -9,6 +10,9 @@ const LEVELS=[
 const $=id=>document.getElementById(id);
 
 let levelIndex=0,qs=[],n=0,chosen=[],locked=false,records=[],currentTitle="",currentLevelQuestions=[];
+let setIndex={};
+let setCache={};
+let selectRequest=0;
 
 const fileFor=(key,num)=>`questions/${key}-${String(num).padStart(2,"0")}.json`;
 
@@ -27,15 +31,69 @@ function page(id){
  );
 }
 
-async function loadSet(level,num){
- const res=await fetch(fileFor(level.key,num));
- if(!res.ok)throw new Error("問題ファイルを読み込めません："+fileFor(level.key,num));
- return await res.json();
+// 問題集一覧を読み込む
+async function loadIndex(){
+ const res=await fetch("questions/index.json");
+
+ if(!res.ok){
+  throw new Error("問題集一覧を読み込めません：questions/index.json");
+ }
+
+ const data=await res.json();
+
+ if(!data||typeof data!=="object"||Array.isArray(data)){
+  throw new Error("index.jsonの形式が正しくありません。");
+ }
+
+ LEVELS.forEach(lv=>{
+  const nums=data[lv.key];
+
+  setIndex[lv.key]=Array.isArray(nums)
+   ? [...new Set(nums.filter(num=>Number.isInteger(num)&&num>0))].sort((a,b)=>a-b)
+   : [];
+ });
 }
 
+// 個別の問題集を読み込む
+async function loadSet(level,num){
+ const cacheKey=`${level.key}-${num}`;
+
+ if(setCache[cacheKey]){
+  return await setCache[cacheKey];
+ }
+
+ const promise=(async()=>{
+  const res=await fetch(fileFor(level.key,num));
+
+  if(!res.ok){
+   throw new Error("問題ファイルを読み込めません："+fileFor(level.key,num));
+  }
+
+  const data=await res.json();
+
+  if(!Array.isArray(data)){
+   throw new Error("問題ファイルの形式が正しくありません："+fileFor(level.key,num));
+  }
+
+  return data;
+ })();
+
+ setCache[cacheKey]=promise;
+
+ try{
+  return await promise;
+ }catch(e){
+  delete setCache[cacheKey];
+  throw e;
+ }
+}
+
+// 登録されている全問題集を読み込む
 async function loadAll(level){
+ const numbers=setIndex[level.key]||[];
+
  const groups=await Promise.all(
-  [1,2,3,4].map(async num=>{
+  numbers.map(async num=>{
    try{
     return await loadSet(level,num);
    }catch(e){
@@ -44,6 +102,7 @@ async function loadAll(level){
    }
   })
  );
+
  return groups.flat();
 }
 
@@ -67,59 +126,68 @@ function renderLevels(){
   b.onclick=()=>selectLevel(i);
 
   box.append(b);
- });
+  });
 }
 
 async function selectLevel(i){
  levelIndex=i;
  renderLevels();
 
+ const request=++selectRequest;
  const lv=LEVELS[i];
 
  $("setTitle").textContent=lv.name+"｜選擇問題集";
  $("sets").innerHTML="";
  $("availableCount").textContent="讀取中…";
 
- let counts=[];
+ const numbers=setIndex[lv.key]||[];
 
- for(let num=1;num<=4;num++){
-  let data=[];
-  try{
-   data=await loadSet(lv,num);
-  }catch(e){
-   console.error(e);
-  }
-  counts.push(data.length);
- }
+ // 登録された問題集を読み込む
+ const loaded=await Promise.all(
+  numbers.map(async num=>{
+   try{
+    const data=await loadSet(lv,num);
+    return {num,data};
+   }catch(e){
+    console.error(e);
+    return {num,data:[]};
+   }
+  })
+ );
 
- $("availableCount").textContent=`目前 ${counts.reduce((a,b)=>a+b,0)} 題`;
+ // 読み込み中に別のレベルへ移動した場合は表示を更新しない
+ if(request!==selectRequest)return;
 
- for(let num=1;num<=4;num++){
-  const count=counts[num-1];
+ const available=loaded.filter(item=>item.data.length>0);
+ const total=available.reduce((sum,item)=>sum+item.data.length,0);
+
+ $("availableCount").textContent=`目前 ${total} 題`;
+
+ // 登録されていて、問題データがある問題集だけ表示
+ available.forEach(item=>{
+  const num=item.num;
+  const count=item.data.length;
+
   const card=document.createElement("div");
-  card.className="topic"+(!count?" unavailable":"");
+  card.className="topic";
 
   const tag=document.createElement("span");
   tag.className="tag";
   tag.textContent=`${lv.name}・問題集`;
 
   const h=document.createElement("h3");
-  h.textContent=`第${num}單元（10問）`;
-
-  const p=document.createElement("p");
-  p.textContent=count?`${count}題收錄了`:"準備中";
+  h.textContent=`第${num}單元（${count}問）`;
 
   const btn=document.createElement("button");
   btn.type="button";
-  btn.textContent=count?"挑戰這個單元":"準備中";
-  btn.disabled=!count;
+  btn.textContent="挑戰這個單元";
+  btn.onclick=()=>launchSet(i,num);
 
-  if(count)btn.onclick=()=>launchSet(i,num);
-
-  card.append(tag,h,p,btn);
+  card.append(tag,h,btn);
   $("sets").append(card);
- }
+ });
 
+ // ランダム挑戦
  const random=document.createElement("div");
  random.className="topic";
 
@@ -136,14 +204,14 @@ async function selectLevel(i){
  const btn=document.createElement("button");
  btn.textContent="隨機挑戰";
  btn.type="button";
- btn.disabled=!counts.some(Boolean);
+ btn.disabled=total===0;
  btn.onclick=()=>launchRandom(i);
 
  random.append(tag,h,p,btn);
  $("sets").append(random);
 }
 
-// 修正：先隱藏選擇畫面，再載入問題
+// 問題集に挑戦
 async function launchSet(i,num){
  page("quiz");
  $("courseName").textContent="讀取題目中…";
@@ -166,6 +234,7 @@ async function launchSet(i,num){
  }
 }
 
+// ランダム10問
 async function launchRandom(i){
  const data=await loadAll(LEVELS[i]);
 
@@ -251,7 +320,7 @@ function draw(){
   $("bank").append(b);
  });
 
- $("check").disabled=chosen.length!==4||locked;
+ $("check").disabled=chosen.length!==q.words.length||locked;
  $("clear").disabled=!chosen.length||locked;
 }
 
@@ -262,7 +331,7 @@ $("clear").onclick=()=>{
 
 $("check").onclick=()=>{
  const q=qs[n];
- const ok=chosen.every((w,i)=>w===q.words[i]);
+ const ok=chosen.length===q.words.length&&chosen.every((w,i)=>w===q.words[i]);
 
  locked=true;
  records.push({q,ok});
@@ -391,5 +460,18 @@ $("again").onclick=()=>{
  start(levelIndex,currentLevelQuestions,currentTitle);
 };
 
-renderLevels();
-selectLevel(0);
+// 初期設定
+async function init(){
+ renderLevels();
+
+ try{
+  await loadIndex();
+  await selectLevel(0);
+ }catch(e){
+  console.error(e);
+  $("availableCount").textContent="讀取失敗";
+  alert("問題集一覧を読み込めませんでした。questions/index.jsonを確認してください。");
+ }
+}
+
+init();
