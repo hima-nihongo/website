@@ -1,44 +1,231 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ならべる｜hima-nihongo.com</title><link rel="stylesheet" href="style.css">
-</head>
-<body><div class="wrap"><main class="page">
-<header class="hero">
 
- <div class="topline">
-  <span class="pill">日文句子排序練習</span>
-  <span>
-<a href="https://hima-nihongo.com">
-    hima-nihongo.com
-    <img src="https://hima-nihongo.com/image/hima.jpeg"
-         alt="ひまちゃん"
-         width="75"
-         align="middle">
-</a>
-  </span>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ならべる｜hima-nihongo.com</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="wrap">
+    <main class="page">
+
+      <!-- ヘッダー -->
+      <header class="hero">
+
+        <div class="topline">
+          <span class="pill">日文句子排序練習</span>
+
+          <span>
+            <a href="https://hima-nihongo.com">
+              hima-nihongo.com
+              <img
+                src="https://hima-nihongo.com/image/hima.jpeg"
+                alt="ひまちゃん"
+                width="75"
+                align="middle"
+              >
+            </a>
+          </span>
+        </div>
+
+        <h1>ならべる 🧩</h1>
+
+        <p class="lead">
+          排列單字，組成正確的日文句子！
+        </p>
+
+        <p class="intro">
+          依照日文語順，把詞語排成完整句子。選擇學習級別，再選擇問題集或隨機挑戰。
+        </p>
+
+      </header>
+
+
+      <!-- 課程選擇畫面 -->
+      <section class="content" id="home">
+
+        <h2>選擇學習級別</h2>
+
+        <div class="levels" id="levels"></div>
+
+     <div class="section">
+
+  <div class="section-head">
+    <h2 id="setTitle">選擇問題集</h2>
+    <span class="count" id="availableCount"></span>
+  </div>
+
+  <div class="topic-list" id="sets"></div>
+
 </div>
 
-<h1>ならべる 🧩</h1><p class="lead">排列單字，組成正確的日文句子！</p>
-<p class="intro">依照日文語順，把詞語排成完整句子。選擇學習級別，再選擇問題集或隨機挑戰。</p></header>
-<section class="content" id="home"><h2>選擇學習級別</h2><div class="levels" id="levels"></div>
-<div class="section"><div class="section-head"><h2 id="setTitle">選擇問題集</h2><span class="count" id="availableCount"></span></div>
-<p class="section-note">每個問題集有10題。尚未加入問題的集數會顯示「準備中」。</p>
-<div class="topic-list" id="sets"></div>
-<div class="note">也可以使用「隨機10題」：系統會從這個級別目前已登錄的所有題目中，不重複抽出最多10題。</div></div></section>
-<section class="content hidden" id="quiz"><div class="nav"><button class="back" id="home1">← 返回課程列表</button><span class="pill" id="courseName"></span></div>
-<div class="card"><div class="meta"><span id="progress"></span><span id="scoreNow"></span></div><div class="track"><div id="bar"></div></div>
-<h2 style="font-size:19px">把單字排成正確的句子</h2><p class="instruction">請依照日文語順，依序點選下方4個詞語。要修改順序時，點選已放入的詞語即可取消，再重新選擇。</p>
-<div class="sentence" id="prompt"></div><div class="small">你的排列（點選詞語可取消）</div><div class="slots" id="slots" aria-live="polite"></div>
-<div class="small" style="margin-top:15px">請選擇詞語</div><div class="bank" id="bank"></div>
-<div class="actions"><button class="secondary" id="clear">清除重排</button><button class="primary" id="check" disabled>確認答案</button></div><div id="feedback" aria-live="polite"></div></div></section>
-<section class="content hidden" id="result"><div class="card result"><span class="pill">練習完成</span><h1 style="font-size:25px;margin-top:15px">本次學習成果</h1>
-<div class="score" id="finalScore"></div><div id="finalText" class="small"></div><div class="track" style="margin-top:20px"><div id="finalBar"></div></div>
-<div class="stats"><div class="stat"><strong id="correct"></strong>答對</div><div class="stat"><strong id="wrong"></strong>答錯</div></div><div class="review" id="review"></div>
-<div class="actions"><button class="secondary" id="retry">只練習答錯的題目</button><button class="primary" id="again">重新挑戰本單元</button></div><button class="back" id="home2">返回課程列表</button></div></section>
-<footer class="flow"><h2>「ならべる」的學習流程</h2><div class="steps"><div class="step"><span class="ico">📖</span>閱讀日文題目</div><div class="step"><span class="ico">🧩</span>排列4個詞語</div><div class="step"><span class="ico">✓</span>確認答案</div><div class="step"><span class="ico">💡</span>查看解說與複習</div></div></footer>
-<div class="footer"><a href="https://hima-nihongo.com">ひまちゃんのしっているにほんご｜hima-nihongo.com</a></div></main></div><script src="common.js"></script>
+      </section>
 
 
-</body></html>
+      <!-- 練習畫面 -->
+      <section class="content hidden" id="quiz">
+
+        <div class="nav">
+          <button class="back" id="home1">← 返回課程列表</button>
+          <span class="pill" id="courseName"></span>
+        </div>
+
+        <div class="card">
+
+          <div class="meta">
+            <span id="progress"></span>
+            <span id="scoreNow"></span>
+          </div>
+
+          <div class="track">
+            <div id="bar"></div>
+          </div>
+
+          <h2 style="font-size:19px">
+            把單字排成正確的句子
+          </h2>
+
+          <p class="instruction">
+            請依照日文語順，依序點選下方4個詞語。要修改順序時，點選已放入的詞語即可取消，再重新選擇。
+          </p>
+
+          <div class="sentence" id="prompt"></div>
+
+          <div class="small">
+            你的排列（點選詞語可取消）
+          </div>
+
+          <div class="slots" id="slots" aria-live="polite"></div>
+
+          <div class="small" style="margin-top:15px">
+            請選擇詞語
+          </div>
+
+          <div class="bank" id="bank"></div>
+
+          <div class="actions">
+            <button class="secondary" id="clear">
+              清除重排
+            </button>
+
+            <button class="primary" id="check" disabled>
+              確認答案
+            </button>
+          </div>
+
+          <div id="feedback" aria-live="polite"></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- 結果畫面 -->
+      <section class="content hidden" id="result">
+
+        <div class="card result">
+
+          <span class="pill">練習完成</span>
+
+          <h1 style="font-size:25px;margin-top:15px">
+            本次學習成果
+          </h1>
+
+          <div class="score" id="finalScore"></div>
+
+          <div id="finalText" class="small"></div>
+
+          <div class="track" style="margin-top:20px">
+            <div id="finalBar"></div>
+          </div>
+
+          <div class="stats">
+
+            <div class="stat">
+              <strong id="correct"></strong>
+              答對
+            </div>
+
+            <div class="stat">
+              <strong id="wrong"></strong>
+              答錯
+            </div>
+
+          </div>
+
+          <div class="review" id="review"></div>
+
+          <div class="actions">
+
+            <button class="secondary" id="retry">
+              只練習答錯的題目
+            </button>
+
+            <button class="primary" id="again">
+              重新挑戰本單元
+            </button>
+
+          </div>
+
+          <button class="back" id="home2">
+            返回課程列表
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- 學習流程 -->
+      <footer class="flow">
+
+        <h2>「ならべる」的學習流程</h2>
+
+        <div class="steps">
+
+          <div class="step">
+            <span class="ico">📖</span>
+            閱讀日文題目
+          </div>
+
+          <div class="step">
+            <span class="ico">🧩</span>
+            排列4個詞語
+          </div>
+
+          <div class="step">
+            <span class="ico">✓</span>
+            確認答案
+          </div>
+
+          <div class="step">
+            <span class="ico">💡</span>
+            查看解說與複習
+          </div>
+
+        </div>
+
+      </footer>
+
+
+      <!-- 頁尾 -->
+      <div class="footer">
+        <a href="https://hima-nihongo.com">
+          ひまちゃんのしっているにほんご｜hima-nihongo.com
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+
+  <!-- JavaScript -->
+  <script src="common.js"></script>
+
+</body>
+</html>
