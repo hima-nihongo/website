@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -8,414 +7,540 @@
 
 <style>
 :root {
-  --ink: #49382d;
-  --muted: #78685d;
-  --accent: #bd7940;
-  --accent-dark: #9f6030;
-  --accent-soft: #fff2e3;
-  --line: #eadfd4;
-  --paper: #fffdfb;
-  --panel: #f8f4ef;
-  --correct: #557c60;
-  --wrong: #b85b4c;
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-dark:#985d30;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+  --cream:#f5f1ec;
+  --good:#eaf3e9;
+  --good-text:#42694a;
+  --bad:#f9ece7;
+  --bad-text:#965747;
+  --gold:#d7a64b;
 }
 
-* {
-  box-sizing: border-box;
-}
+* {box-sizing:border-box}
 
 body {
-  margin: 0;
-  font-family: "Noto Sans TC", "Noto Sans JP", sans-serif;
-  color: var(--ink);
-  background: #f5f1ec;
-  line-height: 1.8;
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;
+  line-height:1.7;
 }
 
 header {
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-  padding: 14px 20px;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
 }
 
 .header-inner {
-  max-width: 1000px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+  max-width:960px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
 }
 
-.logo {
-  font-size: 21px;
-  font-weight: 800;
-  color: var(--accent-dark);
-  text-decoration: none;
+.brand {
+  color:var(--ink);
+  font-weight:800;
+}
+
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-weight:400;
 }
 
 nav {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
 }
 
 nav a {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.85rem;
 }
 
-nav a:hover {
-  color: var(--accent-dark);
+nav a.active {
+  color:var(--accent-dark);
+  font-weight:bold;
 }
 
 main {
-  max-width: 900px;
-  margin: 30px auto 70px;
-  padding: 0 18px;
+  max-width:900px;
+  margin:30px auto;
+  padding:0 18px;
 }
 
 .hero {
-  background: linear-gradient(135deg, #fff8ef, #f5e5d3);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 30px 28px;
-  margin-bottom: 25px;
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  margin-bottom:20px;
 }
 
-.level {
-  display: inline-block;
-  background: var(--accent);
-  color: white;
-  border-radius: 20px;
-  padding: 3px 13px;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: .05em;
+.kicker {
+  color:var(--accent-dark);
+  font-weight:bold;
+  font-size:.8rem;
 }
 
-.hero h1 {
-  margin: 12px 0 5px;
-  font-size: 29px;
+h1 {
+  font-size:2.2rem;
+  margin:5px 0;
+  color:#593b2b;
 }
 
-.hero p {
-  margin: 0;
-  color: var(--muted);
-}
+.subtitle {color:var(--muted)}
 
-.hero-sub {
-  font-size: 15px;
-  margin-top: 8px !important;
+.goal {
+  background:#ffffffc9;
+  border:1px solid #f0e2d3;
+  border-radius:12px;
+  padding:12px;
+  margin-top:15px;
 }
 
 .steps {
-  display: flex;
-  gap: 8px;
-  margin: 24px 0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:20px 0;
 }
 
-.step-button {
-  flex: 1;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  color: var(--muted);
-  border-radius: 12px;
-  padding: 11px 5px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: bold;
+.step-link {
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:13px;
+  padding:12px 5px;
+  cursor:pointer;
+  color:var(--muted);
+  font:inherit;
+  font-size:.85rem;
+  transition:.15s;
 }
 
-.step-button.active {
-  background: var(--accent);
-  color: white;
-  border-color: var(--accent);
+.step-link strong {
+  display:block;
+  font-size:1.4rem;
 }
 
-.step-button.done {
-  border-color: var(--accent);
-  color: var(--accent-dark);
+.step-link:hover {
+  border-color:#d6a06e;
+  background:#fff8f0;
 }
 
-.content-card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 26px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 15px rgba(73,56,45,.035);
+.step-link.active {
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+  padding:11px 4px;
+  color:var(--accent-dark);
+  font-weight:bold;
 }
 
-.step-panel {
-  display: none;
+.panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:20px;
 }
 
-.step-panel.active {
-  display: block;
+.panel-head {
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
 }
 
-.section-title {
-  font-size: 21px;
-  margin: 0 0 5px;
+.step-icon {
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  display:grid;
+  place-items:center;
+  font-size:1.3rem;
+  flex-shrink:0;
 }
 
-.section-description {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 0 0 22px;
+h2 {font-size:1.25rem;margin:0}
+h3 {font-size:1rem;margin:20px 0 8px}
+
+.lead {
+  color:var(--muted);
+  margin:0;
+  font-size:.9rem;
 }
 
-.subheading {
-  font-size: 17px;
-  font-weight: bold;
-  margin: 24px 0 10px;
-  padding-left: 11px;
-  border-left: 4px solid var(--accent);
+.rule-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
 }
 
-.explain-box {
-  background: var(--panel);
-  border-radius: 13px;
-  padding: 17px 20px;
-  margin: 15px 0;
+.rule {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  background:white;
+}
+
+.rule .form {
+  font-weight:bold;
+  color:var(--accent-dark);
 }
 
 .example {
-  background: var(--accent-soft);
-  border: 1px solid #f0dfcb;
-  border-radius: 12px;
-  padding: 15px 18px;
-  margin: 12px 0;
+  background:#f8f4ef;
+  border:1px solid #f0e6dc;
+  padding:9px;
+  border-radius:9px;
+  font-size:.9rem;
+  margin-top:10px;
 }
 
-.jp {
-  font-size: 17px;
-  font-weight: 600;
+.rule small {color:var(--muted)}
+
+.info-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin-top:14px;
 }
 
-.cn {
-  color: var(--muted);
-  font-size: 13px;
-}
+.info-card b {color:var(--accent-dark)}
 
-.formula {
-  font-size: 19px;
-  font-weight: bold;
-  color: var(--accent-dark);
-  text-align: center;
-  padding: 13px;
-  background: #fff8ef;
-  border-radius: 10px;
-  margin: 12px 0;
-}
-
-.question {
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.question:last-child {
-  border-bottom: none;
-}
-
-.question-title {
-  font-weight: bold;
-  margin-bottom: 8px;
+.word-list {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+  margin-top:12px;
 }
 
 .word {
-  display: inline-block;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 1px 9px;
-  margin-left: 5px;
-  font-size: 14px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
 }
 
-.answer-input {
-  width: 100%;
-  max-width: 360px;
-  border: 1px solid #d9cabe;
-  border-radius: 9px;
-  padding: 11px 13px;
-  font-size: 16px;
-  font-family: inherit;
-  color: var(--ink);
-  background: white;
-  margin-top: 8px;
+.word strong {color:var(--accent-dark)}
+
+.word small {
+  display:block;
+  color:var(--muted);
 }
 
-.answer-input:focus,
+.tip {
+  background:#fff7eb;
+  border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:12px;
+  margin-top:16px;
+  font-size:.9rem;
+}
+
+.question {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  margin:12px 0;
+  background:#fffefa;
+}
+
+.qtitle {
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.qjp {
+  color:var(--accent-dark);
+  font-weight:650;
+}
+
+.translation {
+  color:var(--muted);
+  font-size:.85rem;
+  margin:5px 0 10px;
+}
+
+input[type=text],textarea {
+  width:100%;
+  border:1px solid #ddcbbb;
+  border-radius:9px;
+  padding:10px;
+  font:inherit;
+  color:var(--ink);
+  background:white;
+  outline:none;
+}
+
+input[type=text]:focus,
 textarea:focus {
-  outline: 2px solid #e9c39d;
-  border-color: var(--accent);
-}
-
-.answer-input.correct {
-  border: 2px solid var(--correct);
-  background: #f2f8f2;
-}
-
-.answer-input.incorrect {
-  border: 2px solid var(--wrong);
-  background: #fff5f3;
-}
-
-.result {
-  font-size: 13px;
-  margin-top: 5px;
-  min-height: 22px;
-}
-
-.correct-text {
-  color: var(--correct);
-  font-weight: bold;
-}
-
-.wrong-text {
-  color: var(--wrong);
-  font-weight: bold;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #bd79401c;
 }
 
 textarea {
-  width: 100%;
-  min-height: 75px;
-  resize: vertical;
-  border: 1px solid #d9cabe;
-  border-radius: 10px;
-  padding: 12px;
-  font-family: inherit;
-  font-size: 15px;
-  color: var(--ink);
-  background: white;
-  margin-top: 8px;
+  min-height:85px;
+  resize:vertical;
 }
 
-textarea:focus {
-  outline: 2px solid #e9c39d;
-  border-color: var(--accent);
+.choice-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
 }
 
-.question-number {
-  display: inline-block;
-  color: var(--accent-dark);
-  font-weight: bold;
-  margin-right: 6px;
+.choice {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:#fffaf5;
+  cursor:pointer;
 }
 
-.conversation {
-  background: #fff8ef;
-  border-radius: 13px;
-  padding: 17px 20px;
-  margin: 12px 0;
+.choice input {accent-color:var(--accent)}
+
+.answer-input {
+  max-width:360px;
+  margin-top:8px;
 }
 
-.conversation p {
-  margin: 5px 0;
+.answer-input.correct {
+  border:2px solid var(--good-text);
+  background:var(--good);
 }
 
-.hint {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 6px;
+.answer-input.incorrect {
+  border:2px solid var(--bad-text);
+  background:var(--bad);
 }
 
-.button-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 25px;
-  flex-wrap: wrap;
+.result {
+  font-size:.85rem;
+  margin-top:5px;
+  min-height:22px;
 }
 
-.btn {
-  border: none;
-  border-radius: 10px;
-  padding: 11px 23px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  font-family: inherit;
+.correct-text {color:var(--good-text);font-weight:bold}
+.wrong-text {color:var(--bad-text);font-weight:bold}
+
+button {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  font:inherit;
+  font-weight:bold;
+  transition:.15s;
 }
 
-.btn-primary {
-  color: white;
-  background: var(--accent);
+button:hover {background:var(--accent-dark)}
+
+button.secondary {
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
 }
 
-.btn-primary:hover {
-  background: var(--accent-dark);
-}
+button.secondary:hover {background:#ecddcd}
 
-.btn-secondary {
-  color: var(--accent-dark);
-  background: var(--accent-soft);
-  border: 1px solid #ead5bd;
-}
-
-.btn:disabled {
-  opacity: .45;
-  cursor: not-allowed;
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
 }
 
 .score-box {
-  background: var(--panel);
-  padding: 15px;
-  border-radius: 12px;
-  margin-top: 18px;
-  display: none;
-  font-weight: bold;
+  display:none;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+  margin-top:14px;
+  font-weight:bold;
 }
 
-.review-item {
-  background: var(--panel);
-  border-radius: 10px;
-  padding: 12px 15px;
-  margin: 10px 0;
-  white-space: pre-wrap;
-}
+.hidden {display:none}
 
 footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  padding: 25px 15px;
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:.8rem;
 }
 
-@media (max-width: 600px) {
+footer a {color:inherit;text-decoration:none}
+
+/* 印刷用タイトル：通常画面では非表示 */
+.print-header {display:none}
+
+/* 印刷用の回答欄 */
+.print-answer {display:none}
+
+@media(max-width:650px) {
   .header-inner {
-    flex-direction: column;
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .steps {grid-template-columns:repeat(2,1fr)}
+  .rule-grid,.word-list {grid-template-columns:1fr}
+  .panel {padding:17px}
+  h1 {font-size:1.8rem}
+  main {margin:18px auto;padding:0 12px}
+  .hero {padding:20px}
+}
+
+/* 印刷設定 */
+@page {
+  size:A4;
+  margin:15mm;
+}
+
+@media print {
+  body {
+    background:white !important;
+    color:#222 !important;
+    font-size:11pt;
+    line-height:1.65;
   }
 
-  nav {
-    justify-content: center;
-    gap: 13px;
+  header,footer,.steps,.hero,.actions,.tip,.panel-head,.step-icon,.note {
+    display:none !important;
   }
 
-  .hero {
-    padding: 23px 20px;
+  main {
+    max-width:100%;
+    margin:0;
+    padding:0;
   }
 
-  .hero h1 {
-    font-size: 24px;
+  .step-panel {
+    display:block !important;
+    background:white !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 !important;
   }
 
-  .content-card {
-    padding: 20px 16px;
+  /* STEP 1の文法解説は印刷しない */
+  #step1 {display:none !important}
+
+  .print-header {
+    display:block !important;
+    margin-bottom:20px;
+    padding-bottom:12px;
+    border-bottom:2px solid #999;
   }
 
-  .steps {
-    gap: 5px;
+  .print-header h1 {
+    color:#222;
+    font-size:20pt;
+    margin:5px 0;
   }
 
-  .step-button {
-    font-size: 11px;
-    padding: 9px 2px;
+  .print-header p {
+    margin:3px 0;
+    font-size:10pt;
   }
+
+  .print-name {
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    gap:20px;
+  }
+
+  .print-name span {
+    border-bottom:1px solid #555;
+    flex:1;
+    padding-bottom:4px;
+  }
+
+  h3 {
+    color:#222 !important;
+    font-size:13pt;
+    margin:18px 0 8px;
+    break-after:avoid;
+  }
+
+  .question {
+    background:white !important;
+    border:1px solid #aaa !important;
+    border-radius:5px;
+    padding:12px;
+    margin:10px 0;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+
+  .qtitle,.qjp {color:#222 !important}
+  .translation {color:#444 !important}
+
+  .choice-row {
+    display:flex !important;
+    gap:25px;
+  }
+
+  .choice {
+    border:0 !important;
+    background:white !important;
+    padding:3px 0 !important;
+  }
+
+  .choice input {
+    appearance:none;
+    -webkit-appearance:none;
+    width:13px;
+    height:13px;
+    border:1px solid #333;
+    border-radius:50%;
+    margin:0 5px 0 0;
+  }
+
+  textarea,input[type=text] {display:none !important}
+
+  .print-answer {
+    display:block !important;
+    min-height:65px;
+    border-bottom:1px solid #888;
+    margin-top:8px;
+  }
+
+  .print-answer.large {min-height:105px}
+  .print-answer.final {min-height:190px}
+
+  .example,.info-card,.rule {
+    background:white !important;
+    border-color:#bbb !important;
+    color:#222 !important;
+  }
+
+  .info-card,.rule {
+    break-inside:avoid;
+  }
+
+  #step2,#step3,#step4 {break-before:auto}
 }
 </style>
 </head>
@@ -425,321 +550,427 @@ footer {
 <header>
   <div class="header-inner">
     <div class="brand">
-      ひまちゃんのしっているにほんご<br>
+      ひまちゃんのしっているにほんご
       <small>hima-nihongo.com</small>
     </div>
 
     <nav>
       <a href="http://hima-nihongo.com">首頁</a>
-      <a href="#">ならべる</a>
-      <a href="#" class="active">つくる</a>
-      <a href="#">はなせる</a>
+      <a href="../reorder/index.html">ならべる</a>
+      <a href="../create/index.html" class="active">つくる</a>
+      <a href="../speak/index.html">はなせる</a>
     </nav>
   </div>
 </header>
 
 <main>
 
-  <section class="hero">
-    <span class="level">N5 後半</span>
-    <h1>～ています</h1>
-    <p class="hero-sub">今していること・毎日の習慣・住んでいる場所などを話しましょう。</p>
-    <p class="cn">學習如何表達「正在做的事」、「每天的習慣」以及「居住的地方」等。</p>
-  </section>
+<!-- 印刷時だけ表示するタイトル -->
+<div class="print-header">
+  <p>ひまちゃんのしっているにほんご｜hima-nihongo.com</p>
+  <h1>N5 後半・造句</h1>
+  <h2>「～ています」</h2>
+  <p>練習プリント｜請完成以下練習題。</p>
 
-  <div class="steps">
-    <button class="step-button active" data-step="1">① 文法確認</button>
-    <button class="step-button" data-step="2">② 形を作る</button>
-    <button class="step-button" data-step="3">③ 答えてみる</button>
-    <button class="step-button" data-step="4">④ まとめ</button>
+  <div class="print-name">
+    <span>姓名：</span>
+    <span>日期：</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="kicker">N5 後半・造句</div>
+  <h1>「～ています」</h1>
+  <p class="subtitle">
+    用日語表達正在做的事、每天的習慣，以及持續中的狀態。
+  </p>
+
+  <div class="goal">
+    <b>🎯 本課目標</b><br>
+    學會使用「動詞て形＋います」，表達現在正在做的事情、
+    每天持續進行的習慣，以及「住んでいます」「働いています」等持續中的狀態。
+  </div>
+</section>
+
+<div class="steps">
+  <button class="step-link active" data-step="1">
+    <strong>📖</strong>確認文法
+  </button>
+  <button class="step-link" data-step="2">
+    <strong>✏️</strong>練習造句
+  </button>
+  <button class="step-link" data-step="3">
+    <strong>💡</strong>回答問題
+  </button>
+  <button class="step-link" data-step="4">
+    <strong>📄</strong>列印練習題
+  </button>
+</div>
+
+<!-- STEP 1 -->
+<section class="panel step-panel" id="step1">
+
+  <div class="panel-head">
+    <div class="step-icon">📖</div>
+    <div>
+      <h2>STEP 1｜確認文法</h2>
+      <p class="lead">先了解「～ています」的組成方式和使用方法。</p>
+    </div>
   </div>
 
-  <!-- STEP 1 -->
-  <section class="step-panel active" id="step1">
-    <div class="content-card">
-      <h2 class="section-title">① 文法を確認しましょう</h2>
-      <p class="section-description">「～ています」の作り方と使い方を確認します。</p>
+  <h3>① 「て形」＋「います」</h3>
 
-      <div class="subheading">1. 「て形」＋「います」</div>
-
-      <div class="formula">
-        動詞のて形 ＋ います
-      </div>
-
-      <p>「～ています」は、今していることや、続いている状態などを表します。</p>
-      <p class="cn">「～ています」可以表示現在正在做的事情，或持續中的狀態。</p>
-
-      <div class="example">
-        <div class="jp">テレビを見ています。</div>
-        <div class="cn">正在看電視。</div>
-      </div>
-
-      <div class="example">
-        <div class="jp">ご飯を食べています。</div>
-        <div class="cn">正在吃飯。</div>
-      </div>
-
-      <div class="subheading">2. 動詞の形を変えましょう</div>
-
-      <div class="explain-box">
-        <p>見ます → <strong>見て</strong> → 見ています</p>
-        <p>食べます → <strong>食べて</strong> → 食べています</p>
-        <p>勉強します → <strong>勉強して</strong> → 勉強しています</p>
-        <p>作ります → <strong>作って</strong> → 作っています</p>
-        <p>聞きます → <strong>聞いて</strong> → 聞いています</p>
-      </div>
-
-      <div class="subheading">3. 毎日の習慣や状態にも使います</div>
-
-      <div class="example">
-        <div class="jp">毎日、日本語を勉強しています。</div>
-        <div class="cn">每天都在學習日文。</div>
-      </div>
-
-      <div class="example">
-        <div class="jp">台灣に住んでいます。</div>
-        <div class="cn">住在台灣。</div>
-      </div>
-
-      <div class="example">
-        <div class="jp">会社で働いています。</div>
-        <div class="cn">在公司工作。</div>
-      </div>
-
-      <div class="hint">ポイント：「住んでいます」「働いています」のように、続いている状態や習慣を表すこともできます。</div>
-
-      <div class="button-row">
-        <span></span>
-        <button class="btn btn-primary" onclick="goStep(2)">次へ進む →</button>
-      </div>
+  <div class="info-card">
+    <b>基本句型</b>
+    <p class="form">動詞のて形 ＋ います</p>
+    <p>「～ています」可以表示現在正在做的事情，或持續中的狀態。</p>
+    <div class="example">
+      テレビを見ています。<br>
+      正在看電視。
+      <br><br>
+      ご飯を食べています。<br>
+      正在吃飯。
     </div>
-  </section>
+  </div>
 
-  <!-- STEP 2 -->
-  <section class="step-panel" id="step2">
-    <div class="content-card">
-      <h2 class="section-title">② 正しい形を作りましょう</h2>
-      <p class="section-description">
-        （　　）に入る言葉を、【　】内の言葉を使って正しい形に直しなさい。
-        <br>請將【　】內的詞改成正確的形式，填入（　　）中。
+  <h3>② 動詞的變化方式</h3>
+
+  <div class="rule-grid">
+    <article class="rule">
+      <b>見ます</b>
+      <p class="form">見ます → 見て → 見ています</p>
+    </article>
+    <article class="rule">
+      <b>食べます</b>
+      <p class="form">食べます → 食べて → 食べています</p>
+    </article>
+    <article class="rule">
+      <b>勉強します</b>
+      <p class="form">勉強します → 勉強して → 勉強しています</p>
+    </article>
+    <article class="rule">
+      <b>作ります</b>
+      <p class="form">作ります → 作って → 作っています</p>
+    </article>
+    <article class="rule">
+      <b>聞きます</b>
+      <p class="form">聞きます → 聞いて → 聞いています</p>
+    </article>
+  </div>
+
+  <div class="tip">
+    💡 先把動詞改成「て形」，再接上「います」，就能組成「～ています」。
+  </div>
+
+  <h3>③ 每天的習慣和持續中的狀態</h3>
+
+  <p>「～ています」除了表示現在正在做的事，也可以用來表達每天的習慣或持續中的狀態。</p>
+
+  <div class="rule-grid">
+    <article class="rule">
+      <b>每天的習慣</b>
+      <div class="example">
+        毎日、日本語を勉強しています。<br>
+        每天都在學習日文。
+      </div>
+    </article>
+    <article class="rule">
+      <b>持續中的狀態</b>
+      <div class="example">
+        台湾に住んでいます。<br>
+        住在台灣。
+      </div>
+    </article>
+    <article class="rule">
+      <b>工作狀態</b>
+      <div class="example">
+        会社で働いています。<br>
+        在公司工作。
+      </div>
+    </article>
+  </div>
+
+  <div class="tip">
+    💡 「住んでいます」「働いています」也可以表示持續中的狀態。
+  </div>
+
+  <div class="actions">
+    <button onclick="goStep(2)">下一步：練習造句 →</button>
+  </div>
+</section>
+
+<!-- STEP 2 -->
+<section class="panel step-panel hidden" id="step2">
+
+  <div class="panel-head">
+    <div class="step-icon">✏️</div>
+    <div>
+      <h2>STEP 2｜練習造句</h2>
+      <p class="lead">
+        請將【　】內的動詞改成「て形」，填入（　　）中。
       </p>
-
-      <div class="question">
-        <div class="question-title">
-          <span class="question-number">（1）</span>
-          今、テレビを（　　　）います。
-        </div>
-        <span class="word">【見ます】</span><br>
-        <input class="answer-input" id="a1" placeholder="答えを入力してください">
-        <div class="result" id="r1"></div>
-      </div>
-
-      <div class="question">
-        <div class="question-title">
-          <span class="question-number">（2）</span>
-          田中さんは、今、ご飯を（　　　）います。
-        </div>
-        <span class="word">【食べます】</span><br>
-        <input class="answer-input" id="a2" placeholder="答えを入力してください">
-        <div class="result" id="r2"></div>
-      </div>
-
-      <div class="question">
-        <div class="question-title">
-          <span class="question-number">（3）</span>
-          学生たちは、日本語を（　　　）います。
-        </div>
-        <span class="word">【勉強します】</span><br>
-        <input class="answer-input" id="a3" placeholder="答えを入力してください">
-        <div class="result" id="r3"></div>
-      </div>
-
-      <div class="question">
-        <div class="question-title">
-          <span class="question-number">（4）</span>
-          母は、今、料理を（　　　）います。
-        </div>
-        <span class="word">【作ります】</span><br>
-        <input class="answer-input" id="a4" placeholder="答えを入力してください">
-        <div class="result" id="r4"></div>
-      </div>
-
-      <div class="question">
-        <div class="question-title">
-          <span class="question-number">（5）</span>
-          友達は、今、音楽を（　　　）います。
-        </div>
-        <span class="word">【聞きます】</span><br>
-        <input class="answer-input" id="a5" placeholder="答えを入力してください">
-        <div class="result" id="r5"></div>
-      </div>
-
-      <div class="button-row">
-        <button class="btn btn-secondary" onclick="goStep(1)">← 前へ</button>
-        <button class="btn btn-primary" onclick="checkAnswers()">答え合わせ</button>
-      </div>
-
-      <div class="score-box" id="scoreBox"></div>
-
-      <div class="button-row">
-        <span></span>
-        <button class="btn btn-primary" onclick="goStep(3)">次へ進む →</button>
-      </div>
     </div>
-  </section>
+  </div>
 
-  <!-- STEP 3 -->
-  <section class="step-panel" id="step3">
-    <div class="content-card">
-      <h2 class="section-title">③ 自分のことを答えましょう</h2>
-      <p class="section-description">
-        「～ています」を使って、質問に答えなさい。
-        <br>請使用「～ています」回答下列問題。
+  <h3>練習 A｜把動詞改成正確的形式</h3>
+
+  <div class="question">
+    <div class="qtitle">Q1（1）正しい形に直しましょう。</div>
+    <p class="qjp">今、テレビを（　　　）います。</p>
+    <p class="translation">現在正在看電視。</p>
+    <p class="note">【見ます】</p>
+    <input class="answer-input" type="text" id="a1" placeholder="請輸入答案">
+    <div class="result" id="r1"></div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">Q1（2）正しい形に直しましょう。</div>
+    <p class="qjp">田中さんは、今、ご飯を（　　　）います。</p>
+    <p class="translation">田中先生現在正在吃飯。</p>
+    <p class="note">【食べます】</p>
+    <input class="answer-input" type="text" id="a2" placeholder="請輸入答案">
+    <div class="result" id="r2"></div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">Q1（3）正しい形に直しましょう。</div>
+    <p class="qjp">学生たちは、日本語を（　　　）います。</p>
+    <p class="translation">學生們正在學習日文。</p>
+    <p class="note">【勉強します】</p>
+    <input class="answer-input" type="text" id="a3" placeholder="請輸入答案">
+    <div class="result" id="r3"></div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">Q1（4）正しい形に直しましょう。</div>
+    <p class="qjp">母は、今、料理を（　　　）います。</p>
+    <p class="translation">媽媽現在正在做菜。</p>
+    <p class="note">【作ります】</p>
+    <input class="answer-input" type="text" id="a4" placeholder="請輸入答案">
+    <div class="result" id="r4"></div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">Q1（5）正しい形に直しましょう。</div>
+    <p class="qjp">友達は、今、音楽を（　　　）います。</p>
+    <p class="translation">朋友現在正在聽音樂。</p>
+    <p class="note">【聞きます】</p>
+    <input class="answer-input" type="text" id="a5" placeholder="請輸入答案">
+    <div class="result" id="r5"></div>
+  </div>
+
+  <div class="actions">
+    <button onclick="checkAnswers()">確認答案</button>
+    <button class="secondary" onclick="clearStep2()">清除重填</button>
+  </div>
+
+  <div class="score-box" id="scoreBox"></div>
+
+  <div class="actions">
+    <button class="secondary" onclick="goStep(1)">← 返回文法</button>
+    <button onclick="goStep(3)">下一步：回答問題 →</button>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section class="panel step-panel hidden" id="step3">
+
+  <div class="panel-head">
+    <div class="step-icon">💡</div>
+    <div>
+      <h2>STEP 3｜回答問題</h2>
+      <p class="lead">
+        使用「～ています」回答問題，練習說明自己的日常生活。
       </p>
-
-      <div class="question">
-        <div class="question-title">
-          <span class="question-number">（6）</span>
-          あなたは毎日、何をしていますか。
-        </div>
-        <div class="cn">你每天都做些什麼？</div>
-        <textarea id="a6" placeholder="例：毎日、日本語を勉強しています。"></textarea>
-      </div>
-
-      <div class="question">
-        <div class="question-title">
-          <span class="question-number">（7）</span>
-          あなたは今、何をしていますか。
-        </div>
-        <div class="cn">你現在正在做什麼？</div>
-        <textarea id="a7" placeholder="例：今、日本語を勉強しています。"></textarea>
-      </div>
-
-      <div class="question">
-        <div class="question-title">
-          <span class="question-number">（8）</span>
-          今、誰と話していますか。
-        </div>
-        <div class="cn">現在正在和誰說話？</div>
-        <textarea id="a8" placeholder="例：友達と話しています。"></textarea>
-      </div>
-
-      <div class="question">
-        <div class="question-title">
-          <span class="question-number">（9）</span>
-          あなたはどこに住んでいますか。
-        </div>
-        <div class="cn">你住在哪裡？</div>
-        <textarea id="a9" placeholder="例：台湾に住んでいます。"></textarea>
-      </div>
-
-      <div class="question">
-        <div class="question-title">
-          <span class="question-number">（10）</span>
-          あなたはどこで働いていますか。
-        </div>
-        <div class="cn">你在哪裡工作？</div>
-        <textarea id="a10" placeholder="例：会社で働いています。"></textarea>
-      </div>
-
-      <div class="button-row">
-        <button class="btn btn-secondary" onclick="goStep(2)">← 前へ</button>
-        <button class="btn btn-primary" onclick="goStep(4)">次へ進む →</button>
-      </div>
     </div>
-  </section>
+  </div>
 
-  <!-- STEP 4 -->
-  <section class="step-panel" id="step4">
-    <div class="content-card">
-      <h2 class="section-title">④ 学習のまとめ</h2>
-      <p class="section-description">
-        今までの回答を確認しましょう。
-        <br>確認你到目前為止的回答。
+  <h3>① 說明每天的習慣</h3>
+
+  <div class="question">
+    <div class="qtitle">Q2（6）あなたは毎日、何をしていますか。</div>
+    <p class="translation">你每天都做些什麼？</p>
+    <div class="example">例：毎日、日本語を勉強しています。</div>
+    <textarea id="a6" placeholder="請用日文回答"></textarea>
+    <div class="print-answer"></div>
+  </div>
+
+  <h3>② 說明現在正在做的事</h3>
+
+  <div class="question">
+    <div class="qtitle">Q2（7）あなたは今、何をしていますか。</div>
+    <p class="translation">你現在正在做什麼？</p>
+    <div class="example">例：今、日本語を勉強しています。</div>
+    <textarea id="a7" placeholder="請用日文回答"></textarea>
+    <div class="print-answer"></div>
+  </div>
+
+  <h3>③ 說明正在和誰說話</h3>
+
+  <div class="question">
+    <div class="qtitle">Q2（8）今、誰と話していますか。</div>
+    <p class="translation">現在正在和誰說話？</p>
+    <div class="example">例：友達と話しています。</div>
+    <textarea id="a8" placeholder="請用日文回答"></textarea>
+    <div class="print-answer"></div>
+  </div>
+
+  <h3>④ 說明居住的地方</h3>
+
+  <div class="question">
+    <div class="qtitle">Q2（9）あなたはどこに住んでいますか。</div>
+    <p class="translation">你住在哪裡？</p>
+    <div class="example">例：台湾に住んでいます。</div>
+    <textarea id="a9" placeholder="請用日文回答"></textarea>
+    <div class="print-answer"></div>
+  </div>
+
+  <h3>⑤ 說明工作的地方</h3>
+
+  <div class="question">
+    <div class="qtitle">Q2（10）あなたはどこで働いていますか。</div>
+    <p class="translation">你在哪裡工作？</p>
+    <div class="example">例：会社で働いています。</div>
+    <textarea id="a10" placeholder="請用日文回答"></textarea>
+    <div class="print-answer"></div>
+  </div>
+
+  <div class="tip">
+    💡 回答時，請注意動詞要使用「て形＋います」。
+  </div>
+
+  <div class="actions">
+    <button class="secondary" onclick="goStep(2)">← 返回練習</button>
+    <button onclick="goStep(4)">下一步：應用練習 →</button>
+  </div>
+</section>
+
+<!-- STEP 4 -->
+<section class="panel step-panel hidden" id="step4">
+
+  <div class="panel-head">
+    <div class="step-icon">📄</div>
+    <div>
+      <h2>STEP 4｜應用・列印練習題</h2>
+      <p class="lead">
+        運用今天學到的「～ています」，完成以下練習。
       </p>
-
-      <div class="subheading">穴埋め問題の答え</div>
-      <div id="reviewGrammar"></div>
-
-      <div class="subheading">自分の答え</div>
-      <div id="reviewAnswers"></div>
-
-      <div class="hint">
-        ※ このページでは回答をブラウザ上に表示します。サーバーへの送信・保存機能はありません。
-      </div>
-
-      <div class="button-row">
-        <button class="btn btn-secondary" onclick="goStep(3)">← 前へ</button>
-        <button class="btn btn-primary" onclick="window.print()">印刷する</button>
-      </div>
-
-      <div class="button-row">
-        <button class="btn btn-secondary" onclick="goStep(1)">最初から確認する</button>
-        <button class="btn btn-primary" onclick="updateReview()">回答を更新する</button>
-      </div>
     </div>
-  </section>
+  </div>
+
+  <h3>① 說明現在正在做的事</h3>
+
+  <div class="question">
+    <div class="qtitle">Q3（11）今していることを説明しましょう。</div>
+    <p class="translation">請造一個說明自己現在正在做什麼的句子。</p>
+    <div class="example">例：今、本を読んでいます。</div>
+    <textarea id="a11" placeholder="請寫出日文句子"></textarea>
+    <div class="print-answer large"></div>
+  </div>
+
+  <h3>② 說明每天的習慣</h3>
+
+  <div class="question">
+    <div class="qtitle">Q3（12）毎日の習慣を説明しましょう。</div>
+    <p class="translation">請造一個說明自己每天習慣的句子。</p>
+    <div class="example">例：毎朝、コーヒーを飲んでいます。</div>
+    <textarea id="a12" placeholder="請寫出日文句子"></textarea>
+    <div class="print-answer large"></div>
+  </div>
+
+  <h3>③ 說明持續中的狀態</h3>
+
+  <div class="question">
+    <div class="qtitle">Q3（13）今住んでいる場所を説明しましょう。</div>
+    <p class="translation">請造一個說明自己居住地的句子。</p>
+    <div class="example">例：台湾に住んでいます。</div>
+    <textarea id="a13" placeholder="請寫出日文句子"></textarea>
+    <div class="print-answer large"></div>
+  </div>
+
+  <h3>最後のチャレンジ！</h3>
+
+  <div class="info-card">
+    <b>🌸 「～ています」を使って、自分の生活を紹介しましょう。</b>
+    <p>請使用「～ています」介紹自己的日常生活。</p>
+    <div class="example">
+      例：<br>
+      毎日、日本語を勉強しています。<br>
+      今、家でテレビを見ています。<br>
+      台湾に住んでいます。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">最後のチャレンジ｜自分の文章を完成させましょう。</div>
+    <p class="translation">
+      請使用「～ています」完成一段介紹自己生活的日文文章。
+    </p>
+    <textarea id="finalAnswer" placeholder="請寫出自己的日文文章"></textarea>
+    <div class="print-answer final"></div>
+  </div>
+
+  <div class="tip">
+    💡 寫完以後，請再確認一次：<br>
+    ① 動詞要先改成「て形」。<br>
+    ② 「て形」後面接「います」。<br>
+    ③ 「～ています」可以表達正在做的事、每天的習慣，以及持續中的狀態。
+  </div>
+
+  <div class="actions">
+    <button onclick="window.print()">📄 列印本單元練習題（PDF）</button>
+    <button class="secondary" onclick="goStep(3)">← 返回回答問題</button>
+  </div>
+</section>
 
 </main>
 
 <footer>
-  ひまちゃんのしっているにほんご<br>hima-nihongo.com
+  <a href="https://hima-nihongo.com">
+    ひまちゃんのしっているにほんご<br>
+    hima-nihongo.com
+  </a>
 </footer>
 
 <script>
 const answers = {
-  1: "見て",
-  2: "食べて",
-  3: "勉強して",
-  4: "作って",
-  5: "聞いて"
+  1:"見て",
+  2:"食べて",
+  3:"勉強して",
+  4:"作って",
+  5:"聞いて"
 };
 
-let currentStep = 1;
-
-function goStep(step) {
-  currentStep = step;
-
-  document.querySelectorAll(".step-panel").forEach(panel => {
-    panel.classList.remove("active");
+// STEP 切換
+function goStep(n) {
+  document.querySelectorAll(".step-panel").forEach(p => {
+    p.classList.add("hidden");
   });
 
-  document.querySelectorAll(".step-button").forEach(button => {
-    button.classList.remove("active");
-    if (Number(button.dataset.step) < step) {
-      button.classList.add("done");
-    }
+  document.getElementById("step" + n).classList.remove("hidden");
+
+  document.querySelectorAll(".step-link").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.step) === n);
   });
 
-  document.getElementById("step" + step).classList.add("active");
-
-  const activeButton = document.querySelector(
-    '.step-button[data-step="' + step + '"]'
-  );
-
-  if (activeButton) {
-    activeButton.classList.add("active");
-  }
-
-  if (step === 4) {
-    updateReview();
-  }
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+// STEP 按鈕事件
+document.querySelectorAll(".step-link").forEach(b => {
+  b.addEventListener("click", () => goStep(Number(b.dataset.step)));
+});
+
+// STEP 2 答え合わせ
 function checkAnswers() {
   let score = 0;
 
   for (let i = 1; i <= 5; i++) {
     const input = document.getElementById("a" + i);
     const result = document.getElementById("r" + i);
-    const value = input.value.trim().replace(/\s/g, "");
+    const value = input.value.trim().replace(/\s/g,"");
 
-    input.classList.remove("correct", "incorrect");
+    input.classList.remove("correct","incorrect");
 
     if (value === answers[i]) {
       score++;
@@ -758,55 +989,20 @@ function checkAnswers() {
   scoreBox.textContent = "あなたの得点：" + score + " / 5 問正解";
 }
 
-function escapeHTML(str) {
-  return String(str).replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[char];
-  });
-}
-
-function updateReview() {
-  const grammar = document.getElementById("reviewGrammar");
-  const answersArea = document.getElementById("reviewAnswers");
-
-  let grammarHTML = "";
-
+// STEP 2 清除
+function clearStep2() {
   for (let i = 1; i <= 5; i++) {
-    const value = document.getElementById("a" + i).value.trim();
-
-    grammarHTML +=
-      '<div class="review-item">（' + i + '）' +
-      (value ? escapeHTML(value) : "未回答") +
-      '</div>';
+    const input = document.getElementById("a" + i);
+    const result = document.getElementById("r" + i);
+    input.value = "";
+    input.classList.remove("correct","incorrect");
+    result.textContent = "";
   }
 
-  grammar.innerHTML = grammarHTML;
-
-  let answersHTML = "";
-
-  for (let i = 6; i <= 10; i++) {
-    const value = document.getElementById("a" + i).value.trim();
-
-    answersHTML +=
-      '<div class="review-item">' +
-      '<strong>（' + i + '）</strong><br>' +
-      (value ? escapeHTML(value) : "未回答") +
-      '</div>';
-  }
-
-  answersArea.innerHTML = answersHTML;
+  const scoreBox = document.getElementById("scoreBox");
+  scoreBox.style.display = "none";
+  scoreBox.textContent = "";
 }
-
-document.querySelectorAll(".step-button").forEach(button => {
-  button.addEventListener("click", () => {
-    goStep(Number(button.dataset.step));
-  });
-});
 </script>
 
 </body>
