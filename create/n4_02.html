@@ -35,7 +35,6 @@ body {
   line-height:1.7;
 }
 
-/* Header */
 header {
   background:var(--paper);
   border-bottom:1px solid var(--line);
@@ -79,14 +78,12 @@ nav a.active {
   font-weight:bold;
 }
 
-/* Main */
 main {
   max-width:900px;
   margin:30px auto;
   padding:0 18px;
 }
 
-/* Hero */
 .hero {
   background:linear-gradient(135deg,#fff0dc,#fff8ef);
   border:1px solid var(--line);
@@ -107,9 +104,7 @@ h1 {
   color:#593b2b;
 }
 
-.subtitle {
-  color:var(--muted);
-}
+.subtitle {color:var(--muted)}
 
 .goal {
   background:#ffffffc9;
@@ -119,7 +114,6 @@ h1 {
   margin-top:15px;
 }
 
-/* Steps */
 .steps {
   display:grid;
   grid-template-columns:repeat(4,1fr);
@@ -157,7 +151,6 @@ h1 {
   font-weight:bold;
 }
 
-/* Panels */
 .panel {
   background:var(--paper);
   border:1px solid var(--line);
@@ -183,15 +176,8 @@ h1 {
   flex-shrink:0;
 }
 
-h2 {
-  font-size:1.25rem;
-  margin:0;
-}
-
-h3 {
-  font-size:1rem;
-  margin:20px 0 8px;
-}
+h2 {font-size:1.25rem;margin:0}
+h3 {font-size:1rem;margin:20px 0 8px}
 
 .lead {
   color:var(--muted);
@@ -199,7 +185,6 @@ h3 {
   font-size:.9rem;
 }
 
-/* Grammar rules */
 .rule-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -226,11 +211,8 @@ h3 {
   font-size:.9rem;
 }
 
-.rule small {
-  color:var(--muted);
-}
+.rule small {color:var(--muted)}
 
-/* Timeline */
 .timeline {
   background:var(--panel);
   border:1px solid var(--line);
@@ -259,7 +241,6 @@ h3 {
   color:var(--muted);
 }
 
-/* Tips */
 .tip {
   background:#fff7eb;
   border-left:4px solid var(--gold);
@@ -269,7 +250,6 @@ h3 {
   font-size:.9rem;
 }
 
-/* Questions */
 .question {
   border:1px solid var(--line);
   border-radius:13px;
@@ -283,8 +263,7 @@ h3 {
   margin-bottom:8px;
 }
 
-input[type=text],
-textarea {
+input[type=text],textarea {
   width:100%;
   border:1px solid #ddcbbb;
   border-radius:9px;
@@ -306,7 +285,6 @@ textarea {
   resize:vertical;
 }
 
-/* Buttons */
 button {
   background:var(--accent);
   color:white;
@@ -319,9 +297,7 @@ button {
   transition:.15s;
 }
 
-button:hover {
-  background:var(--accent-dark);
-}
+button:hover {background:var(--accent-dark)}
 
 button.secondary {
   background:#f4e9dd;
@@ -329,9 +305,7 @@ button.secondary {
   border:1px solid #ead9c8;
 }
 
-button.secondary:hover {
-  background:#ecddcd;
-}
+button.secondary:hover {background:#ecddcd}
 
 .actions {
   display:flex;
@@ -340,7 +314,6 @@ button.secondary:hover {
   margin-top:18px;
 }
 
-/* Feedback */
 .feedback {
   display:none;
   padding:12px;
@@ -349,21 +322,10 @@ button.secondary:hover {
   font-size:.9rem;
 }
 
-.feedback.show {
-  display:block;
-}
+.feedback.show {display:block}
+.good {background:var(--good);color:var(--good-text)}
+.bad {background:var(--bad);color:var(--bad-text)}
 
-.good {
-  background:var(--good);
-  color:var(--good-text);
-}
-
-.bad {
-  background:var(--bad);
-  color:var(--bad-text);
-}
-
-/* Comparison */
 .compare {
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -377,16 +339,9 @@ button.secondary:hover {
   padding:13px;
 }
 
-.compare-card b {
-  color:var(--accent-dark);
-}
+.compare-card b {color:var(--accent-dark)}
+.compare-card p {font-size:.9rem;margin-bottom:0}
 
-.compare-card p {
-  font-size:.9rem;
-  margin-bottom:0;
-}
-
-/* Choices */
 .choice {
   display:block;
   padding:12px;
@@ -403,11 +358,8 @@ button.secondary:hover {
   border-color:#d6a06e;
 }
 
-.choice input {
-  accent-color:var(--accent);
-}
+.choice input {accent-color:var(--accent)}
 
-/* Result */
 .result {
   display:none;
   background:var(--accent-soft);
@@ -417,20 +369,15 @@ button.secondary:hover {
   margin-top:15px;
 }
 
-.result.show {
-  display:block;
-}
+.result.show {display:block}
 
 .note {
   font-size:.8rem;
   color:var(--muted);
 }
 
-.hidden {
-  display:none;
-}
+.hidden {display:none}
 
-/* Footer */
 footer {
   text-align:center;
   padding:25px;
@@ -438,37 +385,227 @@ footer {
   font-size:.8rem;
 }
 
-/* Mobile */
+/* 印刷用タイトル：通常画面では非表示 */
+.print-header {
+  display:none;
+}
+
+/* 印刷用の回答欄 */
+.print-answer {
+  display:none;
+}
+
 @media(max-width:650px) {
   .header-inner {
     align-items:flex-start;
     flex-direction:column;
   }
 
-  .steps {
-    grid-template-columns:repeat(2,1fr);
+  .steps {grid-template-columns:repeat(2,1fr)}
+  .rule-grid,.compare {grid-template-columns:1fr}
+  .panel {padding:17px}
+  h1 {font-size:1.8rem}
+  main {margin:18px auto;padding:0 12px}
+  .hero {padding:20px}
+}
+
+/* =================================
+   印刷設定：n5_01と同じ方式
+================================= */
+
+@page {
+  size:A4;
+  margin:15mm 15mm 15mm 15mm;
+}
+
+@media print {
+
+  body {
+    background:white !important;
+    color:#222 !important;
+    font-size:11pt;
+    line-height:1.65;
   }
 
-  .rule-grid,
-  .compare {
-    grid-template-columns:1fr;
-  }
-
-  .panel {
-    padding:17px;
-  }
-
-  h1 {
-    font-size:1.8rem;
+  header,
+  footer,
+  .steps,
+  .hero,
+  .actions,
+  .tip,
+  .step-icon {
+    display:none !important;
   }
 
   main {
-    margin:18px auto;
-    padding:0 12px;
+    max-width:100%;
+    margin:0;
+    padding:0;
   }
 
-  .hero {
-    padding:20px;
+  /* すべてのSTEPを一度非表示 */
+  .step-panel {
+    display:none !important;
+    background:white !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+
+  /* STEP 2とSTEP 4だけを印刷 */
+  #step2,
+  #step4 {
+    display:block !important;
+    background:white !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+
+  /* STEP 1とSTEP 3は印刷しない */
+  #step1,
+  #step3 {
+    display:none !important;
+  }
+
+  /* 印刷用タイトル */
+  .print-header {
+    display:block !important;
+    margin-bottom:20px;
+    padding-bottom:12px;
+    border-bottom:2px solid #999;
+  }
+
+  .print-header h1 {
+    color:#222;
+    font-size:20pt;
+    margin:5px 0;
+  }
+
+  .print-header h2 {
+    color:#222;
+    font-size:15pt;
+    margin:3px 0;
+  }
+
+  .print-header p {
+    margin:3px 0;
+    font-size:10pt;
+  }
+
+  .print-name {
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    gap:20px;
+  }
+
+  .print-name span {
+    border-bottom:1px solid #555;
+    flex:1;
+    padding-bottom:4px;
+  }
+
+  /* STEP 2の後で改ページ */
+  #step2 {
+    break-after:page;
+    page-break-after:always;
+  }
+
+  /* STEP 2とSTEP 4の見出し */
+  .panel-head {
+    display:flex !important;
+    margin-bottom:15px;
+    break-after:avoid;
+    page-break-after:avoid;
+  }
+
+  .panel-head h2 {
+    color:#222 !important;
+    font-size:15pt;
+  }
+
+  .lead {
+    color:#444 !important;
+  }
+
+  h3 {
+    color:#222 !important;
+    font-size:13pt;
+    margin:18px 0 8px;
+    break-after:avoid;
+    page-break-after:avoid;
+  }
+
+  .question {
+    background:white !important;
+    border:1px solid #aaa !important;
+    border-radius:5px;
+    padding:12px;
+    margin:10px 0;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+
+  .qtitle {
+    color:#222 !important;
+    font-size:11pt;
+  }
+
+  /* 入力欄を印刷用の空白に変更 */
+  input[type=text],
+  textarea {
+    display:none !important;
+  }
+
+  .print-answer {
+    display:block !important;
+    min-height:65px;
+    border-bottom:1px solid #888;
+    margin-top:8px;
+  }
+
+  .print-answer.large {
+    min-height:105px;
+  }
+
+  /* STEP 2の入力欄に対応する記入欄 */
+  #step2 .question .print-answer {
+    min-height:38px;
+  }
+
+  /* STEP 4の記入欄 */
+  #step4 .question .print-answer {
+    min-height:85px;
+  }
+
+  /* STEP 2の参考答案・採点結果は印刷しない */
+  #step2 > .note,
+  #step2 .feedback {
+    display:none !important;
+  }
+
+  /* STEP 4の確認結果は印刷しない */
+  #submitPreview {
+    display:none !important;
+  }
+
+  /* STEP 4の確認用tipは印刷しない */
+  #step4 .tip {
+    display:none !important;
+  }
+
+  /* STEP 4の説明文は印刷する */
+  #step4 .note {
+    display:block !important;
+    color:#444 !important;
+  }
+
+  /* 印刷時の例文 */
+  .example {
+    background:white !important;
+    border-color:#bbb !important;
+    color:#222 !important;
   }
 }
 </style>
@@ -485,14 +622,27 @@ footer {
 
     <nav>
       <a href="http://hima-nihongo.com">首頁</a>
-      <a href="#">ならべる</a>
-      <a href="#" class="active">つくる</a>
-      <a href="#">はなせる</a>
+      <a href="../reorder/index.html">ならべる</a>
+      <a href="../create/index.html" class="active">つくる</a>
+      <a href="../speak/index.html">はなせる</a>
     </nav>
   </div>
 </header>
 
 <main>
+
+<!-- 印刷時だけ表示するタイトル -->
+<div class="print-header">
+  <p>ひまちゃんのしっているにほんご｜hima-nihongo.com</p>
+  <h1>N4 前半・造句</h1>
+  <h2>「～ところだ」</h2>
+  <p>練習プリント｜請完成以下練習題。</p>
+
+  <div class="print-name">
+    <span>姓名：</span>
+    <span>日期：</span>
+  </div>
+</div>
 
 <section class="hero">
   <div class="kicker">N4 前半・文法造句</div>
@@ -520,7 +670,7 @@ footer {
   </button>
 
   <button class="step-link" data-step="4">
-    <strong>📨</strong>提交答案
+    <strong>📨</strong>應用造句
   </button>
 </div>
 
@@ -619,57 +769,64 @@ footer {
 
   <div class="question">
     <div class="qtitle">
-      (1) 今から、昼ご飯を（　　）ところです。【食べる】
+      （1）今から、昼ご飯を（　　）ところです。【食べる】
     </div>
     <input id="a1" type="text" placeholder="請輸入答案">
+    <div class="print-answer"></div>
   </div>
 
   <div class="question">
     <div class="qtitle">
-      (2) ちょうど今、昼ご飯を（　　）ところです。【食べる】
+      （2）ちょうど今、昼ご飯を（　　）ところです。【食べる】
     </div>
     <input id="a2" type="text" placeholder="請輸入答案">
+    <div class="print-answer"></div>
   </div>
 
   <div class="question">
     <div class="qtitle">
-      (3) さっき、昼ご飯を（　　）ところです。【食べる】
+      （3）さっき、昼ご飯を（　　）ところです。【食べる】
     </div>
     <input id="a3" type="text" placeholder="請輸入答案">
+    <div class="print-answer"></div>
   </div>
 
   <h3>練習 B｜請完成對話</h3>
 
   <div class="question">
     <div class="qtitle">
-      (4) A：今、何をしていますか。<br>
+      （4）A：今、何をしていますか。<br>
       B：今、晩ご飯を食べている（　　）です。
     </div>
     <input id="a4" type="text" placeholder="請輸入答案">
+    <div class="print-answer"></div>
   </div>
 
   <div class="question">
     <div class="qtitle">
-      (5) A：もう宿題は終わりましたか。<br>
+      （5）A：もう宿題は終わりましたか。<br>
       B：はい、ちょうど（　　）です。
     </div>
     <input id="a5" type="text" placeholder="請輸入答案">
+    <div class="print-answer"></div>
   </div>
 
   <div class="question">
     <div class="qtitle">
-      (6) A：これからどこへ行きますか。<br>
+      （6）A：これからどこへ行きますか。<br>
       B：これから、（　　）です。
     </div>
     <input id="a6" type="text" placeholder="請輸入答案">
+    <div class="print-answer"></div>
   </div>
 
   <div class="question">
     <div class="qtitle">
-      (7) 友達から電話がかかってきました。
+      （7）友達から電話がかかってきました。
       今、手が離せません。何と言いますか。
     </div>
     <input id="a7" type="text" placeholder="請輸入完整句子">
+    <div class="print-answer"></div>
   </div>
 
   <div class="actions">
@@ -682,10 +839,10 @@ footer {
 
   <p class="note">
     參考答案：<br>
-    (1) 食べる　(2) 食べている　(3) 食べた<br>
-    (4) ところ　(5) 終わったところ<br>
-    (6) 行くところ（依情境可有其他答案）<br>
-    (7) すみません、今、食事をしているところです。<br>
+    （1）食べる　（2）食べている　（3）食べた<br>
+    （4）ところ　（5）終わったところ<br>
+    （6）行くところ（依情境可有其他答案）<br>
+    （7）すみません、今、食事をしているところです。<br>
     ※部分題目可以有其他自然的答案。
   </p>
 
@@ -761,7 +918,7 @@ footer {
 
   <div class="actions">
     <button class="secondary" onclick="goStep(2)">← 返回練習</button>
-    <button onclick="goStep(4)">下一步：提交答案 →</button>
+    <button onclick="goStep(4)">下一步：應用造句 →</button>
   </div>
 
 </section>
@@ -773,39 +930,39 @@ footer {
   <div class="panel-head">
     <div class="step-icon">📨</div>
     <div>
-      <h2>STEP 4｜提交答案</h2>
+      <h2>STEP 4｜應用造句</h2>
       <p class="lead">使用今天學到的三種句型，寫出自己的句子。</p>
     </div>
   </div>
 
   <div class="question">
-    <div class="qtitle">① 動詞辞書形＋ところです</div>
+    <div class="qtitle">（8）動詞辞書形＋ところです</div>
     <p class="note">請寫一句「正要開始做某件事」的句子。</p>
     <textarea id="own1" placeholder="請在這裡寫下你的句子"></textarea>
+    <div class="print-answer large"></div>
   </div>
 
   <div class="question">
-    <div class="qtitle">② 動詞た形＋ところです</div>
+    <div class="qtitle">（9）動詞た形＋ところです</div>
     <p class="note">請寫一句「剛剛做完某件事」的句子。</p>
     <textarea id="own2" placeholder="請在這裡寫下你的句子"></textarea>
+    <div class="print-answer large"></div>
   </div>
 
   <div class="question">
-    <div class="qtitle">③ 動詞て形＋いる＋ところです</div>
+    <div class="qtitle">（10）動詞て形＋いる＋ところです</div>
     <p class="note">請寫一句「現在正在做某件事」的句子。</p>
     <textarea id="own3" placeholder="請在這裡寫下你的句子"></textarea>
-  </div>
-
-  <div class="tip">
-    提交前請確認：<br>
-    ① 動詞形式正確嗎？<br>
-    ② 符合想表達的時間嗎？<br>
-    ③ 句子自然、意思清楚嗎？
+    <div class="print-answer large"></div>
   </div>
 
   <div class="actions">
-    <button onclick="submitAnswers()">提交答案</button>
+
+    <button class="secondary" onclick="window.print()">
+      列印PDF
+    </button>
     <button class="secondary" onclick="goStep(3)">← 返回比較</button>
+
   </div>
 
   <div id="submitPreview" class="result">
@@ -817,10 +974,6 @@ footer {
     </p>
 
     <div id="submittedText"></div>
-
-    <button class="secondary" onclick="window.print()">
-      列印／另存 PDF
-    </button>
   </div>
 
 </section>
@@ -828,11 +981,15 @@ footer {
 </main>
 
 <footer>
-  ひまちゃんのしっているにほんご<br>hima-nihongo.com
+  ひまちゃんのしっているにほんご<br>
+  hima-nihongo.com
 </footer>
 
 <script>
+
+// STEP 切換
 function goStep(n) {
+
   document.querySelectorAll(".step-panel").forEach(p => {
     p.classList.add("hidden");
   });
@@ -846,17 +1003,21 @@ function goStep(n) {
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+// STEP 按鈕事件
 document.querySelectorAll(".step-link").forEach(b => {
   b.addEventListener("click", () => goStep(Number(b.dataset.step)));
 });
 
+// 回饋訊息
 function feedback(id, message, good) {
   const el = document.getElementById(id);
   el.textContent = message;
   el.className = "feedback show " + (good ? "good" : "bad");
 }
 
+// STEP 2 答案確認
 function checkPractice() {
+
   const answers = [
     ["a1",["食べる"]],
     ["a2",["食べている","食べてる"]],
@@ -895,7 +1056,9 @@ function checkPractice() {
   );
 }
 
+// STEP 2 清除答案
 function clearPractice() {
+
   ["a1","a2","a3","a4","a5","a6","a7"].forEach(id => {
     document.getElementById(id).value = "";
   });
@@ -903,7 +1066,9 @@ function clearPractice() {
   document.getElementById("practiceFeedback").className = "feedback";
 }
 
+// STEP 3 答案確認
 function checkCompare() {
+
   const chosen = document.querySelector(
     'input[name="compareQ"]:checked'
   );
@@ -928,17 +1093,19 @@ function checkCompare() {
   }
 }
 
+// STEP 4 答案確認
 function submitAnswers() {
+
   const vals = [1,2,3].map(i =>
     document.getElementById("own" + i).value.trim()
   );
 
   if (vals.some(v => !v)) {
-    alert("請完成三個句子後再提交。");
+    alert("請完成三個句子後再確認。");
     return;
   }
 
-  const labels = ["①","②","③"];
+  const labels = ["（8）","（9）","（10）"];
 
   document.getElementById("submittedText").innerHTML =
     vals.map((v,i) =>
@@ -948,6 +1115,7 @@ function submitAnswers() {
   document.getElementById("submitPreview").classList.add("show");
 }
 
+// HTML特殊文字處理
 function escapeHTML(s) {
   return s.replace(/[&<>"']/g, c => ({
     "&":"&amp;",
@@ -957,6 +1125,7 @@ function escapeHTML(s) {
     "'":"&#39;"
   }[c]));
 }
+
 </script>
 
 </body>

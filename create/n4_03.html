@@ -18,397 +18,564 @@
   --panel:#f8f4ef;
   --cream:#f5f1ec;
   --good:#eaf3e9;
+  --good-text:#42694a;
   --bad:#f9ece7;
+  --bad-text:#965747;
   --gold:#d7a64b;
 }
 
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 
 body {
   margin:0;
-  font-family:"Noto Sans TC","Noto Sans JP",sans-serif;
   background:var(--cream);
   color:var(--ink);
-  line-height:1.8;
+  font-family:system-ui,-apple-system,"Noto Sans TC",
+  "PingFang TC",sans-serif;
+  line-height:1.7;
 }
 
 header {
   background:var(--paper);
   border-bottom:1px solid var(--line);
-  padding:18px 20px;
 }
 
 .header-inner {
-  max-width:1000px;
+  max-width:960px;
   margin:auto;
+  padding:15px 20px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
+  gap:15px;
 }
 
-.site-name {
-  font-size:20px;
+.brand {
+  color:var(--ink);
   font-weight:800;
-  letter-spacing:.04em;
 }
 
-.site-sub {
-  font-size:12px;
+.brand small {
+  display:block;
   color:var(--muted);
+  font-weight:400;
 }
 
 nav {
   display:flex;
-  gap:8px;
+  gap:12px;
   flex-wrap:wrap;
 }
 
 nav a {
-  text-decoration:none;
   color:var(--muted);
-  font-size:13px;
-  padding:7px 13px;
-  border-radius:20px;
+  text-decoration:none;
+  font-size:.85rem;
 }
 
 nav a.active {
-  background:var(--accent-soft);
   color:var(--accent-dark);
-  font-weight:700;
+  font-weight:bold;
 }
 
 main {
   max-width:900px;
-  margin:35px auto 70px;
+  margin:30px auto;
   padding:0 18px;
 }
 
 .hero {
-  background:linear-gradient(135deg,#fffaf4,#f8eadb);
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
   border:1px solid var(--line);
-  border-radius:24px;
-  padding:32px 28px;
-  margin-bottom:25px;
+  border-radius:20px;
+  padding:25px;
+  margin-bottom:20px;
 }
 
-.level {
+.kicker {
   color:var(--accent-dark);
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.08em;
+  font-weight:bold;
+  font-size:.8rem;
 }
 
-.hero h1 {
-  font-size:clamp(26px,5vw,38px);
-  line-height:1.4;
-  margin:10px 0;
+h1 {
+  font-size:2.2rem;
+  margin:5px 0;
+  color:#593b2b;
 }
 
-.hero .subtitle {
-  color:var(--muted);
-  margin:0;
-}
+.subtitle {color:var(--muted)}
 
 .goal {
-  background:rgba(255,255,255,.75);
-  border-radius:14px;
-  padding:14px 18px;
-  margin-top:22px;
-  font-size:14px;
+  background:#ffffffc9;
+  border:1px solid #f0e2d3;
+  border-radius:12px;
+  padding:12px;
+  margin-top:15px;
 }
 
 .steps {
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:9px;
-  margin:25px 0;
+  margin:20px 0;
 }
 
 .step-link {
-  background:white;
   border:1px solid var(--line);
+  background:var(--paper);
   border-radius:13px;
-  padding:12px 7px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
+  padding:12px 5px;
   cursor:pointer;
-  transition:.2s;
+  color:var(--muted);
+  font:inherit;
+  font-size:.85rem;
+  transition:.15s;
+}
+
+.step-link strong {
+  display:block;
+  font-size:1.4rem;
+}
+
+.step-link:hover {
+  border-color:#d6a06e;
+  background:#fff8f0;
 }
 
 .step-link.active {
-  background:var(--accent);
-  color:white;
-  border-color:var(--accent);
-  font-weight:700;
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+  padding:11px 4px;
+  color:var(--accent-dark);
+  font-weight:bold;
 }
 
-.step-link span {
-  display:block;
-  font-size:19px;
-}
-
-.step-section {
-  display:none;
+.panel {
   background:var(--paper);
   border:1px solid var(--line);
-  border-radius:22px;
-  padding:28px;
-  margin-bottom:22px;
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:20px;
 }
 
-.step-section.active { display:block; }
-
-.section-heading {
-  margin:0 0 8px;
-  font-size:23px;
+.panel-head {
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
 }
 
-.section-sub {
-  color:var(--muted);
-  font-size:14px;
-  margin:0 0 22px;
-}
-
-.grammar-card {
-  background:var(--panel);
-  border-radius:16px;
-  padding:20px;
-  margin:17px 0;
-}
-
-.grammar-card h3 {
-  margin:0 0 8px;
-  font-size:18px;
-}
-
-.jp-example {
-  background:white;
-  border-left:4px solid var(--gold);
-  padding:12px 15px;
-  border-radius:8px;
-  margin-top:12px;
-  font-size:17px;
-}
-
-.formula {
-  text-align:center;
-  background:var(--accent-soft);
-  color:var(--accent-dark);
+.step-icon {
+  width:42px;
+  height:42px;
   border-radius:12px;
-  padding:15px;
-  font-size:19px;
-  font-weight:800;
-  margin:15px 0;
+  background:var(--accent-soft);
+  display:grid;
+  place-items:center;
+  font-size:1.3rem;
+  flex-shrink:0;
 }
 
-.note {
-  font-size:13px;
+h2 {font-size:1.25rem;margin:0}
+h3 {font-size:1rem;margin:20px 0 8px}
+
+.lead {
   color:var(--muted);
+  margin:0;
+  font-size:.9rem;
+}
+
+.rule-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.rule {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  background:white;
+}
+
+.rule .form {
+  font-weight:bold;
+  color:var(--accent-dark);
+}
+
+.example {
+  background:#f8f4ef;
+  border:1px solid #f0e6dc;
+  padding:9px;
+  border-radius:9px;
+  font-size:.9rem;
   margin-top:10px;
+}
+
+.rule small {color:var(--muted)}
+
+.info-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin-top:14px;
+}
+
+.info-card b {color:var(--accent-dark)}
+
+.tip {
+  background:#fff7eb;
+  border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:12px;
+  margin-top:16px;
+  font-size:.9rem;
 }
 
 .question {
   border:1px solid var(--line);
-  border-radius:14px;
-  padding:17px;
-  margin:14px 0;
-  background:white;
+  border-radius:13px;
+  padding:14px;
+  margin:12px 0;
+  background:#fffefa;
 }
 
-.question-title {
-  font-weight:700;
-  margin-bottom:10px;
+.qtitle {
+  font-weight:bold;
+  margin-bottom:8px;
 }
 
-.question input,
-.question textarea {
-  width:100%;
-  border:1px solid var(--line);
-  border-radius:9px;
-  padding:11px 12px;
-  font-size:16px;
-  color:var(--ink);
-  background:#fffdfb;
-  font-family:inherit;
+.qjp {
+  color:var(--accent-dark);
+  font-weight:650;
 }
 
-.question input:focus,
-.question textarea:focus {
-  outline:2px solid #e6b88d;
-  border-color:var(--accent);
-}
-
-.hint {
+.translation {
   color:var(--muted);
-  font-size:13px;
-  margin-top:6px;
+  font-size:.85rem;
+  margin:5px 0 10px;
+}
+
+input[type=text],textarea {
+  width:100%;
+  border:1px solid #ddcbbb;
+  border-radius:9px;
+  padding:10px;
+  font:inherit;
+  color:var(--ink);
+  background:white;
+  outline:none;
+}
+
+input[type=text]:focus,
+textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #bd79401c;
+}
+
+textarea {
+  min-height:85px;
+  resize:vertical;
+}
+
+.choice-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+
+.choice {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:#fffaf5;
+  cursor:pointer;
+}
+
+.choice input {
+  accent-color:var(--accent);
+}
+
+button {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  font:inherit;
+  font-weight:bold;
+  transition:.15s;
+}
+
+button:hover {background:var(--accent-dark)}
+
+button.secondary {
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+}
+
+button.secondary:hover {background:#ecddcd}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
+}
+
+.compare {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.compare-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+}
+
+.compare-card b {color:var(--accent-dark)}
+.compare-card p {font-size:.9rem;margin-bottom:0}
+
+.note {
+  font-size:.8rem;
+  color:var(--muted);
 }
 
 .answer-box {
   display:none;
   background:var(--good);
-  color:#426342;
+  color:var(--good-text);
   border-radius:9px;
   padding:11px 13px;
   margin-top:10px;
-  font-size:14px;
+  font-size:.9rem;
 }
 
-.answer-box.show { display:block; }
+.answer-box.show {display:block}
 
-.compare-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-  margin:18px 0;
-}
-
-.compare-card {
-  padding:17px;
-  border-radius:14px;
-  background:var(--panel);
-  border:1px solid var(--line);
-}
-
-.compare-card h3 {
-  margin:0 0 8px;
-  color:var(--accent-dark);
-  font-size:17px;
-}
-
-.compare-card p { margin:5px 0; }
-
-.choice-question {
-  padding:16px;
-  border:1px solid var(--line);
-  border-radius:13px;
-  margin:13px 0;
-}
-
-.choice-question label {
-  display:block;
-  margin:7px 0;
-  cursor:pointer;
-}
-
-.choice-question input {
-  accent-color:var(--accent);
-  margin-right:7px;
-}
-
-.action-row {
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:25px;
-}
-
-button {
-  border:0;
-  border-radius:25px;
-  padding:11px 23px;
-  font-size:14px;
-  font-weight:700;
-  cursor:pointer;
-  font-family:inherit;
-  transition:.2s;
-}
-
-button:hover {
-  opacity:.85;
-  transform:translateY(-1px);
-}
-
-.btn-primary {
-  background:var(--accent);
-  color:white;
-}
-
-.btn-secondary {
-  background:var(--panel);
-  color:var(--ink);
-  border:1px solid var(--line);
-}
-
-.btn-light {
-  background:white;
-  color:var(--accent-dark);
-  border:1px solid var(--line);
-}
-
-.score {
-  background:var(--accent-soft);
-  border-radius:13px;
-  padding:15px;
-  margin-top:18px;
-  text-align:center;
-  font-weight:700;
-  color:var(--accent-dark);
-  display:none;
-}
-
-.preview {
-  background:var(--panel);
-  border:1px dashed #d6c3b2;
-  border-radius:14px;
-  padding:20px;
-  margin-top:20px;
-}
-
-.preview h3 { margin-top:0; }
-
-.preview-item {
-  padding:9px 0;
-  border-bottom:1px solid var(--line);
-  white-space:pre-wrap;
-}
+.hidden {display:none}
 
 footer {
   text-align:center;
+  padding:25px;
   color:var(--muted);
-  font-size:12px;
-  padding:25px 15px;
+  font-size:.8rem;
+}
+
+/* 印刷用タイトル：通常画面では非表示 */
+.print-header {
+  display:none;
+}
+
+/* 印刷用の回答欄 */
+.print-answer {
+  display:none;
 }
 
 @media(max-width:650px) {
-  .steps { grid-template-columns:repeat(2,1fr); }
-  .step-section { padding:20px 16px; }
-  .hero { padding:25px 20px; }
-  .compare-grid { grid-template-columns:1fr; }
-  .action-row button { flex:1; }
+  .header-inner {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .steps {grid-template-columns:repeat(2,1fr)}
+  .rule-grid,.compare {grid-template-columns:1fr}
+  .panel {padding:17px}
+  h1 {font-size:1.8rem}
+  main {margin:18px auto;padding:0 12px}
+  .hero {padding:20px}
+}
+
+/* =================================
+   印刷設定
+================================= */
+
+@page {
+  size:A4;
+  margin:15mm 15mm 15mm 15mm;
 }
 
 @media print {
-  body { background:white; }
-  header, .steps, .action-row, .no-print, footer {
+
+  body {
+    background:white !important;
+    color:#222 !important;
+    font-size:11pt;
+    line-height:1.65;
+  }
+
+  header,
+  footer,
+  .steps,
+  .hero,
+  .actions,
+  .tip,
+  .panel-head,
+  .step-icon,
+  .note,
+  .translation,
+  .answer-box {
     display:none !important;
   }
+
   main {
     max-width:100%;
     margin:0;
     padding:0;
   }
-  .hero {
-    background:white;
-    border:1px solid #ccc;
-  }
-  .step-section {
+
+  /* STEP 2・STEP 4を印刷 */
+  .step-panel {
     display:block !important;
-    border:0;
-    padding:15px 0;
+    background:white !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+
+  /* STEP 1の文法解説は印刷しない */
+  #step1 {
+    display:none !important;
+  }
+
+  /* STEP 3の用法整理は印刷しない */
+  #step3 {
+    display:none !important;
+  }
+
+  /* 印刷タイトル */
+  .print-header {
+    display:block !important;
+    margin-bottom:20px;
+    padding-bottom:12px;
+    border-bottom:2px solid #999;
+  }
+
+  .print-header h1 {
+    color:#222;
+    font-size:20pt;
+    margin:5px 0;
+  }
+
+  .print-header p {
+    margin:3px 0;
+    font-size:10pt;
+  }
+
+  .print-name {
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    gap:20px;
+  }
+
+  .print-name span {
+    border-bottom:1px solid #555;
+    flex:1;
+    padding-bottom:4px;
+  }
+
+  h3 {
+    color:#222 !important;
+    font-size:13pt;
+    margin:18px 0 8px;
+    break-after:avoid;
+  }
+
+  .question {
+    background:white !important;
+    border:1px solid #aaa !important;
+    border-radius:5px;
+    padding:12px;
+    margin:10px 0;
+    break-inside:avoid;
     page-break-inside:avoid;
   }
-  .question, .grammar-card, .compare-card {
-    page-break-inside:avoid;
+
+  .qtitle {
+    color:#222 !important;
+    font-size:11pt;
   }
-  input, textarea {
-    border:1px solid #aaa;
+
+  .qjp {
+    color:#222 !important;
   }
-  .answer-box { display:none !important; }
+
+  /* STEP 2の参考答案ボタンなどを印刷しない */
+  .question button {
+    display:none !important;
+  }
+
+  /* STEP 4の例文・説明カードを印刷しない */
+  #step4 .info-card,
+  #step4 .example {
+    display:none !important;
+  }
+
+  .choice-row {
+    display:flex !important;
+    gap:25px;
+  }
+
+  .choice {
+    border:0 !important;
+    background:white !important;
+    padding:3px 0 !important;
+  }
+
+  .choice input {
+    appearance:none;
+    -webkit-appearance:none;
+    width:13px;
+    height:13px;
+    border:1px solid #333;
+    border-radius:50%;
+    margin:0 5px 0 0;
+  }
+
+  /* 入力欄を印刷用の空白に変更 */
+  input[type=text],
+  textarea {
+    display:none !important;
+  }
+
+  .print-answer {
+    display:block !important;
+    min-height:65px;
+    border-bottom:1px solid #888;
+    margin-top:8px;
+  }
+
+  .print-answer.large {
+    min-height:105px;
+  }
+
+  .example,
+  .info-card,
+  .compare-card {
+    background:white !important;
+    border-color:#bbb !important;
+    color:#222 !important;
+  }
+
+  .info-card {
+    break-inside:avoid;
+  }
+
+  #step2,
+  #step4 {
+    break-before:auto;
+  }
 }
 </style>
 </head>
@@ -423,393 +590,503 @@ footer {
     </div>
 
     <nav>
-      <a href="http://hima-nihongo.com">首頁</a>
-      <a href="#">ならべる</a>
-      <a href="#" class="active">つくる</a>
-      <a href="#">はなせる</a>
+      <a href="https://hima-nihongo.com">首頁</a>
+      <a href="../reorder/index.html">ならべる</a>
+      <a href="../create/index.html" class="active">つくる</a>
+      <a href="../speak/index.html">はなせる</a>
     </nav>
   </div>
 </header>
 
 <main>
 
-  <section class="hero">
-    <div class="level">N4 後半・文法造句</div>
+<!-- 印刷時だけ表示するタイトル -->
+<div class="print-header">
+  <p>ひまちゃんのしっているにほんご｜hima-nihongo.com</p>
+  <h1>N4 後半・造句</h1>
+  <h2>「～かもしれない」</h2>
+  <p>練習講義｜請完成以下練習題。</p>
 
-    <h1>～かもしれない</h1>
+  <div class="print-name">
+    <span>姓名：</span>
+    <span>日期：</span>
+  </div>
+</div>
 
-    <p class="subtitle">
-      可能性について話してみましょう。<br>
-      練習表達某件事情「有可能」發生。
-    </p>
+<section class="hero">
+  <div class="kicker">N4 後半・文法造句</div>
 
-    <div class="goal">
-      🎯 <strong>本課目標</strong><br>
-      「～かもしれない」を使って、
-      何かが起こる可能性や自分の予想を表現できるようになりましょう。
-      <br>
-      學習使用「～かもしれない」，表達事情發生的可能性與自己的推測。
-    </div>
-  </section>
+  <h1>～かもしれない</h1>
 
-  <div class="steps no-print">
-    <div class="step-link active" data-step="1" onclick="showStep(1)">
-      <span>📖</span> STEP 1<br>確認文法
-    </div>
-    <div class="step-link" data-step="2" onclick="showStep(2)">
-      <span>✏️</span> STEP 2<br>練習造句
-    </div>
-    <div class="step-link" data-step="3" onclick="showStep(3)">
-      <span>💡</span> STEP 3<br>表現の違い
-    </div>
-    <div class="step-link" data-step="4" onclick="showStep(4)">
-      <span>📨</span> STEP 4<br>提出答案
+  <p class="subtitle">
+    練習使用日語表達事情發生的可能性與自己的推測。
+  </p>
+
+  <div class="goal">
+    <b>🎯 本課目標</b><br>
+    學習使用「～かもしれない」，表達事情發生的可能性與自己的推測。
+    <br>
+    能夠使用這個句型，說明自己的預測或不確定的事情。
+  </div>
+</section>
+
+<div class="steps">
+
+  <button class="step-link active" data-step="1">
+    <strong>📖</strong>確認文法
+  </button>
+
+  <button class="step-link" data-step="2">
+    <strong>✏️</strong>練習造句
+  </button>
+
+  <button class="step-link" data-step="3">
+    <strong>💡</strong>用法整理
+  </button>
+
+  <button class="step-link" data-step="4">
+    <strong>📄</strong>應用造句
+  </button>
+
+</div>
+
+<!-- STEP 1 -->
+
+<section class="panel step-panel" id="step1">
+
+  <div class="panel-head">
+    <div class="step-icon">📖</div>
+    <div>
+      <h2>STEP 1｜確認文法</h2>
+      <p class="lead">
+        先了解「～かもしれない」的意思與接續方式。
+      </p>
     </div>
   </div>
 
-  <!-- STEP 1 -->
-  <section class="step-section active" id="step1">
-    <h2 class="section-heading">📖 STEP 1　文法を確認しましょう</h2>
-    <p class="section-sub">
-      文法の意味と形を確認しましょう。<br>
-      先確認文法的意思與句型。
+  <h3>① 「～かもしれない」的意思</h3>
+
+  <div class="info-card">
+    <p>
+      あることが起こる可能性があるときに使います。
+      可能性が低いときにも使うことができます。
     </p>
-
-    <div class="grammar-card">
-      <h3>① 「～かもしれない」の意味</h3>
-      <p>
-        あることが起こる可能性があるときに使います。
-        可能性が低いときにも使うことができます。
-      </p>
-      <p>
-        表示「有可能～」。即使可能性比較低，也可以使用。
-      </p>
-      <div class="formula">
-        ～かもしれない ＝ 可能性がある
-      </div>
-      <div class="jp-example">
-        例：明日、雨が降るかもしれない。<br>
-        明天可能會下雨。
-      </div>
+    <p>
+      表示「有可能～」。即使可能性比較低，也可以使用。
+    </p>
+    <div class="example">
+      明日、雨が降るかもしれない。<br>
+      明天可能會下雨。
     </div>
+  </div>
 
-    <div class="grammar-card">
-      <h3>② 動詞の場合</h3>
-      <p>動詞の普通形 ＋ かもしれない</p>
-      <div class="formula">
-        動詞の普通形 ＋ かもしれない
-      </div>
-      <div class="jp-example">
-        例：彼は来ないかもしれない。<br>
+  <h3>② 動詞の場合</h3>
+
+  <div class="rule-grid">
+    <article class="rule">
+      <b>接續方式</b>
+      <p class="form">動詞普通形＋かもしれない</p>
+      <div class="example">
+        彼は来ないかもしれない。<br>
         他可能不會來。
-        <br><br>
-        例：明日、雨が降るかもしれない。<br>
+      </div>
+      <small>動詞使用普通形。</small>
+    </article>
+
+    <article class="rule">
+      <b>其他例句</b>
+      <p class="form">動詞普通形＋かもしれない</p>
+      <div class="example">
+        明日、雨が降るかもしれない。<br>
         明天可能會下雨。
       </div>
-    </div>
+      <small>否定形也可以使用。</small>
+    </article>
+  </div>
 
-    <div class="grammar-card">
-      <h3>③ い形容詞の場合</h3>
-      <p>い形容詞の普通形 ＋ かもしれない</p>
-      <div class="formula">
-        い形容詞 ＋ かもしれない
-      </div>
-      <div class="jp-example">
-        例：この料理は辛いかもしれない。<br>
+  <h3>③ い形容詞の場合</h3>
+
+  <div class="rule-grid">
+    <article class="rule">
+      <b>接續方式</b>
+      <p class="form">い形容詞＋かもしれない</p>
+      <div class="example">
+        この料理は辛いかもしれない。<br>
         這道料理可能很辣。
       </div>
-    </div>
+      <small>保留い形容詞原本的形式。</small>
+    </article>
+  </div>
 
-    <div class="grammar-card">
-      <h3>④ な形容詞の場合</h3>
-      <p>な形容詞の語幹 ＋ かもしれない</p>
-      <div class="formula">
-        な形容詞 ＋ かもしれない
-      </div>
-      <div class="jp-example">
-        例：この問題は簡単かもしれない。<br>
+  <h3>④ な形容詞の場合</h3>
+
+  <div class="rule-grid">
+    <article class="rule">
+      <b>接續方式</b>
+      <p class="form">な形容詞語幹＋かもしれない</p>
+      <div class="example">
+        この問題は簡単かもしれない。<br>
         這個問題可能很簡單。
       </div>
-    </div>
+      <small>な形容詞後面不加「だ」。</small>
+    </article>
+  </div>
 
-    <div class="grammar-card">
-      <h3>⑤ 名詞の場合</h3>
-      <p>名詞 ＋ かもしれない</p>
-      <div class="formula">
-        名詞 ＋ かもしれない
-      </div>
-      <div class="jp-example">
-        例：明日は休みかもしれない。<br>
+  <h3>⑤ 名詞の場合</h3>
+
+  <div class="rule-grid">
+    <article class="rule">
+      <b>接續方式</b>
+      <p class="form">名詞＋かもしれない</p>
+      <div class="example">
+        明日は休みかもしれない。<br>
         明天可能放假。
       </div>
+      <small>名詞後面不加「だ」。</small>
+    </article>
+  </div>
+
+  <div class="tip">
+    💡 「かもしれない」前面使用普通形。
+    <br>な形容詞和名詞後面不加「だ」。
+  </div>
+
+  <div class="actions">
+    <button onclick="goStep(2)">下一步：練習造句 →</button>
+  </div>
+
+</section>
+
+<!-- STEP 2 -->
+
+<section class="panel step-panel hidden" id="step2">
+
+  <div class="panel-head">
+    <div class="step-icon">✏️</div>
+    <div>
+      <h2>STEP 2｜練習造句</h2>
+      <p class="lead">
+        請在空格中填入適當的內容，完成句子。
+      </p>
+    </div>
+  </div>
+
+  <h3>練習 A｜使用「～かもしれない」完成句子</h3>
+
+  <div class="question">
+    <div class="qtitle">（1）彼は（　　　　　　　　　）。</div>
+    <p class="translation">他可能生病了。</p>
+    <input type="text" id="q1" placeholder="請完成日文句子">
+    <div class="print-answer"></div>
+    <p class="note">提示：彼は病気だ／来ない</p>
+    <button class="secondary" onclick="toggleAnswer(1)">查看參考答案</button>
+    <div class="answer-box" id="a1">
+      參考答案：彼は病気かもしれない。<br>
+      ※「彼は来ないかもしれない」等，句子正確也可以。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（2）彼の話は本当（　　　　　　　　　）。</div>
+    <p class="translation">他說的話可能是真的。</p>
+    <input type="text" id="q2" placeholder="請完成日文句子">
+    <div class="print-answer"></div>
+    <p class="note">提示：本当＋かもしれない</p>
+    <button class="secondary" onclick="toggleAnswer(2)">查看參考答案</button>
+    <div class="answer-box" id="a2">
+      參考答案：彼の話は本当かもしれない。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（3）明日までに仕事が（　　　　　　　　　）。</div>
+    <p class="translation">工作可能沒辦法在明天之前完成。</p>
+    <input type="text" id="q3" placeholder="請完成日文句子">
+    <div class="print-answer"></div>
+    <p class="note">提示：仕事が終わる</p>
+    <button class="secondary" onclick="toggleAnswer(3)">查看參考答案</button>
+    <div class="answer-box" id="a3">
+      參考答案：明日までに仕事が終わらないかもしれない。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（4）電車が遅れて、待ち合わせに（　　　　　　　　　）。</div>
+    <p class="translation">電車誤點，可能會趕不上約定的時間。</p>
+    <input type="text" id="q4" placeholder="請完成日文句子">
+    <div class="print-answer"></div>
+    <p class="note">提示：待ち合わせに間に合う</p>
+    <button class="secondary" onclick="toggleAnswer(4)">查看參考答案</button>
+    <div class="answer-box" id="a4">
+      參考答案：電車が遅れて、待ち合わせに間に合わないかもしれない。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（5）天気が（　　　　　　　　　）ので、傘を持っていきます。</div>
+    <p class="translation">天氣可能會變差，所以我會帶雨傘。</p>
+    <input type="text" id="q5" placeholder="請完成日文句子">
+    <div class="print-answer"></div>
+    <p class="note">提示：天気が悪くなる</p>
+    <button class="secondary" onclick="toggleAnswer(5)">查看參考答案</button>
+    <div class="answer-box" id="a5">
+      參考答案：天気が悪くなるかもしれないので、傘を持っていきます。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（6）他にも来る人が（　　　　　　　　　）ので、もう少し待ってみましょう。</div>
+    <p class="translation">可能還有其他人會來，所以再等一下吧。</p>
+    <input type="text" id="q6" placeholder="請完成日文句子">
+    <div class="print-answer"></div>
+    <p class="note">提示：来る人がいる</p>
+    <button class="secondary" onclick="toggleAnswer(6)">查看參考答案</button>
+    <div class="answer-box" id="a6">
+      參考答案：他にも来る人がいるかもしれないので、もう少し待ってみましょう。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（7）約束を（　　　　　　　　　）ので、きちんとメモをします。</div>
+    <p class="translation">可能會忘記約定的事情，所以要好好做筆記。</p>
+    <input type="text" id="q7" placeholder="請完成日文句子">
+    <div class="print-answer"></div>
+    <p class="note">提示：約束を忘れる</p>
+    <button class="secondary" onclick="toggleAnswer(7)">查看參考答案</button>
+    <div class="answer-box" id="a7">
+      參考答案：約束を忘れるかもしれないので、きちんとメモをします。
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="secondary" onclick="goStep(1)">← 上一步</button>
+    <button onclick="showAllAnswers()">顯示全部參考答案</button>
+    <button class="secondary" onclick="goStep(3)">下一步：用法整理 →</button>
+  </div>
+
+</section>
+
+<!-- STEP 3 -->
+
+<section class="panel step-panel hidden" id="step3">
+
+  <div class="panel-head">
+    <div class="step-icon">💡</div>
+    <div>
+      <h2>STEP 3｜用法整理</h2>
+      <p class="lead">
+        依照詞性，確認「かもしれない」前面的接續方式。
+      </p>
+    </div>
+  </div>
+
+  <h3>① 不同詞性的接續方式</h3>
+
+  <div class="compare">
+
+    <div class="compare-card">
+      <b>動詞</b>
+      <p>明日、雨が降るかもしれない。</p>
+      <p>明天可能會下雨。</p>
     </div>
 
-    <p class="note">
-      ※「かもしれない」の前は、動詞・形容詞・名詞の普通形を使います。
-      な形容詞と名詞の場合、「だ」は付けません。
-    </p>
-
-    <div class="action-row no-print">
-      <span></span>
-      <button class="btn-primary" onclick="showStep(2)">STEP 2 へ進む →</button>
-    </div>
-  </section>
-
-  <!-- STEP 2 -->
-  <section class="step-section" id="step2">
-    <h2 class="section-heading">✏️ STEP 2　練習しましょう</h2>
-    <p class="section-sub">
-      （　）に「かもしれない」を入れて、文を完成させてください。<br>
-      請在（　）中填入「かもしれない」，完成句子。
-    </p>
-
-    <div class="question">
-      <div class="question-title">(1) 彼は（　　　　　　　　　）。</div>
-      <input id="q1" type="text" placeholder="文を完成させてください">
-      <div class="hint">例：彼は来ないかもしれない。</div>
-      <button class="btn-light no-print" onclick="toggleAnswer(1)">模範解答を見る</button>
-      <div class="answer-box" id="a1">
-        模範解答：彼は病気かもしれない。<br>
-        ※「彼は来ないかもしれない」など、文として正しければほかの答えもできます。
-      </div>
+    <div class="compare-card">
+      <b>い形容詞</b>
+      <p>この料理は辛いかもしれない。</p>
+      <p>這道料理可能很辣。</p>
     </div>
 
-    <div class="question">
-      <div class="question-title">(2) 彼の話は本当（　　　　　　　　　）。</div>
-      <input id="q2" type="text" placeholder="文を完成させてください">
-      <div class="hint">ヒント：本当 ＋ かもしれない</div>
-      <button class="btn-light no-print" onclick="toggleAnswer(2)">模範解答を見る</button>
-      <div class="answer-box" id="a2">
-        模範解答：彼の話は本当かもしれない。
-      </div>
+    <div class="compare-card">
+      <b>な形容詞</b>
+      <p>この問題は簡単かもしれない。</p>
+      <p>這個問題可能很簡單。</p>
     </div>
 
-    <div class="question">
-      <div class="question-title">(3) 明日までに仕事が（　　　　　　　　　）。</div>
-      <input id="q3" type="text" placeholder="文を完成させてください">
-      <div class="hint">ヒント：仕事が終わる</div>
-      <button class="btn-light no-print" onclick="toggleAnswer(3)">模範解答を見る</button>
-      <div class="answer-box" id="a3">
-        模範解答：明日までに仕事が終わらないかもしれない。
-      </div>
+    <div class="compare-card">
+      <b>名詞</b>
+      <p>明日は休みかもしれない。</p>
+      <p>明天可能放假。</p>
     </div>
 
-    <div class="question">
-      <div class="question-title">(4) 電車が遅れて、待ち合わせに（　　　　　　　　　）。</div>
-      <input id="q4" type="text" placeholder="文を完成させてください">
-      <div class="hint">ヒント：待ち合わせに間に合う</div>
-      <button class="btn-light no-print" onclick="toggleAnswer(4)">模範解答を見る</button>
-      <div class="answer-box" id="a4">
-        模範解答：電車が遅れて、待ち合わせに間に合わないかもしれない。
-      </div>
+  </div>
+
+  <div class="info-card">
+    <b>記住這個重點！</b>
+    <p>動詞、い形容詞：直接使用普通形。</p>
+    <p>な形容詞、名詞：不加「だ」，直接接「かもしれない」。</p>
+
+    <div class="example">
+      ○ 簡単かもしれない。<br>
+      × 簡単だかもしれない。<br><br>
+      ○ 休みかもしれない。<br>
+      × 休みだかもしれない。
     </div>
+  </div>
 
-    <div class="question">
-      <div class="question-title">(5) 天気が（　　　　　　　　　）ので、傘を持っていきます。</div>
-      <input id="q5" type="text" placeholder="文を完成させてください">
-      <div class="hint">ヒント：雨が降る</div>
-      <button class="btn-light no-print" onclick="toggleAnswer(5)">模範解答を見る</button>
-      <div class="answer-box" id="a5">
-        模範解答：天気が悪くなるかもしれないので、傘を持っていきます。
-      </div>
+  <h3>② 選出正確的句子</h3>
+
+  <div class="question">
+    <div class="qtitle">（1）明日は雨が（　　　）。</div>
+
+    <div class="choice-row">
+      <label class="choice">
+        <input type="radio" name="c1" value="a">
+        降るかもしれない。
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="c1" value="b">
+        降りますかもしれない。
+      </label>
     </div>
+  </div>
 
-    <div class="question">
-      <div class="question-title">(6) 他にも来る人が（　　　　　　　　　）ので、もう少し待ってみましょう。</div>
-      <input id="q6" type="text" placeholder="文を完成させてください">
-      <div class="hint">ヒント：来る人がいる</div>
-      <button class="btn-light no-print" onclick="toggleAnswer(6)">模範解答を見る</button>
-      <div class="answer-box" id="a6">
-        模範解答：他にも来る人がいるかもしれないので、もう少し待ってみましょう。
-      </div>
+  <div class="question">
+    <div class="qtitle">（2）この問題は（　　　）。</div>
+
+    <div class="choice-row">
+      <label class="choice">
+        <input type="radio" name="c2" value="a">
+        簡単だかもしれない。
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="c2" value="b">
+        簡単かもしれない。
+      </label>
     </div>
+  </div>
 
-    <div class="question">
-      <div class="question-title">(7) 約束を（　　　　　　　　　）ので、きちんとメモをします。</div>
-      <input id="q7" type="text" placeholder="文を完成させてください">
-      <div class="hint">ヒント：約束を忘れる</div>
-      <button class="btn-light no-print" onclick="toggleAnswer(7)">模範解答を見る</button>
-      <div class="answer-box" id="a7">
-        模範解答：約束を忘れるかもしれないので、きちんとメモをします。
-      </div>
+  <div class="question">
+    <div class="qtitle">（3）明日は（　　　）。</div>
+
+    <div class="choice-row">
+      <label class="choice">
+        <input type="radio" name="c3" value="a">
+        休みかもしれない。
+      </label>
+
+      <label class="choice">
+        <input type="radio" name="c3" value="b">
+        休みですかもしれない。
+      </label>
     </div>
+  </div>
 
-    <div class="action-row no-print">
-      <button class="btn-secondary" onclick="showStep(1)">← 前へ</button>
-      <button class="btn-primary" onclick="showAllAnswers()">模範解答をまとめて見る</button>
-      <button class="btn-light" onclick="showStep(3)">STEP 3 へ →</button>
+  <div class="actions">
+    <button class="secondary" onclick="goStep(2)">← 上一步</button>
+    <button onclick="checkChoices()">確認答案</button>
+    <button class="secondary" onclick="goStep(4)">下一步：應用造句 →</button>
+  </div>
+
+  <div class="info-card hidden" id="choiceScore"></div>
+
+</section>
+
+<!-- STEP 4 -->
+
+<section class="panel step-panel hidden" id="step4">
+
+  <div class="panel-head">
+    <div class="step-icon">📄</div>
+    <div>
+      <h2>STEP 4｜應用造句</h2>
+      <p class="lead">
+        請使用「～かもしれない」自己造三個句子。
+      </p>
     </div>
-  </section>
+  </div>
 
-  <!-- STEP 3 -->
-  <section class="step-section" id="step3">
-    <h2 class="section-heading">💡 STEP 3　使い方を確認しましょう</h2>
-    <p class="section-sub">
-      品詞によって「かもしれない」の前の形がどう変わるか確認しましょう。<br>
-      依照詞性，確認「かもしれない」前面的接續方式。
-    </p>
+ 
 
-    <div class="compare-grid">
-      <div class="compare-card">
-        <h3>動詞</h3>
-        <p>明日、雨が降るかもしれない。</p>
-        <p class="note">明天可能會下雨。</p>
-      </div>
-
-      <div class="compare-card">
-        <h3>い形容詞</h3>
-        <p>この料理は辛いかもしれない。</p>
-        <p class="note">這道料理可能很辣。</p>
-      </div>
-
-      <div class="compare-card">
-        <h3>な形容詞</h3>
-        <p>この問題は簡単かもしれない。</p>
-        <p class="note">這個問題可能很簡單。</p>
-      </div>
-
-      <div class="compare-card">
-        <h3>名詞</h3>
-        <p>明日は休みかもしれない。</p>
-        <p class="note">明天可能放假。</p>
-      </div>
+  <div class="info-card">
+    <div class="example">
+ 	<h3>例文</h3><br>
+      今日は雨が降るかもしれない。<br>
+      今天可能會下雨。
     </div>
+  </div>
 
-    <div class="grammar-card">
-      <h3>覚えておきましょう！</h3>
-      <p>動詞・い形容詞：普通形のまま使います。</p>
-      <p>な形容詞・名詞：「だ」を付けずに「かもしれない」を続けます。</p>
-      <div class="jp-example">
-        ○ 簡単かもしれない。<br>
-        × 簡単だかもしれない。<br><br>
-        ○ 休みかもしれない。<br>
-        × 休みだかもしれない。
-      </div>
-    </div>
+  <h3>① 自己造句</h3>
 
-    <h3>正しい文を選びましょう。</h3>
+<div class="question">
+  <div class="qtitle">（8）「自分で直した方が良いかもしれない」と思うことはありますか？具体的な場面を考えて、日本語で書いてください。</div>
+  <textarea id="q8" placeholder="請用日文寫出你的想法"></textarea>
+  <div class="print-answer large"></div>
+</div>
 
-    <div class="choice-question">
-      <strong>① 明日は雨が（　　　）。</strong>
-      <label><input type="radio" name="c1" value="a"> 降るかもしれない。</label>
-      <label><input type="radio" name="c1" value="b"> 降りますかもしれない。</label>
-    </div>
+  <h3>② 自己造句</h3>
 
-    <div class="choice-question">
-      <strong>② この問題は（　　　）。</strong>
-      <label><input type="radio" name="c2" value="a"> 簡単だかもしれない。</label>
-      <label><input type="radio" name="c2" value="b"> 簡単かもしれない。</label>
-    </div>
+<div class="question">
+  <div class="qtitle">（9）友達が困っています。「～かもしれないよ」を使って、友達にアドバイスしてください。</div>
+  <textarea id="q9" placeholder="請用日文給朋友一些建議"></textarea>
+  <div class="print-answer large"></div>
+</div>
 
-    <div class="choice-question">
-      <strong>③ 明日は（　　　）。</strong>
-      <label><input type="radio" name="c3" value="a"> 休みかもしれない。</label>
-      <label><input type="radio" name="c3" value="b"> 休みですかもしれない。</label>
-    </div>
 
-    <div class="action-row no-print">
-      <button class="btn-secondary" onclick="showStep(2)">← 前へ</button>
-      <button class="btn-primary" onclick="checkChoices()">答え合わせ</button>
-      <button class="btn-light" onclick="showStep(4)">STEP 4 へ →</button>
-    </div>
+  <h3>③ 自己造句</h3>
 
-    <div class="score" id="choiceScore"></div>
-  </section>
+  <div class="question">
+    <div class="qtitle">（10）請使用「～かもしれない」造一個句子。</div>
+    <textarea id="q10" placeholder="請寫出日文句子"></textarea>
+    <div class="print-answer large"></div>
+  </div>
 
-  <!-- STEP 4 -->
-  <section class="step-section" id="step4">
-    <h2 class="section-heading">📨 STEP 4　自分で文を作りましょう</h2>
-    <p class="section-sub">
-      「～かもしれない」を使って、自分で文を3つ作ってください。<br>
-      請使用「～かもしれない」自己造三個句子。
-    </p>
+  <div class="actions">
+    <button class="secondary" onclick="goStep(3)">← 返回比較</button>
+    <button onclick="window.print()">📄 列印／另存 PDF</button>
+  </div>
 
-    <div class="grammar-card">
-      <h3>例</h3>
-      <div class="jp-example">
-        今日は雨が降るかもしれない。
-      </div>
-    </div>
-
-    <div class="question">
-      <div class="question-title">(8)</div>
-      <textarea id="q8" placeholder="自分で文を書いてください。"></textarea>
-    </div>
-
-    <div class="question">
-      <div class="question-title">(9)</div>
-      <textarea id="q9" placeholder="自分で文を書いてください。"></textarea>
-    </div>
-
-    <div class="question">
-      <div class="question-title">(10)</div>
-      <textarea id="q10" placeholder="自分で文を書いてください。"></textarea>
-    </div>
-
-    <div class="action-row no-print">
-      <button class="btn-secondary" onclick="showStep(3)">← 前へ</button>
-      <button class="btn-primary" onclick="makePreview()">回答を確認する</button>
-      <button class="btn-light" onclick="window.print()">印刷・PDF保存</button>
-    </div>
-
-    <div class="preview" id="preview">
-      <h3>📝 あなたの回答</h3>
-      <p class="note">入力した内容がここに表示されます。</p>
-      <div id="previewContent"></div>
-    </div>
-
-    <div class="action-row no-print">
-      <button class="btn-secondary" onclick="showStep(1)">最初に戻る</button>
-      <button class="btn-primary" onclick="window.print()">印刷・PDF保存</button>
-    </div>
-  </section>
+</section>
 
 </main>
 
 <footer>
-  ひまちゃんのしっているにほんご
-  <br>
-  hima-nihongo.com
+  <a href="https://hima-nihongo.com">
+    ひまちゃんのしっているにほんご<br>
+    hima-nihongo.com
+  </a>
 </footer>
 
 <script>
-function showStep(step) {
-  document.querySelectorAll(".step-section").forEach(section => {
-    section.classList.remove("active");
+
+// STEP 切換
+function goStep(n) {
+
+  document.querySelectorAll(".step-panel").forEach(p => {
+    p.classList.add("hidden");
   });
 
-  document.querySelectorAll(".step-link").forEach(link => {
-    link.classList.remove("active");
+  document.getElementById("step" + n).classList.remove("hidden");
+
+  document.querySelectorAll(".step-link").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.step) === n);
   });
 
-  document.getElementById("step" + step).classList.add("active");
-
-  const activeLink = document.querySelector(
-    '.step-link[data-step="' + step + '"]'
-  );
-
-  if (activeLink) {
-    activeLink.classList.add("active");
-  }
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+// STEP 按鈕事件
+document.querySelectorAll(".step-link").forEach(b => {
+  b.addEventListener("click", () => goStep(Number(b.dataset.step)));
+});
+
+// 顯示單題參考答案
 function toggleAnswer(number) {
   const answer = document.getElementById("a" + number);
   answer.classList.toggle("show");
 }
 
+// 顯示全部參考答案
 function showAllAnswers() {
   for (let i = 1; i <= 7; i++) {
     document.getElementById("a" + i).classList.add("show");
   }
 }
 
+// STEP 3 選擇題答案確認
 function checkChoices() {
+
   const answers = {
     c1:"a",
     c2:"b",
@@ -832,53 +1109,17 @@ function checkChoices() {
   });
 
   const score = document.getElementById("choiceScore");
-  score.style.display = "block";
+  score.classList.remove("hidden");
 
   if (unanswered > 0) {
     score.textContent =
-      "まだ答えていない問題があります。すべて選んでください。";
+      "還有題目尚未作答，請完成所有題目。";
   } else {
     score.textContent =
-      "あなたの得点：" + correct + " / 3 問正解";
+      "你的得分：" + correct + "／3 題答對";
   }
 }
 
-function makePreview() {
-  const previewContent = document.getElementById("previewContent");
-
-  const items = [
-    {number:8,label:"自分で作った文①"},
-    {number:9,label:"自分で作った文②"},
-    {number:10,label:"自分で作った文③"}
-  ];
-
-  previewContent.innerHTML = "";
-
-  items.forEach(item => {
-    const value = document.getElementById(
-      "q" + item.number
-    ).value.trim();
-
-    const div = document.createElement("div");
-    div.className = "preview-item";
-
-    const title = document.createElement("strong");
-    title.textContent = "(" + item.number + ") " + item.label;
-
-    const answer = document.createElement("div");
-    answer.textContent = value || "（未入力）";
-
-    div.appendChild(title);
-    div.appendChild(answer);
-
-    previewContent.appendChild(div);
-  });
-
-  document.getElementById("preview").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
-}
 </script>
 
 </body>
