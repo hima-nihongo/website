@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -15,22 +16,22 @@
   --line:#eadfd4;
   --paper:#fffdfb;
   --panel:#f8f4ef;
-  --good:#2563a6;
-  --good-bg:#e8f2fc;
-  --bad:#a64242;
-  --bad-bg:#fff0ef;
+  --cream:#f5f1ec;
+  --good:#42694a;
+  --good-bg:#eaf3e9;
+  --bad:#965747;
+  --bad-bg:#f9ece7;
+  --gold:#d7a64b;
 }
 
-* {
-  box-sizing:border-box;
-}
+* {box-sizing:border-box}
 
 body {
   margin:0;
-  background:#f5f0ea;
+  background:var(--cream);
   color:var(--ink);
-  font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;
-  line-height:1.8;
+  font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;
+  line-height:1.7;
 }
 
 header {
@@ -39,142 +40,126 @@ header {
 }
 
 .header-inner {
-  max-width:1000px;
+  max-width:960px;
   margin:auto;
-  padding:14px 20px;
+  padding:15px 20px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:16px;
+  gap:15px;
 }
 
 .brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:bold;
-  color:var(--accent-dark);
-  white-space:nowrap;
+  color:var(--ink);
+  font-weight:800;
 }
 
-.brand img {
-  width:48px;
-  height:48px;
-  object-fit:contain;
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-weight:400;
 }
 
 nav {
   display:flex;
+  gap:12px;
   flex-wrap:wrap;
-  gap:8px;
 }
 
 nav a {
   color:var(--muted);
   text-decoration:none;
-  padding:6px 12px;
-  border-radius:20px;
-  font-size:14px;
+  font-size:.85rem;
 }
 
 nav a.active {
-  background:var(--accent-soft);
   color:var(--accent-dark);
   font-weight:bold;
 }
 
 main {
   max-width:900px;
-  margin:0 auto;
-  padding:24px 18px 60px;
+  margin:30px auto;
+  padding:0 18px;
 }
 
 .hero {
-  background:var(--paper);
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
   border:1px solid var(--line);
   border-radius:20px;
-  padding:26px;
-  margin-bottom:22px;
+  padding:25px;
+  margin-bottom:20px;
 }
 
-.hero-label {
-  display:inline-block;
-  background:var(--accent-soft);
+.kicker {
   color:var(--accent-dark);
-  border-radius:20px;
-  padding:4px 13px;
-  font-size:13px;
   font-weight:bold;
+  font-size:.8rem;
 }
 
-.hero h1 {
-  font-size:26px;
-  margin:12px 0 8px;
+h1 {
+  font-size:2.2rem;
+  margin:5px 0;
+  color:#593b2b;
 }
 
-.hero p {
-  color:var(--muted);
-  margin:0;
+.subtitle {color:var(--muted)}
+
+.goal {
+  background:#ffffffc9;
+  border:1px solid #f0e2d3;
+  border-radius:12px;
+  padding:12px;
+  margin-top:15px;
 }
 
 .steps {
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  margin-bottom:22px;
+  gap:9px;
+  margin:20px 0;
 }
 
-.step-button {
+.step-link {
   border:1px solid var(--line);
-  border-radius:14px;
   background:var(--paper);
-  color:var(--muted);
-  padding:12px 8px;
+  border-radius:13px;
+  padding:12px 5px;
   cursor:pointer;
-  font-size:14px;
-  line-height:1.5;
+  color:var(--muted);
+  font:inherit;
+  font-size:.85rem;
+  transition:.15s;
 }
 
-.step-button strong {
+.step-link strong {
   display:block;
+  font-size:1.4rem;
+}
+
+.step-link:hover {
+  border-color:#d6a06e;
+  background:#fff8f0;
+}
+
+.step-link.active {
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+  padding:11px 4px;
   color:var(--accent-dark);
-  font-size:16px;
-}
-
-.step-button.active {
-  background:var(--accent);
-  border-color:var(--accent);
-  color:white;
-}
-
-.step-button.active strong {
-  color:white;
-}
-
-.step-button.done {
-  border-color:#9bb9d5;
-  background:var(--good-bg);
-}
-
-.step-button.done strong {
-  color:var(--good);
+  font-weight:bold;
 }
 
 .panel {
   background:var(--paper);
   border:1px solid var(--line);
-  border-radius:20px;
-  padding:24px;
+  border-radius:18px;
+  padding:25px;
   margin-bottom:20px;
-}
-
-.step-panel.hidden {
-  display:none;
 }
 
 .panel-head {
   display:flex;
-  align-items:center;
   gap:12px;
   margin-bottom:20px;
 }
@@ -182,37 +167,29 @@ main {
 .step-icon {
   width:42px;
   height:42px;
-  border-radius:13px;
+  border-radius:12px;
   background:var(--accent-soft);
-  color:var(--accent-dark);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:bold;
+  display:grid;
+  place-items:center;
+  font-size:1.3rem;
+  flex-shrink:0;
 }
 
-.panel-head h2 {
-  margin:0;
-  font-size:21px;
-}
+h2 {font-size:1.25rem;margin:0}
+h3 {font-size:1rem;margin:20px 0 8px}
 
-.panel-head p {
-  margin:2px 0 0;
+.lead {
   color:var(--muted);
-  font-size:14px;
-}
-
-h3 {
-  font-size:18px;
-  margin:24px 0 12px;
+  margin:0;
+  font-size:.9rem;
 }
 
 .grammar-box {
   border:1px solid var(--line);
-  border-radius:14px;
-  padding:18px;
+  border-radius:13px;
+  padding:16px;
   margin-bottom:14px;
-  background:#fff;
+  background:white;
 }
 
 .grammar-box h3 {
@@ -221,31 +198,31 @@ h3 {
 }
 
 .example {
-  background:var(--panel);
-  padding:12px 15px;
-  border-radius:10px;
+  background:#f8f4ef;
+  border:1px solid #f0e6dc;
+  padding:10px 12px;
+  border-radius:9px;
+  font-size:.9rem;
   margin-top:10px;
 }
 
-.example strong {
-  color:var(--accent-dark);
-}
+.example strong {color:var(--accent-dark)}
 
 .tip {
-  background:var(--accent-soft);
-  border-radius:12px;
-  padding:13px 16px;
-  margin:16px 0;
-  color:#735337;
-  font-size:14px;
+  background:#fff7eb;
+  border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:12px;
+  margin-top:16px;
+  font-size:.9rem;
 }
 
 .question {
   border:1px solid var(--line);
-  border-radius:14px;
-  padding:16px;
-  margin-bottom:14px;
-  background:white;
+  border-radius:13px;
+  padding:14px;
+  margin:12px 0;
+  background:#fffefa;
 }
 
 .question-title {
@@ -253,58 +230,50 @@ h3 {
   margin-bottom:8px;
 }
 
-.question p {
-  margin:5px 0;
-}
+.question p {margin:5px 0}
 
 .hint {
   color:var(--muted);
-  font-size:13px;
+  font-size:.85rem;
+}
+
+.answer-input,
+textarea {
+  width:100%;
+  border:1px solid #ddcbbb;
+  border-radius:9px;
+  padding:10px;
+  font:inherit;
+  color:var(--ink);
+  background:white;
+  outline:none;
 }
 
 .answer-input {
-  width:100%;
-  max-width:360px;
-  border:1px solid #d8c9bb;
-  border-radius:9px;
-  padding:10px 12px;
-  font-size:16px;
+  max-width:400px;
   margin-top:8px;
-  color:var(--ink);
-  background:#fff;
 }
 
 .answer-input:focus,
 textarea:focus {
-  outline:2px solid #e9bd91;
   border-color:var(--accent);
+  box-shadow:0 0 0 3px #bd79401c;
 }
 
 textarea {
-  width:100%;
   min-height:85px;
-  border:1px solid #d8c9bb;
-  border-radius:10px;
-  padding:12px;
-  font-size:16px;
-  font-family:inherit;
   resize:vertical;
   margin-top:8px;
 }
 
 .result {
-  font-size:14px;
-  margin-top:6px;
+  font-size:.9rem;
+  margin-top:8px;
   font-weight:bold;
 }
 
-.result.correct {
-  color:var(--good);
-}
-
-.result.wrong {
-  color:var(--bad);
-}
+.result.correct {color:var(--good)}
+.result.wrong {color:var(--bad)}
 
 .score-box {
   display:none;
@@ -319,95 +288,82 @@ textarea {
 .actions {
   display:flex;
   flex-wrap:wrap;
-  gap:10px;
-  margin-top:20px;
+  gap:9px;
+  margin-top:18px;
 }
 
-.btn {
-  border:0;
-  border-radius:25px;
-  padding:11px 22px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
+button {
   background:var(--accent);
   color:white;
+  border:0;
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  font:inherit;
+  font-weight:bold;
+  transition:.15s;
 }
 
-.btn:hover {
-  background:var(--accent-dark);
+button:hover {background:var(--accent-dark)}
+
+button.secondary {
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
 }
 
-.btn.secondary {
-  background:#eee6dd;
-  color:var(--ink);
+button.secondary:hover {background:#ecddcd}
+
+button.light {
+  background:white;
+  color:var(--accent-dark);
+  border:1px solid var(--line);
 }
 
-.btn.blue {
-  background:var(--good);
-}
+button.light:hover {background:#fff8f0}
 
 .review-area {
-  margin-top:24px;
-  padding:18px;
-  border-radius:14px;
+  margin-top:20px;
+  padding:16px;
+  border-radius:13px;
   background:var(--panel);
   display:none;
 }
 
-.review-area h3 {
-  margin-top:0;
-}
+.review-area h3 {margin-top:0}
 
 .review-item {
+  padding:9px 0;
   border-bottom:1px solid var(--line);
-  padding:8px 0;
+  white-space:pre-wrap;
 }
 
-.review-item:last-child {
-  border-bottom:0;
-}
+.review-item:last-child {border-bottom:0}
 
-.print-header {
-  display:none;
-}
+.print-header {display:none}
+.print-inline-answer {display:none}
+.print-answer {display:none}
 
-.print-inline-answer {
-  display:none;
-}
-
-.print-answer {
-  display:none;
-}
+.hidden {display:none}
 
 footer {
   text-align:center;
-  padding:24px;
+  padding:25px;
   color:var(--muted);
-  font-size:13px;
+  font-size:.8rem;
 }
 
 @media(max-width:650px) {
   .header-inner {
-    flex-direction:column;
     align-items:flex-start;
+    flex-direction:column;
   }
 
-  .steps {
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .hero {
-    padding:20px;
-  }
-
-  .hero h1 {
-    font-size:22px;
-  }
-
-  .panel {
-    padding:18px;
-  }
+  .steps {grid-template-columns:repeat(2,1fr)}
+  .panel {padding:17px}
+  h1 {font-size:1.8rem}
+  main {margin:18px auto;padding:0 12px}
+  .hero {padding:20px}
 }
 
 /* 印刷設定 */
@@ -418,16 +374,16 @@ footer {
 
 @media print {
   body {
-    background:white;
-    color:#222;
+    background:white !important;
+    color:#222 !important;
     font-size:11pt;
     line-height:1.65;
   }
 
   header,
   footer,
-  .hero,
   .steps,
+  .hero,
   .actions,
   .tip,
   .panel-head,
@@ -435,26 +391,27 @@ footer {
   .result,
   .score-box,
   .review-area,
-  .screen-only {
+  .no-print {
     display:none !important;
   }
 
   main {
-    max-width:none;
+    max-width:100%;
     margin:0;
     padding:0;
   }
 
   .print-header {
-    display:block;
-    margin-bottom:22px;
-    border-bottom:2px solid #555;
+    display:block !important;
+    margin-bottom:20px;
     padding-bottom:12px;
+    border-bottom:2px solid #999;
   }
 
   .print-header h1 {
-    font-size:19pt;
-    margin:0 0 5px;
+    color:#222;
+    font-size:20pt;
+    margin:5px 0;
   }
 
   .print-header p {
@@ -465,42 +422,48 @@ footer {
   .print-name {
     display:flex;
     justify-content:space-between;
-    margin-top:14px;
+    margin-top:15px;
+    gap:20px;
   }
 
-  .panel {
-    display:block !important;
-    border:0;
-    border-radius:0;
-    padding:0;
-    margin:0;
+  .print-name span {
+    border-bottom:1px solid #555;
+    flex:1;
+    padding-bottom:4px;
   }
 
+  /* STEP 1の文法説明は印刷しない */
   #step1 {
     display:none !important;
   }
 
-  .step-panel {
+  /* STEP 2～4の練習問題を印刷 */
+  #step2,
+  #step3,
+  #step4 {
     display:block !important;
-  }
-
-  .step-panel.hidden {
-    display:block !important;
+    background:white !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 !important;
   }
 
   .question {
-    border:0;
-    border-bottom:1px solid #ccc;
-    border-radius:0;
-    padding:10px 0 12px;
-    margin:0;
+    background:white !important;
+    border:1px solid #aaa !important;
+    border-radius:5px;
+    padding:12px;
+    margin:10px 0;
     break-inside:avoid;
     page-break-inside:avoid;
   }
 
   .question-title {
+    color:#222 !important;
     font-size:11pt;
   }
+
+  .hint {color:#444 !important}
 
   .answer-input,
   textarea {
@@ -508,7 +471,7 @@ footer {
   }
 
   .print-inline-answer {
-    display:inline-block;
+    display:inline-block !important;
     min-width:90px;
     height:22px;
     border-bottom:1px solid #222;
@@ -516,25 +479,26 @@ footer {
   }
 
   .print-answer {
-    display:block;
+    display:block !important;
     min-height:34px;
-    border-bottom:1px solid #222;
+    border-bottom:1px solid #888;
     margin-top:8px;
   }
 
-  .print-answer.large {
-    min-height:75px;
-  }
+  .print-answer.large {min-height:75px}
 
   h3 {
+    color:#222 !important;
     font-size:13pt;
     margin:18px 0 8px;
     break-after:avoid;
   }
 
-  .grammar-box {
-    border:0;
-    padding:0;
+  .grammar-box,
+  .example {
+    background:white !important;
+    border-color:#bbb !important;
+    color:#222 !important;
   }
 }
 </style>
@@ -545,12 +509,12 @@ footer {
 <header>
   <div class="header-inner">
     <div class="brand">
-      <img src="https://hima-nihongo.com/image/hima.jpeg" alt="ひまちゃん">
-      <span>hima-nihongo.com</span>
+      ひまちゃんのしっているにほんご
+      <small>hima-nihongo.com</small>
     </div>
 
     <nav>
-      <a href="https://hima-nihongo.com">ホーム</a>
+      <a href="http://hima-nihongo.com">首頁</a>
       <a href="../reorder/index.html">ならべる</a>
       <a href="../create/index.html" class="active">つくる</a>
       <a href="../speak/index.html">はなせる</a>
@@ -562,44 +526,46 @@ footer {
 
   <!-- 印刷用標題 -->
   <div class="print-header">
-    <h1>N5後半・造句練習</h1>
-    <p>文法：～ないでください・～てください</p>
+    <p>ひまちゃんのしっているにほんご｜hima-nihongo.com</p>
+    <h1>N5 文法練習</h1>
+    <p>～ないでください・～てください</p>
     <div class="print-name">
-      <span>姓名：________________________</span>
-      <span>日期：________________</span>
+      <span>姓名：</span>
+      <span>日期：</span>
     </div>
   </div>
 
   <!-- ヒーロー -->
   <section class="hero">
-    <span class="hero-label">N5 後半｜造句練習</span>
-    <h1>～ないでください・～てください</h1>
-    <p>
+    <div class="kicker">N5 後半・造句練習</div>
+    <h1>「～ないでください・～てください」</h1>
+    <p class="subtitle">
       學習如何請別人做某件事，以及請別人不要做某件事。
       先確認文法，再練習變化，最後試著自己造句。
     </p>
+    <div class="goal">
+      <b>🎯 本課目標</b><br>
+      學會使用「～てください」請別人做某件事，
+      以及使用「～ないでください」請別人不要做某件事。
+    </div>
   </section>
 
   <!-- STEP選択 -->
   <div class="steps">
-    <button class="step-button active" id="stepBtn1" onclick="goStep(1)">
-      <strong>STEP 1</strong>
-      確認文法
+    <button class="step-link active" data-step="1">
+      <strong>📖</strong>確認文法
     </button>
 
-    <button class="step-button" id="stepBtn2" onclick="goStep(2)">
-      <strong>STEP 2</strong>
-      改變動詞形式
+    <button class="step-link" data-step="2">
+      <strong>✏️</strong>改變動詞形式
     </button>
 
-    <button class="step-button" id="stepBtn3" onclick="goStep(3)">
-      <strong>STEP 3</strong>
-      完成句子
+    <button class="step-link" data-step="3">
+      <strong>📝</strong>完成句子
     </button>
 
-    <button class="step-button" id="stepBtn4" onclick="goStep(4)">
-      <strong>STEP 4</strong>
-      自己造句
+    <button class="step-link" data-step="4">
+      <strong>✍️</strong>自己造句
     </button>
   </div>
 
@@ -607,10 +573,10 @@ footer {
   <section class="panel step-panel" id="step1">
 
     <div class="panel-head">
-      <div class="step-icon">01</div>
+      <div class="step-icon">📖</div>
       <div>
-        <h2>確認文法</h2>
-        <p>請先理解兩種句型的意思與接續方式。</p>
+        <h2>STEP 1｜確認文法</h2>
+        <p class="lead">請先理解兩種句型的意思與接續方式。</p>
       </div>
     </div>
 
@@ -648,11 +614,12 @@ footer {
 
     <div class="tip">
       <strong>重點：</strong><br>
-      「～てください」是請對方做某事；「～ないでください」則是請對方不要做某事。
+      「～てください」是請對方做某事；
+      「～ないでください」則是請對方不要做某事。
     </div>
 
     <div class="actions">
-      <button class="btn" onclick="goStep(2)">前往 STEP 2 →</button>
+      <button onclick="goStep(2)">下一步：改變動詞形式 →</button>
     </div>
 
   </section>
@@ -661,10 +628,10 @@ footer {
   <section class="panel step-panel hidden" id="step2">
 
     <div class="panel-head">
-      <div class="step-icon">02</div>
+      <div class="step-icon">✏️</div>
       <div>
-        <h2>改變動詞形式</h2>
-        <p>請將括號中的動詞改成適當的形式。</p>
+        <h2>STEP 2｜改變動詞形式</h2>
+        <p class="lead">請將括號中的動詞改成適當的形式。</p>
       </div>
     </div>
 
@@ -724,16 +691,16 @@ footer {
     <div class="score-box" id="score2"></div>
 
     <div class="actions">
-      <button class="btn" onclick="checkGroup([1,2,3,4,5,6], noAnswers, 'score2')">
+      <button onclick="checkGroup([1,2,3,4,5,6], noAnswers, 'score2')">
         對答案
       </button>
 
-      <button class="btn secondary" onclick="goStep(1)">
+      <button class="secondary" onclick="goStep(1)">
         ← 返回 STEP 1
       </button>
 
-      <button class="btn" onclick="goStep(3)">
-        前往 STEP 3 →
+      <button onclick="goStep(3)">
+        下一步：完成句子 →
       </button>
     </div>
 
@@ -743,10 +710,10 @@ footer {
   <section class="panel step-panel hidden" id="step3">
 
     <div class="panel-head">
-      <div class="step-icon">03</div>
+      <div class="step-icon">📝</div>
       <div>
-        <h2>完成句子</h2>
-        <p>請理解情境，並使用適當的句型完成句子。</p>
+        <h2>STEP 3｜完成句子</h2>
+        <p class="lead">請理解情境，並使用適當的句型完成句子。</p>
       </div>
     </div>
 
@@ -822,20 +789,20 @@ footer {
     <div class="score-box" id="score3b"></div>
 
     <div class="actions">
-      <button class="btn" onclick="checkGroup([7,8,9,10], noAnswers, 'score3a')">
+      <button onclick="checkGroup([7,8,9,10], noAnswers, 'score3a')">
         ① 對答案
       </button>
 
-      <button class="btn" onclick="checkGroup([11,12,13,14], teAnswers, 'score3b')">
+      <button onclick="checkGroup([11,12,13,14], teAnswers, 'score3b')">
         ② 對答案
       </button>
 
-      <button class="btn secondary" onclick="goStep(2)">
+      <button class="secondary" onclick="goStep(2)">
         ← 返回 STEP 2
       </button>
 
-      <button class="btn" onclick="goStep(4)">
-        前往 STEP 4 →
+      <button onclick="goStep(4)">
+        下一步：自己造句 →
       </button>
     </div>
 
@@ -845,10 +812,10 @@ footer {
   <section class="panel step-panel hidden" id="step4">
 
     <div class="panel-head">
-      <div class="step-icon">04</div>
+      <div class="step-icon">✍️</div>
       <div>
-        <h2>自己造句</h2>
-        <p>學會句型後，試著用自己的想法造句。</p>
+        <h2>STEP 4｜自己造句</h2>
+        <p class="lead">學會句型後，試著用自己的想法造句。</p>
       </div>
     </div>
 
@@ -870,21 +837,21 @@ footer {
       <div class="print-answer large"></div>
     </div>
 
-    <div class="actions">
-      <button class="btn" onclick="updateReview()">
+    <div class="actions no-print">
+      <button onclick="updateReview()">
         確認自己的答案
       </button>
 
-      <button class="btn secondary" onclick="goStep(3)">
+      <button class="secondary" onclick="goStep(3)">
         ← 返回 STEP 3
       </button>
 
-      <button class="btn blue" onclick="window.print()">
-        列印練習題
+      <button class="light" onclick="window.print()">
+        📄 列印練習題（PDF）
       </button>
     </div>
 
-    <div class="review-area" id="reviewArea">
+    <div class="review-area no-print" id="reviewArea">
       <h3>你的答案</h3>
       <div id="reviewContent"></div>
     </div>
@@ -894,7 +861,10 @@ footer {
 </main>
 
 <footer>
-  © hima-nihongo.com
+  <a href="https://hima-nihongo.com">
+    ひまちゃんのしっているにほんご<br>
+    hima-nihongo.com
+  </a>
 </footer>
 
 <script>
@@ -918,14 +888,20 @@ const teAnswers = {
   14:"書いて"
 };
 
+// STEP切換
 function goStep(step) {
-  for (let i = 1; i <= 4; i++) {
-    const panel = document.getElementById("step" + i);
-    const button = document.getElementById("stepBtn" + i);
+  document.querySelectorAll(".step-panel").forEach(panel => {
+    panel.classList.add("hidden");
+  });
 
-    panel.classList.toggle("hidden", i !== step);
-    button.classList.toggle("active", i === step);
-  }
+  document.getElementById("step" + step).classList.remove("hidden");
+
+  document.querySelectorAll(".step-link").forEach(button => {
+    button.classList.toggle(
+      "active",
+      Number(button.dataset.step) === step
+    );
+  });
 
   window.scrollTo({
     top:0,
@@ -933,6 +909,14 @@ function goStep(step) {
   });
 }
 
+// STEPボタン事件
+document.querySelectorAll(".step-link").forEach(button => {
+  button.addEventListener("click", () => {
+    goStep(Number(button.dataset.step));
+  });
+});
+
+// 答案の正規化
 function normalize(value) {
   return String(value || "")
     .trim()
@@ -940,6 +924,7 @@ function normalize(value) {
     .replace(/　/g,"");
 }
 
+// 答案檢查
 function checkGroup(numbers, answers, scoreId) {
   let correct = 0;
 
@@ -955,11 +940,10 @@ function checkGroup(numbers, answers, scoreId) {
     if (userAnswer === correctAnswer) {
       correct++;
 
-      result.textContent = "○ 正解です！";
+      result.textContent = "○ 正確！";
       result.classList.add("correct");
-
     } else {
-      result.textContent = "× 正解：" + answers[number];
+      result.textContent = "× 正確答案：" + answers[number];
       result.classList.add("wrong");
     }
   });
@@ -968,9 +952,10 @@ function checkGroup(numbers, answers, scoreId) {
 
   score.style.display = "block";
   score.textContent =
-    "答對：" + correct + " / " + numbers.length + " 題";
+    "答對：" + correct + "／" + numbers.length + " 題";
 }
 
+// HTML文字安全處理
 function escapeHTML(text) {
   return String(text)
     .replace(/&/g,"&amp;")
@@ -980,6 +965,7 @@ function escapeHTML(text) {
     .replace(/'/g,"&#039;");
 }
 
+// 顯示自己的答案
 function updateReview() {
   const reviewArea = document.getElementById("reviewArea");
   const reviewContent = document.getElementById("reviewContent");
