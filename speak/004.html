@@ -1,0 +1,862 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はなせる｜週末の計画</title>
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-dark:#985d30;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#f5f1ec;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",
+  "Noto Sans TC",sans-serif;
+  line-height:1.7;
+}
+
+button { font:inherit; }
+
+.site-header {
+  background:#fffdfb;
+  border-bottom:1px solid var(--line);
+}
+
+.header-inner {
+  max-width:1100px;
+  margin:0 auto;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.brand {
+  font-weight:750;
+  color:#593b2b;
+  line-height:1.35;
+}
+
+.brand small {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  font-weight:500;
+}
+
+nav {
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  color:#695344;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:650;
+}
+
+nav a:hover {
+  color:var(--accent-dark);
+}
+
+.wrap {
+  max-width:900px;
+  margin:28px auto;
+  padding:0 16px;
+}
+
+.page {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 8px 30px #4d38200c;
+}
+
+.hero {
+  padding:28px 30px;
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+}
+
+.topline {
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  gap:12px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.pill {
+  display:inline-block;
+  padding:4px 11px;
+  border-radius:99px;
+  background:#985d30;
+  color:white;
+  font-size:12px;
+}
+
+h1 {
+  font-size:34px;
+  line-height:1.2;
+  margin:20px 0 8px;
+  color:#593b2b;
+}
+
+.lead {
+  font-size:18px;
+  font-weight:650;
+  margin:0 0 8px;
+}
+
+.intro {
+  color:#75543d;
+  margin:0;
+}
+
+.intro-cn {
+  color:#8a7463;
+  font-size:14px;
+  margin:7px 0 0;
+}
+
+.content { padding:28px 30px; }
+
+h2 {
+  font-size:20px;
+  margin:0 0 14px;
+  color:#593b2b;
+}
+
+.level-label {
+  color:#805b3b;
+  font-size:13px;
+  font-weight:650;
+  margin-bottom:8px;
+}
+
+.level-label-cn {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:-5px;
+  margin-bottom:12px;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  text-align:center;
+  margin:20px 0;
+}
+
+.step {
+  font-size:12px;
+  color:var(--muted);
+  background:var(--panel);
+  padding:10px 4px;
+  border-radius:11px;
+  border:1px solid var(--line);
+}
+
+.step.active {
+  background:var(--accent-soft);
+  color:#80502b;
+  border-color:#d6a06e;
+  font-weight:700;
+}
+
+.step .ico {
+  display:block;
+  font-size:21px;
+  margin-bottom:4px;
+}
+
+.progress {
+  display:flex;
+  gap:6px;
+  margin:18px 0;
+}
+
+.progress span {
+  height:7px;
+  background:#eadfd4;
+  flex:1;
+  border-radius:10px;
+}
+
+.progress span.active { background:#bd7940; }
+
+.counter {
+  text-align:right;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.question-number {
+  color:#805b3b;
+  font-size:13px;
+  font-weight:700;
+  margin-top:12px;
+}
+
+.question {
+  font-size:25px;
+  font-weight:700;
+  color:#593b2b;
+  margin:10px 0 5px;
+}
+
+.question-cn {
+  color:#8a7463;
+  font-size:15px;
+  margin:0 0 22px;
+}
+
+.think-box {
+  background:#fff6e9;
+  border:1px solid #f0dfca;
+  padding:16px;
+  border-radius:12px;
+  margin-bottom:18px;
+}
+
+.answer-box {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:12px;
+}
+
+.section-title {
+  font-weight:700;
+  font-size:16px;
+  margin-bottom:8px;
+  color:#593b2b;
+}
+
+.section-cn {
+  color:#8a7463;
+  font-size:13px;
+  margin:-5px 0 10px;
+}
+
+textarea {
+  width:100%;
+  min-height:105px;
+  padding:13px;
+  border:1px solid #d9c8b8;
+  border-radius:10px;
+  font-size:16px;
+  resize:vertical;
+  font-family:inherit;
+  color:var(--ink);
+  background:#fff;
+}
+
+textarea:focus {
+  outline:2px solid #e3bb92;
+  border-color:#bd7940;
+}
+
+textarea::placeholder { color:#b2a59a; }
+
+.hint {
+  background:#f1f7ee;
+  border:1px solid #dce9d6;
+  border-left:4px solid #83a77c;
+  padding:16px;
+  margin-top:16px;
+  border-radius:10px;
+  display:none;
+}
+
+.hint.show { display:block; }
+
+.hint .section-title { color:#496d43; }
+
+.hint p { margin:5px 0 12px; }
+
+.hint-cn {
+  color:#71836b;
+  font-size:13px;
+  margin-top:-5px !important;
+  margin-bottom:15px !important;
+}
+
+.hint small { color:var(--muted); }
+
+.buttons {
+  display:flex;
+  gap:10px;
+  margin-top:22px;
+  flex-wrap:wrap;
+}
+
+button {
+  border:0;
+  padding:11px 18px;
+  border-radius:10px;
+  font-size:14px;
+  cursor:pointer;
+  font-weight:650;
+  transition:.15s;
+}
+
+button:hover { opacity:.85; }
+
+.primary {
+  background:#a96732;
+  color:white;
+}
+
+.secondary {
+  background:#eee5db;
+  color:#695344;
+}
+
+.hint-btn {
+  background:#e5f2e7;
+  color:#376744;
+}
+
+button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.final-box {
+  display:none;
+  margin:0 30px 28px;
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--panel);
+}
+
+.final-box.show { display:block; }
+
+.final-box li { margin-bottom:7px; }
+
+.final-box .think-box { background:#fff6e9; }
+
+.final-box textarea { min-height:180px; }
+
+.flow {
+  background:#f8f4ef;
+  padding:22px 30px;
+  border-top:1px solid var(--line);
+}
+
+.flow h2 {
+  font-size:18px;
+  margin-bottom:16px;
+}
+
+.flow .step {
+  background:#fffdfb;
+}
+
+.footnote {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:16px;
+}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:0 20px 22px;
+}
+
+.footer a {
+  color:var(--muted);
+  text-decoration:none;
+}
+
+@media(max-width:560px) {
+  .header-inner {
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+
+  nav { gap:14px; }
+
+  .wrap { margin:12px auto; padding:0 10px; }
+
+  .hero,.content { padding:22px 18px; }
+
+  .flow { padding:20px 16px; }
+
+  h1 { font-size:29px; }
+
+  .lead { font-size:16px; }
+
+  .question { font-size:22px; }
+
+  .steps {
+    grid-template-columns:repeat(2,1fr);
+    row-gap:10px;
+  }
+
+  .buttons button { flex:1; }
+
+  .final-box {
+    margin:0 16px 20px;
+    padding:18px;
+  }
+}
+
+@media print {
+  @page {
+    size:A4;
+    margin:18mm;
+  }
+
+  body { background:white; }
+
+  .wrap { margin:0; padding:0; }
+
+  .page { box-shadow:none; }
+
+  .site-header,.hero,.content,.flow,.footer {
+    display:none !important;
+  }
+
+  .final-box {
+    display:block !important;
+    margin:20px;
+    border:0;
+  }
+
+  .final-box button { display:none; }
+
+  .final-box textarea {
+    border:1px solid #999;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 共通ヘッダー -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      ひまちゃんのしっているにほんご
+      <small>hima-nihongo.com</small>
+    </div>
+
+    <nav>
+      <a href="http://hima-nihongo.com">首頁</a>
+      <a href="../reorder/index.html">ならべる</a>
+      <a href="../create/index.html">つくる</a>
+      <a href="../speak/index.html">はなせる</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main class="page">
+
+<header class="hero">
+  <div class="topline">
+    <span class="pill">訓練會話</span>
+  </div>
+
+  <h1>はなせる 🗣️</h1>
+
+  <p class="lead">週末の計画を話そう！</p>
+
+  <p class="intro">
+    週末にすることや、これからしたいことなど、
+    自分の計画を日本語で話してみましょう。
+  </p>
+
+  <p class="intro-cn">
+    試著用日文說說週末要做的事，以及今後想做的事情吧！
+  </p>
+</header>
+
+<section class="content">
+
+
+  <h2>週末の計画</h2>
+
+  <div class="steps">
+    <div class="step active">
+      <span class="ico">❓</span>
+      質問を読む<br>閱讀問題
+    </div>
+    <div class="step">
+      <span class="ico">💭</span>
+      自分で考える<br>自己思考
+    </div>
+    <div class="step">
+      <span class="ico">🗣️</span>
+      日本語で話す<br>用日文回答
+    </div>
+    <div class="step">
+      <span class="ico">💡</span>
+      会話を楽しむ<br>享受對話
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <div class="counter" id="counter"></div>
+
+  <div class="question-number" id="questionNumber"></div>
+
+  <div class="question" id="question"></div>
+  <div class="question-cn" id="questionCn"></div>
+
+  <div class="think-box">
+    <div class="section-title">💭 自分で考えてみましょう</div>
+    <div class="section-cn">先自己想一想怎麼回答吧。</div>
+    この質問に、自分だったらどう答えますか？<br>
+    まずは頭の中で考えてみましょう。
+  </div>
+
+  <div class="answer-box">
+    <div class="section-title">🗣️ 日本語で答えてみましょう</div>
+    <div class="section-cn">試著用日文回答看看吧。</div>
+    <p>自分の答えを日本語で入力してください。</p>
+    <p class="section-cn">請用日文輸入自己的答案。</p>
+
+    <textarea id="answer"
+      placeholder="ここに日本語で答えを書いてみましょう。"></textarea>
+
+    <p class="footnote">
+      声に出して答えてみることも大切です。<br>
+      <span>也可以試著大聲說出自己的答案。</span>
+    </p>
+  </div>
+
+  <div class="hint" id="hint">
+    <div class="section-title">💡 ヒント</div>
+    <p id="hintText"></p>
+    <p class="hint-cn" id="hintCn"></p>
+
+    <div class="section-title">📝 参考答案</div>
+    <p id="sampleText"></p>
+    <p class="hint-cn" id="sampleCn"></p>
+
+    <small>
+      ※ 自分に合った内容に変えて答えましょう。<br>
+      ※ 請依照自己的情況，修改答案內容。
+    </small>
+  </div>
+
+  <div class="buttons">
+    <button class="secondary" id="prevBtn"
+      onclick="changeQuestion(-1)">← 前の問題</button>
+
+    <button class="hint-btn"
+      onclick="toggleHint()">💡 ヒント・参考答案</button>
+
+    <button class="primary" id="nextBtn"
+      onclick="changeQuestion(1)">次の問題 →</button>
+  </div>
+
+</section>
+
+<section class="final-box" id="finalBox">
+
+  <span class="pill">FINAL CHALLENGE</span>
+
+  <h2>🎤 週末の計画を話そう！</h2>
+
+  <p>
+    今週末にすることや、これからしたいことを、
+    日本語で紹介してみましょう！
+  </p>
+
+  <p class="section-cn">
+    試著用日文介紹這個週末要做的事，以及今後想做的事情吧！
+  </p>
+
+  <div class="think-box">
+    <div class="section-title">話す内容のヒント</div>
+    <div class="section-cn">可以參考以下內容：</div>
+
+    <ul>
+      <li>週末にする予定（週末的計畫）</li>
+      <li>行きたい場所（想去的地方）</li>
+      <li>会いたい人（想見的人）</li>
+      <li>友達としたいこと（想和朋友一起做的事）</li>
+      <li>買いたいもの（想買的東西）</li>
+      <li>これから挑戦してみたいこと（今後想挑戰的事情）</li>
+    </ul>
+  </div>
+
+  <div class="section-title">🗣️ 週末の計画を書いてみましょう</div>
+  <div class="section-cn">試著寫下自己的週末計畫吧。</div>
+
+  <textarea id="finalAnswer"
+    placeholder="今週の週末は、友達と出かけるつもりです。……"></textarea>
+
+  <p>
+    🌸 書いた文章を声に出して読んでみましょう！<br>
+    <span class="section-cn">🌸 試著大聲朗讀自己寫的文章吧！</span>
+  </p>
+
+  <div class="buttons">
+    <button class="primary" onclick="window.print()">
+      印刷する
+    </button>
+
+    <button class="secondary" onclick="restart()">
+      もう一度練習する
+    </button>
+  </div>
+
+</section>
+
+<footer class="flow">
+  <h2>「はなせる」の学習の流れ</h2>
+  <div class="section-cn">「はなせる」的學習流程</div>
+
+  <div class="steps">
+    <div class="step">
+      <span class="ico">❓</span>
+      質問を読む<br>閱讀問題
+    </div>
+    <div class="step">
+      <span class="ico">💭</span>
+      自分で考える<br>自己思考
+    </div>
+    <div class="step">
+      <span class="ico">🗣️</span>
+      日本語で話す<br>用日文回答
+    </div>
+    <div class="step">
+      <span class="ico">💡</span>
+      会話を楽しむ<br>享受對話
+    </div>
+  </div>
+</footer>
+
+<div class="footer">
+  <a href="https://hima-nihongo.com">
+    ひまちゃんのしっているにほんご ｜ hima-nihongo.com
+  </a>
+</div>
+
+</main>
+</div>
+
+<script>
+
+const questions = [
+  {
+    q:"今週の週末は何をしますか。",
+    qCn:"這個週末你要做什麼？",
+    hint:"「～つもりです」を使って、週末にする予定を話してみましょう。",
+    hintCn:"試著使用「～つもりです」，說說週末的計畫。",
+    sample:"今週の週末は、友達と買い物をするつもりです。",
+    sampleCn:"這個週末我打算和朋友去買東西。"
+  },
+  {
+    q:"土曜日はどこへ行きたいですか。",
+    qCn:"星期六你想去哪裡？",
+    hint:"「～へ行きたいです」を使って、行きたい場所を話してみましょう。",
+    hintCn:"試著使用「～へ行きたいです」，說說想去的地方。",
+    sample:"土曜日はデパートへ行きたいです。新しい服を買いたいです。",
+    sampleCn:"星期六我想去百貨公司。我想買新衣服。"
+  },
+  {
+    q:"日曜日は何をするつもりですか。",
+    qCn:"星期日你打算做什麼？",
+    hint:"「～つもりです」を使って、日曜日の予定を話してみましょう。",
+    hintCn:"試著使用「～つもりです」，說說星期日的計畫。",
+    sample:"日曜日は家でゆっくり休むつもりです。",
+    sampleCn:"星期日我打算在家好好休息。"
+  },
+  {
+    q:"週末、誰と会いたいですか。",
+    qCn:"週末你想和誰見面？",
+    hint:"「～と会いたいです」を使って、会いたい人について話してみましょう。",
+    hintCn:"試著使用「～と会いたいです」，說說想見的人。",
+    sample:"週末は友達と会いたいです。",
+    sampleCn:"週末我想和朋友見面。"
+  },
+  {
+    q:"友達と何をしたいですか。",
+    qCn:"你想和朋友一起做什麼？",
+    hint:"「～たいです」を使って、一緒にしたいことを話してみましょう。",
+    hintCn:"試著使用「～たいです」，說說想一起做的事情。",
+    sample:"友達と一緒に映画を見たいです。",
+    sampleCn:"我想和朋友一起看電影。"
+  },
+  {
+    q:"今週末、何か買うつもりですか。",
+    qCn:"這個週末你打算買什麼東西嗎？",
+    hint:"「～を買うつもりです」や「～を買いたいです」を使ってみましょう。",
+    hintCn:"試著使用「～を買うつもりです」或「～を買いたいです」。",
+    sample:"はい、新しい靴を買うつもりです。",
+    sampleCn:"是的，我打算買一雙新鞋。"
+  },
+  {
+    q:"週末に映画を見ませんか。",
+    qCn:"週末要不要一起看電影？",
+    hint:"誘いに対する返事を考えてみましょう。「いいですね」や「すみません、ちょっと……」などが使えます。",
+    hintCn:"想一想如何回應邀約。可以使用「いいですね（好啊）」或「すみません、ちょっと……（不好意思，我有點……）」等說法。",
+    sample:"いいですね。土曜日なら大丈夫です。",
+    sampleCn:"好啊。如果是星期六的話，我可以。"
+  },
+  {
+    q:"雨が降ったら、何をしますか。",
+    qCn:"如果下雨的話，你會做什麼？",
+    hint:"「～たら」を使って、雨が降った場合の予定を話してみましょう。",
+    hintCn:"試著使用「～たら」，說說下雨時的打算。",
+    sample:"雨が降ったら、家で本を読んだり、映画を見たりします。",
+    sampleCn:"如果下雨，我會在家看看書、看看電影。"
+  },
+  {
+    q:"今度の休みに、どこか旅行したいですか。",
+    qCn:"下次放假的時候，你想去哪裡旅行嗎？",
+    hint:"「～へ旅行したいです」を使って、行ってみたい場所について話してみましょう。",
+    hintCn:"試著使用「～へ旅行したいです」，說說想去旅行的地方。",
+    sample:"はい、京都へ旅行したいです。お寺を見たり、おいしいものを食べたりしたいです。",
+    sampleCn:"是的，我想去京都旅行。我想看看寺廟，也想吃好吃的東西。"
+  },
+  {
+    q:"これから、どんなことをしてみたいですか。",
+    qCn:"今後你想嘗試做什麼事情？",
+    hint:"「～てみたいです」を使って、これから挑戦したいことを話してみましょう。",
+    hintCn:"試著使用「～てみたいです」，說說今後想挑戰的事情。",
+    sample:"これから、日本語で日本人とたくさん話してみたいです。",
+    sampleCn:"今後我想試著用日文和日本人多多交談。"
+  }
+];
+
+let current = 0;
+
+const answers = new Array(questions.length).fill("");
+
+const steps = document.querySelectorAll(".content .step");
+
+function render() {
+  const item = questions[current];
+
+  document.getElementById("questionNumber").textContent =
+    "QUESTION " + (current + 1);
+
+  document.getElementById("question").textContent = item.q;
+  document.getElementById("questionCn").textContent = item.qCn;
+
+  document.getElementById("counter").textContent =
+    (current + 1) + " / " + questions.length;
+
+  document.getElementById("answer").value = answers[current];
+
+  document.getElementById("hintText").textContent = item.hint;
+  document.getElementById("hintCn").textContent = item.hintCn;
+
+  document.getElementById("sampleText").textContent = item.sample;
+  document.getElementById("sampleCn").textContent = item.sampleCn;
+
+  document.getElementById("hint").classList.remove("show");
+
+  steps.forEach((step,index) => {
+    step.classList.toggle("active",index === 0);
+  });
+
+  const progress = document.getElementById("progress");
+  progress.innerHTML = "";
+
+  questions.forEach((q,index) => {
+    const bar = document.createElement("span");
+
+    if(index <= current) {
+      bar.classList.add("active");
+    }
+
+    progress.appendChild(bar);
+  });
+
+  document.getElementById("prevBtn").disabled = current === 0;
+
+  document.getElementById("nextBtn").textContent =
+    current === questions.length - 1
+      ? "練習を終了する →"
+      : "次の問題 →";
+}
+
+document.getElementById("answer").addEventListener("input",function() {
+  answers[current] = this.value;
+});
+
+function toggleHint() {
+  const hint = document.getElementById("hint");
+  const opening = !hint.classList.contains("show");
+
+  hint.classList.toggle("show");
+
+  steps.forEach((step,index) => {
+    step.classList.toggle("active",opening ? index === 3 : index === 0);
+  });
+}
+
+function changeQuestion(direction) {
+  answers[current] = document.getElementById("answer").value;
+
+  if(direction === 1) {
+    if(current < questions.length - 1) {
+      current++;
+    } else {
+      document.querySelector(".content").style.display = "none";
+      document.getElementById("finalBox").classList.add("show");
+      window.scrollTo({top:0,behavior:"smooth"});
+      return;
+    }
+  } else {
+    if(current > 0) {
+      current--;
+    }
+  }
+
+  render();
+}
+
+function restart() {
+  current = 0;
+  answers.fill("");
+
+  document.getElementById("finalAnswer").value = "";
+
+  document.getElementById("finalBox").classList.remove("show");
+  document.querySelector(".content").style.display = "block";
+
+  render();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+render();
+
+</script>
+
+</body>
+</html>
