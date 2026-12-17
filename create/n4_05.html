@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つくる｜N4「～ことにします・～ことになりました」</title>
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-dark:#985d30;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+  --cream:#f5f1ec;
+  --good:#eaf3e9;
+  --good-text:#42694a;
+  --gold:#d7a64b;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;
+  line-height:1.7;
+}
+
+header {
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+
+.header-inner {
+  max-width:960px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.brand {color:var(--ink);font-weight:800}
+.brand small {display:block;color:var(--muted);font-weight:400}
+
+nav {display:flex;gap:12px;flex-wrap:wrap}
+nav a {color:var(--muted);text-decoration:none;font-size:.85rem}
+nav a.active {color:var(--accent-dark);font-weight:bold}
+
+main {
+  max-width:900px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.hero {
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.kicker {color:var(--accent-dark);font-weight:bold;font-size:.8rem}
+h1 {font-size:2.2rem;margin:5px 0;color:#593b2b}
+.subtitle {color:var(--muted)}
+
+.goal {
+  background:#ffffffc9;
+  border:1px solid #f0e2d3;
+  border-radius:12px;
+  padding:12px;
+  margin-top:15px;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:20px 0;
+}
+
+.step-link {
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:13px;
+  padding:12px 5px;
+  cursor:pointer;
+  color:var(--muted);
+  font:inherit;
+  font-size:.85rem;
+  transition:.15s;
+}
+
+.step-link strong {display:block;font-size:1.4rem}
+.step-link:hover {border-color:#d6a06e;background:#fff8f0}
+
+.step-link.active {
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+  padding:11px 4px;
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+.panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.panel-head {display:flex;gap:12px;margin-bottom:20px}
+
+.step-icon {
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  display:grid;
+  place-items:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+
+h2 {font-size:1.25rem;margin:0}
+h3 {font-size:1rem;margin:20px 0 8px}
+.lead {color:var(--muted);margin:0;font-size:.9rem}
+
+.rule-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.rule {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  background:white;
+}
+
+.rule .form {font-weight:bold;color:var(--accent-dark)}
+
+.example {
+  background:#f8f4ef;
+  border:1px solid #f0e6dc;
+  padding:9px;
+  border-radius:9px;
+  font-size:.9rem;
+  margin-top:10px;
+}
+
+.rule small {color:var(--muted)}
+
+.info-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin-top:14px;
+}
+
+.info-card b {color:var(--accent-dark)}
+
+.word-list {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+  margin-top:12px;
+}
+
+.word {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+}
+
+.word strong {color:var(--accent-dark)}
+.word small {display:block;color:var(--muted)}
+
+.tip {
+  background:#fff7eb;
+  border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:12px;
+  margin-top:16px;
+  font-size:.9rem;
+}
+
+.question {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  margin:12px 0;
+  background:#fffefa;
+}
+
+.qtitle {font-weight:bold;margin-bottom:8px}
+.qjp {color:var(--accent-dark);font-weight:650}
+.translation {color:var(--muted);font-size:.85rem;margin:5px 0 10px}
+
+input[type=text],textarea {
+  width:100%;
+  border:1px solid #ddcbbb;
+  border-radius:9px;
+  padding:10px;
+  font:inherit;
+  color:var(--ink);
+  background:white;
+  outline:none;
+}
+
+input[type=text]:focus,
+textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #bd79401c;
+}
+
+textarea {min-height:85px;resize:vertical}
+
+button {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  font:inherit;
+  font-weight:bold;
+  transition:.15s;
+}
+
+button:hover {background:var(--accent-dark)}
+button.secondary {background:#f4e9dd;color:var(--accent-dark);border:1px solid #ead9c8}
+button.secondary:hover {background:#ecddcd}
+button.light {background:white;color:var(--accent-dark);border:1px solid var(--line)}
+button.light:hover {background:#fff8f0}
+
+.actions {display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+
+.compare {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.compare-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+}
+
+.compare-card b {color:var(--accent-dark)}
+.compare-card p {font-size:.9rem;margin-bottom:0}
+.note {font-size:.8rem;color:var(--muted)}
+
+.hidden {display:none}
+
+.answer-box {
+  display:none;
+  background:var(--good);
+  color:var(--good-text);
+  border-radius:9px;
+  padding:11px 13px;
+  margin-top:10px;
+  font-size:.9rem;
+}
+
+.answer-box.show {display:block}
+.print-header {display:none}
+.print-answer {display:none}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:.8rem;
+}
+
+@media(max-width:650px) {
+  .header-inner {align-items:flex-start;flex-direction:column}
+  .steps {grid-template-columns:repeat(2,1fr)}
+  .rule-grid,.compare,.word-list {grid-template-columns:1fr}
+  .panel {padding:17px}
+  h1 {font-size:1.8rem}
+  main {margin:18px auto;padding:0 12px}
+  .hero {padding:20px}
+}
+
+/* 印刷設定 */
+@page {
+  size:A4;
+  margin:15mm;
+}
+
+@media print {
+  body {
+    background:white !important;
+    color:#222 !important;
+    font-size:11pt;
+    line-height:1.65;
+  }
+
+  header,
+  footer,
+  .steps,
+  .hero,
+  .actions,
+  .tip,
+  .panel-head,
+  .step-icon,
+  .note,
+  .no-print,
+  .answer-box {
+    display:none !important;
+  }
+
+  main {
+    max-width:100%;
+    margin:0;
+    padding:0;
+  }
+
+  #step1,
+  #step3 {
+    display:none !important;
+  }
+
+  #step2,
+  #step4 {
+    display:block !important;
+    background:white !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+
+  .print-header {
+    display:block !important;
+    margin-bottom:20px;
+    padding-bottom:12px;
+    border-bottom:2px solid #999;
+  }
+
+  .print-header h1 {
+    color:#222;
+    font-size:20pt;
+    margin:5px 0;
+  }
+
+  .print-header h2 {
+    font-size:15pt;
+    margin:5px 0;
+  }
+
+  .print-header p {
+    margin:3px 0;
+    font-size:10pt;
+  }
+
+  .print-name {
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    gap:20px;
+  }
+
+  .print-name span {
+    border-bottom:1px solid #555;
+    flex:1;
+    padding-bottom:4px;
+  }
+
+  h3 {
+    color:#222 !important;
+    font-size:13pt;
+    margin:18px 0 8px;
+    break-after:avoid;
+  }
+
+  .question {
+    background:white !important;
+    border:1px solid #aaa !important;
+    border-radius:5px;
+    padding:12px;
+    margin:10px 0;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+
+  .qtitle {color:#222 !important;font-size:11pt}
+  .qjp {color:#222 !important}
+  .translation {color:#444 !important}
+
+  textarea,
+  input[type=text] {
+    display:none !important;
+  }
+
+  .print-answer {
+    display:block !important;
+    min-height:65px;
+    border-bottom:1px solid #888;
+    margin-top:8px;
+  }
+
+  .print-answer.large {min-height:105px}
+
+  .example,
+  .info-card,
+  .compare-card {
+    background:white !important;
+    border-color:#bbb !important;
+    color:#222 !important;
+  }
+
+  .info-card {break-inside:avoid}
+
+  .compare {grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      ひまちゃんのしっているにほんご
+      <small>hima-nihongo.com</small>
+    </div>
+
+    <nav>
+      <a href="http://hima-nihongo.com">首頁</a>
+      <a href="../reorder/index.html">ならべる</a>
+      <a href="../create/index.html" class="active">つくる</a>
+      <a href="../speak/index.html">はなせる</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 印刷時だけ表示するタイトル -->
+<div class="print-header">
+  <p>ひまちゃんのしっているにほんご｜hima-nihongo.com</p>
+  <h1>N4 文法練習</h1>
+  <h2>「～ことにします・～ことになりました」</h2>
+  <p>練習プリント｜請完成以下練習題。</p>
+
+  <div class="print-name">
+    <span>姓名：</span>
+    <span>日期：</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="kicker">N4 前半・文法造句</div>
+  <h1>「～ことにします・～ことになりました」</h1>
+
+  <p class="subtitle">
+    學習如何表達自己的決定，以及其他人或團體所做出的決定。
+  </p>
+
+  <div class="goal">
+    <b>🎯 本課目標</b><br>
+    理解「～ことにします」和「～ことになりました」的用法，
+    並練習使用日語表達自己決定做或不做的事情，
+    以及已經決定好的事情。
+  </div>
+</section>
+
+<div class="steps">
+  <button class="step-link active" data-step="1">
+    <strong>📖</strong>確認文法①ことにします
+  </button>
+  <button class="step-link" data-step="2">
+    <strong>✏️</strong>練習造句①
+  </button>
+  <button class="step-link" data-step="3">
+    <strong>💡</strong>確認文法②ことになりました
+  </button>
+  <button class="step-link" data-step="4">
+    <strong>📄</strong>練習造句②
+  </button>
+</div>
+
+<!-- STEP 1：ことにします -->
+<section class="panel step-panel" id="step1">
+  <div class="panel-head">
+    <div class="step-icon">📖</div>
+    <div>
+      <h2>STEP 1｜確認文法：～ことにします</h2>
+      <p class="lead">
+        自分で決めたことを話すときに使います。
+      </p>
+    </div>
+  </div>
+
+  <h3>① 「～ことにします」の使い方</h3>
+
+  <div class="rule-grid">
+    <article class="rule">
+      <b>肯定：決定要做某件事</b>
+      <p class="form">V辞書形＋ことにします</p>
+      <div class="example">
+        毎日、日本語を勉強することにします。<br>
+        我決定每天學日文。
+      </div>
+      <small>表示自己決定要做某件事情。</small>
+    </article>
+
+    <article class="rule">
+      <b>否定：決定不做某件事</b>
+      <p class="form">Vない形＋ことにします</p>
+      <div class="example">
+        夜はコーヒーを飲まないことにします。<br>
+        我決定晚上不喝咖啡。
+      </div>
+      <small>表示自己決定不做某件事情。</small>
+    </article>
+  </div>
+
+  <h3>② 動詞的變化方式</h3>
+
+  <div class="info-card">
+    <b>肯定：動詞辞書形＋ことにします</b>
+    <div class="example">
+      行きます → 行くことにします<br>
+      食べます → 食べることにします<br>
+      勉強します → 勉強することにします<br>
+      来ます → 来ることにします
+    </div>
+
+    <b>否定：動詞ない形＋ことにします</b>
+    <div class="example">
+      行きます → 行かないことにします<br>
+      食べます → 食べないことにします<br>
+      勉強します → 勉強しないことにします<br>
+      来ます → 来ないことにします
+    </div>
+  </div>
+
+  <h3>③ 什麼時候使用？</h3>
+
+  <div class="info-card">
+    <b>表示自己經過思考後，決定採取某個行動。</b>
+    <div class="example">
+      健康のために、毎日歩くことにします。<br>
+      為了健康，我決定每天走路。
+      <br><br>
+      お金をためたいので、新しい服を買わないことにします。<br>
+      因為想存錢，我決定不買新衣服。
+      <br><br>
+      明日は早いので、今日は早く寝ることにします。<br>
+      因為明天要早起，我決定今天早點睡。
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 「～ことにします」是自己做出的決定。
+    <br>肯定使用「辞書形＋ことにします」。
+    <br>否定使用「ない形＋ことにします」。
+  </div>
+
+  <div class="actions">
+    <button onclick="goStep(2)">下一步：練習造句① →</button>
+  </div>
+</section>
+
+<!-- STEP 2：ことにします練習 -->
+<section class="panel step-panel hidden" id="step2">
+  <div class="panel-head">
+    <div class="step-icon">✏️</div>
+    <div>
+      <h2>STEP 2｜練習造句：～ことにします</h2>
+      <p class="lead">
+        將動詞改成「～ことにします」或「～ないことにします」的形式。
+      </p>
+    </div>
+  </div>
+
+  <h3>練習 A｜請將動詞改成「～ことにします」的形式</h3>
+
+  <div class="question">
+    <div class="qtitle">（1）毎日料理を（　　　　　　）。【作る】</div>
+    <input id="m1" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ma1')">查看參考答案</button>
+    <div class="answer-box" id="ma1">作ることにします</div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（2）日本語が上手になりたいので、日本へ（　　　　　　）。【留学する】</div>
+    <input id="m2" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ma2')">查看參考答案</button>
+    <div class="answer-box" id="ma2">留学することにします</div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（3）今日は仕事で、疲れたので、（　　　　　　）。【寝る】</div>
+    <input id="m3" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ma3')">查看參考答案</button>
+    <div class="answer-box" id="ma3">寝ることにします</div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（4）今日は午後から、雨が降りそうなので、家に（　　　　　　）。【いる】</div>
+    <input id="m4" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ma4')">查看參考答案</button>
+    <div class="answer-box" id="ma4">いることにします</div>
+  </div>
+
+  <h3>練習 B｜請將動詞改成「～ないことにします」的形式</h3>
+
+  <div class="question">
+    <div class="qtitle">（5）話すと誤解されるので、何も（　　　　　　）。【話す】</div>
+    <input id="m5" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ma5')">查看參考答案</button>
+    <div class="answer-box" id="ma5">話さないことにします</div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（6）今日は疲れているので、どこにも（　　　　　　）。【出かける】</div>
+    <input id="m6" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ma6')">查看參考答案</button>
+    <div class="answer-box" id="ma6">出かけないことにします</div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（7）お金が欲しいので、今月は服を（　　　　　　）。【買う】</div>
+    <input id="m7" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ma7')">查看參考答案</button>
+    <div class="answer-box" id="ma7">買わないことにします</div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（8）最近、太ってきたので、夜はお菓子を（　　　　　　）。【食べる】</div>
+    <input id="m8" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ma8')">查看參考答案</button>
+    <div class="answer-box" id="ma8">食べないことにします</div>
+  </div>
+
+  <h3>練習 C｜請使用兩種文法自己造句</h3>
+
+  <div class="info-card">
+    <b>請使用「～ことにします」和「～ないことにします」各造一個句子。</b>
+    <div class="example">
+      例：毎日、日本語を勉強することにします。
+      <br>例：夜はコーヒーを飲まないことにします。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（9）～ことにします</div>
+    <textarea id="m9" placeholder="請用日文寫出句子"></textarea>
+    <div class="print-answer large"></div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（10）～ないことにします</div>
+    <textarea id="m10" placeholder="請用日文寫出句子"></textarea>
+    <div class="print-answer large"></div>
+  </div>
+
+  <div class="actions">
+    <button class="secondary" onclick="goStep(1)">← 返回確認文法①</button>
+    <button class="light no-print" onclick="showAllAnswers('ma')">查看全部參考答案</button>
+    <button onclick="goStep(3)">下一步：確認文法② →</button>
+  </div>
+</section>
+
+<!-- STEP 3：ことになりました -->
+<section class="panel step-panel hidden" id="step3">
+  <div class="panel-head">
+    <div class="step-icon">💡</div>
+    <div>
+      <h2>STEP 3｜確認文法：～ことになりました</h2>
+      <p class="lead">
+        ほかの人が決めたことや、相談して決まったことを話すときに使います。
+      </p>
+    </div>
+  </div>
+
+  <h3>① 「～ことになりました」の使い方</h3>
+
+  <div class="rule-grid">
+    <article class="rule">
+      <b>肯定：決定要做某件事</b>
+      <p class="form">V辞書形＋ことになりました</p>
+      <div class="example">
+        来月から、日本へ出張することになりました。<br>
+        已經決定從下個月開始去日本出差。
+      </div>
+      <small>表示事情已經決定，通常不是單純強調自己的意願。</small>
+    </article>
+
+    <article class="rule">
+      <b>否定：決定不做某件事</b>
+      <p class="form">Vない形＋ことになりました</p>
+      <div class="example">
+        会議は来週しないことになりました。<br>
+        已經決定下週不開會了。
+      </div>
+      <small>表示已經決定不做某件事情。</small>
+    </article>
+  </div>
+
+  <h3>② 動詞的變化方式</h3>
+
+  <div class="info-card">
+    <b>肯定：動詞辞書形＋ことになりました</b>
+    <div class="example">
+      行きます → 行くことになりました<br>
+      食べます → 食べることになりました<br>
+      勉強します → 勉強することになりました<br>
+      来ます → 来ることになりました
+    </div>
+
+    <b>否定：動詞ない形＋ことになりました</b>
+    <div class="example">
+      行きます → 行かないことになりました<br>
+      食べます → 食べないことになりました<br>
+      勉強します → 勉強しないことになりました<br>
+      来ます → 来ないことになりました
+    </div>
+  </div>
+
+  <h3>③ 什麼時候使用？</h3>
+
+  <div class="info-card">
+    <b>表示經過公司、學校、家人或其他人決定的事情。</b>
+    <div class="example">
+      来月から大阪の支店で働くことになりました。<br>
+      已經決定從下個月開始在大阪的分公司工作。
+      <br><br>
+      来週、クラスのみんなで旅行することになりました。<br>
+      已經決定下週全班一起去旅行。
+    </div>
+  </div>
+
+  <h3>④ 比較兩種文法</h3>
+
+  <div class="compare">
+    <div class="compare-card">
+      <b>～ことにします</b>
+      <p>来月、日本へ行くことにします。</p>
+      <p>我決定下個月去日本。</p>
+      <p class="note">強調自己做出的決定。</p>
+    </div>
+
+    <div class="compare-card">
+      <b>～ことになりました</b>
+      <p>来月、日本へ行くことになりました。</p>
+      <p>已經決定下個月要去日本。</p>
+      <p class="note">強調事情已經決定，不特別強調是自己的決定。</p>
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 請注意兩者的差別：
+    <br>「～ことにします」：自己決定要做的事情。
+    <br>「～ことになりました」：已經決定好的事情，例如由其他人決定，或經過討論後決定。
+  </div>
+
+  <div class="actions">
+    <button class="secondary" onclick="goStep(2)">← 返回練習造句①</button>
+    <button onclick="goStep(4)">下一步：練習造句② →</button>
+  </div>
+</section>
+
+<!-- STEP 4：ことになりました練習 -->
+<section class="panel step-panel hidden" id="step4">
+  <div class="panel-head">
+    <div class="step-icon">📄</div>
+    <div>
+      <h2>STEP 4｜應用・列印練習題</h2>
+      <p class="lead">
+        使用「～ことになりました」表達已經決定好的事情。
+      </p>
+    </div>
+  </div>
+
+  <h3>練習 A｜請將動詞改成「～ことになりました」的形式</h3>
+
+  <div class="question">
+    <div class="qtitle">
+      （1）会社の人事から連絡がありました。来月から大阪の支店で【働く】。<br>
+      → 来月から大阪の支店で（　　　　　　）。
+    </div>
+    <input id="h1" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ha1')">查看參考答案</button>
+    <div class="answer-box" id="ha1">働くことになりました</div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">
+      （2）会社の人事から連絡がありました。来月から大阪の支店へ【転勤する】。<br>
+      → 来月から大阪の支店へ（　　　　　　）。
+    </div>
+    <input id="h2" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ha2')">查看參考答案</button>
+    <div class="answer-box" id="ha2">転勤することになりました</div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">
+      （3）クラスのみんなで話し合いました。来週、みんなで【旅行する】。<br>
+      → 来週、みんなで（　　　　　　）。
+    </div>
+    <input id="h3" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ha3')">查看參考答案</button>
+    <div class="answer-box" id="ha3">旅行することになりました</div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">
+      （4）会社から連絡がありました。明日は会社へ【行く】。<br>
+      → 明日は会社へ（　　　　　　）。
+    </div>
+    <input id="h4" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ha4')">查看參考答案</button>
+    <div class="answer-box" id="ha4">行くことになりました</div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">
+      （5）来年から学校で日本語の授業を【受ける】。<br>
+      → 来年から学校で日本語の授業を（　　　　　　）。
+    </div>
+    <input id="h5" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ha5')">查看參考答案</button>
+    <div class="answer-box" id="ha5">受けることになりました</div>
+  </div>
+
+  <h3>練習 B｜請將動詞改成「～ないことになりました」的形式</h3>
+
+  <div class="question">
+    <div class="qtitle">
+      （6）会社から連絡がありました。来週の会議は【行う】予定でしたが、中止になりました。<br>
+      → 来週の会議は（　　　　　　）。
+    </div>
+    <input id="h6" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ha6')">查看參考答案</button>
+    <div class="answer-box" id="ha6">行わないことになりました</div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">
+      （7）雨が降るそうです。明日の遠足は【行く】予定でしたが、中止になりました。<br>
+      → 明日の遠足は（　　　　　　）。
+    </div>
+    <input id="h7" type="text" placeholder="請寫出答案">
+    <div class="print-answer"></div>
+    <button class="light no-print" onclick="toggleAnswer('ha7')">查看參考答案</button>
+    <div class="answer-box" id="ha7">行かないことになりました</div>
+  </div>
+
+  <h3>練習 C｜請使用「～ことになりました」自己造句</h3>
+
+  <div class="info-card">
+    <b>請使用今天學到的文法，自己造三個句子。</b>
+    <div class="example">
+      例：来月から大阪の支店で働くことになりました。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（8）</div>
+    <p class="translation">請寫出一件由公司、學校或其他人決定的事情。</p>
+    <textarea id="h8" placeholder="請用日文寫出句子"></textarea>
+    <div class="print-answer large"></div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（9）</div>
+    <p class="translation">請寫出一件經過大家討論後決定的事情。</p>
+    <textarea id="h9" placeholder="請用日文寫出句子"></textarea>
+    <div class="print-answer large"></div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">（10）</div>
+    <p class="translation">請寫出一件已經決定不做的事情。</p>
+    <textarea id="h10" placeholder="請用日文寫出句子"></textarea>
+    <div class="print-answer large"></div>
+  </div>
+
+  <div class="actions no-print">
+    <button class="secondary" onclick="window.print()">📄 列印練習題（PDF）</button>
+    <button class="light" onclick="goStep(3)">← 返回確認文法②</button>
+    <button class="light" onclick="showAllAnswers('ha')">查看全部參考答案</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a href="https://hima-nihongo.com">
+    ひまちゃんのしっているにほんご<br>
+    hima-nihongo.com
+  </a>
+</footer>
+
+<script>
+// STEP 切換
+function goStep(n) {
+  const target = document.getElementById("step" + n);
+
+  if (!target) return;
+
+  document.querySelectorAll(".step-panel").forEach(panel => {
+    panel.classList.add("hidden");
+  });
+
+  target.classList.remove("hidden");
+
+  document.querySelectorAll(".step-link").forEach(button => {
+    button.classList.toggle(
+      "active",
+      Number(button.dataset.step) === n
+    );
+  });
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+// STEP 按鈕事件
+document.querySelectorAll(".step-link").forEach(button => {
+  button.addEventListener("click", () => {
+    goStep(Number(button.dataset.step));
+  });
+});
+
+// 顯示或隱藏參考答案
+function toggleAnswer(id) {
+  const answer = document.getElementById(id);
+
+  if (answer) {
+    answer.classList.toggle("show");
+  }
+}
+
+// 顯示全部參考答案
+function showAllAnswers(prefix) {
+  const answerIds = {
+    ma: [
+      "ma1","ma2","ma3","ma4",
+      "ma5","ma6","ma7","ma8"
+    ],
+    ha: [
+      "ha1","ha2","ha3","ha4",
+      "ha5","ha6","ha7"
+    ]
+  };
+
+  const ids = answerIds[prefix];
+
+  if (!ids) return;
+
+  ids.forEach(id => {
+    const answer = document.getElementById(id);
+
+    if (answer) {
+      answer.classList.add("show");
+    }
+  });
+}
+</script>
+
+</body>
+</html>
