@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -297,7 +296,7 @@ textarea::placeholder {
   color:#b2a59a;
 }
 
-/* ヒント */
+/* 提示 */
 
 .hint {
   background:#f1f7ee;
@@ -707,7 +706,7 @@ button:disabled {
       onclick="changeQuestion(-1)">上一題</button>
 
     <button class="hint-btn"
-      onclick="toggleHint()">💡 ヒント・参考答案</button>
+      onclick="toggleHint()">💡 提示・参考答案</button>
 
     <button class="primary" id="nextBtn"
       onclick="changeQuestion(1)">下一題 →</button>
@@ -964,7 +963,7 @@ function render() {
 
   document.getElementById("nextBtn").textContent =
     current === questions.length - 1
-      ? "練習を終了する →"
+      ? "まとめ 總結 →"
       : "下一題 →";
 }
 

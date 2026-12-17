@@ -578,7 +578,7 @@ button:disabled {
   </div>
 
   <div class="hint" id="hint">
-    <div class="section-title">💡 ヒント</div>
+    <div class="section-title">💡 ヒント 提示</div>
     <p id="hintText"></p>
     <p class="hint-cn" id="hintCn"></p>
 
@@ -596,13 +596,13 @@ button:disabled {
 
   <div class="buttons">
     <button class="secondary" id="prevBtn"
-      onclick="changeQuestion(-1)">← 前の問題</button>
+      onclick="changeQuestion(-1)">← 上一題</button>
 
     <button class="hint-btn"
-      onclick="toggleHint()">💡 ヒント・参考答案</button>
+      onclick="toggleHint()">💡 提示・参考答案</button>
 
     <button class="primary" id="nextBtn"
-      onclick="changeQuestion(1)">次の問題 →</button>
+      onclick="changeQuestion(1)">下一題 →</button>
   </div>
 
 </section>
@@ -649,11 +649,11 @@ button:disabled {
 
   <div class="buttons">
     <button class="primary" onclick="window.print()">
-      印刷する
+      印刷PDF
     </button>
 
     <button class="secondary" onclick="restart()">
-      もう一度練習する
+      もう一度練習する<br><small>重新練習</small>
     </button>
   </div>
 
@@ -826,8 +826,8 @@ function render() {
 
   document.getElementById("nextBtn").textContent =
     current === questions.length - 1
-      ? "練習を終了する →"
-      : "次の問題 →";
+      ? "まとめ 總結  →"
+      : "下一題 →";
 }
 
 document.getElementById("answer").addEventListener("input",function() {

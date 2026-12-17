@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -11,7 +10,6 @@
   --ink:#49382d;
   --muted:#78685d;
   --accent:#bd7940;
-  --accent-dark:#985d30;
   --accent-soft:#fff2e3;
   --line:#eadfd4;
   --paper:#fffdfb;
@@ -24,12 +22,17 @@
 
 body {
   margin:0;
-  padding:0;
   background:#f5f1ec;
   color:var(--ink);
-  font-family:Arial,"Noto Sans TC","Noto Sans JP",sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Noto Sans JP",sans-serif;
   line-height:1.7;
 }
+
+button {
+  font:inherit;
+}
+
+/* 共通ヘッダー */
 
 .site-header {
   background:#fffdfb;
@@ -48,342 +51,343 @@ body {
 
 .brand {
   color:#593b2b;
-  font-weight:bold;
   font-size:17px;
+  font-weight:700;
   line-height:1.4;
 }
 
 .brand small {
   display:block;
-  color:var(--muted);
-  font-size:11px;
-  font-weight:normal;
+  color:#8b7564;
+  font-size:12px;
+  font-weight:400;
 }
 
-nav {
+.site-header nav {
   display:flex;
+  align-items:center;
+  gap:20px;
   flex-wrap:wrap;
-  gap:16px;
 }
 
-nav a {
-  color:#78563e;
+.site-header nav a {
+  color:#695344;
   text-decoration:none;
   font-size:14px;
-  font-weight:bold;
+  font-weight:650;
 }
 
-nav a:hover {
-  color:var(--accent-dark);
-  text-decoration:underline;
+.site-header nav a:hover {
+  color:#bd7940;
 }
+
+/* ページ全体 */
 
 .wrap {
-  width:100%;
   max-width:900px;
   margin:28px auto;
   padding:0 16px;
 }
 
 .page {
-  overflow:hidden;
   background:var(--paper);
   border:1px solid var(--line);
   border-radius:22px;
-  box-shadow:0 8px 28px rgba(73,56,45,.06);
+  overflow:hidden;
+  box-shadow:0 8px 30px #4d38200c;
 }
+
+/* ページ内ヘッダー */
 
 .hero {
   padding:28px 30px;
   background:linear-gradient(135deg,#fff0dc,#fff8ef);
-  border-bottom:1px solid var(--line);
 }
 
 .topline {
   display:flex;
+  justify-content:space-between;
   align-items:center;
-  margin-bottom:14px;
+  gap:12px;
+  color:#805b3b;
+  font-size:13px;
+  font-weight:600;
 }
 
 .pill {
   display:inline-block;
-  padding:5px 13px;
-  border-radius:20px;
+  padding:4px 11px;
+  border-radius:99px;
   background:#985d30;
-  color:#fff;
+  color:white;
   font-size:12px;
-  font-weight:bold;
 }
 
-.hero h1 {
-  margin:0 0 8px;
-  color:#593b2b;
+h1 {
   font-size:34px;
+  line-height:1.2;
+  margin:20px 0 8px;
+  color:#593b2b;
 }
 
-.hero .lead {
-  margin:0;
-  color:var(--muted);
+.lead {
   font-size:18px;
+  font-weight:650;
+  margin:0 0 8px;
 }
 
-.hero .cn {
-  margin:8px 0 0;
-  color:#8a786b;
-  font-size:14px;
+.intro {
+  color:#75543d;
+  margin:0;
 }
+
+.cn {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:400;
+  line-height:1.6;
+  margin-top:3px;
+}
+
+.intro .cn {
+  color:#8b7564;
+}
+
+/* コンテンツ */
 
 .content {
   padding:28px 30px;
 }
 
-.level {
-  display:inline-block;
-  margin-bottom:12px;
-  padding:5px 13px;
-  border-radius:20px;
-  background:var(--accent-soft);
-  color:#98602f;
-  font-size:13px;
-  font-weight:bold;
-}
-
-.content h2 {
-  margin:0 0 8px;
+h2 {
+  font-size:20px;
+  margin:0 0 14px;
   color:#593b2b;
-  font-size:24px;
 }
 
-.description {
-  margin:0 0 24px;
-  color:var(--muted);
-  font-size:15px;
-}
-
-.description-cn {
-  margin:-16px 0 24px;
-  color:#8a786b;
-  font-size:14px;
-}
+/* 学習ステップ */
 
 .steps {
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:8px;
-  margin-bottom:24px;
+  text-align:center;
+  margin:20px 0;
 }
 
 .step {
-  padding:10px 5px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#fff;
-  text-align:center;
   font-size:12px;
   color:var(--muted);
+  background:var(--panel);
+  padding:10px 4px;
+  border-radius:11px;
+  border:1px solid var(--line);
 }
 
 .step.active {
-  border-color:#d5a77c;
   background:var(--accent-soft);
-  color:#89552e;
-  font-weight:bold;
+  color:#80502b;
+  border-color:#d6a06e;
+  font-weight:700;
 }
+
+.step .ico {
+  display:block;
+  font-size:21px;
+  margin-bottom:4px;
+}
+
+.step .cn {
+  font-size:11px;
+  margin-top:2px;
+}
+
+/* 進捗バー */
 
 .progress {
-  height:8px;
-  overflow:hidden;
-  margin-bottom:10px;
-  border-radius:20px;
-  background:#eee7df;
+  display:flex;
+  gap:6px;
+  margin:18px 0;
 }
 
-.progress-bar {
-  width:10%;
-  height:100%;
-  border-radius:20px;
-  background:var(--accent);
-  transition:width .25s;
+.progress span {
+  height:7px;
+  background:#eadfd4;
+  flex:1;
+  border-radius:10px;
 }
+
+.progress span.active {
+  background:#bd7940;
+}
+
+/* 問題 */
 
 .counter {
-  margin-bottom:10px;
+  text-align:right;
   color:var(--muted);
   font-size:13px;
-  text-align:right;
 }
 
 .question-number {
-  margin-bottom:10px;
-  color:var(--accent);
-  font-size:14px;
-  font-weight:bold;
+  color:#805b3b;
+  font-size:13px;
+  font-weight:700;
+  margin-top:12px;
 }
 
 .question {
-  margin:0 0 22px;
-  padding:22px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#fffaf4;
-  color:#49382d;
-  font-size:22px;
-  font-weight:bold;
+  font-size:25px;
+  font-weight:700;
+  color:#593b2b;
+  margin:10px 0 22px;
   line-height:1.6;
 }
 
-.question-cn {
-  margin:-12px 0 22px;
-  color:#8a786b;
+.question .cn {
   font-size:15px;
+  color:#8b7564;
+  font-weight:400;
+  margin-top:7px;
 }
+
+/* 思考エリア */
 
 .think-box {
-  margin-bottom:18px;
-  padding:16px 18px;
+  background:#fff6e9;
+  border:1px solid #f0dfca;
+  padding:16px;
   border-radius:12px;
-  background:var(--panel);
+  margin-bottom:18px;
 }
 
-.think-box h3 {
-  margin:0 0 6px;
+.section-title {
+  font-weight:700;
   font-size:16px;
+  margin-bottom:8px;
+  color:#593b2b;
 }
 
-.think-box p {
-  margin:0;
-  color:var(--muted);
-  font-size:14px;
+.section-title .cn {
+  font-size:12px;
 }
 
-.think-box .cn {
-  margin-top:5px;
-  color:#8a786b;
-}
+/* 回答エリア */
 
 .answer-box {
-  margin-bottom:18px;
-}
-
-.answer-box label {
-  display:block;
-  margin-bottom:8px;
-  font-weight:bold;
-}
-
-.answer-box .cn {
-  margin:0 0 8px;
-  color:#8a786b;
-  font-size:13px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:12px;
 }
 
 textarea {
   width:100%;
-  min-height:130px;
-  padding:14px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:#fff;
-  color:var(--ink);
-  font:inherit;
-  font-size:15px;
+  min-height:105px;
+  padding:13px;
+  border:1px solid #d9c8b8;
+  border-radius:10px;
+  font-size:16px;
   resize:vertical;
+  font-family:inherit;
+  color:var(--ink);
+  background:#fff;
 }
 
 textarea:focus {
-  outline:2px solid #e7bd91;
-  border-color:var(--accent);
+  outline:2px solid #e3bb92;
+  border-color:#bd7940;
 }
 
+textarea::placeholder {
+  color:#b2a59a;
+}
+
+/* ヒント */
+
 .hint {
+  background:#f1f7ee;
+  border:1px solid #dce9d6;
+  border-left:4px solid #83a77c;
+  padding:16px;
+  margin-top:16px;
+  border-radius:10px;
   display:none;
-  margin:18px 0;
-  padding:18px;
-  border:1px solid #f0d9bd;
-  border-radius:12px;
-  background:#fff8ee;
 }
 
 .hint.show {
   display:block;
 }
 
-.hint h3 {
-  margin:0 0 10px;
-  color:#98602f;
-  font-size:16px;
+.hint .section-title {
+  color:#496d43;
 }
 
 .hint p {
-  margin:8px 0;
-  font-size:14px;
+  margin:5px 0 15px;
 }
 
 .hint .cn {
-  color:#8a786b;
+  margin-top:4px;
 }
 
-.hint .sample {
-  padding:12px;
-  border-radius:8px;
-  background:#fff;
-  color:#49382d;
+.hint small {
+  color:var(--muted);
 }
 
-.hint .sample-cn {
-  padding:0 12px 12px;
-  border-radius:0 0 8px 8px;
-  background:#fff;
-  color:#8a786b;
-}
+/* ボタン */
 
 .buttons {
   display:flex;
-  flex-wrap:wrap;
   gap:10px;
   margin-top:22px;
+  flex-wrap:wrap;
 }
 
 button {
-  padding:11px 20px;
   border:0;
+  padding:11px 18px;
   border-radius:10px;
-  background:#a96732;
-  color:#fff;
   font-size:14px;
-  font-weight:bold;
   cursor:pointer;
-  transition:opacity .2s;
+  font-weight:650;
+  transition:.15s;
 }
 
 button:hover {
   opacity:.85;
 }
 
+.primary {
+  background:#a96732;
+  color:white;
+}
+
+.secondary {
+  background:#eee5db;
+  color:#695344;
+}
+
+.hint-btn {
+  background:#e5f2e7;
+  color:#376744;
+}
+
 button:disabled {
-  background:#cfc5bb;
+  opacity:.4;
   cursor:not-allowed;
-  opacity:1;
 }
 
-button.secondary {
-  border:1px solid var(--line);
-  background:#fff;
-  color:var(--ink);
-}
-
-button.hint-btn {
-  background:#f1e2d1;
-  color:#744b2d;
-}
+/* 最終チャレンジ */
 
 .final-box {
   display:none;
-  margin-top:24px;
+  margin:0 30px 28px;
   padding:24px;
-  border:1px solid #f0d9bd;
-  border-radius:14px;
-  background:#fff8ee;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--panel);
 }
 
 .final-box.show {
@@ -391,67 +395,74 @@ button.hint-btn {
 }
 
 .final-box h2 {
-  margin:0 0 12px;
-  color:#8d572c;
-  font-size:22px;
-}
-
-.final-box p {
-  margin:8px 0;
-}
-
-.final-box .cn {
-  color:#8a786b;
-  font-size:14px;
-}
-
-.final-box ul {
-  padding-left:22px;
+  margin:14px 0 12px;
 }
 
 .final-box li {
-  margin:5px 0;
+  margin-bottom:7px;
+}
+
+.final-box .cn {
+  display:block;
 }
 
 .final-box textarea {
-  margin-top:10px;
+  min-height:180px;
 }
+
+.conversation-box {
+  margin-top:22px;
+  padding:18px;
+  background:#fffdfb;
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+
+.conversation-box p {
+  margin:8px 0;
+}
+
+/* 学習フロー */
 
 .flow {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  padding:22px 28px;
+  background:#f8f4ef;
+  padding:22px 30px;
   border-top:1px solid var(--line);
-  background:#fcfaf7;
 }
 
-.flow div {
-  padding:8px 4px;
-  border-radius:8px;
-  background:#f5eee6;
-  color:var(--muted);
-  text-align:center;
-  font-size:12px;
+.flow h2 {
+  font-size:18px;
+  margin-bottom:16px;
 }
+
+.flow .steps {
+  margin:0;
+}
+
+.footnote {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:16px;
+}
+
+/* フッター */
 
 .footer {
-  padding:18px;
-  color:var(--muted);
   text-align:center;
+  color:var(--muted);
   font-size:12px;
+  padding:0 20px 22px;
 }
 
 .footer a {
-  color:var(--muted);
+  color:inherit;
   text-decoration:none;
 }
 
-.footer a:hover {
-  text-decoration:underline;
-}
+/* スマートフォン */
 
 @media(max-width:560px) {
+
   .header-inner {
     flex-direction:column;
     align-items:flex-start;
@@ -459,51 +470,47 @@ button.hint-btn {
     padding:12px 16px;
   }
 
-  nav {
-    gap:12px;
+  .site-header nav {
+    gap:15px;
   }
 
-  nav a {
+  .site-header nav a {
     font-size:13px;
   }
 
   .wrap {
-    margin:16px auto;
+    margin:12px auto;
     padding:0 10px;
   }
 
-  .hero {
-    padding:24px 18px;
-  }
-
-  .hero h1 {
-    font-size:27px;
-  }
-
-  .hero .lead {
-    font-size:16px;
-  }
-
+  .hero,
   .content {
     padding:22px 18px;
   }
 
-  .content h2 {
-    font-size:21px;
+  .flow {
+    padding:20px 16px;
+  }
+
+  h1 {
+    font-size:29px;
+  }
+
+  .lead {
+    font-size:16px;
+  }
+
+  .question {
+    font-size:22px;
   }
 
   .steps {
     grid-template-columns:repeat(2,1fr);
+    row-gap:10px;
   }
 
-  .question {
-    padding:18px;
-    font-size:19px;
-  }
-
-  .flow {
-    grid-template-columns:repeat(2,1fr);
-    padding:18px;
+  .topline {
+    align-items:flex-start;
   }
 
   .buttons button {
@@ -511,26 +518,26 @@ button.hint-btn {
   }
 
   .final-box {
+    margin:0 16px 20px;
     padding:18px;
   }
 }
 
+/* A4印刷 */
+
+@page {
+  size:A4;
+  margin:18mm;
+}
+
 @media print {
-  @page {
-    size:A4;
-    margin:18mm;
-  }
 
   body {
-    padding:0;
-    background:#fff;
+    background:white;
+    color:#333;
   }
 
-  .site-header,
-  .hero,
-  .content,
-  .flow,
-  .footer {
+  .site-header {
     display:none !important;
   }
 
@@ -542,7 +549,16 @@ button.hint-btn {
 
   .page {
     border:0;
+    border-radius:0;
     box-shadow:none;
+    overflow:visible;
+  }
+
+  .hero,
+  .content,
+  .flow,
+  .footer {
+    display:none !important;
   }
 
   .final-box {
@@ -550,16 +566,36 @@ button.hint-btn {
     margin:0;
     padding:0;
     border:0;
-    background:#fff;
-  }
-
-  .final-box textarea {
-    min-height:220px;
-    border:1px solid #aaa;
+    background:white;
   }
 
   .final-box .buttons {
-    display:none;
+    display:none !important;
+  }
+
+  .final-box textarea {
+    border:1px solid #999;
+    min-height:180px;
+    resize:none;
+    color:#333;
+  }
+
+  .final-box .think-box,
+  .conversation-box {
+    break-inside:avoid;
+  }
+
+  .final-box h2 {
+    margin-top:12px;
+  }
+
+  .pill {
+    background:#eee;
+    color:#333;
+  }
+
+  .cn {
+    color:#666;
   }
 }
 </style>
@@ -568,138 +604,371 @@ button.hint-btn {
 <body>
 
 <!-- 共通ヘッダー -->
+
 <header class="site-header">
   <div class="header-inner">
+
     <div class="brand">
       ひまちゃんのしっているにほんご
       <small>hima-nihongo.com</small>
     </div>
 
     <nav>
-      <a href="http://hima-nihongo.com">首頁</a>
+      <a href="https://hima-nihongo.com">首頁</a>
       <a href="../reorder/index.html">ならべる</a>
       <a href="../create/index.html">つくる</a>
       <a href="../speak/index.html">はなせる</a>
     </nav>
+
   </div>
 </header>
 
 <div class="wrap">
-<div class="page">
+
+<main class="page">
+
+<!-- ページ内ヘッダー -->
 
 <header class="hero">
+
   <div class="topline">
     <span class="pill">訓練會話</span>
   </div>
 
-  <h1>理由を話そう！</h1>
-  <p class="lead">自分の考えや行動について、理由や目的を日本語で説明してみましょう。</p>
-  <p class="cn">試著用日文說明自己的想法和行動，並加入理由或目的。</p>
+  <h1>はなせる 🗣️</h1>
+
+  <p class="lead">
+    理由を話そう！
+    <span class="cn">試著說明理由吧！</span>
+  </p>
+
+  <p class="intro">
+    自分の考えや行動について、理由や目的を日本語で説明してみましょう。
+    <span class="cn">
+      試著用日文說明自己的想法和行動，並加入理由或目的。
+    </span>
+  </p>
+
 </header>
 
-<main class="content" id="content">
+<!-- メインコンテンツ -->
 
+<section class="content" id="content">
 
-  <h2>理由を話そう</h2>
-  <p class="description">
+  <h2>
+    理由を話そう
+    <span class="cn">試著說明理由</span>
+  </h2>
+
+  <p>
     自分がしたことや考えていることについて、理由や目的を加えて、具体的に説明する練習です。
+    <span class="cn">
+      練習在說明自己做過的事或想法時，加入理由和目的，讓表達更加具體。
+    </span>
   </p>
-  <p class="description-cn">
-    練習在說明自己做過的事或想法時，加入理由和目的，讓表達更加具體。
-  </p>
+
+  <!-- 学習ステップ -->
 
   <div class="steps">
-    <div class="step active" id="step1">① 質問を読む<br>閱讀問題</div>
-    <div class="step" id="step2">② 自分で考える<br>自己思考</div>
-    <div class="step" id="step3">③ 日本語で話す<br>用日文回答</div>
-    <div class="step" id="step4">④ 会話を楽しむ<br>享受對話</div>
+
+    <div class="step active" id="step1">
+      <span class="ico">❓</span>
+      質問を読む
+      <span class="cn">閱讀問題</span>
+    </div>
+
+    <div class="step" id="step2">
+      <span class="ico">💭</span>
+      自分で考える
+      <span class="cn">自己思考</span>
+    </div>
+
+    <div class="step" id="step3">
+      <span class="ico">🗣️</span>
+      日本語で話す
+      <span class="cn">用日文回答</span>
+    </div>
+
+    <div class="step" id="step4">
+      <span class="ico">💬</span>
+      会話を楽しむ
+      <span class="cn">享受對話</span>
+    </div>
+
   </div>
 
-  <div class="progress">
-    <div class="progress-bar" id="progressBar"></div>
-  </div>
+  <!-- 進捗 -->
+
+  <div class="progress" id="progress"></div>
 
   <div class="counter" id="counter"></div>
 
   <div class="question-number" id="questionNumber"></div>
+
   <div class="question" id="question"></div>
-  <div class="question-cn" id="questionCn"></div>
+
+  <!-- 考える -->
 
   <div class="think-box">
-    <h3>💭 自分で考えてみましょう</h3>
-    <p>何をしたのか、どうしてそうしたのか、理由や目的も考えてみましょう。</p>
-    <p class="cn">想一想自己做了什麼，以及為什麼這麼做，也可以思考理由或目的。</p>
+
+    <div class="section-title">
+      💭 自分で考えてみましょう
+      <span class="cn">先自己想一想</span>
+    </div>
+
+    <p>
+      何をしたのか、どうしてそうしたのか、理由や目的も考えてみましょう。
+    </p>
+
+    <span class="cn">
+      想一想自己做了什麼，以及為什麼這麼做，也可以思考理由或目的。
+    </span>
+
   </div>
+
+  <!-- 回答 -->
 
   <div class="answer-box">
-    <label for="answer">🗣️ あなたの答えを書いてみましょう</label>
-    <p class="cn">請試著用日文寫下自己的回答。</p>
-    <textarea id="answer" placeholder="理由や目的を入れて、日本語で答えてみましょう。"></textarea>
+
+    <div class="section-title">
+      🗣️ 日本語で答えてみましょう
+      <span class="cn">試著用日文回答</span>
+    </div>
+
+    <p>
+      あなたの答えを日本語で入力してください。
+      <span class="cn">請用日文輸入自己的答案。</span>
+    </p>
+
+    <textarea
+      id="answer"
+      placeholder="理由や目的を入れて、日本語で答えてみましょう。"
+    ></textarea>
+
+    <p class="footnote">
+      声に出して答えてみることも大切です。
+      <span class="cn">也別忘了試著大聲說出自己的答案。</span>
+    </p>
+
   </div>
+
+  <!-- ヒント -->
 
   <div class="hint" id="hint">
-    <h3>💡 ヒントと参考答案</h3>
+
+    <div class="section-title">
+      💡 ヒント
+      <span class="cn">提示</span>
+    </div>
+
     <p id="hintText"></p>
     <p class="cn" id="hintCn"></p>
-    <p class="sample" id="sampleText"></p>
-    <p class="sample-cn" id="sampleCn"></p>
+
+    <div class="section-title">
+      📝 参考答案
+      <span class="cn">參考答案</span>
+    </div>
+
+    <p id="sampleText"></p>
+    <p class="cn" id="sampleCn"></p>
+
+    <small>
+      ※ 自分に合った内容に変えて答えましょう。
+      <span class="cn">※ 請依照自己的情況修改答案。</span>
+    </small>
+
   </div>
+
+  <!-- ボタン -->
 
   <div class="buttons">
-    <button class="secondary" id="prevButton" onclick="changeQuestion(-1)">前の問題</button>
-    <button class="hint-btn" onclick="toggleHint()">💡 ヒントを見る</button>
-    <button id="nextButton" onclick="changeQuestion(1)">次の問題</button>
+
+    <button class="secondary" id="prevButton"
+      onclick="changeQuestion(-1)">
+      上一題
+    </button>
+
+    <button class="hint-btn"
+      onclick="toggleHint()">
+      💡提示
+    </button>
+
+    <button class="primary" id="nextButton"
+      onclick="changeQuestion(1)">
+      下一題 →
+    </button>
+
   </div>
 
-</main>
+</section>
 
-<div class="final-box" id="finalBox">
-  <h2>🎤 自分のことを理由と一緒に話そう！</h2>
+<!-- 最終チャレンジ -->
+
+<section class="final-box" id="finalBox">
+
+  <span class="pill">FINAL CHALLENGE</span>
+
+  <h2>
+    🎤 自分のことを理由と一緒に話そう！
+    <span class="cn">試著加入理由，介紹自己的事情吧！</span>
+  </h2>
+
   <p>
-    自分の生活や考えについて、理由や目的を加えながら、
-    日本語で紹介してみましょう！
+    自分の生活や考えについて、理由や目的を加えながら、日本語で紹介してみましょう！
+    <span class="cn">
+      試著加入理由或目的，用日文介紹自己的生活和想法吧！
+    </span>
   </p>
-  <p class="cn">
-    試著加入理由或目的，用日文介紹自己的生活和想法吧！
+
+  <div class="think-box">
+
+    <div class="section-title">
+      話すときのポイント
+      <span class="cn">說話時可以參考以下重點</span>
+    </div>
+
+    <ul>
+      <li>
+        最近始めたことと、その理由
+        <span class="cn">最近開始做的事情，以及開始的理由</span>
+      </li>
+
+      <li>
+        日本語を勉強している理由
+        <span class="cn">學習日文的理由</span>
+      </li>
+
+      <li>
+        毎日気をつけていること
+        <span class="cn">每天注意的事情</span>
+      </li>
+
+      <li>
+        行ってみたい場所と、その理由
+        <span class="cn">想去的地方，以及想去的理由</span>
+      </li>
+
+      <li>
+        将来したいことと、その目的
+        <span class="cn">將來想做的事情，以及目的</span>
+      </li>
+
+      <li>
+        自分が大切にしていること
+        <span class="cn">自己重視的事情</span>
+      </li>
+    </ul>
+
+  </div>
+
+  <div class="section-title">
+    🗣️ 自分のことを書いてみましょう
+    <span class="cn">試著寫下自己的想法</span>
+  </div>
+
+  <textarea
+    id="finalAnswer"
+    placeholder="私は日本語を勉強しています。日本へ旅行したいので、日本語を勉強しています。……"
+  ></textarea>
+
+  <p>
+    🌸 書いた文章を声に出して読んでみましょう！
+    <span class="cn">試著大聲朗讀自己寫的文章吧！</span>
   </p>
 
-  <p><strong>話すときのポイント：</strong></p>
-  <p class="cn">說話時可以參考以下重點：</p>
+  <div class="conversation-box">
 
-  <ul>
-    <li>最近始めたことと、その理由<br><span class="cn">最近開始做的事情，以及開始的理由</span></li>
-    <li>日本語を勉強している理由<br><span class="cn">學習日文的理由</span></li>
-    <li>毎日気をつけていること<br><span class="cn">每天注意的事情</span></li>
-    <li>行ってみたい場所と、その理由<br><span class="cn">想去的地方，以及想去的理由</span></li>
-    <li>将来したいことと、その目的<br><span class="cn">將來想做的事情，以及目的</span></li>
-    <li>自分が大切にしていること<br><span class="cn">自己重視的事情</span></li>
-  </ul>
+    <div class="section-title">
+      💬 会話を楽しみましょう
+      <span class="cn">和別人一起練習對話吧</span>
+    </div>
 
-  <textarea id="finalAnswer" placeholder="私は日本語を勉強しています。日本へ旅行したいので、日本語を勉強しています。……"></textarea>
+    <p>
+      自分の答えを話したら、相手にも質問してみましょう。
+      <span class="cn">說完自己的答案後，也試著問對方問題。</span>
+    </p>
+
+    <p>
+      例：「どうしてそう思うんですか。」
+      <span class="cn">例：「你為什麼這麼想呢？」</span>
+    </p>
+
+    <p>
+      相手の答えを聞いて、さらに質問してみましょう。
+      <span class="cn">聽完對方的回答後，再試著問下一個問題。</span>
+    </p>
+
+  </div>
 
   <div class="buttons">
-    <button onclick="window.print()">印刷する</button>
-    <button onclick="restart()">もう一度チャレンジする</button>
+
+    <button class="primary" onclick="window.print()">
+      印刷 PDF
+    </button>
+
+    <button class="secondary" onclick="restart()">
+      もう一度練習する
+      <span class="cn">重新練習</span>
+    </button>
+
   </div>
-</div>
 
- <div class="flow">
-  <div>❓ 質問を読む<br>閱讀問題</div>
-  <div>💭 自分で考える<br>自己思考</div>
-  <div>🗣️ 日本語で話す<br>用日文回答</div>
-  <div>💡 会話を楽しむ<br>享受對話</div>
+</section>
 
-</div>
+<!-- 学習フロー -->
 
-<footer class="footer">
-  <a href="https://hima-nihongo.com">ひまちゃんのしっているにほんご ｜ hima-nihongo.com</a>
+<footer class="flow">
+
+  <h2>
+    「はなせる」の学習の流れ
+    <span class="cn">「はなせる」的學習流程</span>
+  </h2>
+
+  <div class="steps">
+
+    <div class="step">
+      <span class="ico">❓</span>
+      質問を読む
+      <span class="cn">閱讀問題</span>
+    </div>
+
+    <div class="step">
+      <span class="ico">💭</span>
+      自分で考える
+      <span class="cn">自己思考</span>
+    </div>
+
+    <div class="step">
+      <span class="ico">🗣️</span>
+      日本語で話す
+      <span class="cn">用日文回答</span>
+    </div>
+
+    <div class="step">
+      <span class="ico">💬</span>
+      会話を楽しむ
+      <span class="cn">享受對話</span>
+    </div>
+
+  </div>
+
 </footer>
 
+<div class="footer">
+  <a href="https://hima-nihongo.com">
+    ひまちゃんのしっているにほんご ｜ hima-nihongo.com
+  </a>
 </div>
+
+</main>
 </div>
 
 <script>
+
+/* 問題データ */
+
 const questions = [
+
   {
     q: "どうして日本語を勉強しているんですか。",
     qCn: "你為什麼學習日文呢？",
@@ -708,6 +977,7 @@ const questions = [
     sample: "日本の文化に興味があるので、日本語を勉強しています。それに、日本へ旅行したとき、日本人と話したいからです。",
     sampleCn: "因為我對日本文化有興趣，所以正在學習日文。而且，我希望去日本旅行時能和日本人交談。"
   },
+
   {
     q: "どうして毎日日本語を勉強するようにしているんですか。",
     qCn: "你為什麼努力每天學習日文呢？",
@@ -716,6 +986,7 @@ const questions = [
     sample: "日本語がもっと上手になりたいので、毎日勉強するようにしています。",
     sampleCn: "因為我想讓日文變得更好，所以努力每天學習。"
   },
+
   {
     q: "最近、何か新しいことを始めましたか。どうして始めたんですか。",
     qCn: "最近有開始做什麼新的事情嗎？為什麼開始做呢？",
@@ -724,6 +995,7 @@ const questions = [
     sample: "最近、毎朝散歩することを始めました。健康になりたいので、始めました。",
     sampleCn: "最近我開始每天早上散步。因為想讓身體更健康，所以開始散步。"
   },
+
   {
     q: "休みの日に、どうしてその場所へ行きたいんですか。",
     qCn: "休假日你為什麼想去那個地方呢？",
@@ -732,6 +1004,7 @@ const questions = [
     sample: "休みの日は海へ行きたいです。きれいな景色を見て、ゆっくり休みたいので。",
     sampleCn: "休假日我想去海邊。因為想看看美麗的風景，好好放鬆一下。"
   },
+
   {
     q: "何かを買うとき、どんなことを大切にしていますか。どうしてですか。",
     qCn: "買東西時，你重視哪些事情呢？為什麼？",
@@ -740,6 +1013,7 @@ const questions = [
     sample: "私は値段だけでなく、品質も大切にしています。長く使いたいので、よく考えてから買うようにしています。",
     sampleCn: "我不只重視價格，也很重視品質。因為想長久使用，所以會仔細考慮後再購買。"
   },
+
   {
     q: "最近、誰かを手伝いましたか。どうして手伝ったんですか。",
     qCn: "最近有幫助過誰嗎？為什麼幫助他呢？",
@@ -748,6 +1022,7 @@ const questions = [
     sample: "先週、友達の引っ越しを手伝いました。友達が一人で大変そうだったので、手伝いました。",
     sampleCn: "上週我幫朋友搬家。因為朋友一個人看起來很辛苦，所以我就幫忙了。"
   },
+
   {
     q: "将来、どんな仕事をしたいですか。それはどうしてですか。",
     qCn: "將來想從事什麼工作呢？為什麼？",
@@ -756,6 +1031,7 @@ const questions = [
     sample: "将来は日本語を使う仕事がしたいです。日本語を勉強してきたので、それを仕事に生かしたいと思っています。",
     sampleCn: "將來我想從事需要使用日文的工作。因為一直以來都在學習日文，所以希望能將日文運用在工作上。"
   },
+
   {
     q: "健康のために、何かしていることがありますか。",
     qCn: "為了健康，你有做什麼事情嗎？",
@@ -764,6 +1040,7 @@ const questions = [
     sample: "健康のために、毎朝30分ぐらい歩いています。また、野菜をたくさん食べるようにしています。",
     sampleCn: "為了健康，我每天早上會走路大約30分鐘。另外，也努力多吃蔬菜。"
   },
+
   {
     q: "何かを忘れないようにするために、どんな工夫をしていますか。",
     qCn: "為了避免忘記事情，你會用什麼方法呢？",
@@ -772,6 +1049,7 @@ const questions = [
     sample: "大切な予定を忘れないように、スマートフォンのカレンダーに書くようにしています。",
     sampleCn: "為了不忘記重要的行程，我會把行程記錄在手機的行事曆裡。"
   },
+
   {
     q: "これから挑戦したいことは何ですか。それはどうしてですか。",
     qCn: "今後想挑戰什麼事情呢？為什麼？",
@@ -780,25 +1058,33 @@ const questions = [
     sample: "これから日本へ一人で旅行してみたいです。自分で計画を立てて、日本のいろいろな場所を見てみたいからです。",
     sampleCn: "今後我想嘗試一個人去日本旅行。因為我想自己規劃行程，看看日本各地的風景。"
   }
+
 ];
 
+/* 状態管理 */
+
 let current = 0;
+
 const answers = new Array(questions.length).fill("");
 
 const content = document.getElementById("content");
 const questionElement = document.getElementById("question");
-const questionCnElement = document.getElementById("questionCn");
 const questionNumberElement = document.getElementById("questionNumber");
 const counterElement = document.getElementById("counter");
 const answerElement = document.getElementById("answer");
+
 const hintElement = document.getElementById("hint");
 const hintTextElement = document.getElementById("hintText");
 const hintCnElement = document.getElementById("hintCn");
+
 const sampleTextElement = document.getElementById("sampleText");
 const sampleCnElement = document.getElementById("sampleCn");
-const progressBar = document.getElementById("progressBar");
+
+const progressElement = document.getElementById("progress");
+
 const prevButton = document.getElementById("prevButton");
 const nextButton = document.getElementById("nextButton");
+
 const finalBox = document.getElementById("finalBox");
 
 const steps = [
@@ -808,82 +1094,168 @@ const steps = [
   document.getElementById("step4")
 ];
 
+/* 学習ステップ */
+
 function setStep(activeIndex) {
-  steps.forEach((step, index) => {
-    step.classList.toggle("active", index === activeIndex);
+
+  steps.forEach((step,index) => {
+
+    step.classList.toggle(
+      "active",
+      index === activeIndex
+    );
+
   });
+
 }
 
+/* 問題表示 */
+
 function render() {
+
   const item = questions[current];
 
-  questionNumberElement.textContent = "QUESTION " + (current + 1);
-  counterElement.textContent = (current + 1) + " / " + questions.length;
+  questionNumberElement.textContent =
+    "QUESTION " + (current + 1);
 
-  questionElement.textContent = item.q;
-  questionCnElement.textContent = item.qCn;
+  counterElement.textContent =
+    (current + 1) + " / " + questions.length;
+
+  questionElement.innerHTML =
+    item.q +
+    '<span class="cn">' +
+    item.qCn +
+    '</span>';
 
   answerElement.value = answers[current];
 
   hintTextElement.textContent = item.hint;
   hintCnElement.textContent = item.hintCn;
-  sampleTextElement.textContent = "参考答案：" + item.sample;
-  sampleCnElement.textContent = "參考答案：" + item.sampleCn;
 
-  progressBar.style.width =
-    ((current + 1) / questions.length * 100) + "%";
+  sampleTextElement.textContent =
+    item.sample;
+
+  sampleCnElement.textContent =
+    item.sampleCn;
+
+  /* 進捗バー */
+
+  progressElement.innerHTML = "";
+
+  questions.forEach((question,index) => {
+
+    const bar = document.createElement("span");
+
+    if(index <= current) {
+      bar.classList.add("active");
+    }
+
+    progressElement.appendChild(bar);
+
+  });
+
+  /* ボタン */
 
   prevButton.disabled = current === 0;
 
   nextButton.textContent =
     current === questions.length - 1
-      ? "最後的挑戰"
-      : "次の問題";
+      ? "まとめ 總結 →"
+      : "下一題 →";
+
+  /* ヒントを閉じる */
 
   hintElement.classList.remove("show");
-  finalBox.classList.remove("show");
+
+  /* 学習ステップ */
 
   setStep(0);
+
 }
 
-answerElement.addEventListener("input", function() {
-  answers[current] = answerElement.value;
+/* 回答保存 */
+
+answerElement.addEventListener("input",function() {
+
+  answers[current] = this.value;
+
+  if(this.value.trim() !== "") {
+    setStep(2);
+  } else {
+    setStep(0);
+  }
+
 });
 
+/* ヒント表示 */
+
 function toggleHint() {
+
+  const opening = !hintElement.classList.contains("show");
+
   hintElement.classList.toggle("show");
-  setStep(3);
+
+  if(opening) {
+    setStep(3);
+  } else {
+    setStep(0);
+  }
+
 }
 
+/* 問題切り替え */
+
 function changeQuestion(direction) {
+
   answers[current] = answerElement.value;
 
-  if (current === questions.length - 1 && direction === 1) {
+  if(current === questions.length - 1 && direction === 1) {
+
     content.style.display = "none";
+
     finalBox.classList.add("show");
+
     finalBox.scrollIntoView({
       behavior:"smooth",
       block:"start"
     });
+
     return;
   }
 
   current += direction;
 
-  if (current < 0) current = 0;
-  if (current >= questions.length) current = questions.length - 1;
+  if(current < 0) {
+    current = 0;
+  }
+
+  if(current >= questions.length) {
+    current = questions.length - 1;
+  }
 
   render();
+
+  content.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
 }
 
+/* 最初からやり直す */
+
 function restart() {
+
   current = 0;
+
   answers.fill("");
 
   answerElement.value = "";
+
   document.getElementById("finalAnswer").value = "";
 
   content.style.display = "block";
+
   finalBox.classList.remove("show");
 
   render();
@@ -892,9 +1264,13 @@ function restart() {
     top:0,
     behavior:"smooth"
   });
+
 }
 
+/* 初期表示 */
+
 render();
+
 </script>
 
 </body>
