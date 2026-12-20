@@ -71,16 +71,14 @@ function stopTimer() {
   timerEndAt = null;
 }
 
-// 残り時間の表示
+// 残り時間と単語数の表示
 function updateCounter() {
   const minutes = Math.floor(remainingSeconds / 60);
   const seconds = String(remainingSeconds % 60).padStart(2, "0");
 
-  let display = `残り時間 ${minutes}:${seconds}`;
-
-  if (introducedWords.length > 0) {
-    display += `　｜　${introducedWords.length}個目`;
-  }
+  const display =
+    `剩餘時間 ${minutes}:${seconds} / 1:00` +
+    `　｜　目前第 ${introducedWords.length} 個單字`;
 
   $("counter").textContent = display;
 }
@@ -373,7 +371,7 @@ function createWordHistory() {
 
   const heading = document.createElement("h3");
 
-  heading.textContent = "今回おぼえたことば";
+  heading.textContent = "這次學到的單字";
 
   heading.style.marginTop = "0";
   heading.style.marginBottom = "8px";
@@ -383,7 +381,7 @@ function createWordHistory() {
   const count = document.createElement("p");
 
   count.textContent =
-    `${introducedWords.length}個の単語を学習しました。`;
+    `這次學習了 ${introducedWords.length} 個單字。`;
 
   count.style.color = "#78685d";
   count.style.fontSize = "14px";
@@ -620,4 +618,5 @@ async function initialize() {
 }
 
 initialize();
+
 
