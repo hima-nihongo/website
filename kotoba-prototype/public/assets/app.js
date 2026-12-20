@@ -8,7 +8,6 @@ const $ = id => document.getElementById(id);
 const HIMACHAN_IMAGE = "https://hima-nihongo.com/image/hima.jpeg";
 
 function setHimachanLine(message) {
-
   const image = $("himachan-dialogue-image");
   const text = $("himachan-dialogue-text");
 
@@ -56,7 +55,6 @@ let dataLoaded = false;
 // =====================================
 
 function validateWords(data) {
-
   if (!Array.isArray(data)) {
     throw new Error("単語データが配列ではありません。");
   }
@@ -85,7 +83,6 @@ function validateWords(data) {
 // =====================================
 
 async function loadWords() {
-
   const sources = [
     "api/words",
     "assets/seed-words.json"
@@ -94,9 +91,7 @@ async function loadWords() {
   const errors = [];
 
   for (const source of sources) {
-
     try {
-
       const response = await fetch(source, {
         cache: "no-store"
       });
@@ -108,7 +103,6 @@ async function loadWords() {
       const data = await response.json();
 
       words = validateWords(data);
-
       dataLoaded = true;
 
       console.log(
@@ -120,12 +114,7 @@ async function loadWords() {
       return true;
 
     } catch (error) {
-
-      console.error(
-        `読み込み失敗: ${source}`,
-        error
-      );
-
+      console.error(`読み込み失敗: ${source}`, error);
       errors.push(`${source}: ${error.message}`);
     }
   }
@@ -137,7 +126,6 @@ async function loadWords() {
     errors.join("\n");
 
   console.error(message);
-
   setHimachanLine("単語データを読み込めませんでした。");
 
   return false;
@@ -148,9 +136,7 @@ async function loadWords() {
 // =====================================
 
 function show(section) {
-
   ["welcome", "picker", "lesson"].forEach(id => {
-
     const element = $(id);
 
     if (element) {
@@ -159,7 +145,6 @@ function show(section) {
         id !== section
       );
     }
-
   });
 }
 
@@ -168,13 +153,11 @@ function show(section) {
 // =====================================
 
 function buildPicker() {
-
   const root = $("kana-groups");
 
   root.replaceChildren();
 
   Object.entries(groups).forEach(([name, letters]) => {
-
     const section = document.createElement("div");
     section.className = "kana-group";
 
@@ -185,7 +168,6 @@ function buildPicker() {
     grid.className = "kana-grid";
 
     letters.forEach(letter => {
-
       const item = document.createElement("div");
       item.className = "kana-item";
 
@@ -195,18 +177,17 @@ function buildPicker() {
       button.className = "kana";
       button.textContent = letter;
 
+      // クリックすると直接学習開始
       button.addEventListener("click", () => {
-        choose(letter, item);
+        choose(letter);
       });
 
       item.append(button);
       grid.append(item);
-
     });
 
     section.append(heading, grid);
     root.append(section);
-
   });
 }
 
@@ -214,73 +195,9 @@ function buildPicker() {
 // かなを選択
 // =====================================
 
-function choose(letter, item) {
-
+function choose(letter) {
   selected = letter;
-
-  document.querySelectorAll(".kana-confirm").forEach(el => {
-    el.remove();
-  });
-
-  const confirmArea = document.createElement("div");
-  confirmArea.className = "kana-confirm";
-
-  const message = document.createElement("div");
-
-  message.style.display = "flex";
-  message.style.alignItems = "center";
-  message.style.gap = "12px";
-
-  const pickerImage = $("picker").querySelector("img");
-
-  if (pickerImage) {
-    const image = pickerImage.cloneNode(true);
-    image.width = 55;
-    image.style.width = "55px";
-    image.style.height = "auto";
-    image.style.flexShrink = "0";
-    message.append(image);
-  }
-
-  const messageText = document.createElement("span");
-
-  messageText.textContent =
-    `「${letter}」ではじまるにほんごだね！「${letter}」開始的日文對嗎？`;
-
-  message.append(messageText);
-
-  const buttons = document.createElement("div");
-  buttons.className = "confirm-buttons";
-
-  const yes = document.createElement("button");
-
-  yes.type = "button";
-  yes.className = "primary";
-  yes.textContent = "是";
-
-  yes.addEventListener("click", startLesson);
-
-  const no = document.createElement("button");
-
-  no.type = "button";
-  no.className = "secondary";
-  no.textContent = "不是";
-
-  no.addEventListener("click", () => {
-
-    confirmArea.remove();
-    selected = "";
-
-  });
-
-  buttons.append(yes, no);
-
-  confirmArea.append(message, buttons);
-
-  const groupSection = item.closest(".kana-group");
-
-  groupSection.append(confirmArea);
-
+  startLesson();
 }
 
 // =====================================
@@ -288,7 +205,6 @@ function choose(letter, item) {
 // =====================================
 
 function startLesson() {
-
   if (!dataLoaded) {
     setHimachanLine("単語データがまだ読み込まれていません。");
     return;
@@ -299,31 +215,16 @@ function startLesson() {
   }
 
   introduced = [];
-
   current = null;
 
   show("lesson");
 
-  setHimachanLine(`「${selected}」ではじまるにほんご～開始！`);
-
   $("word-card").classList.add("hidden");
-
   $("counter").textContent = "";
+  $("lesson-actions").replaceChildren();
 
-  const actions = $("lesson-actions");
-
-  actions.replaceChildren();
-
-  const start = document.createElement("button");
-
-  start.type = "button";
-  start.className = "primary";
-  start.textContent = "スタート！開始！";
-
-  start.addEventListener("click", nextWord);
-
-  actions.append(start);
-
+  // 最初の単語をすぐに表示
+  nextWord();
 }
 
 // =====================================
@@ -331,18 +232,13 @@ function startLesson() {
 // =====================================
 
 $("hello").addEventListener("click", () => {
-
   if (!dataLoaded) {
-
     setHimachanLine("単語データを読み込めませんでした。");
-
     return;
   }
 
   buildPicker();
-
   show("picker");
-
 });
 
 // =====================================
@@ -350,15 +246,12 @@ $("hello").addEventListener("click", () => {
 // =====================================
 
 function showThanksScreen() {
-
   setHimachanLine("ありがとうございました！謝謝！");
 
   $("word-card").classList.add("hidden");
-
   $("counter").textContent = "";
 
   const actions = $("lesson-actions");
-
   actions.replaceChildren();
 
   const home = document.createElement("button");
@@ -368,19 +261,14 @@ function showThanksScreen() {
   home.textContent = "返回首頁";
 
   home.addEventListener("click", () => {
-
     selected = "";
-
     introduced = [];
-
     current = null;
 
     show("welcome");
-
   });
 
   actions.append(home);
-
 }
 
 // =====================================
@@ -388,13 +276,11 @@ function showThanksScreen() {
 // =====================================
 
 function showCompletionChoices() {
-
   const actions = $("lesson-actions");
 
   actions.replaceChildren();
 
   const message = document.createElement("p");
-
   message.textContent = "接下來想做什麼呢？";
 
   actions.append(message);
@@ -418,13 +304,10 @@ function showCompletionChoices() {
   change.textContent = "選擇其他假名";
 
   change.addEventListener("click", () => {
-
     selected = "";
 
     buildPicker();
-
     show("picker");
-
   });
 
   // 終わる
@@ -437,7 +320,6 @@ function showCompletionChoices() {
   end.addEventListener("click", showThanksScreen);
 
   actions.append(repeat, change, end);
-
 }
 
 // =====================================
@@ -445,15 +327,12 @@ function showCompletionChoices() {
 // =====================================
 
 function finish(message) {
-
   setHimachanLine(message);
 
   $("word-card").classList.add("hidden");
-
   $("counter").textContent = "";
 
   showCompletionChoices();
-
 }
 
 // =====================================
@@ -461,26 +340,19 @@ function finish(message) {
 // =====================================
 
 function nextWord() {
-
   if (introduced.length >= 10) {
-
     finish("もう、おわり(結束)");
-
     return;
   }
 
   const candidates = words.filter(word =>
-
     word.initial === selected &&
-
     !introduced.includes(
       `${word.reading}|${word.written}`
     )
-
   );
 
   if (!candidates.length) {
-
     finish(
       introduced.length
         ? "這個假名的單字就到這裡囉！"
@@ -514,9 +386,7 @@ function nextWord() {
   setHimachanLine(dialogues[introduced.length - 1]);
 
   $("reading").textContent = current.reading;
-
   $("written").textContent = current.written;
-
   $("meaning").textContent = current.meaning;
 
   $("word-card").classList.remove("hidden");
@@ -525,7 +395,6 @@ function nextWord() {
     `${introduced.length} / 10`;
 
   const actions = $("lesson-actions");
-
   actions.replaceChildren();
 
   const more = document.createElement("button");
@@ -543,13 +412,10 @@ function nextWord() {
   end.textContent = "結束(おわる)";
 
   end.addEventListener("click", () => {
-
     finish("ありがとうございました！謝謝！");
-
   });
 
   actions.append(more, end);
-
 }
 
 // =====================================
@@ -557,21 +423,15 @@ function nextWord() {
 // =====================================
 
 async function initialize() {
-
   setHimachanLine("単語データを読み込んでいます……");
 
   const success = await loadWords();
 
   if (success) {
-
     setHimachanLine("準備ができました！");
-
   } else {
-
     setHimachanLine("単語データの読み込みに失敗しました。");
-
   }
-
 }
 
 initialize();
