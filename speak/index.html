@@ -1,11 +1,14 @@
 
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>はなせる｜hima-nihongo.com</title>
+
+<!-- サイト共通CSS -->
+<link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
 
 <style>
 :root{
@@ -48,7 +51,10 @@ button{
   box-shadow:0 8px 30px #4d38200c;
 }
 
-/* ヘッダー */
+
+/* =========================
+   専用ヘッダー
+========================= */
 
 .hero{
   padding:28px 30px;
@@ -57,7 +63,6 @@ button{
 
 .topline{
   display:flex;
-  justify-content:space-between;
   align-items:center;
   gap:12px;
   color:#805b3b;
@@ -72,18 +77,6 @@ button{
   background:#a96732;
   color:white;
   font-size:12px;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.brand img{
-  width:75px;
-  height:auto;
-  display:block;
 }
 
 h1{
@@ -118,7 +111,10 @@ h1{
   margin:5px 0 0;
 }
 
-/* メイン */
+
+/* =========================
+   メイン
+========================= */
 
 .content{
   padding:28px 30px;
@@ -135,7 +131,10 @@ h2{
   margin:0 0 16px;
 }
 
-/* カテゴリー */
+
+/* =========================
+   カテゴリー
+========================= */
 
 .categories{
   display:grid;
@@ -183,7 +182,10 @@ h2{
   margin-top:8px;
 }
 
-/* 話題一覧 */
+
+/* =========================
+   話題一覧
+========================= */
 
 .section{
   margin-top:28px;
@@ -198,7 +200,7 @@ h2{
 }
 
 #topicHeading{
-  scroll-margin-top:20px;
+  scroll-margin-top:90px;
 }
 
 .topic-list{
@@ -272,7 +274,10 @@ h2{
   font-weight:650;
 }
 
-/* 学習の流れ */
+
+/* =========================
+   学習の流れ
+========================= */
 
 .flow{
   background:#f8f4ef;
@@ -310,18 +315,10 @@ h2{
   margin-top:18px;
 }
 
-.footer{
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  padding:0 20px 22px;
-}
 
-.footer a{
-  color:var(--muted);
-}
-
-/* スマートフォン */
+/* =========================
+   スマートフォン
+========================= */
 
 @media(max-width:560px){
 
@@ -355,10 +352,6 @@ h2{
     row-gap:18px;
   }
 
-  .brand img{
-    width:55px;
-  }
-
   .topline{
     align-items:flex-start;
   }
@@ -367,23 +360,57 @@ h2{
 </style>
 </head>
 
+
 <body>
+
+
+<!-- =====================
+     共通ヘッダー
+====================== -->
+
+<header class="site-header">
+  <div class="common-nav">
+
+    <a class="common-brand" href="/" aria-label="首頁">
+      <strong>ひまちゃんのしっているにほんご</strong>
+      <span>Hima醬知道的日文</span>
+    </a>
+
+    <button
+      class="common-menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="開啟選單"
+      aria-expanded="false"
+      aria-controls="navLinks">
+      ☰
+    </button>
+
+    <nav class="common-nav-links" id="navLinks" aria-label="主要導覽">
+      <a href="/kotoba-prototype/">ことば</a>
+      <a href="/reorder/">ならべる</a>
+      <a href="/create/">つくる</a>
+      <a href="/speak/">はなせる</a>
+      <a href="/movies.html">動画</a>
+      <a class="nav-contact" href="/contact.html">聯絡我們</a>
+    </nav>
+
+  </div>
+</header>
+
 
 <div class="wrap">
 <main class="page">
 
-<!-- ヘッダー -->
+
+<!-- =====================
+     はなせる専用ヘッダー
+====================== -->
 
 <header class="hero">
 
   <div class="topline">
     <span class="pill">訓練會話</span>
-
-    <span class="brand">
-      <span>hima-nihongo.com</span>
-      <img src="https://hima-nihongo.com/image/hima.jpeg"
-           alt="ひまちゃん">
-    </span>
   </div>
 
   <h1>はなせる 🗣️</h1>
@@ -409,7 +436,9 @@ h2{
 </header>
 
 
-<!-- メインコンテンツ -->
+<!-- =====================
+     メインコンテンツ
+====================== -->
 
 <section class="content">
 
@@ -440,7 +469,9 @@ h2{
 </section>
 
 
-<!-- 学習の流れ -->
+<!-- =====================
+     学習の流れ
+====================== -->
 
 <footer class="flow">
 
@@ -489,15 +520,13 @@ h2{
 </footer>
 
 
-<div class="footer">
-  <a href="https://hima-nihongo.com">
-    ひまちゃんのしっているにほんご｜hima-nihongo.com
-  </a>
-</div>
-
 </main>
 </div>
 
+
+<!-- =====================
+     話題選択JavaScript
+====================== -->
 
 <script>
 
@@ -741,6 +770,9 @@ renderTopics();
 
 </script>
 
+
+<!-- 共通JavaScript（ナビゲーション用） -->
+<script src="/kotoba-prototype/assets/common.js"></script>
+
 </body>
 </html>
-
