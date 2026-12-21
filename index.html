@@ -1,270 +1,312 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hima醬知道的日文。從排列句子、自己造句，到自然地用日文表達想法。">
-  <meta name="theme-color" content="#fbf8f1">
+  <title>ならべる｜hima-nihongo.com</title>
 
-  <!-- OGP：リンク分享時的預覽設定 -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:site_name" content="Hima醬知道的日文">
-  <meta property="og:title" content="ひまちゃんのしっているにほんご｜Hima醬知道的日文">
-  <meta property="og:description" content="從排列句子開始，練習自己造句，再學會自然地用日文表達想法。">
-  <meta property="og:url" content="https://hima-nihongo.com/">
-  <meta property="og:image" content="https://hima-nihongo.com/image/hima.jpeg">
+  <!-- サイト共通CSS -->
+  <link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
 
-  <!-- X（Twitter）分享預覽 -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ひまちゃんのしっているにほんご｜Hima醬知道的日文">
-  <meta name="twitter:description" content="從排列句子開始，練習自己造句，再學會自然地用日文表達想法。">
-  <meta name="twitter:image" content="https://hima-nihongo.com/image/hima.jpeg">
-
-  <title>ひまちゃんのしっているにほんご｜Hima醬知道的日文</title>
-  <style>
-    :root {
-      --ink: #38382f;
-      --muted: #77766d;
-      --paper: #fffefa;
-      --cream: #f8f3e9;
-      --yellow: #f2d879;
-      --green: #74866f;
-      --pink: #e9c9bd;
-      --line: #eae4d8;
-      --white: #fff;
-      --shadow: 0 14px 38px rgba(69, 58, 38, .08);
-      --radius: 24px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; color: var(--ink); background: var(--paper);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.8;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible, button:focus-visible { outline: 3px solid #9cae91; outline-offset: 4px; }
-    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
-    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(255,254,250,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
-    .brand { display: flex; flex-direction: column; line-height: 1.35; flex-shrink: 0; }
-    .brand strong { font-size: 16px; letter-spacing: .025em; }
-    .brand span { color: var(--muted); font-size: 12px; margin-top: 4px; }
-    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 650; }
-    .nav-links a:not(.nav-contact):hover, .footer-links a:hover { color: var(--green); }
-    .nav-contact { padding: 9px 18px; background: var(--yellow); border-radius: 999px; }
-    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 26px; cursor: pointer; }
-
-    .hero { overflow: hidden; padding: 76px 0 82px; background: radial-gradient(circle at 10% 15%, rgba(242,216,121,.23), transparent 24%), radial-gradient(circle at 88% 78%, rgba(116,134,111,.12), transparent 25%), var(--cream); }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 66px; }
-    .eyebrow, .section-kicker { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .19em; }
-    h1 { margin: 15px 0 12px; font-size: clamp(34px, 5vw, 57px); line-height: 1.23; letter-spacing: .025em; }
-    .tagline { margin: 0 0 18px; color: #78896f; font-size: clamp(19px, 2.5vw, 25px); font-weight: 650; letter-spacing: .015em; }
-    .hero-copy { max-width: 540px; margin: 0; color: #66665d; font-size: 16px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 23px; border-radius: 999px; font-size: 14px; font-weight: 750; transition: transform .2s, box-shadow .2s; }
-    .button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-    .button-primary { background: var(--yellow); }
-    .button-ghost { border: 1px solid #d5cdbd; background: rgba(255,255,255,.55); }
-    .mascot-frame { min-height: 350px; display: grid; place-items: center; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.9); border-radius: 46% 46% 42% 42%; background: rgba(255,255,255,.72); box-shadow: var(--shadow); }
-    .mascot-frame::before, .mascot-frame::after { content: ""; position: absolute; border-radius: 50%; background: rgba(242,216,121,.25); }
-    .mascot-frame::before { width: 230px; height: 230px; top: -100px; right: -55px; }
-    .mascot-frame::after { width: 160px; height: 160px; bottom: -70px; left: -35px; background: rgba(233,201,189,.25); }
-    .mascot-image { position: relative; z-index: 1; display: block; width: min(76%, 330px); height: 290px; object-fit: contain; }
-    .mascot-fallback { position: relative; z-index: 1; display: none; width: 230px; height: 230px; place-items: center; text-align: center; padding: 25px; border-radius: 48%; background: #f7e4a8; color: #74613a; }
-    .mascot-fallback strong { display: block; font-size: 34px; }
-
-    section { padding: 78px 0; }
-    .section-head { margin-bottom: 34px; }
-    .section-head h2 { margin: 7px 0 8px; font-size: clamp(27px, 3.3vw, 37px); line-height: 1.35; }
-    .section-desc { margin: 0; color: var(--muted); font-size: 15px; }
-    .services { background: #faf8f2; }
-    .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .service-card:first-child .service-number { background: #f7efd8; color: #887342; }
-    .service-card { position: relative; display: flex; flex-direction: column; min-height: 310px; padding: 29px 27px 25px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 22px rgba(69,58,38,.035); transition: transform .2s, box-shadow .2s; }
-    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .service-number { display: inline-grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #f7efd8; color: #887342; font-family: Georgia, serif; font-size: 15px; }
-    .service-card:nth-child(2) .service-number { background: #f4e7e1; color: #9a7162; }
-    .service-card:nth-child(3) .service-number { background: #eaf0e6; color: #6e8269; }
-    .service-card h3 { margin: 17px 0 4px; font-size: 29px; letter-spacing: .04em; }
-    .service-subtitle { color: var(--green); font-size: 12px; font-weight: 750; }
-    .service-card p { margin: 14px 0 20px; color: #69695f; font-size: 14px; }
-    .service-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: var(--green); font-size: 14px; font-weight: 800; }
-    .service-link span { transition: transform .2s; }
-    .service-card:hover .service-link span { transform: translateX(4px); }
-
-    .message { padding: 66px 0; text-align: center; }
-    .message-mark { color: #c3a45b; font-size: 25px; }
-    .message h2 { margin: 7px 0 10px; font-size: clamp(23px, 3vw, 31px); }
-    .message p { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: 14px; }
-
-    .videos { padding: 0 0 78px; }
-    .video-panel { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 28px 34px; border: 1px solid var(--line); border-radius: 22px; background: #fff; }
-    .video-label { display: inline-block; margin-bottom: 5px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .15em; }
-    .video-panel h2 { margin: 0 0 4px; font-size: 24px; }
-    .video-panel p { margin: 0; color: var(--muted); font-size: 14px; }
-    .video-link { flex-shrink: 0; padding: 10px 19px; border: 1px solid #d9d2c5; border-radius: 999px; color: #596b55; font-size: 13px; font-weight: 750; }
-    .video-link:hover { background: #f7f6ef; }
-
-    footer { padding: 31px 0; background: #f2eee5; color: var(--muted); font-size: 12px; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
-    .footer-brand { color: var(--ink); font-weight: 750; }
-    .footer-links { display: flex; gap: 23px; }
-    .copyright { width: 100%; margin-top: 2px; color: #99958a; }
-
-    @media (max-width: 800px) {
-      .wrap { width: min(100% - 34px, 600px); }
-      .nav { min-height: 70px; }
-      .menu-toggle { display: block; }
-      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 18px 24px 22px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 13px; }
-      .nav-links.open { display: flex; }
-      .nav-contact { text-align: center; }
-      .hero { padding: 50px 0 52px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 35px; }
-      .hero-copy { font-size: 15px; }
-      .mascot-frame { min-height: 270px; max-width: 420px; width: 100%; margin: 0 auto; }
-      .mascot-image { height: 235px; }
-      section { padding: 58px 0; }
-      .service-grid { grid-template-columns: 1fr; gap: 14px; }
-      .service-card { min-height: 0; padding: 24px; }
-      .service-card p { margin-bottom: 15px; }
-      .videos { padding: 0 0 58px; }
-      .video-panel { align-items: flex-start; flex-direction: column; padding: 24px; gap: 17px; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
-  </style>
+  <!-- ならべる専用CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+  <!-- =====================
+       共通ヘッダー
+  ====================== -->
   <header class="site-header">
-    <div class="wrap nav">
-      <a class="brand" href="/" aria-label="首頁">
+    <div class="common-nav">
+
+      <a class="common-brand" href="/" aria-label="首頁">
         <strong>ひまちゃんのしっているにほんご</strong>
         <span>Hima醬知道的日文</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks">☰</button>
-      <nav class="nav-links" id="navLinks" aria-label="主要導覽">
+
+      <button
+        class="common-menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="開啟選單"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+      </button>
+
+      <nav class="common-nav-links" id="navLinks" aria-label="主要導覽">
         <a href="/kotoba-prototype/">ことば</a>
         <a href="/reorder/">ならべる</a>
         <a href="/create/">つくる</a>
         <a href="/speak/">はなせる</a>
-        <a href="/movies/">動画</a>
+        <a href="/movies.html">動画</a>
         <a class="nav-contact" href="/contact.html">聯絡我們</a>
       </nav>
+
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">hima-nihongo.com</div>
-          <h1>ひまちゃんの<br>しっているにほんご</h1>
-          <p class="tagline">從知道日文，到真正會用日文。</p>
-          <p class="hero-copy">從排列句子開始，練習自己造句，再學會自然地用日文表達想法。一步一步累積，讓日文不只是課本上的知識，而是自己真正能使用的語言。</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#LEARN BY DOING">認識學習方式</a>
-            <a class="button button-ghost" href="/kotoba-prototype/">單字</a>
-            <a class="button button-ghost" href="/reorder/">排列</a>
-            <a class="button button-ghost" href="/create/">造句</a>
-            <a class="button button-ghost" href="/speak/">會話</a>
+
+  <div class="wrap">
+    <main class="page">
+
+      <!-- =====================
+           ならべる専用ヘッダー
+      ====================== -->
+      <header class="hero">
+
+        <div class="topline">
+          <span class="pill">日文句子排序練習</span>
+        </div>
+
+        <h1>ならべる 🧩</h1>
+
+      </header>
+
+
+      <!-- =====================
+           課程選擇畫面
+      ====================== -->
+      <section class="content" id="home">
+
+        <!-- ひまちゃんの案内 -->
+        <div class="teacher-guide">
+
+          <div class="teacher-image">
+            <img
+              src="https://hima-nihongo.com/image/hima.jpeg"
+              alt="ひまちゃん先生">
           </div>
-        </div>
-        <div class="mascot-frame">
-          <img class="mascot-image" src="image/hima.jpeg" alt="ひまちゃん" onerror="this.style.display='none';document.getElementById('mascotFallback').style.display='grid';">
-          <div class="mascot-fallback" id="mascotFallback"><div><strong>ひまちゃん</strong>歡迎來到日文學習的小天地！</div></div>
-        </div>
-      </div>
-    </section>
 
-    <section class="services" id="services">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-kicker">LEARN BY DOING</div>
-          <h2>從理解，到自己表達</h2>
-          <p class="section-desc">選擇適合自己的方式，慢慢把日文變成自己的語言。</p>
-        </div>
-        <div class="service-grid">
-          <a class="service-card" href="/kotoba-prototype/">
-            <span class="service-number">01</span>
-            <h3>ことば</h3>
-            <span class="service-subtitle">學習日文單字</span>
-            <p>跟著Hima醬一起學習日文單字！選擇平假名，看看有哪些日文單字，並學習中文意思。</p>
-            <span class="service-link">看看學習內容 <span>→</span></span>
-          </a>
-          <a class="service-card" href="/reorder/">
-            <span class="service-number">02</span>
-            <h3>ならべる</h3>
-            <span class="service-subtitle">句子排列練習</span>
-            <p>透過句子排列練習，熟悉日文句子的組成方式，也在練習中理解文法與語序。</p>
-            <span class="service-link">看看學習內容 <span>→</span></span>
-          </a>
-          <a class="service-card" href="/create/">
-            <span class="service-number">03</span>
-            <h3>つくる</h3>
-            <span class="service-subtitle">文法・造句・作文</span>
-            <p>從文法與例句開始，練習自己組成句子。也可以進一步詢問作文批改服務。</p>
-            <span class="service-link">看看學習內容 <span>→</span></span>
-          </a>
-          <a class="service-card" href="/speak/">
-            <span class="service-number">04</span>
-            <h3>はなせる</h3>
-            <span class="service-subtitle">自然日語・日常會話</span>
-            <p>認識生活中真正會用到的日語表達，學習更自然地說出自己的想法。</p>
-            <span class="service-link">看看學習內容 <span>→</span></span>
-          </a>
-        </div>
-      </div>
-    </section>
+          <div class="teacher-message">
 
-    <section class="message">
-      <div class="wrap">
-        <div class="message-mark">✿</div>
-        <h2>不用急，一步一步就好。</h2>
-        <p>學會日文，不只是記住單字和文法。試著排列句子、自己造句，再把學到的日文用在生活中。希望這裡能陪你慢慢進步。</p>
-      </div>
-    </section>
+            <div class="teacher-name">
+              🌻 ひまちゃん先生
+            </div>
 
-    <section class="videos">
-      <div class="wrap">
-        <div class="video-panel">
-          <div>
-            <span class="video-label">05　A LITTLE BREAK</span>
-            <h2>動画</h2>
-            <p>想輕鬆接觸日文嗎？來看看日語相關影片吧！</p>
+            <p>
+              你好！我是ひまちゃん！
+            </p>
+
+            <p>
+              一起把日文單字排列好，組成正確的句子吧！
+            </p>
+
+            <p>
+              先選擇適合自己的學習級別，再挑選問題集開始挑戰喔！
+            </p>
+
           </div>
-          <a class="video-link" href="movies.html">觀看所有影片　→</a>
-        </div>
-      </div>
-    </section>
-  </main>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <div class="footer-brand">ひまちゃんのしっているにほんご</div>
-      <nav class="footer-links" aria-label="頁尾導覽">
+        </div>
+
+
+        <h2>選擇學習級別</h2>
+
+        <div class="levels" id="levels"></div>
+
+        <div class="section">
+
+          <div class="section-head">
+            <h2 id="setTitle">選擇問題集</h2>
+            <span class="count" id="availableCount"></span>
+          </div>
+
+          <div class="topic-list" id="sets"></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================
+           練習畫面
+      ====================== -->
+      <section class="content hidden" id="quiz">
+
+        <div class="nav">
+          <button class="back" id="home1">← 返回課程列表</button>
+          <span class="pill" id="courseName"></span>
+        </div>
+
+        <div class="card">
+
+          <div class="meta">
+            <span id="progress"></span>
+            <span id="scoreNow"></span>
+          </div>
+
+          <div class="track">
+            <div id="bar"></div>
+          </div>
+
+          <h2 style="font-size:19px">
+            把單字排成正確的句子
+          </h2>
+
+          <p class="instruction">
+            請依照日文語順，依序點選下方4個詞語。要修改順序時，點選已放入的詞語即可取消，再重新選擇。
+          </p>
+
+          <div class="sentence" id="prompt"></div>
+
+          <div class="small">
+            你的排列（點選詞語可取消）
+          </div>
+
+          <div class="slots" id="slots" aria-live="polite"></div>
+
+          <div class="small" style="margin-top:15px">
+            請選擇詞語
+          </div>
+
+          <div class="bank" id="bank"></div>
+
+          <div class="actions">
+
+            <button class="secondary" id="clear">
+              清除重排
+            </button>
+
+            <button class="primary" id="check" disabled>
+              確認答案
+            </button>
+
+          </div>
+
+          <div id="feedback" aria-live="polite"></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================
+           結果畫面
+      ====================== -->
+      <section class="content hidden" id="result">
+
+        <div class="card result">
+
+          <span class="pill">練習完成</span>
+
+          <h1 style="font-size:25px;margin-top:15px">
+            本次學習成果
+          </h1>
+
+          <div class="score" id="finalScore"></div>
+
+          <div id="finalText" class="small"></div>
+
+          <div class="track" style="margin-top:20px">
+            <div id="finalBar"></div>
+          </div>
+
+          <div class="stats">
+
+            <div class="stat">
+              <strong id="correct"></strong>
+              答對
+            </div>
+
+            <div class="stat">
+              <strong id="wrong"></strong>
+              答錯
+            </div>
+
+          </div>
+
+          <div class="review" id="review"></div>
+
+          <div class="actions">
+
+            <button class="secondary" id="retry">
+              只練習答錯的題目
+            </button>
+
+            <button class="primary" id="again">
+              重新挑戰本單元
+            </button>
+
+          </div>
+
+          <button class="back" id="home2">
+            返回課程列表
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================
+           學習流程
+      ====================== -->
+      <footer class="flow">
+
+        <h2>「ならべる」的學習流程</h2>
+
+        <div class="steps">
+
+          <div class="step">
+            <span class="ico">📖</span>
+            閱讀日文題目
+          </div>
+
+          <div class="step">
+            <span class="ico">🧩</span>
+            排列4個詞語
+          </div>
+
+          <div class="step">
+            <span class="ico">✓</span>
+            確認答案
+          </div>
+
+          <div class="step">
+            <span class="ico">💡</span>
+            查看解說與複習
+          </div>
+
+        </div>
+
+      </footer>
+
+    </main>
+  </div>
+
+
+  <!-- =====================
+       共通フッター
+  ====================== -->
+  <footer class="common-footer">
+    <div class="common-footer-inner">
+
+      <div class="common-footer-brand">
+        ひまちゃんのしっているにほんご
+      </div>
+
+      <nav class="common-footer-links" aria-label="頁尾導覽">
         <a href="/contact.html">聯絡我們</a>
         <a href="/privacy.html">隱私權政策</a>
       </nav>
-      <div class="copyright">© Hima醬知道的日文</div>
+
+      <div class="common-copyright">
+        © Hima醬知道的日文
+      </div>
+
     </div>
   </footer>
 
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? '關閉選單' : '開啟選單');
-    });
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  </script>
+
+  <!-- ならべる専用JavaScript -->
+  <script src="common.js"></script>
+
+  <!-- サイト共通JavaScript（ナビゲーション用） -->
+  <script src="/kotoba-prototype/assets/common.js"></script>
+
 </body>
 </html>
