@@ -1,4 +1,5 @@
 
+
 :root {
   --ink: #49382d;
   --muted: #78685d;
@@ -502,4 +503,114 @@ button:disabled {
   .nav {
     align-items: flex-start;
   }
+}
+
+
+/* =========================
+   ひまちゃん先生の案内
+========================= */
+
+.teacher-guide {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 26px;
+  padding: 18px;
+  background: #fff8ed;
+  border: 1px solid #ead9c4;
+  border-radius: 16px;
+}
+
+/* ひまちゃん画像：55px */
+.teacher-image {
+  flex: 0 0 55px;
+  width: 55px;
+  height: 55px;
+}
+
+.teacher-image img {
+  display: block;
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+/* 案内メッセージ */
+.teacher-message {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #eadfd4;
+  border-radius: 14px;
+  color: #49382d;
+  line-height: 1.8;
+}
+
+.teacher-message::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-left: 1px solid #eadfd4;
+  border-bottom: 1px solid #eadfd4;
+  transform: rotate(45deg);
+}
+
+.teacher-name {
+  margin-bottom: 6px;
+  color: #a96732;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.teacher-message p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+/* スマートフォン */
+@media (max-width: 560px) {
+
+  .teacher-guide {
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 22px;
+  }
+
+  .teacher-image {
+    flex: 0 0 55px;
+    width: 55px;
+    height: 55px;
+  }
+
+  .teacher-image img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .teacher-message {
+    padding: 10px 12px;
+  }
+
+  .teacher-message::before {
+    left: -7px;
+    top: 22px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .teacher-name {
+    font-size: 13px;
+  }
+
+  .teacher-message p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
 }
