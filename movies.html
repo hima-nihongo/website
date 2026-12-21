@@ -1,10 +1,16 @@
 
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ひまちゃんのしっているにほんご</title>
+<meta name="theme-color" content="#fbf8f1">
+
+<title>動画｜ひまちゃんのしっているにほんご</title>
+
+<!-- 共通CSS -->
+<link rel="stylesheet" href="./kotoba-prototype/public/assets/common.css">
 
 <style>
 :root {
@@ -46,19 +52,11 @@ button {
   box-shadow: 0 8px 30px #4d38200c;
 }
 
-/* ヘッダー */
+/* ページ紹介 */
 
 .hero {
   padding: 28px 30px;
   background: linear-gradient(135deg, #fff0dc, #fff8ef);
-}
-
-.topline {
-  display: flex;
-  align-items: center;
-  color: #805b3b;
-  font-size: 13px;
-  font-weight: 600;
 }
 
 .pill {
@@ -72,18 +70,10 @@ button {
 }
 
 h1 {
-  margin: 20px 0 8px;
+  margin: 12px 0 8px;
+  color: #593b2b;
   font-size: clamp(27px, 5vw, 34px);
   line-height: 1.25;
-}
-
-h1 a {
-  color: #593b2b;
-  text-decoration: none;
-}
-
-h1 a:hover {
-  color: var(--accent);
 }
 
 .lead {
@@ -210,22 +200,12 @@ h1 a:hover {
   text-align: center;
 }
 
-/* フッター */
-
-.footer {
-  padding: 20px;
-  background: var(--panel);
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
-}
-
 /* 動画再生モーダル */
 
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: 200;
   display: none;
   align-items: center;
   justify-content: center;
@@ -317,17 +297,63 @@ h1 a:hover {
 
 <body>
 
+<!-- =================================
+     共通ヘッダー
+================================= -->
+
+<header class="site-header">
+
+  <div class="common-nav">
+
+    <a class="common-brand" href="/" aria-label="首頁">
+      <strong>ひまちゃんのしっているにほんご</strong>
+      <span>Hima醬知道的日文</span>
+    </a>
+
+    <button
+      class="common-menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="開啟選單"
+      aria-expanded="false"
+      aria-controls="navLinks">
+      ☰
+    </button>
+
+    <nav
+      class="common-nav-links"
+      id="navLinks"
+      aria-label="主要導覽">
+
+      <a href="/kotoba-prototype/">ことば</a>
+      <a href="/reorder/">ならべる</a>
+      <a href="/create/">つくる</a>
+      <a href="/speak/">はなせる</a>
+      <a href="/movies.html">動画</a>
+      <a class="nav-contact" href="/contact.html">聯絡我們</a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+<!-- =================================
+     メインコンテンツ
+================================= -->
+
 <div class="wrap">
+
 <main class="page">
 
-  <!-- ヘッダー -->
+  <!-- 動画ページ紹介 -->
+
   <header class="hero">
 
-    <h1>
-      <a href="https://hima-nihongo.com/">
-        ひまちゃんのしっているにほんご
-      </a>
-    </h1>
+    <span class="pill">動画</span>
+
+    <h1>🎬 動画一覧</h1>
 
     <p class="lead">
       YouTube 頻道「Hima醬Life」推出的「Hima醬知道的日文」系列影片。<br>
@@ -336,7 +362,9 @@ h1 a:hover {
 
   </header>
 
+
   <!-- 動画一覧 -->
+
   <section class="content">
 
     <div class="section-head">
@@ -348,15 +376,45 @@ h1 a:hover {
 
   </section>
 
-  <!-- フッター -->
-  <footer class="footer">
-      <a href="https://hima-nihongo.com/">ひまちゃんのしっているにほんご</a>
-  </footer>
-
 </main>
+
 </div>
 
-<!-- 動画再生画面 -->
+
+<!-- =================================
+     共通フッター
+================================= -->
+
+<footer class="common-footer">
+
+  <div class="common-footer-inner">
+
+    <div class="common-footer-brand">
+      ひまちゃんのしっているにほんご
+    </div>
+
+    <nav
+      class="common-footer-links"
+      aria-label="頁尾導覽">
+
+      <a href="/contact.html">聯絡我們</a>
+      <a href="/privacy.html">隱私權政策</a>
+
+    </nav>
+
+    <div class="common-copyright">
+      © Hima醬知道的日文
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- =================================
+     動画再生画面
+================================= -->
+
 <div class="modal" id="modal" aria-hidden="true">
 
   <div class="dialog">
@@ -374,18 +432,26 @@ h1 a:hover {
     </iframe>
 
   </div>
+
 </div>
+
+
+<!-- =================================
+     共通JavaScript
+================================= -->
+
+<script src="./kotoba-prototype/public/assets/common.js"></script>
+
+
+<!-- =================================
+     動画ページ専用JavaScript
+================================= -->
 
 <script>
 
 /* =================================
    1. 動画データ
-   =================================
-
-   新しい動画を追加するときは、
-   title と url を入力してください。
-
-*/
+   ================================= */
 
 const videos = [
 
@@ -598,4 +664,3 @@ displayVideos();
 
 </body>
 </html>
-
