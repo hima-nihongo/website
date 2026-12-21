@@ -6,31 +6,56 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ならべる｜hima-nihongo.com</title>
+
+  <!-- サイト共通CSS -->
+  <link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
+
+  <!-- ならべる専用CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+  <!-- 共通ヘッダー -->
+  <header class="site-header">
+    <div class="common-nav">
+
+      <a class="common-brand" href="/" aria-label="首頁">
+        <strong>ひまちゃんのしっているにほんご</strong>
+        <span>Hima醬知道的日文</span>
+      </a>
+
+      <button
+        class="common-menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="開啟選單"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+      </button>
+
+      <nav class="common-nav-links" id="navLinks" aria-label="主要導覽">
+        <a href="/kotoba-prototype/">ことば</a>
+        <a href="/reorder/">ならべる</a>
+        <a href="/create/">つくる</a>
+        <a href="/speak/">はなせる</a>
+        <a href="/movies.html">動画</a>
+        <a class="nav-contact" href="/contact.html">聯絡我們</a>
+      </nav>
+
+    </div>
+  </header>
+
+
   <div class="wrap">
     <main class="page">
 
-      <!-- ヘッダー -->
+      <!-- ならべる専用ヘッダー -->
       <header class="hero">
 
         <div class="topline">
           <span class="pill">日文句子排序練習</span>
-
-          <span>
-            <a href="https://hima-nihongo.com">
-              hima-nihongo.com
-              <img
-                src="https://hima-nihongo.com/image/hima.jpeg"
-                alt="ひまちゃん"
-                width="75"
-                align="middle"
-              >
-            </a>
-          </span>
         </div>
 
         <h1>ならべる 🧩</h1>
@@ -53,16 +78,16 @@
 
         <div class="levels" id="levels"></div>
 
-     <div class="section">
+        <div class="section">
 
-  <div class="section-head">
-    <h2 id="setTitle">選擇問題集</h2>
-    <span class="count" id="availableCount"></span>
-  </div>
+          <div class="section-head">
+            <h2 id="setTitle">選擇問題集</h2>
+            <span class="count" id="availableCount"></span>
+          </div>
 
-  <div class="topic-list" id="sets"></div>
+          <div class="topic-list" id="sets"></div>
 
-</div>
+        </div>
 
       </section>
 
@@ -212,20 +237,15 @@
 
       </footer>
 
-
-      <!-- 頁尾 -->
-      <div class="footer">
-        <a href="https://hima-nihongo.com">
-          ひまちゃんのしっているにほんご｜hima-nihongo.com
-        </a>
-      </div>
-
     </main>
   </div>
 
 
-  <!-- JavaScript -->
+  <!-- ならべる専用JavaScript -->
   <script src="common.js"></script>
+
+  <!-- サイト共通JavaScript（ナビゲーション用） -->
+  <script src="/kotoba-prototype/assets/common.js"></script>
 
 </body>
 </html>
