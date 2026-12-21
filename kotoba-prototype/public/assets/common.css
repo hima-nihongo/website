@@ -141,6 +141,7 @@
 /* スマートフォン */
 
 @media (max-width: 800px) {
+
   .common-nav {
     width: min(100% - 34px, 600px);
     min-height: 70px;
@@ -192,6 +193,8 @@
     gap: 18px;
   }
 }
+
+/* 動きを減らす設定 */
 
 @media (prefers-reduced-motion: reduce) {
   .site-header *,
