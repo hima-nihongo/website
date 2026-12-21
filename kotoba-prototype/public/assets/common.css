@@ -1,0 +1,201 @@
+
+/* =====================================
+   Hima-nihongo 共通ヘッダー・フッター
+===================================== */
+
+:root {
+  --common-ink: #38382f;
+  --common-muted: #77766d;
+  --common-paper: #fffefa;
+  --common-yellow: #f2d879;
+  --common-green: #74866f;
+  --common-line: #eae4d8;
+}
+
+/* 共通ヘッダー */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 254, 250, .94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--common-line);
+}
+
+.common-nav {
+  width: min(1120px, calc(100% - 44px));
+  min-height: 78px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+}
+
+.common-brand {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  color: var(--common-ink);
+  text-decoration: none;
+  line-height: 1.35;
+}
+
+.common-brand strong {
+  font-size: 16px;
+  letter-spacing: .025em;
+}
+
+.common-brand span {
+  margin-top: 4px;
+  color: var(--common-muted);
+  font-size: 12px;
+}
+
+.common-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.common-nav-links a {
+  color: var(--common-ink);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.common-nav-links a:hover,
+.common-nav-links a[aria-current="page"] {
+  color: var(--common-green);
+}
+
+.common-nav-links .nav-contact {
+  padding: 9px 18px;
+  background: var(--common-yellow);
+  border-radius: 999px;
+}
+
+.common-nav-links .nav-contact:hover {
+  color: var(--common-ink);
+  opacity: .85;
+}
+
+.common-menu-toggle {
+  display: none;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--common-ink);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* 共通フッター */
+
+.common-footer {
+  padding: 31px 0;
+  background: #f2eee5;
+  color: var(--common-muted);
+  font-size: 12px;
+}
+
+.common-footer-inner {
+  width: min(1120px, calc(100% - 44px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.common-footer-brand {
+  color: var(--common-ink);
+  font-weight: 750;
+}
+
+.common-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 23px;
+}
+
+.common-footer-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.common-footer-links a:hover {
+  color: var(--common-green);
+}
+
+.common-copyright {
+  width: 100%;
+  margin-top: 2px;
+  color: #99958a;
+}
+
+/* スマートフォン */
+
+@media (max-width: 800px) {
+  .common-nav {
+    width: min(100% - 34px, 600px);
+    min-height: 70px;
+  }
+
+  .common-brand strong {
+    font-size: 14px;
+  }
+
+  .common-menu-toggle {
+    display: block;
+  }
+
+  .common-nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    padding: 18px 24px 22px;
+    background: var(--common-paper);
+    border-bottom: 1px solid var(--common-line);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 13px;
+  }
+
+  .common-nav-links.open {
+    display: flex;
+  }
+
+  .common-nav-links a {
+    padding: 5px 0;
+  }
+
+  .common-nav-links .nav-contact {
+    padding: 9px 18px;
+    text-align: center;
+  }
+
+  .common-footer-inner {
+    width: min(100% - 34px, 600px);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .common-footer-links {
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header *,
+  .common-footer * {
+    transition-duration: .01ms !important;
+  }
+}
