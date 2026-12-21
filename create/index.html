@@ -1,10 +1,14 @@
 
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="zh-Hant">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>つくる｜hima-nihongo.com</title>
+
+<!-- サイト共通CSS -->
+<link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
 
 <style>
 
@@ -50,7 +54,7 @@ body {
 
 
 /* =========================
-   ヘッダー
+   専用ヘッダー
 ========================= */
 
 .hero {
@@ -60,12 +64,8 @@ body {
 
 .topline {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 12px;
-  color: #805b3b;
-  font-size: 13px;
-  font-weight: 600;
 }
 
 .pill {
@@ -75,18 +75,6 @@ body {
   background: #a96732;
   color: white;
   font-size: 12px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.brand img {
-  display: block;
-  width: 75px;
-  height: auto;
 }
 
 h1 {
@@ -282,10 +270,6 @@ h2 {
     font-size: 16px;
   }
 
-  .brand img {
-    width: 55px;
-  }
-
   .steps {
     grid-template-columns: repeat(2, 1fr);
     row-gap: 18px;
@@ -299,30 +283,54 @@ h2 {
 
 <body>
 
+<!-- =====================
+     共通ヘッダー
+====================== -->
+
+<header class="site-header">
+  <div class="common-nav">
+
+    <a class="common-brand" href="/" aria-label="首頁">
+      <strong>ひまちゃんのしっているにほんご</strong>
+      <span>Hima醬知道的日文</span>
+    </a>
+
+    <button
+      class="common-menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="開啟選單"
+      aria-expanded="false"
+      aria-controls="navLinks">
+      ☰
+    </button>
+
+    <nav class="common-nav-links" id="navLinks" aria-label="主要導覽">
+      <a href="/kotoba-prototype/">ことば</a>
+      <a href="/reorder/">ならべる</a>
+      <a href="/create/">つくる</a>
+      <a href="/speak/">はなせる</a>
+      <a href="/movies.html">動画</a>
+      <a class="nav-contact" href="/contact.html">聯絡我們</a>
+    </nav>
+
+  </div>
+</header>
+
+
 <div class="wrap">
 
 <main class="page">
 
 
   <!-- =====================
-       ヘッダー
+       つくる専用ヘッダー
   ====================== -->
 
   <header class="hero">
 
     <div class="topline">
-
       <span class="pill">運用日語文法造句</span>
-
-      <span class="brand">
-	<a href="https://hima-nihongo.com">
-        <span>hima-nihongo.com</span>
-        <img
-          src="https://hima-nihongo.com/image/hima.jpeg"
-          alt="ひまちゃん"
-        >
-      </span></a>
-
     </div>
 
     <h1>つくる ✏️</h1>
@@ -352,19 +360,19 @@ h2 {
 
       <button class="level active" data-level="0">
         <strong>N5 前半</strong>
-             </button>
+      </button>
 
       <button class="level" data-level="1">
         <strong>N5 後半</strong>
-           </button>
+      </button>
 
       <button class="level" data-level="2">
         <strong>N4 前半</strong>
-           </button>
+      </button>
 
       <button class="level" data-level="3">
         <strong>N4 後半</strong>
-           </button>
+      </button>
 
     </div>
 
@@ -425,6 +433,10 @@ h2 {
 </div>
 
 
+<!-- =====================
+     文法選択JavaScript
+====================== -->
+
 <script>
 
 /* =========================
@@ -439,7 +451,6 @@ const levels = [
       "あります・います",
       "て形・ですが",
       "～たいです・～ほしいです"
-	
     ]
   },
 
@@ -457,7 +468,7 @@ const levels = [
       "～たことがある・～たことがない",
       "～ことにします・～ことになりました",
       "～ところだ",
- 　　  "～らしいです・～と言っていました",
+      "～らしいです・～と言っていました"
     ]
   },
 
@@ -502,8 +513,6 @@ const grammarLinks = {
   "～そうだ": "n4_04.html",
 
   "～のほうがいい・～より～のほうがいい": "n4_06.html"
-
-
 
 };
 
@@ -609,6 +618,9 @@ render();
 
 </script>
 
+
+<!-- 共通JavaScript（ナビゲーション用） -->
+<script src="/kotoba-prototype/assets/common.js"></script>
+
 </body>
 </html>
-
