@@ -11,19 +11,13 @@
 <link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
 
 <style>
-
-/* =========================
-   基本設定
-========================= */
-
 :root {
   --ink: #49382d;
   --muted: #78685d;
-  --accent: #bd7940;
+  --accent: #a96732;
   --accent-soft: #fff2e3;
   --line: #eadfd4;
   --paper: #fffdfb;
-  --panel: #f8f4ef;
 }
 
 * {
@@ -34,7 +28,8 @@ body {
   margin: 0;
   background: #f5f1ec;
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Noto Sans JP", sans-serif;
   line-height: 1.65;
 }
 
@@ -52,20 +47,11 @@ body {
   box-shadow: 0 8px 30px #4d38200c;
 }
 
-
-/* =========================
-   専用ヘッダー
-========================= */
+/* ページタイトル */
 
 .hero {
   padding: 28px 30px;
   background: linear-gradient(135deg, #fff0dc, #fff8ef);
-}
-
-.topline {
-  display: flex;
-  align-items: center;
-  gap: 12px;
 }
 
 .pill {
@@ -73,35 +59,21 @@ body {
   padding: 4px 11px;
   border-radius: 99px;
   background: #a96732;
-  color: white;
+  color: #fff;
   font-size: 12px;
 }
 
 h1 {
-  margin: 20px 0 8px;
+  margin: 17px 0 0;
   color: #593b2b;
   font-size: 34px;
   line-height: 1.2;
 }
 
-.lead {
-  margin: 0 0 8px;
-  font-size: 18px;
-  font-weight: 650;
-}
-
-.intro {
-  margin: 0;
-  color: #75543d;
-}
-
-
-/* =========================
-   メインコンテンツ
-========================= */
+/* メインコンテンツ */
 
 .content {
-  padding: 28px 30px;
+  padding: 26px 30px 32px;
 }
 
 h2 {
@@ -109,10 +81,49 @@ h2 {
   font-size: 20px;
 }
 
+/* ひまちゃん */
 
-/* =========================
-   学習レベル選択
-========================= */
+.teacher-guide {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+  padding: 17px;
+  background: #fff8ef;
+  border: 1px solid #f0dfca;
+  border-radius: 15px;
+}
+
+.teacher-image {
+  flex: 0 0 105px;
+  text-align: center;
+}
+
+.teacher-image img {
+  display: block;
+  width: 100%;
+  max-width: 105px;
+  height: auto;
+  border-radius: 12px;
+}
+
+.teacher-message {
+  flex: 1;
+  min-width: 0;
+}
+
+.teacher-name {
+  margin-bottom: 8px;
+  color: #8d572d;
+  font-weight: 700;
+}
+
+.teacher-message p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+/* レベル選択 */
 
 .levels {
   display: grid;
@@ -121,12 +132,12 @@ h2 {
 }
 
 .level {
-  padding: 16px;
-  background: white;
+  padding: 15px;
+  background: #fff;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  color: inherit;
-  text-align: left;
+  border-radius: 13px;
+  color: var(--ink);
+  text-align: center;
   cursor: pointer;
   transition: 0.15s;
 }
@@ -136,30 +147,28 @@ h2 {
 }
 
 .level.active {
-  padding: 15px;
+  padding: 14px;
   background: var(--accent-soft);
   border: 2px solid var(--accent);
 }
 
 .level strong {
   display: block;
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .level small {
   display: block;
-  margin-top: 4px;
+  margin-top: 2px;
   color: var(--muted);
+  font-size: 12px;
 }
 
-
-/* =========================
-   文法一覧
-========================= */
+/* 文法一覧 */
 
 .section {
-  margin-top: 26px;
-  padding-top: 24px;
+  margin-top: 27px;
+  padding-top: 23px;
   border-top: 1px solid var(--line);
 }
 
@@ -181,13 +190,13 @@ h2 {
   gap: 12px;
   width: 100%;
   padding: 13px 15px;
-  background: white;
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: 11px;
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 15px;
   transition: 0.15s;
 }
 
@@ -199,6 +208,7 @@ h2 {
 .grammar .num {
   display: inline-grid;
   place-items: center;
+  flex: 0 0 25px;
   width: 25px;
   height: 25px;
   margin-right: 9px;
@@ -208,46 +218,27 @@ h2 {
   font-size: 12px;
 }
 
-
-/* =========================
-   学習の流れ
-========================= */
-
-.flow {
-  padding: 22px 30px;
-  background: var(--panel);
+.grammar-title {
+  display: flex;
+  align-items: center;
 }
 
-.flow h2 {
-  margin-bottom: 16px;
-  font-size: 18px;
+.arrow {
+  color: #a96732;
+  font-size: 21px;
 }
 
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  text-align: center;
+.message {
+  padding: 15px;
+  background: #f8f4ef;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.step {
-  font-size: 13px;
-  font-weight: 650;
-}
-
-.step .ico {
-  display: block;
-  margin-bottom: 5px;
-  font-size: 23px;
-}
-
-
-/* =========================
-   スマートフォン表示
-========================= */
+/* スマートフォン */
 
 @media (max-width: 560px) {
-
   .wrap {
     margin: 12px auto;
     padding: 0 10px;
@@ -255,37 +246,46 @@ h2 {
 
   .hero,
   .content {
-    padding: 22px 18px;
-  }
-
-  .flow {
-    padding: 20px 16px;
+    padding: 21px 17px;
   }
 
   h1 {
     font-size: 29px;
   }
 
-  .lead {
-    font-size: 16px;
+  .teacher-guide {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px;
   }
 
-  .steps {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 18px;
+  .teacher-image {
+    flex-basis: 78px;
   }
 
+  .teacher-image img {
+    max-width: 78px;
+  }
+
+  .teacher-message p {
+    font-size: 13px;
+  }
+
+  .level strong {
+    font-size: 20px;
+  }
+
+  .grammar {
+    padding: 12px;
+    font-size: 14px;
+  }
 }
-
 </style>
 </head>
 
-
 <body>
 
-<!-- =====================
-     共通ヘッダー
-====================== -->
+<!-- 共通ヘッダー -->
 
 <header class="site-header">
   <div class="common-nav">
@@ -317,121 +317,94 @@ h2 {
   </div>
 </header>
 
-
 <div class="wrap">
 
 <main class="page">
 
-
-  <!-- =====================
-       つくる専用ヘッダー
-  ====================== -->
+  <!-- つくるのタイトル -->
 
   <header class="hero">
 
-    <div class="topline">
-      <span class="pill">運用日語文法造句</span>
-    </div>
+    <span class="pill">運用日語文法造句</span>
 
     <h1>つくる ✏️</h1>
 
-    <p class="lead">
-      運用日語文法，寫出屬於自己的日文句子！
-    </p>
-
-    <p class="intro">
-      不只是記住文法，更要練習實際運用文法，自己動手造句。
-    </p>
-
   </header>
-
-
-  <!-- =====================
-       学習レベル・文法選択
-  ====================== -->
 
   <section class="content">
 
-    <h2>請選擇你的學習程度</h2>
+    <!-- ひまちゃん先生 -->
 
-    <!-- 学習レベル -->
+    <div class="teacher-guide">
 
-    <div class="levels" id="levels">
+      <div class="teacher-image">
+        <img
+          src="https://hima-nihongo.com/image/hima.jpeg"
+          alt="助手:ひまちゃん">
+      </div>
 
-      <button class="level active" data-level="0">
-        <strong>N5 前半</strong>
-      </button>
+      <div class="teacher-message">
 
-      <button class="level" data-level="1">
-        <strong>N5 後半</strong>
-      </button>
+        <div class="teacher-name">
+          🌻 助手:ひまちゃん
+        </div>
 
-      <button class="level" data-level="2">
-        <strong>N4 前半</strong>
-      </button>
+        <p>
+          你好！我是ひまちゃん！
+        </p>
 
-      <button class="level" data-level="3">
-        <strong>N4 後半</strong>
-      </button>
+        <p>
+          一起運用學過的日文文法，寫出自己的日文句子吧！
+        </p>
+
+        <p>
+          先選擇適合自己的學習級別，再挑選想練習的文法開始造句喔！
+        </p>
+
+      </div>
 
     </div>
 
+    <!-- 学習レベル選択 -->
+
+    <h2>請選擇你的學習程度</h2>
+
+    <div class="levels">
+
+      <button class="level active" data-level="n5" type="button">
+        <strong>N5</strong>
+        <small>初級文法</small>
+      </button>
+
+      <button class="level" data-level="n4" type="button">
+        <strong>N4</strong>
+        <small>初中級文法</small>
+      </button>
+
+    </div>
 
     <!-- 文法一覧 -->
 
     <section class="section">
 
-      <h2 id="grammarHeading">N5 前半 文法練習</h2>
+      <h2 id="grammarHeading">N5 文法練習</h2>
 
       <p class="section-note">
         請選擇你想練習的文法。
       </p>
 
-      <div class="grammar-list" id="grammarList"></div>
+      <div class="grammar-list" id="grammarList">
+        <div class="message">正在載入文法列表...</div>
+      </div>
 
     </section>
 
   </section>
 
-
-  <!-- =====================
-       学習の流れ
-  ====================== -->
-
-  <footer class="flow">
-
-    <h2>「つくる」的學習流程</h2>
-
-    <div class="steps">
-
-      <div class="step">
-        <span class="ico">📖</span>
-        確認文法
-      </div>
-
-      <div class="step">
-        <span class="ico">✏️</span>
-        練習造句
-      </div>
-
-      <div class="step">
-        <span class="ico">💡</span>
-        學習表達上的差異
-      </div>
-
-      <div class="step">
-        <span class="ico">📨</span>
-        提交答案
-      </div>
-
-    </div>
-
-  </footer>
-
-
 </main>
 </div>
 
+<!-- 共通フッター -->
 
 <footer class="common-footer">
   <div class="common-footer-inner">
@@ -452,147 +425,72 @@ h2 {
   </div>
 </footer>
 
-
-
-
-<!-- =====================
-     文法選択JavaScript
-====================== -->
-
 <script>
-
 /* =========================
-   1. 学習レベルと文法一覧
+   文法データの読み込み
 ========================= */
 
-const levels = [
-
-  {
-    name: "N5 前半",
-    items: [
-      "あります・います",
-      "て形・ですが",
-      "～たいです・～ほしいです"
-    ]
-  },
-
-  {
-    name: "N5 後半",
-    items: [
-      "～ています",
-      "～ないでください・～てください"
-    ]
-  },
-
-  {
-    name: "N4 前半",
-    items: [
-      "～たことがある・～たことがない",
-      "～ことにします・～ことになりました",
-      "～ところだ",
-      "～らしいです・～と言っていました"
-    ]
-  },
-
-  {
-    name: "N4 後半",
-    items: [
-      "～かもしれない",
-      "～そうだ",
-      "～のほうがいい・～より～のほうがいい"
-    ]
-  }
-
-];
-
-
-/* =========================
-   2. 文法ごとの練習ページ
-========================= */
-
-const grammarLinks = {
-
-  "あります・います": "n5_01.html",
-
-  "て形・ですが": "n5_05.html",
-
-  "～たいです・～ほしいです": "n5_02.html",
-
-  "～ています": "n5_03.html",
-
-  "～ないでください・～てください": "n5_04.html",
-
-  "～たことがある・～たことがない": "n4_01.html",
-
-  "～ことにします・～ことになりました": "n4_05.html",
-
-  "～らしいです・～と言っていました": "n4_07.html",
-
-  "～ところだ": "n4_02.html",
-
-  "～かもしれない": "n4_03.html",
-
-  "～そうだ": "n4_04.html",
-
-  "～のほうがいい・～より～のほうがいい": "n4_06.html"
-
-};
-
-
-/* =========================
-   3. 現在の選択レベル
-========================= */
-
-let selectedLevel = 0;
+let grammarData = {};
+let selectedLevel = "n5";
 
 const grammarList = document.getElementById("grammarList");
-
+const grammarHeading = document.getElementById("grammarHeading");
 
 /* =========================
-   4. 文法一覧を表示
+   文法一覧の表示
 ========================= */
 
-function render() {
+function renderGrammar() {
 
-  const currentLevel = levels[selectedLevel];
+  const items = grammarData[selectedLevel] || [];
 
-  // 見出しを更新
-  document.getElementById("grammarHeading").textContent =
-    currentLevel.name + " 的文法";
+  grammarHeading.textContent =
+    selectedLevel.toUpperCase() + " 文法練習";
 
-  // 文法一覧をクリア
   grammarList.innerHTML = "";
 
-  // 文法ボタンを作成
-  currentLevel.items.forEach((item, index) => {
+  if (items.length === 0) {
+    grammarList.innerHTML =
+      '<div class="message">目前沒有登錄的文法練習。</div>';
+    return;
+  }
+
+  items.forEach((item, index) => {
 
     const button = document.createElement("button");
 
+    button.type = "button";
     button.className = "grammar";
 
-    button.innerHTML =
-      '<span><span class="num">' +
-      (index + 1) +
-      '</span><strong></strong></span>' +
-      '<span aria-hidden="true">›</span>';
+    const titleArea = document.createElement("span");
+    titleArea.className = "grammar-title";
 
-    button.querySelector("strong").textContent = item;
+    const number = document.createElement("span");
+    number.className = "num";
+    number.textContent = index + 1;
 
+    const title = document.createElement("strong");
+    title.textContent = item.title;
 
-    // 文法をクリックしたら練習ページへ移動
+    const arrow = document.createElement("span");
+    arrow.className = "arrow";
+    arrow.textContent = "›";
+    arrow.setAttribute("aria-hidden", "true");
+
+    titleArea.appendChild(number);
+    titleArea.appendChild(title);
+
+    button.appendChild(titleArea);
+    button.appendChild(arrow);
+
     button.addEventListener("click", () => {
 
-      const link = grammarLinks[item];
-
-      if (link) {
-
-        window.location.href = link;
-
-      } else {
-
-        alert("この文法の練習ページは準備中です。");
-
+      if (!item.file) {
+        alert("這個文法的練習頁面尚未準備好。");
+        return;
       }
+
+      window.location.href = item.file;
 
     });
 
@@ -602,46 +500,64 @@ function render() {
 
 }
 
-
 /* =========================
-   5. 学習レベルの選択
+   学習レベルの切り替え
 ========================= */
 
 document.querySelectorAll(".level").forEach(button => {
 
   button.addEventListener("click", () => {
 
-    // 選択されたレベルを取得
-    selectedLevel = Number(button.dataset.level);
+    selectedLevel = button.dataset.level;
 
-    // 選択中のレベル表示を更新
     document.querySelectorAll(".level").forEach(levelButton => {
-
       levelButton.classList.toggle(
         "active",
         levelButton === button
       );
-
     });
 
-    // 文法一覧を更新
-    render();
+    renderGrammar();
 
   });
 
 });
 
-
 /* =========================
-   6. 初期表示
+   JSON読み込み
 ========================= */
 
-render();
+async function loadGrammar() {
 
+  try {
+
+    const response = await fetch("data/grammar.json");
+
+    if (!response.ok) {
+      throw new Error("grammar.json could not be loaded");
+    }
+
+    grammarData = await response.json();
+
+    renderGrammar();
+
+  } catch (error) {
+
+    console.error(error);
+
+    grammarList.innerHTML =
+      '<div class="message">' +
+      '文法列表載入失敗。請確認 data/grammar.json。' +
+      '</div>';
+
+  }
+
+}
+
+loadGrammar();
 </script>
 
-
-<!-- 共通JavaScript（ナビゲーション用） -->
+<!-- 共通JavaScript -->
 <script src="/kotoba-prototype/assets/common.js"></script>
 
 </body>
