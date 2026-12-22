@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>つくる｜N4「～たことがある・～たことがない」</title>
 
+<link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
+
 <style>
 :root {
   --ink:#49382d;
@@ -35,49 +37,6 @@ body {
   line-height:1.7;
 }
 
-header {
-  background:var(--paper);
-  border-bottom:1px solid var(--line);
-}
-
-.header-inner {
-  max-width:960px;
-  margin:auto;
-  padding:15px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-
-.brand {
-  color:var(--ink);
-  font-weight:800;
-}
-
-.brand small {
-  display:block;
-  color:var(--muted);
-  font-weight:400;
-}
-
-nav {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
-nav a {
-  color:var(--muted);
-  text-decoration:none;
-  font-size:.85rem;
-}
-
-nav a.active {
-  color:var(--accent-dark);
-  font-weight:bold;
-}
-
 main {
   max-width:900px;
   margin:30px auto;
@@ -95,16 +54,19 @@ main {
 .kicker {
   color:var(--accent-dark);
   font-weight:bold;
-  font-size:.8rem;
+  font-size:.85rem;
 }
 
 h1 {
-  font-size:2.2rem;
+  font-size:2rem;
   margin:5px 0;
   color:#593b2b;
 }
 
-.subtitle {color:var(--muted)}
+.subtitle {
+  color:var(--muted);
+  margin:5px 0 0;
+}
 
 .goal {
   background:#ffffffc9;
@@ -114,9 +76,49 @@ h1 {
   margin-top:15px;
 }
 
+/* ひまちゃん先生 */
+
+.teacher-guide {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:22px;
+}
+
+.teacher-image {
+  flex:0 0 105px;
+}
+
+.teacher-image img {
+  display:block;
+  width:100%;
+  border-radius:50%;
+}
+
+.teacher-message {
+  flex:1;
+}
+
+.teacher-name {
+  color:var(--accent-dark);
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+.teacher-message p {
+  margin:4px 0;
+  font-size:.92rem;
+}
+
+/* STEP 導覽 */
+
 .steps {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(3,1fr);
   gap:9px;
   margin:20px 0;
 }
@@ -151,6 +153,8 @@ h1 {
   font-weight:bold;
 }
 
+/* パネル */
+
 .panel {
   background:var(--paper);
   border:1px solid var(--line);
@@ -176,14 +180,23 @@ h1 {
   flex-shrink:0;
 }
 
-h2 {font-size:1.25rem;margin:0}
-h3 {font-size:1rem;margin:20px 0 8px}
+h2 {
+  font-size:1.25rem;
+  margin:0;
+}
+
+h3 {
+  font-size:1rem;
+  margin:22px 0 10px;
+}
 
 .lead {
   color:var(--muted);
   margin:0;
   font-size:.9rem;
 }
+
+/* 文法カード */
 
 .grammar-card {
   background:var(--panel);
@@ -222,6 +235,8 @@ h3 {font-size:1rem;margin:20px 0 8px}
   font-size:.8rem;
   color:var(--muted);
 }
+
+/* 問題 */
 
 .question {
   border:1px solid var(--line);
@@ -285,6 +300,8 @@ textarea {
   color:var(--bad-text);
 }
 
+/* 比較カード */
+
 .compare-grid {
   display:grid;
   grid-template-columns:repeat(2,1fr);
@@ -309,6 +326,8 @@ textarea {
   font-size:.9rem;
 }
 
+/* 選択問題 */
+
 .choice-question {
   padding:14px;
   border:1px solid var(--line);
@@ -328,6 +347,8 @@ textarea {
   margin-right:7px;
 }
 
+/* TIP */
+
 .tip {
   background:#fff7eb;
   border-left:4px solid var(--gold);
@@ -337,7 +358,9 @@ textarea {
   font-size:.9rem;
 }
 
-button {
+/* ボタン */
+
+button.action {
   background:var(--accent);
   color:white;
   border:0;
@@ -349,7 +372,9 @@ button {
   transition:.15s;
 }
 
-button:hover {background:var(--accent-dark)}
+button.action:hover {
+  background:var(--accent-dark);
+}
 
 button.secondary {
   background:#f4e9dd;
@@ -357,7 +382,9 @@ button.secondary {
   border:1px solid #ead9c8;
 }
 
-button.secondary:hover {background:#ecddcd}
+button.secondary:hover {
+  background:#ecddcd;
+}
 
 button.light {
   background:white;
@@ -365,14 +392,18 @@ button.light {
   border:1px solid var(--line);
 }
 
-button.light:hover {background:#fff8f0}
+button.light:hover {
+  background:#fff8f0;
+}
 
 .actions {
   display:flex;
   flex-wrap:wrap;
   gap:9px;
-  margin-top:18px;
+  margin-top:20px;
 }
+
+/* 得分 */
 
 .score {
   display:none;
@@ -385,6 +416,8 @@ button.light:hover {background:#fff8f0}
   color:var(--accent-dark);
 }
 
+/* 作答預覽 */
+
 .preview {
   background:var(--panel);
   border:1px dashed #d6c3b2;
@@ -393,7 +426,9 @@ button.light:hover {background:#fff8f0}
   margin-top:18px;
 }
 
-.preview h3 {margin-top:0}
+.preview h3 {
+  margin-top:0;
+}
 
 .preview-item {
   padding:10px 0;
@@ -401,35 +436,54 @@ button.light:hover {background:#fff8f0}
   white-space:pre-wrap;
 }
 
-.hidden {display:none}
-
-.print-header {
+.hidden {
   display:none;
 }
 
+/* 印刷 */
+
+.print-header,
 .print-answer {
   display:none;
 }
 
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:.8rem;
-}
+/* 手機版 */
 
 @media(max-width:650px) {
-  .header-inner {
-    align-items:flex-start;
-    flex-direction:column;
+  .steps {
+    grid-template-columns:repeat(3,1fr);
   }
 
-  .steps {grid-template-columns:repeat(2,1fr)}
-  .compare-grid {grid-template-columns:1fr}
-  .panel {padding:17px}
-  h1 {font-size:1.8rem}
-  main {margin:18px auto;padding:0 12px}
-  .hero {padding:20px}
+  .compare-grid {
+    grid-template-columns:1fr;
+  }
+
+  .panel {
+    padding:17px;
+  }
+
+  h1 {
+    font-size:1.8rem;
+  }
+
+  main {
+    margin:18px auto;
+    padding:0 12px;
+  }
+
+  .hero {
+    padding:20px;
+  }
+
+  .teacher-guide {
+    align-items:flex-start;
+    gap:12px;
+    padding:14px;
+  }
+
+  .teacher-image {
+    flex:0 0 75px;
+  }
 }
 
 /* =================================
@@ -450,9 +504,11 @@ footer {
     line-height:1.65;
   }
 
-  /* 頁首、導覽、說明及操作按鈕全部隱藏 */
-  header,
-  footer,
+  /* 共通ヘッダー・フッターなどを非表示 */
+
+  .site-header,
+  .common-footer,
+  .teacher-guide,
   .steps,
   .hero,
   .actions,
@@ -463,27 +519,9 @@ footer {
   .hint,
   .result,
   .score,
-  .preview,
- .grammar-card,
-.compare-grid,
-.choice-question,
-#step1,
-#step3 {
-  display:none !important;
-}
-
-#step4 .print-instruction {
-  display:block !important;
-  background:white !important;
-  border:1px solid #aaa !important;
-  color:#222 !important;
-  margin:14px 0;
-  padding:12px;
-}
-
-#step4 .print-instruction .jp-example {
-  display:none !important;
-}
+  .preview {
+    display:none !important;
+  }
 
   main {
     max-width:100%;
@@ -491,13 +529,15 @@ footer {
     padding:0;
   }
 
-  /* STEP 2、STEP 4 作為印刷範圍 */
-  .step-panel {
+  /* STEP 1は印刷しない */
+
+  #step1 {
     display:none !important;
   }
 
-  #step2,
-  #step4 {
+  /* STEP 2・STEP 3を印刷 */
+
+  .step-panel {
     display:block !important;
     background:white !important;
     border:none !important;
@@ -505,7 +545,13 @@ footer {
     margin:0 !important;
   }
 
-  /* 印刷標題 */
+  #step2,
+  #step3 {
+    display:block !important;
+  }
+
+  /* 印刷タイトル */
+
   .print-header {
     display:block !important;
     margin-bottom:20px;
@@ -543,7 +589,15 @@ footer {
     padding-bottom:4px;
   }
 
-  /* 只保留問題本身 */
+  /* 問題 */
+
+  h3 {
+    color:#222 !important;
+    font-size:13pt;
+    margin:18px 0 8px;
+    break-after:avoid;
+  }
+
   .question {
     display:block !important;
     background:white !important;
@@ -560,69 +614,123 @@ footer {
     font-size:11pt;
   }
 
-  /* STEP 2 輸入欄改成空白 */
-  #step2 textarea,
-  #step2 input[type=text] {
+  /* STEP 2の入力欄は印刷しない */
+
+  #step2 input[type=text],
+  #step2 textarea {
     display:none !important;
   }
 
-  /* STEP 4 隱藏輸入欄，顯示作答空間 */
-  #step4 textarea,
-  #step4 input[type=text] {
+  /* STEP 2の文法説明は印刷しない */
+
+  #step2 .screen-only-explanation {
     display:none !important;
   }
 
-  #step4 .print-answer {
+  /* STEP 2の選択問題は印刷する */
+
+  #step2 .choice-question {
+    display:block !important;
+    background:white !important;
+    border:1px solid #aaa !important;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+
+  #step2 .choice-question label {
+    display:block !important;
+    color:#222 !important;
+  }
+
+  #step2 .choice-question input {
+    appearance:none;
+    -webkit-appearance:none;
+    width:13px;
+    height:13px;
+    border:1px solid #333;
+    border-radius:50%;
+    margin:0 7px 0 0;
+  }
+
+  /* STEP 3の記述欄 */
+
+  #step3 textarea,
+  #step3 input[type=text] {
+    display:none !important;
+  }
+
+  #step3 .print-instruction {
+    display:block !important;
+    background:white !important;
+    border:1px solid #aaa !important;
+    color:#222 !important;
+    margin:14px 0;
+    padding:12px;
+    break-inside:avoid;
+  }
+
+  #step3 .print-instruction .jp-example {
+    display:none !important;
+  }
+
+  #step3 .print-answer {
     display:block !important;
     min-height:65px;
     border-bottom:1px solid #888;
     margin-top:8px;
   }
 
-  #step4 .print-answer.large {
+  #step3 .print-answer.large {
     min-height:105px;
   }
 
-  #step4 .print-answer.final {
+  #step3 .print-answer.final {
     min-height:190px;
   }
 
-  /* STEP 2 的問題不需要額外解答空間 */
+  /* STEP 2には解答スペースを表示しない */
+
   #step2 .print-answer {
     display:none !important;
   }
 
-  /* STEP 4 兩個區塊分頁，避免說明混入 */
-  #step4 .question {
+  #step3 .question {
     margin-bottom:14px;
   }
-
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="brand">
-      ひまちゃんのしっているにほんご
-      <small>hima-nihongo.com</small>
-    </div>
+<!-- 共通ヘッダー -->
 
-    <nav>
-      <a href="http://hima-nihongo.com">首頁</a>
-      <a href="../reorder/index.html">ならべる</a>
-      <a href="../create/index.html">つくる</a>
-      <a href="../speak/index.html">はなせる</a>
+<header class="site-header">
+  <div class="common-nav">
+    <a class="common-brand" href="/" aria-label="首頁">
+      <strong>ひまちゃんのしっているにほんご</strong>
+      <span>Hima醬知道的日文</span>
+    </a>
+
+    <button class="common-menu-toggle" id="menuToggle"
+      aria-label="開啟選單" aria-expanded="false">☰</button>
+
+    <nav class="common-nav-links" id="navLinks" aria-label="主要導覽">
+      <a href="/kotoba-prototype/">ことば</a>
+      <a href="/reorder/">ならべる</a>
+      <a href="/create/">つくる</a>
+      <a href="/speak/">はなせる</a>
+      <a href="/movies.html">動画</a>
+      <a class="nav-contact" href="/contact.html">聯絡我們</a>
     </nav>
   </div>
 </header>
 
 <main>
 
+<!-- 印刷時だけ表示 -->
+
 <div class="print-header">
-  <p>ひまちゃんのしっているにほんご｜hima-nihongo.com</p>
   <h1>N4 前半・文法造句</h1>
   <h2>「～たことがある」「～たことがない」</h2>
   <p>練習講義｜請完成以下練習題。</p>
@@ -632,6 +740,8 @@ footer {
     <span>日期：</span>
   </div>
 </div>
+
+<!-- 標題 -->
 
 <section class="hero">
   <div class="kicker">N4 前半・文法造句</div>
@@ -653,27 +763,42 @@ footer {
   </div>
 </section>
 
+<!-- ひまちゃん先生 -->
+
+<div class="teacher-guide">
+  <div class="teacher-image">
+    <img
+      src="https://hima-nihongo.com/image/hima.jpeg"
+      alt="ひまちゃん">
+  </div>
+
+  <div class="teacher-message">
+    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <p>你好！我是ひまちゃん！</p>
+    <p>今天一起練習如何表達自己曾經做過，或從來沒有做過的事情吧！</p>
+    <p>先確認文法，再一步一步練習，最後試著自己造句喔！</p>
+  </div>
+</div>
+
+<!-- STEP 導覽 -->
+
 <div class="steps">
 
   <button class="step-link active" data-step="1">
-    <strong>📖</strong>確認文法
+    <strong>📖</strong>文法確認
   </button>
 
   <button class="step-link" data-step="2">
-    <strong>✏️</strong>練習造句
+    <strong>✏️</strong>基本練習
   </button>
 
   <button class="step-link" data-step="3">
-    <strong>💡</strong>表達差異
-  </button>
-
-  <button class="step-link" data-step="4">
-    <strong>📄</strong>自己的經驗
+    <strong>📄</strong>練習造句
   </button>
 
 </div>
 
-<!-- STEP 1 -->
+<!-- STEP 1：文法確認 -->
 
 <section class="panel step-panel" id="step1">
 
@@ -746,20 +871,26 @@ footer {
     </p>
   </div>
 
+  <div class="tip">
+    💡 「動詞のた形＋ことがある／ことがない」の形を確認しましょう。
+  </div>
+
   <div class="actions">
-    <button onclick="goStep(2)">下一步：練習造句 →</button>
+    <button class="action" onclick="goStep(2)">
+      下一步：基本練習 →
+    </button>
   </div>
 
 </section>
 
-<!-- STEP 2 -->
+<!-- STEP 2：基本練習 -->
 
 <section class="panel step-panel hidden" id="step2">
 
   <div class="panel-head">
     <div class="step-icon">✏️</div>
     <div>
-      <h2>STEP 2｜練習しましょう</h2>
+      <h2>STEP 2｜基本練習</h2>
       <p class="lead">
         動詞を「た形」に変えて、文を完成させましょう。
       </p>
@@ -828,123 +959,48 @@ footer {
     💡 請注意動詞的「た形」變化。
   </div>
 
-  <div class="actions">
-    <button class="secondary" onclick="goStep(1)">← 上一步</button>
-    <button onclick="checkAnswers()">確認答案</button>
-    <button class="light" onclick="goStep(3)">下一步：表達差異 →</button>
-  </div>
 
-  <div class="score" id="score"></div>
-
-</section>
-
-<!-- STEP 3 -->
-
-<section class="panel step-panel hidden" id="step3">
-
-  <div class="panel-head">
-    <div class="step-icon">💡</div>
-    <div>
-      <h2>STEP 3｜表現の違いを確認しましょう</h2>
-      <p class="lead">
-        確認「曾經有過經驗」與「沒有過經驗」的差異。
-      </p>
-    </div>
-  </div>
-
-  <div class="compare-grid">
-
-    <div class="compare-card">
-      <h3>経験がある</h3>
-      <p><strong>～たことがある</strong></p>
-      <p>私は日本に行ったことがあります。</p>
-      <p class="note">我曾經去過日本。</p>
-    </div>
-
-    <div class="compare-card">
-      <h3>経験がない</h3>
-      <p><strong>～たことがない</strong></p>
-      <p>私は日本に行ったことがありません。</p>
-      <p class="note">我沒有去過日本。</p>
-    </div>
-
-  </div>
-
-  <div class="grammar-card">
-    <h3>ポイント</h3>
-
-    <p>
-      「～たことがある」は、過去の経験があることを表します。
-    </p>
-
-    <p>
-      「～たことがない」は、過去の経験がないことを表します。
-    </p>
-
-    <p class="note">
-      「行ったことがあります」と「行ったことがありません」のように、
-      「こと」の後ろを変えることで、経験の有無を表現できます。
-    </p>
-  </div>
-
-  <h3>次の文の意味を選びましょう。</h3>
-
-  <div class="choice-question">
-    <strong>① 私は韓国に行ったことがあります。</strong>
-    <label><input type="radio" name="c1" value="a"> 我曾經去過韓國。</label>
-    <label><input type="radio" name="c1" value="b"> 我從來沒有去過韓國。</label>
-  </div>
-
-  <div class="choice-question">
-    <strong>② 私は一度も飛行機に乗ったことがありません。</strong>
-    <label><input type="radio" name="c2" value="a"> 我曾經搭過飛機。</label>
-    <label><input type="radio" name="c2" value="b"> 我從來沒有搭過飛機。</label>
-  </div>
-
-  <div class="choice-question">
-    <strong>③ 「食べたことがない」の意味はどちらですか。</strong>
-    <label><input type="radio" name="c3" value="a"> 曾經吃過。</label>
-    <label><input type="radio" name="c3" value="b"> 沒有吃過。</label>
-  </div>
-
-  <div class="tip">
-    💡 請確認日文句子所表達的經驗是肯定還是否定。
-  </div>
 
   <div class="actions">
-    <button class="secondary" onclick="goStep(2)">← 上一步</button>
-    <button onclick="checkChoices()">確認答案</button>
-    <button class="light" onclick="goStep(4)">下一步：提交答案 →</button>
+    <button class="action secondary" onclick="goStep(1)">
+      ← 上一步：文法確認
+    </button>
+
+    <button class="action" onclick="checkAnswers()">
+      確認答案
+    </button>
+
+
+    <button class="action" onclick="goStep(3)">
+      下一步：練習造句 →
+    </button>
   </div>
 
   <div class="score" id="choiceScore"></div>
 
 </section>
 
-<!-- STEP 4 -->
+<!-- STEP 3：練習造句 -->
 
-<section class="panel step-panel hidden" id="step4">
+<section class="panel step-panel hidden" id="step3">
 
   <div class="panel-head">
     <div class="step-icon">📄</div>
     <div>
-      <h2>STEP 4｜自分の経験を書きましょう</h2>
+      <h2>STEP 3｜練習造句</h2>
       <p class="lead">
         請寫出自己曾經做過的事情，以及從來沒有做過的事情。
       </p>
     </div>
   </div>
 
-
-
-<div class="grammar-card print-instruction">
-  <h3>① あなたがしたことがあることを2つ書きなさい。</h3>
-  <p>請寫出兩件你曾經做過的事情。</p>
-  <div class="jp-example">
-    例：私は日本に行ったことがあります。
+  <div class="grammar-card print-instruction">
+    <h3>① あなたがしたことがあることを2つ書きなさい。</h3>
+    <p>請寫出兩件你曾經做過的事情。</p>
+    <div class="jp-example">
+      例：私は日本に行ったことがあります。
+    </div>
   </div>
-</div>
-
 
   <div class="question">
     <div class="question-title">(7)</div>
@@ -958,17 +1014,13 @@ footer {
     <div class="print-answer"></div>
   </div>
 
-
-
-<div class="grammar-card print-instruction">
-  <h3>② あなたがしたことがないことを2つ書きなさい。</h3>
-  <p>請寫出兩件你從來沒有做過的事情。</p>
-  <div class="jp-example">
-    例：私は日本に行ったことがありません。
+  <div class="grammar-card print-instruction">
+    <h3>② あなたがしたことがないことを2つ書きなさい。</h3>
+    <p>請寫出兩件你從來沒有做過的事情。</p>
+    <div class="jp-example">
+      例：私は日本に行ったことがありません。
+    </div>
   </div>
-</div>
-
-
 
   <div class="question">
     <div class="question-title">(9)</div>
@@ -989,9 +1041,17 @@ footer {
   </div>
 
   <div class="actions">
-    <button class="secondary" onclick="goStep(3)">← 上一步</button>
-    <button onclick="makePreview()">確認作答內容</button>
-    <button onclick="window.print()">📄 列印練習題（PDF）</button>
+    <button class="action secondary" onclick="goStep(2)">
+      ← 上一步：基本練習
+    </button>
+
+    <button class="action secondary" onclick="makePreview()">
+      確認作答內容
+    </button>
+
+    <button class="action" onclick="window.print()">
+      📄 列印練習題（PDF）
+    </button>
   </div>
 
   <div class="preview hidden" id="preview">
@@ -1004,12 +1064,20 @@ footer {
 
 </main>
 
-<footer>
-  <a href="https://hima-nihongo.com">
-    ひまちゃんのしっているにほんご<br>
-    hima-nihongo.com
-  </a>
+<!-- 共通フッター -->
+
+<footer class="common-footer">
+  <div class="common-footer-inner">
+    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <nav class="common-footer-links" aria-label="頁尾導覽">
+      <a href="/contact.html">聯絡我們</a>
+      <a href="/privacy.html">隱私權政策</a>
+    </nav>
+    <div class="common-copyright">© Hima醬知道的日文</div>
+  </div>
 </footer>
+
+<script src="/kotoba-prototype/assets/common.js"></script>
 
 <script>
 
@@ -1043,7 +1111,7 @@ function normalizeAnswer(value) {
     .replace(/、/g,"");
 }
 
-// STEP 2 自動批改
+// STEP 2 動詞變化批改
 function checkAnswers() {
 
   const answers = [
@@ -1084,44 +1152,8 @@ function checkAnswers() {
     "你的得分：" + correct + " / 6 題答對";
 }
 
-// STEP 3 選擇題批改
-function checkChoices() {
 
-  const answers = {
-    c1:"a",
-    c2:"b",
-    c3:"b"
-  };
-
-  let correct = 0;
-  let unanswered = 0;
-
-  Object.keys(answers).forEach(name => {
-
-    const selected = document.querySelector(
-      'input[name="' + name + '"]:checked'
-    );
-
-    if (!selected) {
-      unanswered++;
-    } else if (selected.value === answers[name]) {
-      correct++;
-    }
-  });
-
-  const score = document.getElementById("choiceScore");
-  score.style.display = "block";
-
-  if (unanswered > 0) {
-    score.textContent =
-      "還有題目尚未作答，請完成所有題目。";
-  } else {
-    score.textContent =
-      "你的得分：" + correct + " / 3 題答對";
-  }
-}
-
-// STEP 4 作答預覽
+// STEP 3 作答預覽
 function makePreview() {
 
   const previewContent = document.getElementById("previewContent");
@@ -1168,3 +1200,4 @@ function makePreview() {
 
 </body>
 </html>
+
