@@ -7,70 +7,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>はなせる｜hima-nihongo.com</title>
 
-<!-- サイト共通CSS -->
 <link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
 
 <style>
-:root{
+:root {
   --ink:#49382d;
   --muted:#78685d;
-  --accent:#bd7940;
+  --accent:#a96732;
   --accent-soft:#fff2e3;
   --line:#eadfd4;
   --paper:#fffdfb;
 }
 
-*{
+* {
   box-sizing:border-box;
 }
 
-body{
+body {
   margin:0;
   background:#f5f1ec;
   color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,
-  "Segoe UI","Noto Sans TC",sans-serif;
+    "Segoe UI","Noto Sans TC",sans-serif;
   line-height:1.65;
 }
 
-button{
+button {
   font:inherit;
 }
 
-.wrap{
+.wrap {
   max-width:900px;
   margin:28px auto;
   padding:0 16px;
 }
 
-.page{
+.page {
+  overflow:hidden;
   background:var(--paper);
   border:1px solid var(--line);
   border-radius:22px;
-  overflow:hidden;
   box-shadow:0 8px 30px #4d38200c;
 }
 
-
 /* =========================
-   専用ヘッダー
+   タイトル
 ========================= */
 
-.hero{
+.hero {
   padding:28px 30px;
   background:linear-gradient(135deg,#fff0dc,#fff8ef);
 }
 
-.topline{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  color:#805b3b;
-  font-size:13px;
-  font-weight:600;
-}
-
-.pill{
+.pill {
   display:inline-block;
   padding:4px 11px;
   border-radius:99px;
@@ -79,294 +68,201 @@ button{
   font-size:12px;
 }
 
-h1{
-  font-size:36px;
-  line-height:1.2;
-  margin:20px 0 10px;
+h1 {
+  margin:17px 0 7px;
   color:#593b2b;
+  font-size:34px;
+  line-height:1.2;
 }
 
-.lead{
-  font-size:19px;
-  font-weight:650;
-  margin:0 0 8px;
-}
-
-.lead-zh{
+.lead {
+  margin:0;
+  color:#805b3b;
   font-size:17px;
   font-weight:650;
-  color:#805b3b;
-  margin:0 0 13px;
 }
 
-.intro{
-  color:#75543d;
-  margin:0;
-  font-size:14px;
-}
-
-.intro-zh{
-  color:#806b58;
-  font-size:13px;
+.lead-zh {
   margin:5px 0 0;
+  color:#806b58;
+  font-size:15px;
 }
-
 
 /* =========================
    メイン
 ========================= */
 
-.content{
-  padding:28px 30px;
+.content {
+  padding:26px 30px 32px;
 }
 
-h2{
+h2 {
+  margin:0 0 7px;
   font-size:20px;
-  margin:0 0 5px;
 }
 
-.subheading{
-  color:var(--muted);
-  font-size:13px;
+.subheading {
   margin:0 0 16px;
-}
-
-
-/* =========================
-   カテゴリー
-========================= */
-
-.categories{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-
-.category{
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:16px;
-  background:white;
-  text-align:left;
-  cursor:pointer;
-  color:inherit;
-  transition:.15s;
-}
-
-.category:hover{
-  border-color:#d6a06e;
-}
-
-.category.active{
-  border:2px solid var(--accent);
-  background:var(--accent-soft);
-  padding:15px;
-}
-
-.category strong{
-  display:block;
-  font-size:17px;
-}
-
-.category .zh{
-  display:block;
   color:var(--muted);
   font-size:13px;
-  margin-top:3px;
 }
-
-.category small{
-  display:block;
-  color:var(--muted);
-  font-size:12px;
-  margin-top:8px;
-}
-
 
 /* =========================
-   話題一覧
+   ひまちゃん
 ========================= */
 
-.section{
-  margin-top:28px;
-  padding-top:24px;
-  border-top:1px solid var(--line);
-}
-
-.section-note{
-  color:var(--muted);
-  font-size:13px;
-  margin:0 0 14px;
-}
-
-#topicHeading{
-  scroll-margin-top:90px;
-}
-
-.topic-list{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-
-.topic{
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#fff;
-  padding:17px;
+.teacher-guide {
   display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  min-height:190px;
+  align-items:center;
+  gap:18px;
+  margin-bottom:29px;
+  padding:18px;
+  background:#fff8ef;
+  border:1px solid #f0dfca;
+  border-radius:15px;
 }
 
-.topic .tag{
-  font-size:11px;
-  color:#805b3b;
-  background:#fff0dc;
-  padding:4px 9px;
-  border-radius:99px;
-  margin-bottom:10px;
-}
-
-.topic h3{
-  font-size:18px;
-  line-height:1.45;
-  margin:0 0 3px;
-}
-
-.topic .topic-zh{
-  font-size:13px;
-  color:var(--muted);
-  margin:0 0 8px;
-}
-
-.topic p{
-  font-size:13px;
-  color:var(--muted);
-  margin:0 0 12px;
-}
-
-.topic button{
-  margin-top:auto;
-  border:0;
-  border-radius:10px;
-  background:#a96732;
-  color:white;
-  padding:9px 14px;
-  font-size:13px;
-  font-weight:650;
-  cursor:pointer;
-}
-
-.topic button:hover{
-  background:#8e5528;
-}
-
-.topic .preparing{
-  display:inline-block;
-  margin-top:auto;
-  padding:7px 13px;
-  border-radius:10px;
-  background:#f1ede8;
-  color:#87796d;
-  font-size:13px;
-  font-weight:650;
-}
-
-
-/* =========================
-   学習の流れ
-========================= */
-
-.flow{
-  background:#f8f4ef;
-  padding:22px 30px;
-}
-
-.steps{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
+.teacher-image {
+  flex:0 0 105px;
   text-align:center;
 }
 
-.step{
+.teacher-image img {
+  display:block;
+  width:100%;
+  max-width:105px;
+  height:auto;
+  border-radius:12px;
+}
+
+.teacher-message {
+  flex:1;
+  min-width:0;
+}
+
+.teacher-name {
+  margin-bottom:8px;
+  color:#8d572d;
+  font-weight:700;
+}
+
+.teacher-message p {
+  margin:5px 0;
+  font-size:14px;
+}
+
+/* =========================
+   テーマ一覧
+========================= */
+
+.topic-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.topic {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-height:175px;
+  padding:16px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.topic:hover {
+  border-color:#d6a06e;
+  background:#fffaf4;
+}
+
+.topic-number {
+  display:inline-block;
+  margin-bottom:8px;
+  padding:3px 9px;
+  border-radius:99px;
+  background:#fff0dc;
+  color:#805b3b;
+  font-size:11px;
+}
+
+.topic strong {
+  display:block;
+  font-size:17px;
+  line-height:1.45;
+}
+
+.topic-zh {
+  margin-top:4px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.topic-arrow {
+  margin-top:auto;
+  padding-top:10px;
+  color:#a96732;
   font-size:13px;
   font-weight:650;
 }
-
-.step .ico{
-  display:block;
-  font-size:23px;
-  margin-bottom:5px;
-}
-
-.step small{
-  display:block;
-  color:var(--muted);
-  font-weight:400;
-  margin-top:3px;
-}
-
-.footnote{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:18px;
-}
-
 
 /* =========================
    スマートフォン
 ========================= */
 
-@media(max-width:560px){
+@media(max-width:560px) {
 
-  .wrap{
+  .wrap {
     margin:12px auto;
     padding:0 10px;
   }
 
-  .hero,.content{
-    padding:22px 18px;
+  .hero,
+  .content {
+    padding:21px 17px;
   }
 
-  .flow{
-    padding:20px 16px;
+  h1 {
+    font-size:29px;
   }
 
-  h1{
-    font-size:30px;
+  .teacher-guide {
+    align-items:flex-start;
+    gap:12px;
+    padding:13px;
   }
 
-  .lead{
-    font-size:17px;
+  .teacher-image {
+    flex-basis:78px;
   }
 
-  .topic-list{
+  .teacher-image img {
+    max-width:78px;
+  }
+
+  .teacher-message p {
+    font-size:13px;
+  }
+
+  .topic-list {
     grid-template-columns:1fr;
   }
 
-  .steps{
-    grid-template-columns:repeat(2,1fr);
-    row-gap:18px;
-  }
-
-  .topline{
-    align-items:flex-start;
+  .topic {
+    min-height:145px;
   }
 }
-
 </style>
 </head>
 
-
 <body>
 
-
-<!-- =====================
-     共通ヘッダー
-====================== -->
+<!-- 共通ヘッダー -->
 
 <header class="site-header">
   <div class="common-nav">
@@ -398,131 +294,71 @@ h2{
   </div>
 </header>
 
-
 <div class="wrap">
+
 <main class="page">
 
+  <!-- タイトル -->
 
-<!-- =====================
-     はなせる専用ヘッダー
-====================== -->
+  <header class="hero">
 
-<header class="hero">
+    <span class="pill">練習日語會話</span>
 
-  <div class="topline">
-    <span class="pill">訓練會話</span>
-  </div>
+    <h1>はなせる 🗣️</h1>
 
-  <h1>はなせる 🗣️</h1>
+ 
+  </header>
 
-  <p class="lead">
-    日本語で、自分のことを話してみよう！
-  </p>
+  <section class="content">
 
-  <p class="lead-zh">
-    用日文，說說自己的故事吧！
-  </p>
+    <!-- ひまちゃん -->
 
-  <p class="intro">
-    身近なことから、自分の経験や考えまで。
-    いろいろなテーマについて、日本語で話す練習をしましょう。
-  </p>
+    <div class="teacher-guide">
 
-  <p class="intro-zh">
-    從日常生活到自己的經驗與想法，
-    一起練習用日文表達吧！
-  </p>
+      <div class="teacher-image">
+        <img
+          src="https://hima-nihongo.com/image/hima.jpeg"
+          alt="助手ひまちゃん">
+      </div>
 
-</header>
+      <div class="teacher-message">
 
+        <div class="teacher-name">
+          🌻 助手：ひまちゃん
+        </div>
 
-<!-- =====================
-     メインコンテンツ
-====================== -->
+        <p>
+          你好！我是ひまちゃん！
+        </p>
 
-<section class="content">
+        <p>
+          一起用日文聊聊自己的生活、經驗和想法吧！
+        </p>
 
-  <h2>話したいテーマを選ぼう</h2>
+        <p>
+          選擇一個喜歡的主題，和我開始練習日語會話吧！
+        </p>
 
-  <p class="subheading">
-    選擇你想練習的主題
-  </p>
+      </div>
 
-  <div class="categories" id="categories"></div>
+    </div>
 
-  <section class="section">
+    <!-- テーマ一覧 -->
 
-    <h2 id="topicHeading"></h2>
+    <h2>請選擇想練習的主題</h2>
 
-    <p class="subheading" id="topicHeadingZh"></p>
-
-    <p class="section-note">
-      話してみたいテーマを選んでください。
-      <br>
-      請選擇你想練習的主題。
+    <p class="subheading">
+      話したいテーマを選んでください。
     </p>
 
     <div class="topic-list" id="topicList"></div>
 
   </section>
 
-</section>
-
-
-<!-- =====================
-     学習の流れ
-====================== -->
-
-<footer class="flow">
-
-  <h2 style="font-size:18px;margin-bottom:4px">
-    「はなせる」の学習の流れ
-  </h2>
-
-  <p class="subheading">
-    「はなせる」的練習方式
-  </p>
-
-  <div class="steps">
-
-    <div class="step">
-      <span class="ico">❓</span>
-      質問を読む
-      <small>閱讀問題</small>
-    </div>
-
-    <div class="step">
-      <span class="ico">💭</span>
-      自分で考える
-      <small>自己思考</small>
-    </div>
-
-    <div class="step">
-      <span class="ico">🗣️</span>
-      日本語で話す
-      <small>用日文回答</small>
-    </div>
-
-    <div class="step">
-      <span class="ico">🤝</span>
-      会話を楽しむ
-      <small>練習對話</small>
-    </div>
-
-  </div>
-
-  <p class="footnote">
-    一人で話す練習も、相手との会話練習もできます。
-    <br>
-    可以自己練習表達，也可以練習與他人對話。
-  </p>
-
-</footer>
-
-
 </main>
 </div>
 
+<!-- 共通フッター -->
 
 <footer class="common-footer">
   <div class="common-footer-inner">
@@ -543,256 +379,122 @@ h2{
   </div>
 </footer>
 
-
-
-<!-- =====================
-     話題選択JavaScript
-====================== -->
-
 <script>
 
-// カテゴリーと話題のデータ
+/* =========================
+   会話テーマ
+========================= */
 
-const categories = [
+const topics = [
 
-{
- name:"自分について",
- zh:"關於自己",
- items:[
   {
-   title:"自己紹介をしよう",
-   zh:"自我介紹",
-   description:"姓名、出生地、仕事、趣味など、自分の基本情報を紹介する練習です。",
-   link:"001.html",
-   status:"ready"
+    title:"自己紹介",
+    zh:"自我介紹",
+    description:"名前、出身、仕事、趣味など",
+    link:"001.html"
   },
-  {
-   title:"習慣について",
-   zh:"關於生活習慣",
-   description:"自分の習慣、始めた理由、生活の変化などを説明する練習です。",
-   link:"007.html",
-   status:"ready"
-  }
- ]
-},
 
-{
- name:"日常生活と経験",
- zh:"日常生活與經驗",
- items:[
   {
-   title:"毎日の生活",
-   zh:"每天的生活",
-   description:"毎日のスケジュールや生活習慣について話す練習です。",
-   link:"002.html",
-   status:"ready"
+    title:"毎日の生活",
+    zh:"每天的生活",
+    description:"毎日のスケジュールや生活習慣",
+    link:"002.html"
   },
-  {
-   title:"今日のできごと",
-   zh:"今天發生的事情",
-   description:"今日したことや、起きた出来事について話す練習です。",
-   link:"003.html",
-   status:"ready"
-  },
-  {
-   title:"最近の経験",
-   zh:"最近的經驗",
-   description:"最近経験したことや、印象に残ったことについて話す練習です。",
-   link:"005.html",
-   status:"ready"
-  }
- ]
-},
 
-{
- name:"予定と将来",
- zh:"計畫與未來",
- items:[
   {
-   title:"週末の計画",
-   zh:"週末計畫",
-   description:"これからすること、行きたい場所、やってみたいことを話す練習です。",
-   link:"004.html",
-   status:"ready"
+    title:"今日のできごと",
+    zh:"今天發生的事情",
+    description:"今日したことや、起きた出来事",
+    link:"003.html"
   },
-  {
-   title:"これからの目標",
-   zh:"未來的目標",
-   description:"将来の希望や目標、実現したいことについて話す練習です。",
-   link:"008.html",
-   status:"ready"
-  }
- ]
-},
 
-{
- name:"理由と考え",
- zh:"理由與想法",
- items:[
   {
-   title:"理由を話そう",
-   zh:"說說理由",
-   description:"自分の好きなことや行動について、その理由や目的を説明する練習です。",
-   link:"006.html",
-   status:"ready"
+    title:"週末の計画",
+    zh:"週末計畫",
+    description:"予定、行きたい場所、やってみたいこと",
+    link:"004.html"
+  },
+
+  {
+    title:"最近の経験",
+    zh:"最近的經驗",
+    description:"最近経験したことや、印象に残ったこと",
+    link:"005.html"
+  },
+
+  {
+    title:"習慣について",
+    zh:"自己的習慣",
+    description:"自分の習慣や、新しく始めたこと。",
+    link:"006.html"
+  },
+
+  {
+    title:"理由と考え",
+    zh:"理由與想法",
+    description:"好きな理由や、自分の意見",
+    link:"007.html"
+  },
+
+  {
+    title:"これからの目標",
+    zh:"未來的目標",
+    description:"将来の希望や、挑戦したいこと",
+    link:"008.html"
   }
- ]
-}
 
 ];
 
-let selectedCategory=0;
+/* =========================
+   テーマ表示
+========================= */
 
-const categoryList=document.getElementById("categories");
-const topicList=document.getElementById("topicList");
+const topicList = document.getElementById("topicList");
 
+topics.forEach((item,index) => {
 
-// 完成済みの話題数を数える
+  const button = document.createElement("button");
 
-function getReadyCount(category){
+  button.type = "button";
+  button.className = "topic";
 
- return category.items.filter(item=>
-  item.status==="ready"
- ).length;
+  const number = document.createElement("span");
+  number.className = "topic-number";
+  number.textContent = String(index + 1).padStart(2,"0");
 
-}
+  const title = document.createElement("strong");
+  title.textContent = item.title;
 
+  const zh = document.createElement("span");
+  zh.className = "topic-zh";
+  zh.textContent = item.zh;
 
-// カテゴリー一覧を表示
+  const description = document.createElement("span");
+  description.className = "topic-zh";
+  description.textContent = item.description;
 
-function renderCategories(){
+  const arrow = document.createElement("span");
+  arrow.className = "topic-arrow";
+  arrow.textContent = "開始練習 →";
 
- categoryList.innerHTML="";
+  button.append(
+    number,
+    title,
+    zh,
+    description,
+    arrow
+  );
 
- categories.forEach((category,i)=>{
-
-  const button=document.createElement("button");
-
-  button.className="category";
-
-  if(i===selectedCategory){
-   button.classList.add("active");
-  }
-
-  const name=document.createElement("strong");
-  name.textContent=category.name;
-
-  const zh=document.createElement("span");
-  zh.className="zh";
-  zh.textContent=category.zh;
-
-  const count=document.createElement("small");
-
-  const readyCount=getReadyCount(category);
-
-  if(readyCount>0){
-
-   count.textContent=
-    readyCount+"個の話題｜"+readyCount+"個主題";
-
-  }else{
-
-   count.textContent="準備中｜準備中";
-
-  }
-
-  button.append(name,zh,count);
-
-  button.addEventListener("click",()=>{
-
-   selectedCategory=i;
-
-   renderCategories();
-   renderTopics();
-
-   document.getElementById("topicHeading").scrollIntoView({
-     behavior:"smooth",
-     block:"start"
-   });
-
+  button.addEventListener("click", () => {
+    window.location.href = item.link;
   });
 
-  categoryList.appendChild(button);
+  topicList.appendChild(button);
 
- });
-
-}
-
-
-// 選択したカテゴリーの話題を表示
-
-function renderTopics(){
-
- const category=categories[selectedCategory];
-
- document.getElementById("topicHeading").textContent=
-  category.name;
-
- document.getElementById("topicHeadingZh").textContent=
-  category.zh;
-
- topicList.innerHTML="";
-
- category.items.forEach(item=>{
-
-  const card=document.createElement("article");
-  card.className="topic";
-
-  const tag=document.createElement("span");
-  tag.className="tag";
-  tag.textContent=category.name;
-
-  const title=document.createElement("h3");
-  title.textContent=item.title;
-
-  const zh=document.createElement("p");
-  zh.className="topic-zh";
-  zh.textContent=item.zh;
-
-  const desc=document.createElement("p");
-  desc.textContent=item.description;
-
-  card.append(tag,title,zh,desc);
-
-  if(item.status==="ready" && item.link){
-
-   const button=document.createElement("button");
-   button.textContent="查看問題 →";
-
-   button.addEventListener("click",()=>{
-
-    window.location.href=item.link;
-
-   });
-
-   card.appendChild(button);
-
-  }else{
-
-   const preparing=document.createElement("span");
-   preparing.className="preparing";
-   preparing.textContent="準備中｜準備中";
-
-   card.appendChild(preparing);
-
-  }
-
-  topicList.appendChild(card);
-
- });
-
-}
-
-
-// 初期表示
-
-renderCategories();
-renderTopics();
+});
 
 </script>
 
-
-<!-- 共通JavaScript（ナビゲーション用） -->
 <script src="/kotoba-prototype/assets/common.js"></script>
 
 </body>
