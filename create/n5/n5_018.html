@@ -1,11 +1,12 @@
 
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>つくる｜N5「あります・います」</title>
+
+<link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
 
 <style>
 :root {
@@ -32,49 +33,6 @@ body {
   line-height:1.7;
 }
 
-header {
-  background:var(--paper);
-  border-bottom:1px solid var(--line);
-}
-
-.header-inner {
-  max-width:960px;
-  margin:auto;
-  padding:15px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-
-.brand {
-  color:var(--ink);
-  font-weight:800;
-}
-
-.brand small {
-  display:block;
-  color:var(--muted);
-  font-weight:400;
-}
-
-nav {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
-nav a {
-  color:var(--muted);
-  text-decoration:none;
-  font-size:.85rem;
-}
-
-nav a.active {
-  color:var(--accent-dark);
-  font-weight:bold;
-}
-
 main {
   max-width:900px;
   margin:30px auto;
@@ -92,28 +50,59 @@ main {
 .kicker {
   color:var(--accent-dark);
   font-weight:bold;
-  font-size:.8rem;
+  font-size:.85rem;
 }
 
 h1 {
-  font-size:2.2rem;
+  font-size:2rem;
   margin:5px 0;
   color:#593b2b;
 }
 
-.subtitle {color:var(--muted)}
+.subtitle {
+  color:var(--muted);
+  margin:5px 0 0;
+}
 
-.goal {
-  background:#ffffffc9;
-  border:1px solid #f0e2d3;
-  border-radius:12px;
-  padding:12px;
-  margin-top:15px;
+.teacher-guide {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:22px;
+}
+
+.teacher-image {
+  flex:0 0 105px;
+}
+
+.teacher-image img {
+  display:block;
+  width:100%;
+  border-radius:50%;
+}
+
+.teacher-message {
+  flex:1;
+}
+
+.teacher-name {
+  color:var(--accent-dark);
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+.teacher-message p {
+  margin:4px 0;
+  font-size:.92rem;
 }
 
 .steps {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(3,1fr);
   gap:9px;
   margin:20px 0;
 }
@@ -173,8 +162,15 @@ h1 {
   flex-shrink:0;
 }
 
-h2 {font-size:1.25rem;margin:0}
-h3 {font-size:1rem;margin:22px 0 10px}
+h2 {
+  font-size:1.25rem;
+  margin:0;
+}
+
+h3 {
+  font-size:1rem;
+  margin:22px 0 10px;
+}
 
 .lead {
   color:var(--muted);
@@ -209,7 +205,9 @@ h3 {font-size:1rem;margin:22px 0 10px}
   margin-top:10px;
 }
 
-.rule small {color:var(--muted)}
+.rule small {
+  color:var(--muted);
+}
 
 .info-card {
   background:var(--panel);
@@ -219,7 +217,9 @@ h3 {font-size:1rem;margin:22px 0 10px}
   margin-top:14px;
 }
 
-.info-card b {color:var(--accent-dark)}
+.info-card b {
+  color:var(--accent-dark);
+}
 
 .tip {
   background:#fff7eb;
@@ -234,7 +234,7 @@ h3 {font-size:1rem;margin:22px 0 10px}
   border:1px solid var(--line);
   border-radius:13px;
   padding:15px;
-  margin:13px 0;
+  margin:12px 0;
   background:#fffefa;
 }
 
@@ -246,7 +246,7 @@ h3 {font-size:1rem;margin:22px 0 10px}
 .qjp {
   color:var(--accent-dark);
   font-weight:650;
-  font-size:1.02rem;
+  margin:7px 0;
 }
 
 .translation {
@@ -255,8 +255,9 @@ h3 {font-size:1rem;margin:22px 0 10px}
   margin:5px 0 10px;
 }
 
-input[type=text],textarea {
+textarea {
   width:100%;
+  min-height:75px;
   border:1px solid #ddcbbb;
   border-radius:9px;
   padding:10px;
@@ -264,18 +265,12 @@ input[type=text],textarea {
   color:var(--ink);
   background:white;
   outline:none;
-  margin-top:8px;
+  resize:vertical;
 }
 
-input[type=text]:focus,
 textarea:focus {
   border-color:var(--accent);
   box-shadow:0 0 0 3px #bd79401c;
-}
-
-textarea {
-  min-height:75px;
-  resize:vertical;
 }
 
 .choice-row {
@@ -300,12 +295,6 @@ textarea {
   accent-color:var(--accent);
 }
 
-.note {
-  font-size:.8rem;
-  color:var(--muted);
-  margin-top:8px;
-}
-
 .actions {
   display:flex;
   flex-wrap:wrap;
@@ -313,7 +302,7 @@ textarea {
   margin-top:20px;
 }
 
-button {
+button.action {
   background:var(--accent);
   color:white;
   border:0;
@@ -325,7 +314,9 @@ button {
   transition:.15s;
 }
 
-button:hover {background:var(--accent-dark)}
+button.action:hover {
+  background:var(--accent-dark);
+}
 
 button.secondary {
   background:#f4e9dd;
@@ -333,65 +324,81 @@ button.secondary {
   border:1px solid #ead9c8;
 }
 
-button.secondary:hover {background:#ecddcd}
+button.secondary:hover {
+  background:#ecddcd;
+}
 
-.hidden {display:none}
+.hidden {
+  display:none;
+}
+
+/* 印刷用 */
 
 .print-header,
 .print-answer {
   display:none;
 }
 
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:.8rem;
-}
-
-footer a {
-  color:var(--muted);
-}
-
-@media(max-width:650px) {
-  .header-inner {
-    align-items:flex-start;
-    flex-direction:column;
-  }
-
-  .steps {grid-template-columns:repeat(2,1fr)}
-  .rule-grid {grid-template-columns:1fr}
-  .panel {padding:17px}
-  h1 {font-size:1.8rem}
-  main {margin:18px auto;padding:0 12px}
-  .hero {padding:20px}
-}
-
-/* 印刷設定 */
-
 @page {
   size:A4;
   margin:15mm;
 }
 
-@media print {
+@media(max-width:650px) {
+  .steps {
+    grid-template-columns:repeat(3,1fr);
+  }
 
+  .rule-grid {
+    grid-template-columns:1fr;
+  }
+
+  .panel {
+    padding:17px;
+  }
+
+  h1 {
+    font-size:1.8rem;
+  }
+
+  main {
+    margin:18px auto;
+    padding:0 12px;
+  }
+
+  .hero {
+    padding:20px;
+  }
+
+  .teacher-guide {
+    align-items:flex-start;
+    gap:12px;
+    padding:14px;
+  }
+
+  .teacher-image {
+    flex:0 0 75px;
+  }
+}
+
+@media print {
   body {
     background:white !important;
     color:#222 !important;
     font-size:11pt;
-    line-height:1.6;
+    line-height:1.65;
   }
 
-  header,
-  footer,
+  .site-header,
+  .common-footer,
+  .teacher-guide,
   .steps,
   .hero,
   .actions,
   .tip,
   .panel-head,
   .step-icon,
-  .note {
+  .lead {
     display:none !important;
   }
 
@@ -409,7 +416,9 @@ footer a {
     margin:0 !important;
   }
 
-  /* 印刷用タイトル */
+  #step1 {
+    display:none !important;
+  }
 
   .print-header {
     display:block !important;
@@ -420,7 +429,7 @@ footer a {
 
   .print-header h1 {
     color:#222;
-    font-size:19pt;
+    font-size:20pt;
     margin:5px 0;
   }
 
@@ -442,23 +451,9 @@ footer a {
     padding-bottom:4px;
   }
 
-  /* 印刷用文法摘要 */
-
-  .print-grammar {
-    display:block !important;
-    border:1px solid #aaa;
-    padding:10px 13px;
-    margin-bottom:18px;
-    break-inside:avoid;
-  }
-
-  .print-grammar p {
-    margin:4px 0;
-  }
-
   h3 {
     color:#222 !important;
-    font-size:12pt;
+    font-size:13pt;
     margin:18px 0 8px;
     break-after:avoid;
   }
@@ -467,8 +462,8 @@ footer a {
     background:white !important;
     border:1px solid #aaa !important;
     border-radius:5px;
-    padding:11px;
-    margin:9px 0;
+    padding:12px;
+    margin:10px 0;
     break-inside:avoid;
     page-break-inside:avoid;
   }
@@ -480,11 +475,6 @@ footer a {
 
   .translation {
     color:#444 !important;
-  }
-
-  .choice-row {
-    display:flex !important;
-    gap:25px;
   }
 
   .choice {
@@ -503,24 +493,19 @@ footer a {
     margin:0 5px 0 0;
   }
 
-  textarea,
-  input[type=text] {
+  textarea {
     display:none !important;
   }
 
   .print-answer {
     display:block !important;
-    min-height:55px;
+    min-height:65px;
     border-bottom:1px solid #888;
     margin-top:8px;
   }
 
-  .print-answer.medium {
-    min-height:75px;
-  }
-
   .print-answer.large {
-    min-height:100px;
+    min-height:110px;
   }
 
   .example,
@@ -534,46 +519,40 @@ footer a {
   .rule-grid {
     grid-template-columns:repeat(2,1fr);
   }
-
-  #step2,
-  #step3,
-  #step4 {
-    break-before:auto;
-  }
-}
-
-.print-grammar {
-  display:none;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="brand">
-      ひまちゃんのしっているにほんご
-      <small>hima-nihongo.com</small>
-    </div>
+<!-- 共通ヘッダー -->
+<header class="site-header">
+  <div class="common-nav">
+    <a class="common-brand" href="/" aria-label="首頁">
+      <strong>ひまちゃんのしっているにほんご</strong>
+      <span>Hima醬知道的日文</span>
+    </a>
 
-    <nav>
-      <a href="https://hima-nihongo.com">首頁</a>
-      <a href="../reorder/index.html">ならべる</a>
-      <a href="../create/index.html" class="active">つくる</a>
-      <a href="../speak/index.html">はなせる</a>
+    <button class="common-menu-toggle" id="menuToggle"
+      aria-label="開啟選單" aria-expanded="false">☰</button>
+
+    <nav class="common-nav-links" id="navLinks" aria-label="主要導覽">
+      <a href="/kotoba-prototype/">ことば</a>
+      <a href="/reorder/">ならべる</a>
+      <a href="/create/">つくる</a>
+      <a href="/speak/">はなせる</a>
+      <a href="/movies.html">動画</a>
+      <a class="nav-contact" href="/contact.html">聯絡我們</a>
     </nav>
   </div>
 </header>
 
 <main>
 
-<!-- 印刷用タイトル -->
-
+<!-- 印刷時だけ表示 -->
 <div class="print-header">
-  <p>ひまちゃんのしっているにほんご｜hima-nihongo.com</p>
-  <h1>N5｜造句練習</h1>
-  <h2>「あります・います」</h2>
+  <h1>N5・造句練習</h1>
+  <h2>「あります」「います」</h2>
   <p>練習プリント｜請完成以下練習題。</p>
 
   <div class="print-name">
@@ -582,36 +561,35 @@ footer a {
   </div>
 </div>
 
-<!-- 印刷用文法摘要 -->
-
-<div class="print-grammar">
-  <b>文法の確認｜文法確認</b>
-  <p>あります：物品、植物等的存在。</p>
-  <p>います：人、動物的存在。</p>
-  <p>場所に＋物・人が＋あります／います。</p>
-  <p>物・人は＋場所に＋あります／います。</p>
-</div>
-
+<!-- 標題 -->
 <section class="hero">
   <div class="kicker">N5・造句練習</div>
-
-  <h1>「あります・います」</h1>
-
+  <h1>「あります」「います」</h1>
   <p class="subtitle">
-    「あります」和「います」的用法，並練習自己造句。
+    學習使用「あります」和「います」，說明人、動物和物品的存在。
   </p>
-
-  <div class="goal">
-    <b>🎯 本課目標</b><br>
-    學會分辨「あります」和「います」，
-    並使用這兩個文法表達物品、植物、人和動物的存在。
-  </div>
 </section>
 
-<div class="steps">
+<!-- ひまちゃん先生 -->
+<div class="teacher-guide">
+  <div class="teacher-image">
+    <img
+      src="https://hima-nihongo.com/image/hima.jpeg"
+      alt="助手:ひまちゃん">
+  </div>
 
+  <div class="teacher-message">
+    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <p>你好！我是ひまちゃん！</p>
+    <p>一起學習「あります」和「います」的用法，練習說明人和物品的存在吧！</p>
+    <p>先確認文法，再一步一步練習，最後試著自己造句喔！</p>
+  </div>
+</div>
+
+<!-- STEP 導覽 -->
+<div class="steps">
   <button class="step-link active" data-step="1">
-    <strong>📖</strong>文法確認
+    <strong>📖</strong>確認文法
   </button>
 
   <button class="step-link" data-step="2">
@@ -619,114 +597,131 @@ footer a {
   </button>
 
   <button class="step-link" data-step="3">
-    <strong>📝</strong>造句練習
+    <strong>💡</strong>練習造句
   </button>
-
-  <button class="step-link" data-step="4">
-    <strong>💭</strong>自由造句
-  </button>
-
 </div>
 
-<!-- STEP 1：文法確認 -->
-
+<!-- STEP 1：文法 -->
 <section class="panel step-panel" id="step1">
 
   <div class="panel-head">
     <div class="step-icon">📖</div>
     <div>
-      <h2>STEP 1｜文法を確認しましょう</h2>
-      <p class="lead">
-        「あります」和「います」的基本用法。
-      </p>
+      <h2>STEP 1｜確認文法</h2>
+      <p class="lead">先了解「あります」和「います」的差別。</p>
     </div>
   </div>
 
-  <h3>① あります</h3>
+  <h3>① あります（物品、植物等）</h3>
 
-  <div class="rule">
-    <p class="form">物品・植物＋があります</p>
-    <p>用於表示物品或植物的存在。</p>
+  <div class="rule-grid">
+    <article class="rule">
+      <b>基本用法</b>
+      <p class="form">物品・植物＋があります</p>
 
-    <div class="example">
-      机があります。<br>
-      有桌子。<br><br>
-      公園に木があります。<br>
-      公園裡有樹。
-    </div>
+      <div class="example">
+        本があります。<br>
+        有一本書。
+      </div>
+
+      <small>用於物品、植物等沒有生命的事物。</small>
+    </article>
+
+    <article class="rule">
+      <b>場所を表す文</b>
+      <p class="form">場所に＋物があります</p>
+
+      <div class="example">
+        公園に木があります。<br>
+        公園裡有樹。
+      </div>
+
+      <small>說明某個地方有什麼物品或植物。</small>
+    </article>
   </div>
 
-  <h3>② います</h3>
+  <h3>② います（人、動物）</h3>
 
-  <div class="rule">
-    <p class="form">人・動物＋がいます</p>
-    <p>用於表示人或動物的存在。</p>
+  <div class="rule-grid">
+    <article class="rule">
+      <b>基本用法</b>
+      <p class="form">人・動物＋がいます</p>
 
-    <div class="example">
-      先生がいます。<br>
-      有老師。<br><br>
-      家に犬がいます。<br>
-      家裡有狗。
-    </div>
+      <div class="example">
+        先生がいます。<br>
+        有老師。
+      </div>
+
+      <small>用於人和動物。</small>
+    </article>
+
+    <article class="rule">
+      <b>場所を表す文</b>
+      <p class="form">場所に＋人・動物がいます</p>
+
+      <div class="example">
+        教室に学生がいます。<br>
+        教室裡有學生。
+      </div>
+
+      <small>說明某個地方有誰或什麼動物。</small>
+    </article>
   </div>
 
-  <h3>③ 基本句型</h3>
+  <h3>③ 兩種基本句型</h3>
 
   <div class="info-card">
     <b>句型 A｜場所に＋物・人が＋あります／います</b>
-    <p>表示某個地方有什麼東西或什麼人。</p>
+    <p>說明某個地方有什麼。</p>
 
     <div class="example">
-      教室に机があります。<br>
-      教室裡有桌子。<br><br>
-      教室に学生がいます。<br>
-      教室裡有學生。
+      部屋にテレビがあります。<br>
+      房間裡有電視。<br><br>
+      公園に子どもがいます。<br>
+      公園裡有小孩。
     </div>
   </div>
 
   <div class="info-card">
     <b>句型 B｜物・人は＋場所に＋あります／います</b>
-    <p>表示某個東西或人在什麼地方。</p>
+    <p>說明某個物品或人物在哪裡。</p>
 
     <div class="example">
-      机は教室にあります。<br>
-      桌子在教室裡。<br><br>
-      先生は教室にいます。<br>
-      老師在教室裡。
+      テレビは部屋にあります。<br>
+      電視在房間裡。<br><br>
+      子どもは公園にいます。<br>
+      小孩在公園裡。
     </div>
   </div>
 
   <div class="tip">
     💡 記住：
-    <br>物品、植物 → あります
-    <br>人、動物 → います
+    <br>物品、植物使用「あります」。
+    <br>人、動物使用「います」。
   </div>
 
   <div class="actions">
-    <button onclick="goStep(2)">下一步：基本練習 →</button>
+    <button class="action" onclick="goStep(2)">
+      下一步：基本練習 →
+    </button>
   </div>
-
 </section>
 
-<!-- STEP 2：基本練習 3問 -->
-
+<!-- STEP 2：基本練習 -->
 <section class="panel step-panel hidden" id="step2">
 
   <div class="panel-head">
     <div class="step-icon">✏️</div>
     <div>
       <h2>STEP 2｜基本練習</h2>
-      <p class="lead">
-        確認「あります」和「います」的使用方法。
-      </p>
+      <p class="lead">選擇正確的動詞，完成句子。</p>
     </div>
   </div>
 
-  <h3>正しい言葉を選びましょう。</h3>
+  <h3>「あります」和「います」</h3>
 
   <div class="question">
-    <div class="qtitle">Q1．正しい言葉を選びましょう。</div>
-    <p class="qjp">机があります。</p>
+    <div class="qtitle">Q1｜正しい言葉を選びましょう。</div>
     <p class="qjp">机の上に本が（　　　）。</p>
     <p class="translation">桌子上有一本書。</p>
 
@@ -743,7 +738,7 @@ footer a {
   </div>
 
   <div class="question">
-    <div class="qtitle">Q2．正しい言葉を選びましょう。</div>
+    <div class="qtitle">Q2｜正しい言葉を選びましょう。</div>
     <p class="qjp">教室に先生が（　　　）。</p>
     <p class="translation">教室裡有老師。</p>
 
@@ -760,9 +755,9 @@ footer a {
   </div>
 
   <div class="question">
-    <div class="qtitle">Q3．適切な言葉を入れましょう。</div>
-    <p class="qjp">公園に大きな木が（　　　）。</p>
-    <p class="translation">公園裡有一棵大樹。</p>
+    <div class="qtitle">Q3｜正しい言葉を選びましょう。</div>
+    <p class="qjp">公園に猫が（　　　）。</p>
+    <p class="translation">公園裡有貓。</p>
 
     <div class="choice-row">
       <label class="choice">
@@ -777,152 +772,142 @@ footer a {
   </div>
 
   <div class="tip">
-    💡 先判斷句子中的主角是物品、植物，還是人、動物。
+    💡 請先判斷句子中的主語是物品，還是人、動物。
   </div>
 
   <div class="actions">
-    <button class="secondary" onclick="clearChoices()">清除重填</button>
-    <button onclick="goStep(3)">下一步：造句練習 →</button>
-  </div>
+    <button class="action secondary" onclick="goStep(1)">
+      ← 上一步：確認文法
+    </button>
 
+    <button class="action secondary" onclick="clearStep2()">
+      清除重填
+    </button>
+
+    <button class="action" onclick="goStep(3)">
+      下一步：練習造句 →
+    </button>
+  </div>
 </section>
 
-<!-- STEP 3：指定語句造句 4問 -->
-
+<!-- STEP 3：練習造句 -->
 <section class="panel step-panel hidden" id="step3">
 
   <div class="panel-head">
-    <div class="step-icon">📝</div>
+    <div class="step-icon">💡</div>
     <div>
-      <h2>STEP 3｜造句練習</h2>
-      <p class="lead">
-        使用指定的單字和文法，完成日文句子。
-      </p>
+      <h2>STEP 3｜練習造句</h2>
+      <p class="lead">先使用指定的單字造句，再試著自己思考句子。</p>
     </div>
   </div>
 
+  <h3>① 使用指定的單字造句</h3>
+
   <div class="question">
-    <div class="qtitle">Q4．次の言葉を使って文を作りましょう。</div>
-    <p class="qjp">「教室」「机」「あります」</p>
-    <p class="translation">請使用以上單字，寫出教室裡有桌子的句子。</p>
-    <textarea id="q4" placeholder="請寫出完整的日文句子"></textarea>
-    <div class="print-answer medium"></div>
+    <div class="qtitle">Q4｜次の言葉を使って文を作りましょう。</div>
+    <p class="qjp">「教室」「学生」「います」</p>
+    <p class="translation">請使用指定的單字造句。</p>
+    <textarea id="q4" placeholder="請寫出日文句子"></textarea>
+    <div class="print-answer"></div>
   </div>
 
   <div class="question">
-    <div class="qtitle">Q5．次の言葉を使って文を作りましょう。</div>
-    <p class="qjp">「公園」「子ども」「います」</p>
-    <p class="translation">請使用以上單字，寫出公園裡有小孩的句子。</p>
-    <textarea id="q5" placeholder="請寫出完整的日文句子"></textarea>
-    <div class="print-answer medium"></div>
+    <div class="qtitle">Q5｜次の言葉を使って文を作りましょう。</div>
+    <p class="qjp">「公園」「木」「あります」</p>
+    <p class="translation">請使用指定的單字造句。</p>
+    <textarea id="q5" placeholder="請寫出日文句子"></textarea>
+    <div class="print-answer"></div>
   </div>
 
   <div class="question">
-    <div class="qtitle">Q6．次の言葉を使って文を作りましょう。</div>
+    <div class="qtitle">Q6｜次の言葉を使って文を作りましょう。</div>
     <p class="qjp">「家」「犬」「います」</p>
-    <p class="translation">請使用以上單字，寫出家裡有狗的句子。</p>
-    <textarea id="q6" placeholder="請寫出完整的日文句子"></textarea>
-    <div class="print-answer medium"></div>
+    <p class="translation">請使用指定的單字造句。</p>
+    <textarea id="q6" placeholder="請寫出日文句子"></textarea>
+    <div class="print-answer"></div>
   </div>
 
   <div class="question">
-    <div class="qtitle">Q7．次の言葉を使って文を作りましょう。</div>
+    <div class="qtitle">Q7｜次の言葉を使って文を作りましょう。</div>
     <p class="qjp">「部屋」「テレビ」「あります」</p>
-    <p class="translation">請使用以上單字，寫出房間裡有電視的句子。</p>
-    <textarea id="q7" placeholder="請寫出完整的日文句子"></textarea>
-    <div class="print-answer medium"></div>
+    <p class="translation">請使用指定的單字造句。</p>
+    <textarea id="q7" placeholder="請寫出日文句子"></textarea>
+    <div class="print-answer"></div>
   </div>
 
-  <div class="tip">
-    💡 請注意句子的順序，以及「あります」和「います」的選擇。
-  </div>
-
-  <div class="actions">
-    <button class="secondary" onclick="goStep(2)">← 返回基本練習</button>
-    <button onclick="goStep(4)">下一步：自由造句 →</button>
-  </div>
-
-</section>
-
-<!-- STEP 4：自由造句 3問 -->
-
-<section class="panel step-panel hidden" id="step4">
-
-  <div class="panel-head">
-    <div class="step-icon">💭</div>
-    <div>
-      <h2>STEP 4｜自分で考えて書きましょう</h2>
-      <p class="lead">
-        自己思考內容，運用今天學到的文法造句。
-      </p>
-    </div>
-  </div>
+  <h3>② 自分で考えて文を作りましょう</h3>
 
   <div class="question">
-    <div class="qtitle">Q8．自分の部屋について書きましょう。</div>
-    <p class="translation">
-      請寫出一個介紹自己房間裡有什麼物品的句子。
-    </p>
+    <div class="qtitle">Q8｜ある場所に何があるか説明しましょう。</div>
+    <p class="translation">請自己想一個地方，寫出那裡有什麼物品或植物。</p>
+    <div class="example">
+      例：私の部屋にベッドがあります。
+    </div>
     <textarea id="q8" placeholder="請寫出自己的日文句子"></textarea>
     <div class="print-answer large"></div>
   </div>
 
   <div class="question">
-    <div class="qtitle">Q9．自分の家族やペットについて書きましょう。</div>
-    <p class="translation">
-      請寫出一個介紹家裡有誰或有什麼動物的句子。
-    </p>
+    <div class="qtitle">Q9｜ある場所にだれ・何がいるか説明しましょう。</div>
+    <p class="translation">請自己想一個地方，寫出那裡有誰或什麼動物。</p>
+    <div class="example">
+      例：公園に子どもがいます。
+    </div>
     <textarea id="q9" placeholder="請寫出自己的日文句子"></textarea>
     <div class="print-answer large"></div>
   </div>
 
   <div class="question">
-    <div class="qtitle">Q10．自分で場面を考えて文を作りましょう。</div>
+    <div class="qtitle">Q10｜「あります」と「います」を使って文を作りましょう。</div>
     <p class="translation">
-      請自由想像一個場景，使用「あります」或「います」造句。
+      請自己想一個地方，分別使用「あります」和「います」寫出兩個句子。
     </p>
+    <div class="example">
+      例：<br>
+      私の部屋に机があります。<br>
+      私の部屋に猫がいます。
+    </div>
     <textarea id="q10" placeholder="請寫出自己的日文句子"></textarea>
     <div class="print-answer large"></div>
   </div>
 
-  <div class="info-card">
-    <b>🌸 よくできました！</b>
-    <p>
-      最後に、もう一度確認しましょう。
-    </p>
-    <p>
-      ① 物品、植物使用「あります」。<br>
-      ② 人、動物使用「います」。<br>
-      ③ 句子中的助詞和語順是否正確。
-    </p>
+  <div class="tip">
+    💡 最後再確認一次：
+    <br>① 物品、植物使用「あります」。
+    <br>② 人、動物使用「います」。
+    <br>③ 地點使用「に」。
   </div>
 
   <div class="actions">
-    <button onclick="window.print()">
+    <button class="action secondary" onclick="goStep(2)">
+      ← 上一步：基本練習
+    </button>
+
+    <button class="action" onclick="window.print()">
       📄 列印練習題（PDF）
     </button>
-    <button class="secondary" onclick="goStep(3)">
-      ← 返回造句練習
-    </button>
   </div>
-
 </section>
 
 </main>
 
-<footer>
-  <a href="https://hima-nihongo.com">
-    ひまちゃんのしっているにほんご<br>
-    hima-nihongo.com
-  </a>
+<!-- 共通フッター -->
+<footer class="common-footer">
+  <div class="common-footer-inner">
+    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <nav class="common-footer-links" aria-label="頁尾導覽">
+      <a href="/contact.html">聯絡我們</a>
+      <a href="/privacy.html">隱私權政策</a>
+    </nav>
+    <div class="common-copyright">© Hima醬知道的日文</div>
+  </div>
 </footer>
 
+<script src="/kotoba-prototype/assets/common.js"></script>
+
 <script>
-
-// STEP 切換
-
+// STEP切換
 function goStep(n) {
-
   document.querySelectorAll(".step-panel").forEach(panel => {
     panel.classList.add("hidden");
   });
@@ -936,25 +921,26 @@ function goStep(n) {
     );
   });
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0, behavior:"smooth"});
 }
 
-// STEP 按鈕事件
-
+// STEPボタンイベント
 document.querySelectorAll(".step-link").forEach(button => {
   button.addEventListener("click", () => {
     goStep(Number(button.dataset.step));
   });
 });
 
-// 選擇題清除
-
-function clearChoices() {
-  document.querySelectorAll('input[type="radio"]').forEach(input => {
-    input.checked = false;
+// 基本練習をクリア
+function clearStep2() {
+  ["q1","q2","q3"].forEach(name => {
+    document.querySelectorAll(
+      'input[name="' + name + '"]'
+    ).forEach(input => {
+      input.checked = false;
+    });
   });
 }
-
 </script>
 
 </body>
