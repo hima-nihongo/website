@@ -1,0 +1,1141 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つくる｜N5「AはBが～です」</title>
+
+<link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-dark:#985d30;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+  --cream:#f5f1ec;
+  --gold:#d7a64b;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans TC",
+  "PingFang TC",sans-serif;
+  line-height:1.7;
+}
+
+main {
+  max-width:900px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.hero {
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.kicker {
+  color:var(--accent-dark);
+  font-weight:bold;
+  font-size:.85rem;
+}
+
+h1 {
+  font-size:2rem;
+  margin:5px 0;
+  color:#593b2b;
+}
+
+.subtitle {
+  color:var(--muted);
+  margin:5px 0 0;
+}
+
+.goal {
+  background:#ffffffc9;
+  border:1px solid #f0e2d3;
+  border-radius:12px;
+  padding:12px;
+  margin-top:15px;
+}
+
+/* ひまちゃん先生 */
+
+.teacher-guide {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:22px;
+}
+
+.teacher-image {
+  flex:0 0 105px;
+}
+
+.teacher-image img {
+  display:block;
+  width:100%;
+  border-radius:50%;
+}
+
+.teacher-message {
+  flex:1;
+}
+
+.teacher-name {
+  color:var(--accent-dark);
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+.teacher-message p {
+  margin:4px 0;
+  font-size:.92rem;
+}
+
+/* STEP */
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin:20px 0;
+}
+
+.step-link {
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:13px;
+  padding:12px 5px;
+  cursor:pointer;
+  color:var(--muted);
+  font:inherit;
+  font-size:.85rem;
+  transition:.15s;
+}
+
+.step-link strong {
+  display:block;
+  font-size:1.4rem;
+}
+
+.step-link:hover {
+  border-color:#d6a06e;
+  background:#fff8f0;
+}
+
+.step-link.active {
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+  padding:11px 4px;
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+/* パネル */
+
+.panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.panel-head {
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.step-icon {
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  display:grid;
+  place-items:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+
+h2 {
+  font-size:1.25rem;
+  margin:0;
+}
+
+h3 {
+  font-size:1rem;
+  margin:22px 0 10px;
+}
+
+.lead {
+  color:var(--muted);
+  margin:0;
+  font-size:.9rem;
+}
+
+/* 文法カード */
+
+.grammar-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin:14px 0;
+}
+
+.grammar-card h3 {
+  margin:0 0 8px;
+}
+
+.formula {
+  text-align:center;
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  border-radius:10px;
+  padding:12px;
+  font-size:1.05rem;
+  font-weight:bold;
+  margin:12px 0;
+}
+
+.jp-example {
+  background:white;
+  border:1px solid #f0e6dc;
+  border-left:4px solid var(--gold);
+  padding:10px 13px;
+  border-radius:9px;
+  margin-top:10px;
+  font-size:.9rem;
+}
+
+.note {
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+/* 問題 */
+
+.question {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  margin:12px 0;
+  background:#fffefa;
+}
+
+.question-title {
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.question input[type=text],
+textarea {
+  width:100%;
+  border:1px solid #ddcbbb;
+  border-radius:9px;
+  padding:10px;
+  font:inherit;
+  color:var(--ink);
+  background:white;
+  outline:none;
+}
+
+.question input[type=text]:focus,
+textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #bd79401c;
+}
+
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+
+.hint {
+  color:var(--muted);
+  font-size:.8rem;
+  margin-top:6px;
+}
+
+.question-group-title {
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  border-radius:10px;
+  padding:11px 14px;
+  font-weight:bold;
+  margin:22px 0 12px;
+}
+
+/* TIP */
+
+.tip {
+  background:#fff7eb;
+  border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:12px;
+  margin-top:16px;
+  font-size:.9rem;
+}
+
+/* ボタン */
+
+button.action {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  font:inherit;
+  font-weight:bold;
+  transition:.15s;
+}
+
+button.action:hover {
+  background:var(--accent-dark);
+}
+
+button.secondary {
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+}
+
+button.secondary:hover {
+  background:#ecddcd;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:20px;
+}
+
+/* 作答預覽 */
+
+.preview {
+  background:var(--panel);
+  border:1px dashed #d6c3b2;
+  border-radius:13px;
+  padding:15px;
+  margin-top:18px;
+}
+
+.preview h3 {
+  margin-top:0;
+}
+
+.preview-item {
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+  white-space:pre-wrap;
+}
+
+.hidden {
+  display:none;
+}
+
+/* 印刷 */
+
+.print-header,
+.print-answer {
+  display:none;
+}
+
+/* 手機版 */
+
+@media(max-width:650px) {
+  .steps {
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .panel {
+    padding:17px;
+  }
+
+  h1 {
+    font-size:1.8rem;
+  }
+
+  main {
+    margin:18px auto;
+    padding:0 12px;
+  }
+
+  .hero {
+    padding:20px;
+  }
+
+  .teacher-guide {
+    align-items:flex-start;
+    gap:12px;
+    padding:14px;
+  }
+
+  .teacher-image {
+    flex:0 0 75px;
+  }
+}
+
+/* PDF 印刷設定 */
+
+@page {
+  size:A4;
+  margin:15mm;
+}
+
+@media print {
+
+  body {
+    background:white !important;
+    color:#222 !important;
+    font-size:11pt;
+    line-height:1.65;
+  }
+
+  .site-header,
+  .common-footer,
+  .teacher-guide,
+  .steps,
+  .hero,
+  .actions,
+  .tip,
+  .panel-head,
+  .step-icon,
+  .note,
+  .hint,
+  .preview {
+    display:none !important;
+  }
+
+  main {
+    max-width:100%;
+    margin:0;
+    padding:0;
+  }
+
+  #step1 {
+    display:none !important;
+  }
+
+  .step-panel {
+    display:block !important;
+    background:white !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+
+  #step2,
+  #step3 {
+    display:block !important;
+  }
+
+  /* 印刷時はSTEP 2・STEP 3の「例」だけを非表示 */
+  #step2 .grammar-card,
+  #step3 .grammar-card {
+    display:none !important;
+  }
+
+  .print-header {
+    display:block !important;
+    margin-bottom:20px;
+    padding-bottom:12px;
+    border-bottom:2px solid #999;
+  }
+
+  .print-header h1 {
+    color:#222;
+    font-size:20pt;
+    margin:5px 0;
+  }
+
+  .print-header h2 {
+    color:#222;
+    font-size:15pt;
+    margin:5px 0;
+  }
+
+  .print-header p {
+    margin:3px 0;
+    font-size:10pt;
+  }
+
+  .print-name {
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    gap:20px;
+  }
+
+  .print-name span {
+    border-bottom:1px solid #555;
+    flex:1;
+    padding-bottom:4px;
+  }
+
+  h3 {
+    color:#222 !important;
+    font-size:13pt;
+    margin:18px 0 8px;
+    break-after:avoid;
+  }
+
+  .question-group-title {
+    color:#222 !important;
+    background:#eee !important;
+    border:1px solid #aaa;
+  }
+
+  .question {
+    display:block !important;
+    background:white !important;
+    border:1px solid #aaa !important;
+    border-radius:5px;
+    padding:12px;
+    margin:10px 0;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+
+  .question-title {
+    color:#222 !important;
+    font-size:11pt;
+  }
+
+  #step2 input[type=text],
+  #step3 textarea {
+    display:none !important;
+  }
+
+  .print-answer {
+    display:block !important;
+    min-height:35px;
+    border-bottom:1px solid #888;
+    margin-top:8px;
+  }
+
+  #step3 .print-answer {
+    min-height:90px;
+  }
+
+  #step2 .question {
+    margin-bottom:10px;
+  }
+
+  #step3 .question {
+    margin-bottom:14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 共通ヘッダー -->
+
+<header class="site-header">
+  <div class="common-nav">
+    <a class="common-brand" href="/" aria-label="首頁">
+      <strong>ひまちゃんのしっているにほんご</strong>
+      <span>Hima醬知道的日文</span>
+    </a>
+
+    <button class="common-menu-toggle" id="menuToggle"
+      aria-label="開啟選單" aria-expanded="false">☰</button>
+
+    <nav class="common-nav-links" id="navLinks" aria-label="主要導覽">
+      <a href="/kotoba-prototype/">ことば</a>
+      <a href="/reorder/">ならべる</a>
+      <a href="/create/">つくる</a>
+      <a href="/speak/">はなせる</a>
+      <a href="/movies.html">動画</a>
+      <a class="nav-contact" href="/contact.html">聯絡我們</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 印刷時だけ表示 -->
+
+<div class="print-header">
+  <h1>N5・造句</h1>
+  <h2>「AはBが～です」</h2>
+  <p>練習講義｜請完成以下練習題。</p>
+
+  <div class="print-name">
+    <span>姓名：</span>
+    <span>日期：</span>
+  </div>
+</div>
+
+<!-- 標題 -->
+
+<section class="hero">
+  <div class="kicker">N5・造句</div>
+
+  <h1>「AはBが～です」</h1>
+
+  <p class="subtitle">
+    人や場所、物などの特徴や状態を説明するときの表現を勉強しましょう。<br>
+    學習如何使用「AはBが～です」來說明人物、地點及事物的特色或狀態。
+  </p>
+
+  <div class="goal">
+    <b>🎯 本課目標</b><br>
+    「AはBが～です」の形を覚えて、人や場所、物などの特徴を説明できるようになりましょう。
+    <br>
+    學習「AはBが～です」的句型，練習說明人物、地點及事物的特色。
+  </div>
+</section>
+
+<!-- ひまちゃん先生 -->
+
+<div class="teacher-guide">
+  <div class="teacher-image">
+    <img
+      src="https://hima-nihongo.com/image/hima.jpeg"
+      alt="ひまちゃん">
+  </div>
+
+  <div class="teacher-message">
+    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <p>你好！我是ひまちゃん！</p>
+    <p>今天一起學習「AはBが～です」吧！</p>
+    <p>先確認句型的意思和用法，再練習介紹自己的公司、家，以及台灣的特色，最後試著自己造句喔！</p>
+  </div>
+</div>
+
+<!-- STEP 導覽 -->
+
+<div class="steps">
+
+  <button class="step-link active" data-step="1">
+    <strong>📖</strong>文法確認
+  </button>
+
+  <button class="step-link" data-step="2">
+    <strong>✏️</strong>基本練習
+  </button>
+
+  <button class="step-link" data-step="3">
+    <strong>📄</strong>練習造句
+  </button>
+
+</div>
+
+<!-- STEP 1：文法確認 -->
+
+<section class="panel step-panel" id="step1">
+
+  <div class="panel-head">
+    <div class="step-icon">📖</div>
+    <div>
+      <h2>STEP 1｜文法を確認しましょう</h2>
+      <p class="lead">
+        「AはBが～です」の意味と使い方を確認しましょう。
+      </p>
+    </div>
+  </div>
+
+  <div class="grammar-card">
+
+    <h3>① 「AはBが～です」の意味</h3>
+
+    <p>
+      「AはBが～です」は、Aについて、Bの特徴や状態を説明するときに使います。<br>
+      「AはBが～です」用來說明A當中，B這個部分的特色或狀態。
+    </p>
+
+    <div class="formula">
+      A は ＋ B が ＋ 形容詞 ＋ です
+    </div>
+
+    <div class="jp-example">
+      例：台南は食べ物がおいしいです。<br>
+      台南的食物很好吃。
+      <br><br>
+      この会社は社員が多いです。<br>
+      這間公司的員工很多。
+    </div>
+
+  </div>
+
+  <div class="grammar-card">
+
+    <h3>② 「は」と「が」の使い方</h3>
+
+    <p>
+      「は」は、何について話すのかを表します。<br>
+      「は」表示這句話要談論的主題。
+    </p>
+
+    <p>
+      「が」は、その主題の中で、どの部分の特徴を説明するのかを表します。<br>
+      「が」表示要說明主題中的哪一個部分。
+    </p>
+
+    <div class="formula">
+      A は ＋ B が ＋ ～です
+    </div>
+
+    <div class="jp-example">
+      台南は食べ物がおいしいです。
+      <br>
+      A：台南（談論的主題）
+      <br>
+      B：食べ物（要說明的部分）
+      <br>
+      ～です：おいしい（食物的特色）
+    </div>
+
+    <div class="jp-example">
+      この会社は社員が多いです。
+      <br>
+      A：この会社（談論的主題）
+      <br>
+      B：社員（要說明的部分）
+      <br>
+      ～です：多い（員工的狀態）
+    </div>
+
+  </div>
+
+  <div class="grammar-card">
+
+    <h3>③ いろいろな形容詞と一緒に使えます</h3>
+
+    <p>
+      「AはBが～です」の「～」には、い形容詞やな形容詞などを使うことができます。<br>
+      「AはBが～です」中的「～」，可以使用い形容詞或な形容詞等。
+    </p>
+
+    <div class="jp-example">
+      台湾は食べ物がおいしいです。<br>
+      台灣的食物很好吃。
+      <br><br>
+      台湾はコンビニが多いです。<br>
+      台灣的便利商店很多。
+      <br><br>
+      台湾は夜市が有名です。<br>
+      台灣的夜市很有名。
+      <br><br>
+      台湾は交通が便利です。<br>
+      台灣的交通很方便。
+    </div>
+
+  </div>
+
+  <div class="tip">
+    💡 「Aは」で話題を示し、「Bが」でその特徴を説明します。
+    <br>
+    小提醒：「Aは」表示談論的主題，「Bが」表示要說明的部分。
+  </div>
+
+  <div class="actions">
+    <button class="action" onclick="goStep(2)">
+      下一步：基本練習 →
+    </button>
+  </div>
+
+</section>
+
+<!-- STEP 2：基本練習 -->
+
+<section class="panel step-panel hidden" id="step2">
+
+  <div class="panel-head">
+    <div class="step-icon">✏️</div>
+    <div>
+      <h2>STEP 2｜基本練習</h2>
+      <p class="lead">
+        次の問題に答えなさい。
+      </p>
+    </div>
+  </div>
+
+  <div class="question-group-title">
+    ① 「AはBが～です」の文を作りましょう。
+  </div>
+
+  <p class="lead">
+    請使用「AはBが～です」的句型，將下列詞語組合成完整的句子。
+  </p>
+
+  <div class="question">
+    <div class="question-title">(1)</div>
+    <p>台南 ＋ 食べ物 ＋ おいしいです</p>
+    <p>→ __________________________________________。</p>
+    <input id="q1" type="text" placeholder="請寫出完整句子">
+    <div class="print-answer"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">(2)</div>
+    <p>この会社 ＋ 社員 ＋ 多いです</p>
+    <p>→ __________________________________________。</p>
+    <input id="q2" type="text" placeholder="請寫出完整句子">
+    <div class="print-answer"></div>
+  </div>
+
+  <div class="question-group-title">
+    ② 「AはBが～です」の形を使って、自分のことを説明しましょう。
+  </div>
+
+  <p class="lead">
+    請使用「AはBが～です」的句型，介紹自己的公司和家。
+  </p>
+
+  <div class="grammar-card">
+    <b>例：</b><br>
+    A：あなたの町はどうですか。<br>
+    B：私の町は交通が便利です。
+  </div>
+
+  <div class="question">
+    <div class="question-title">(3) あなたの会社はどうですか。</div>
+    <p>你的公司怎麼樣？</p>
+    <p>私の会社は（　　　　　　）が（　　　　　　）です。</p>
+    <input id="q3" type="text" placeholder="請填入兩個詞語，例如：社員、親切">
+    <div class="print-answer"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">(4) あなたの家はどうですか。</div>
+    <p>你的家怎麼樣？</p>
+    <p>私の家は（　　　　　　）が（　　　　　　）です。</p>
+    <input id="q4" type="text" placeholder="請填入兩個詞語，例如：部屋、広い">
+    <div class="print-answer"></div>
+  </div>
+
+  <div class="question-group-title">
+    ③ 「AはBが～です」の形を使って、台湾のことを説明しましょう。
+  </div>
+
+  <p class="lead">
+    針對「台灣」這個整體，說明其中B這個部分的特色。
+  </p>
+
+  <div class="question">
+    <div class="question-title">(5)</div>
+    <p>台湾は食べ物が（　　　　　　）です。</p>
+    <p>台灣的食物很＿＿＿＿。</p>
+    <input id="q5" type="text" placeholder="請填入適當的形容詞">
+    <div class="print-answer"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">(6)</div>
+    <p>台湾はコンビニが（　　　　　　）です。</p>
+    <p>台灣的便利商店很＿＿＿＿。</p>
+    <input id="q6" type="text" placeholder="請填入適當的形容詞">
+    <div class="print-answer"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">(7)</div>
+    <p>台湾は（　　　　　　）が有名です。</p>
+    <p>台灣的＿＿＿＿很有名。</p>
+    <input id="q7" type="text" placeholder="請填入適當的名詞">
+    <div class="print-answer"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">(8)</div>
+    <p>台湾は（　　　　　　）が便利です。</p>
+    <p>台灣的＿＿＿＿很方便。</p>
+    <input id="q8" type="text" placeholder="請填入適當的名詞">
+    <div class="print-answer"></div>
+  </div>
+
+  <div class="tip">
+    💡 自分の考えで、台湾の特徴を説明してみましょう。
+    <br>
+    請試著用自己的想法，介紹台灣的特色。
+  </div>
+
+  <div class="actions">
+    <button class="action secondary" onclick="goStep(1)">
+      ← 上一步：文法確認
+    </button>
+
+    <button class="action secondary" onclick="toggleAnswers()">
+      參考答案
+    </button>
+
+    <button class="action secondary" onclick="clearAnswers()">
+      清除答案
+    </button>
+
+    <button class="action" onclick="goStep(3)">
+      下一步：練習造句 →
+    </button>
+  </div>
+
+  <div class="preview hidden" id="answerArea">
+    <h3>🌻 参考答案（範例）</h3>
+
+    <div class="preview-item">
+      <b>(1)</b> 台南は食べ物がおいしいです。
+    </div>
+
+    <div class="preview-item">
+      <b>(2)</b> この会社は社員が多いです。
+    </div>
+
+    <div class="preview-item">
+      <b>(3)</b> 私の会社は社員が親切です。
+    </div>
+
+    <div class="preview-item">
+      <b>(4)</b> 私の家は部屋が広いです。
+    </div>
+
+    <div class="preview-item">
+      <b>(5)</b> おいしい
+    </div>
+
+    <div class="preview-item">
+      <b>(6)</b> 多い
+    </div>
+
+    <div class="preview-item">
+      <b>(7)</b> 夜市
+    </div>
+
+    <div class="preview-item">
+      <b>(8)</b> 交通
+    </div>
+
+    <p class="note">
+      ※（3）・（4）は自分の会社や家に合った言葉を入れてください。<br>
+      ※（5）～（8）は、ほかの言葉を使って説明してもかまいません。
+    </p>
+  </div>
+
+</section>
+
+<!-- STEP 3：練習造句 -->
+
+<section class="panel step-panel hidden" id="step3">
+
+  <div class="panel-head">
+    <div class="step-icon">📄</div>
+    <div>
+      <h2>STEP 3｜自分で文を作りましょう</h2>
+      <p class="lead">
+        「AはBが～です」の形を使って、文を作りましょう。
+      </p>
+    </div>
+  </div>
+
+  <p class="lead">
+    請使用「AはBが～です」的句型，自己造句。
+  </p>
+
+  <div class="grammar-card">
+    <b>例：</b><br>
+    日本は電車が便利です。<br>
+    日本的電車很方便。
+    <br><br>
+    私の町は公園が多いです。<br>
+    我住的城鎮公園很多。
+  </div>
+
+  <div class="question">
+    <div class="question-title">
+      (9) 自分の好きな場所や人について、文を作りましょう。
+    </div>
+
+    <p>
+      「AはBが～です」の形を使って、自由に文を作ってください。
+    </p>
+
+    <p class="hint">
+      提示：自分の町、学校、友達、家族などについて書いてみましょう。
+    </p>
+
+    <textarea id="q9" placeholder="例：私の町は公園が多いです。"></textarea>
+    <div class="print-answer"></div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">
+      (10) 台湾や日本の特徴について、もう一つ文を作りましょう。
+    </div>
+
+    <p>
+      「AはBが～です」の形を使って、自由に文を作ってください。
+    </p>
+
+    <p class="hint">
+      提示：食べ物、交通、建物、自然、季節などについて考えてみましょう。
+    </p>
+
+    <textarea id="q10" placeholder="例：台湾は夜市が有名です。"></textarea>
+    <div class="print-answer"></div>
+  </div>
+
+  <div class="tip">
+    💡 「AはBが～です」の形を使って、いろいろな特徴を説明してみましょう。
+    <br>
+    試著使用「AはBが～です」的句型，介紹各種特色。
+    <br><br>
+    使える表現：
+    <br>
+    ・私の町は＿＿＿が多いです。
+    <br>
+    ・台湾は＿＿＿が有名です。
+    <br>
+    ・日本は＿＿＿が便利です。
+  </div>
+
+  <div class="actions">
+    <button class="action secondary" onclick="goStep(2)">
+      ← 上一步：基本練習
+    </button>
+
+    <button class="action secondary" onclick="makePreview()">
+      確認作答內容
+    </button>
+
+    <button class="action" onclick="window.print()">
+      📄 列印練習題（PDF）
+    </button>
+  </div>
+
+  <div class="preview hidden" id="preview">
+    <h3>📝 你的作答內容</h3>
+    <p class="note">以下顯示你輸入的答案。</p>
+    <div id="previewContent"></div>
+  </div>
+
+</section>
+
+</main>
+
+<!-- 共通フッター -->
+
+<footer class="common-footer">
+  <div class="common-footer-inner">
+    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <nav class="common-footer-links" aria-label="頁尾導覽">
+      <a href="/contact.html">聯絡我們</a>
+      <a href="/privacy.html">隱私權政策</a>
+    </nav>
+    <div class="common-copyright">© Hima醬知道的日文</div>
+  </div>
+</footer>
+
+<script src="/kotoba-prototype/assets/common.js"></script>
+
+<script>
+
+// STEP 切換
+function goStep(n) {
+
+  document.querySelectorAll(".step-panel").forEach(p => {
+    p.classList.add("hidden");
+  });
+
+  document.getElementById("step" + n).classList.remove("hidden");
+
+  document.querySelectorAll(".step-link").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.step) === n);
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// STEP 按鈕事件
+document.querySelectorAll(".step-link").forEach(b => {
+  b.addEventListener("click", () => goStep(Number(b.dataset.step)));
+});
+
+// 参考答案の表示・非表示
+function toggleAnswers() {
+  document.getElementById("answerArea").classList.toggle("hidden");
+}
+
+// STEP 2の入力内容を消去
+function clearAnswers() {
+  document.querySelectorAll("#step2 input[type=text]").forEach(input => {
+    input.value = "";
+  });
+}
+
+// STEP 3 作答預覽
+function makePreview() {
+
+  const previewContent = document.getElementById("previewContent");
+
+  const items = [
+    {number:1,label:"台南の食べ物についての文"},
+    {number:2,label:"会社の社員についての文"},
+    {number:3,label:"自分の会社について"},
+    {number:4,label:"自分の家について"},
+    {number:5,label:"台湾の食べ物について"},
+    {number:6,label:"台湾のコンビニについて"},
+    {number:7,label:"台湾の有名なもの"},
+    {number:8,label:"台湾の便利なもの"},
+    {number:9,label:"自分で作った文"},
+    {number:10,label:"台湾や日本について作った文"}
+  ];
+
+  previewContent.innerHTML = "";
+
+  items.forEach(item => {
+
+    const value = document.getElementById(
+      "q" + item.number
+    ).value.trim();
+
+    const div = document.createElement("div");
+    div.className = "preview-item";
+
+    const title = document.createElement("strong");
+    title.textContent = "(" + item.number + ") " + item.label;
+
+    const answer = document.createElement("div");
+    answer.textContent = value || "（尚未填寫）";
+
+    div.appendChild(title);
+    div.appendChild(answer);
+
+    previewContent.appendChild(div);
+  });
+
+  document.getElementById("preview").classList.remove("hidden");
+
+  document.getElementById("preview").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+</script>
+
+</body>
+</html>
