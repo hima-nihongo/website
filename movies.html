@@ -1,664 +1,998 @@
 
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fbf8f1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f1">
 
-<title>動画｜ひまちゃんのしっているにほんご</title>
+  <title>動画｜ひまちゃんのしっているにほんご</title>
 
-<!-- 共通CSS -->
-<link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
+  <meta
+    name="description"
+    content="YouTube 頻道「Hima醬Life」推出的「Hima醬知道的日文」系列影片。和ひまちゃん一起輕鬆接觸日文！"
+  >
 
-<style>
-:root {
-  --ink: #49382d;
-  --muted: #78685d;
-  --accent: #bd7940;
-  --line: #eadfd4;
-  --paper: #fffdfb;
-  --panel: #f8f4ef;
-}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="Hima醬知道的日文">
+  <meta property="og:title" content="動画｜Hima醬知道的日文">
+  <meta
+    property="og:description"
+    content="歡迎觀看「Hima醬知道的日文」系列影片，輕鬆接觸日文！"
+  >
+  <meta property="og:url" content="https://hima-nihongo.com/movies.html">
+  <meta
+    property="og:image"
+    content="https://hima-nihongo.com/image/hima.jpeg"
+  >
 
-* {
-  box-sizing: border-box;
-}
+  <style>
+    :root {
+      --ink: #38382f;
+      --muted: #77766d;
+      --paper: #fffefa;
+      --cream: #f8f3e9;
+      --yellow: #f2d879;
+      --green: #74866f;
+      --pink: #e9c9bd;
+      --line: #eae4d8;
+      --white: #fff;
+      --shadow: 0 14px 38px rgba(69, 58, 38, .08);
+      --radius: 24px;
+    }
 
-body {
-  margin: 0;
-  background: #f5f1ec;
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-  line-height: 1.65;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-button {
-  font: inherit;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-.wrap {
-  max-width: 1100px;
-  margin: 28px auto;
-  padding: 0 16px;
-}
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Noto Sans TC",
+        "Microsoft JhengHei",
+        sans-serif;
+      line-height: 1.8;
+    }
 
-.page {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 8px 30px #4d38200c;
-}
+    a {
+      color: inherit;
+    }
 
-/* ページ紹介 */
+    button {
+      font: inherit;
+    }
 
-.hero {
-  padding: 28px 30px;
-  background: linear-gradient(135deg, #fff0dc, #fff8ef);
-}
+    /* ===== Header ===== */
 
-.pill {
-  display: inline-block;
-  padding: 4px 11px;
-  border-radius: 99px;
-  background: #fff0dc;
-  color: #805b3b;
-  font-size: 12px;
-  font-weight: 700;
-}
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 254, 250, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
 
-h1 {
-  margin: 12px 0 8px;
-  color: #593b2b;
-  font-size: clamp(27px, 5vw, 34px);
-  line-height: 1.25;
-}
+    .header-inner {
+      width: min(1120px, calc(100% - 44px));
+      min-height: 78px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
 
-.lead {
-  margin: 0;
-  color: #593b2b;
-  font-size: 16px;
-  font-weight: 600;
-}
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
 
-/* 動画一覧 */
+    .brand-jp {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
 
-.content {
-  padding: 28px 30px;
-}
+    .brand-cn {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: .72rem;
+      letter-spacing: .04em;
+    }
 
-.section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 17px;
-}
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
 
-.section-head h2 {
-  margin: 0;
-  color: #593b2b;
-  font-size: 20px;
-}
+    .main-nav a {
+      padding: 8px 11px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
 
-#count {
-  padding: 5px 11px;
-  border-radius: 99px;
-  background: #fff0dc;
-  color: #805b3b;
-  font-size: 12px;
-  white-space: nowrap;
-}
+    .main-nav a:hover {
+      color: var(--ink);
+      background: var(--cream);
+    }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
+    .main-nav a[aria-current="page"] {
+      color: var(--ink);
+      background: #f6edcf;
+    }
 
-/* 動画カード */
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
 
-.video-card {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: #fff;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  box-shadow: 0 4px 16px #4d382008;
-  transition: transform .15s, border-color .15s, box-shadow .15s;
-}
+    /* ===== Main ===== */
 
-.video-card:hover {
-  transform: translateY(-2px);
-  border-color: #d6a06e;
-  box-shadow: 0 7px 20px #4d382012;
-}
+    .page {
+      width: min(1120px, calc(100% - 44px));
+      margin: 48px auto 80px;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
 
-.thumb {
-  position: relative;
-  display: grid;
-  aspect-ratio: 9 / 14;
-  place-items: center;
-  overflow: hidden;
-  background: #f0e9e1;
-}
+    /* Hero */
 
-.thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+    .hero {
+      padding: clamp(28px, 5vw, 52px);
+      background:
+        linear-gradient(135deg, #f8f3e9 0%, #fff9ed 100%);
+    }
 
-.play {
-  position: absolute;
-  display: grid;
-  width: 48px;
-  height: 48px;
-  padding-left: 3px;
-  place-items: center;
-  border-radius: 50%;
-  background: #fffff0;
-  color: #a96732;
-  font-size: 21px;
-  box-shadow: 0 3px 14px #38231225;
-}
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--green);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
 
-.card-title {
-  padding: 12px 13px 14px;
-  font-size: .95rem;
-  font-weight: 700;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
+    h1 {
+      margin: 0 0 14px;
+      color: var(--ink);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.35;
+      letter-spacing: .02em;
+    }
 
-.card-title small {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: .76rem;
-  font-weight: 400;
-}
+    .lead {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: .98rem;
+      line-height: 1.9;
+    }
 
-/* 動画がない場合 */
+    /* Video section */
 
-.empty {
-  grid-column: 1 / -1;
-  padding: 22px;
-  border: 1px dashed #d9c8b8;
-  border-radius: 13px;
-  background: var(--panel);
-  color: var(--muted);
-  text-align: center;
-}
+    .content {
+      padding: clamp(24px, 4vw, 42px);
+    }
 
-/* 動画再生モーダル */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
 
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: #24180fdb;
-}
+    .section-head h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      color: var(--ink);
+      font-size: 1.25rem;
+    }
 
-.modal.open {
-  display: flex;
-}
+    .section-head h2::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 24px;
+      border-radius: 99px;
+      background: var(--yellow);
+    }
 
-.dialog {
-  position: relative;
-  width: min(440px, 100%);
-  overflow: hidden;
-  border: 1px solid #ffffff24;
-  border-radius: 18px;
-  background: #17120f;
-  box-shadow: 0 15px 60px #0006;
-}
+    #count {
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--green);
+      font-size: .82rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
 
-.dialog iframe {
-  display: block;
-  width: 100%;
-  max-height: 82vh;
-  aspect-ratio: 9 / 16;
-  border: 0;
-}
+    /* Video grid */
 
-.close {
-  position: absolute;
-  top: 9px;
-  right: 9px;
-  z-index: 1;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-}
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
 
-.close:hover {
-  background: #fff0dc;
-}
+    /* Video card */
 
-/* レスポンシブ */
+    .video-card {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--white);
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(69, 58, 38, .05);
+      transition:
+        transform .2s,
+        border-color .2s,
+        box-shadow .2s;
+    }
 
-@media (min-width: 620px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 17px;
-  }
-}
+    .video-card:hover {
+      transform: translateY(-3px);
+      border-color: #d9c58b;
+      box-shadow: 0 9px 24px rgba(69, 58, 38, .1);
+    }
 
-@media (min-width: 900px) {
-  .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-  }
-}
+    .video-card:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
+    }
 
-@media (max-width: 560px) {
-  .wrap {
-    margin: 12px auto;
-    padding: 0 10px;
-  }
+    .thumb {
+      position: relative;
+      display: grid;
+      aspect-ratio: 9 / 14;
+      place-items: center;
+      overflow: hidden;
+      background: var(--cream);
+    }
 
-  .hero,
-  .content {
-    padding: 22px 18px;
-  }
+    .thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-  .card-title {
-    padding: 10px 11px 12px;
-    font-size: .9rem;
-  }
+    .play {
+      position: absolute;
+      display: grid;
+      width: 50px;
+      height: 50px;
+      padding-left: 3px;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 254, 250, .95);
+      color: var(--green);
+      font-size: 21px;
+      box-shadow: 0 3px 14px rgba(56, 56, 47, .16);
+      transition: transform .2s;
+    }
 
-  .play {
-    width: 43px;
-    height: 43px;
-  }
-}
-</style>
+    .video-card:hover .play {
+      transform: scale(1.1);
+    }
+
+    .card-title {
+      padding: 13px 14px 15px;
+      font-size: .94rem;
+      font-weight: 750;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .card-title small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 400;
+    }
+
+    /* Empty state */
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 28px 20px;
+      border: 1px dashed #d9cdb8;
+      border-radius: 16px;
+      background: var(--cream);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ===== Video modal ===== */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(35, 31, 25, .88);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .dialog {
+      position: relative;
+      width: min(440px, 100%);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 20px;
+      background: #17120f;
+      box-shadow: 0 15px 60px rgba(0, 0, 0, .35);
+    }
+
+    .dialog iframe {
+      display: block;
+      width: 100%;
+      max-height: 82vh;
+      aspect-ratio: 9 / 16;
+      border: 0;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+    }
+
+    .close:hover {
+      background: var(--cream);
+    }
+
+    .close:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    /* ===== Footer ===== */
+
+    .site-footer {
+      padding: 30px 0;
+      background: var(--cream);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      width: min(1120px, calc(100% - 44px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      font-size: .84rem;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .copyright {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    /* ===== Responsive ===== */
+
+    @media (min-width: 620px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .header-inner {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 12px 22px 18px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 12px 20px rgba(69, 58, 38, .06);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+      }
+
+      .main-nav.open {
+        display: flex;
+      }
+
+      .main-nav a {
+        padding: 10px 14px;
+      }
+
+      .page {
+        margin: 32px auto 60px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner,
+      .footer-inner {
+        width: calc(100% - 32px);
+      }
+
+      .page {
+        width: calc(100% - 32px);
+        margin-top: 20px;
+        border-radius: 20px;
+      }
+
+      .hero {
+        padding: 26px 20px;
+      }
+
+      .content {
+        padding: 24px 18px;
+      }
+
+      .grid {
+        gap: 12px;
+      }
+
+      .card-title {
+        padding: 10px 11px 12px;
+        font-size: .88rem;
+      }
+
+      .play {
+        width: 43px;
+        height: 43px;
+        font-size: 19px;
+      }
+
+      .section-head h2 {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- =================================
-     共通ヘッダー
-================================= -->
+  <!-- ===== Header ===== -->
 
-<header class="site-header">
+  <header class="site-header">
+    <div class="header-inner">
 
-  <div class="common-nav">
+      <a class="brand" href="/">
+        <span class="brand-jp">ひまちゃんのしっているにほんご</span>
+        <span class="brand-cn">Hima醬知道的日文</span>
+      </a>
 
-    <a class="common-brand" href="/" aria-label="首頁">
-      <strong>ひまちゃんのしっているにほんご</strong>
-      <span>Hima醬知道的日文</span>
-    </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="開啟選單"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        ☰
+      </button>
 
-    <button
-      class="common-menu-toggle"
-      id="menuToggle"
-      type="button"
-      aria-label="開啟選單"
-      aria-expanded="false"
-      aria-controls="navLinks">
-      ☰
-    </button>
+      <nav class="main-nav" id="mainNav">
+        <a href="/kotoba-prototype/">ことば</a>
+        <a href="/reorder/">ならべる</a>
+        <a href="/create/">つくる</a>
+        <a href="/speak/">はなせる</a>
+        <a href="/movies.html" aria-current="page">動画</a>
+        <a href="/contact.html">聯絡我們</a>
+      </nav>
 
-    <nav
-      class="common-nav-links"
-      id="navLinks"
-      aria-label="主要導覽">
-
-      <a href="/kotoba-prototype/">ことば</a>
-      <a href="/reorder/">ならべる</a>
-      <a href="/create/">つくる</a>
-      <a href="/speak/">はなせる</a>
-      <a href="/movies.html">動画</a>
-      <a class="nav-contact" href="/contact.html">聯絡我們</a>
-
-    </nav>
-
-  </div>
-
-</header>
-
-
-<!-- =================================
-     メインコンテンツ
-================================= -->
-
-<div class="wrap">
-
-<main class="page">
-
-  <!-- 動画ページ紹介 -->
-
-  <header class="hero">
-
-
-    <h1>🎬 動画一覧</h1>
-
-    <p class="lead">
-      YouTube 頻道「Hima醬Life」推出的「Hima醬知道的日文」系列影片。<br>
-      歡迎大家有空來看看、放鬆一下！喜歡的話，別忘了訂閱喔！
-    </p>
-
+    </div>
   </header>
 
 
-  <!-- 動画一覧 -->
+  <!-- ===== Main ===== -->
 
-  <section class="content">
+  <main class="page">
 
-    <div class="section-head">
-      <h2>🎬 動画一覧</h2>
-      <span id="count"></span>
+    <!-- Page introduction -->
+
+    <header class="hero">
+      <span class="eyebrow">A LITTLE BREAK</span>
+
+      <h1>🎬 動画一覧</h1>
+
+      <p class="lead">
+        YouTube 頻道「Hima醬Life」推出的「Hima醬知道的日文」系列影片。
+        <br>
+        歡迎大家有空來看看、放鬆一下！喜歡的話，別忘了訂閱喔！
+      </p>
+    </header>
+
+
+    <!-- Video list -->
+
+    <section class="content">
+
+      <div class="section-head">
+        <h2>🎬 動画一覧</h2>
+        <span id="count" aria-live="polite"></span>
+      </div>
+
+      <div class="grid" id="videoGrid"></div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ===== Footer ===== -->
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <a class="footer-brand" href="/">
+        ひまちゃんのしっているにほんご
+      </a>
+
+      <nav class="footer-links" aria-label="頁尾導覽">
+        <a href="/">回到首頁 ↑</a>
+        <a href="/contact.html">聯絡我們</a>
+        <a href="/privacy.html">隱私權政策</a>
+      </nav>
+
     </div>
 
-    <div class="grid" id="videoGrid"></div>
-
-  </section>
-
-</main>
-
-</div>
-
-
-<!-- =================================
-     共通フッター
-================================= -->
-
-<footer class="common-footer">
-
-  <div class="common-footer-inner">
-
-    <div class="common-footer-brand">
-      ひまちゃんのしっているにほんご
-    </div>
-
-    <nav
-      class="common-footer-links"
-      aria-label="頁尾導覽">
-
-      <a href="/contact.html">聯絡我們</a>
-      <a href="/privacy.html">隱私權政策</a>
-
-    </nav>
-
-    <div class="common-copyright">
+    <p class="copyright">
       © Hima醬知道的日文
+    </p>
+  </footer>
+
+
+  <!-- ===== Video modal ===== -->
+
+  <div
+    class="modal"
+    id="modal"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-label="YouTube 影片播放"
+  >
+
+    <div class="dialog">
+
+      <button
+        class="close"
+        id="close"
+        type="button"
+        aria-label="關閉影片"
+      >
+        ×
+      </button>
+
+      <iframe
+        id="player"
+        src=""
+        title="YouTube Shorts"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+
     </div>
 
   </div>
 
-</footer>
+
+  <!-- ===== JavaScript ===== -->
+
+  <script>
+
+    /* =================================
+       1. Mobile menu
+    ================================= */
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector("#mainNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "關閉選單" : "開啟選單"
+      );
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "開啟選單");
+        menuToggle.textContent = "☰";
+      });
+    });
 
 
-<!-- =================================
-     動画再生画面
-================================= -->
+    /* =================================
+       2. Video data
+    ================================= */
 
-<div class="modal" id="modal" aria-hidden="true">
+    const videos = [
 
-  <div class="dialog">
+      { title: "Hima醬知道的日文「ぬ」", url: "https://youtu.be/sz_O1CPEl5E" },
+      { title: "Hima醬知道的日文「に」", url: "https://youtu.be/G3cXOvIMUjM" },
+      { title: "Hima醬知道的日文「な」", url: "https://youtu.be/wcXVxqLhhms" },
+      { title: "Hima醬知道的日文「と」", url: "https://youtu.be/mfWoD2jGE-U" },
+      { title: "Hima醬知道的日文「て」", url: "https://youtu.be/BhjC6m2UjLs" },
+      { title: "Hima醬知道的日文「つ」", url: "https://youtu.be/T5odhNNT214" },
+      { title: "Hima醬知道的日文「ち」", url: "https://youtu.be/waDomniStqM" },
+      { title: "Hima醬知道的日文「た」", url: "https://youtu.be/7LSRN9yf8V8" },
+      { title: "Hima醬知道的日文「そ」", url: "https://youtu.be/_qwxoCHONfk" },
+      { title: "Hima醬知道的日文「せ」", url: "https://youtu.be/K-5q9CWLE5Y" },
+      { title: "Hima醬知道的日文「す」", url: "https://youtu.be/Rjsc7REsjeo" },
+      { title: "Hima醬知道的日文「し」", url: "https://youtu.be/YwsA-QZijnA" },
+      { title: "Hima醬知道的日文「さ」", url: "https://youtu.be/8uJuUVCtNNQ" },
+      { title: "Hima醬知道的日文「こ」", url: "https://youtu.be/7OkBoC6FuN8" },
+      { title: "Hima醬知道的日文「け」", url: "https://youtu.be/feQ_VSlioyw" },
+      { title: "Hima醬知道的日文「く」", url: "https://youtu.be/Y-ubwd-kLtY" },
+      { title: "Hima醬知道的日文「き」", url: "https://youtu.be/8qJxcelbeaA" },
+      { title: "Hima醬知道的日文「か」", url: "https://youtu.be/5pFeWqfleUI" },
+      { title: "Hima醬知道的日文「お」", url: "https://youtu.be/c0Tu7FzWup4" },
+      { title: "Hima醬知道的日文「え」", url: "https://youtu.be/pNWC5XM3UKQ" },
+      { title: "Hima醬知道的日文「う」", url: "https://youtu.be/GRJI3I496rE" },
+      { title: "Hima醬知道的日文「い」", url: "https://youtu.be/gds1YznpOs0" },
+      { title: "Hima醬知道的日文「あ」", url: "https://youtu.be/dq8lptwdzsU" }
 
-    <button class="close" id="close" aria-label="閉じる">
-      ×
-    </button>
-
-    <iframe
-      id="player"
-      src=""
-      title="YouTube Shorts"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowfullscreen>
-    </iframe>
-
-  </div>
-
-</div>
-
-
-<!-- =================================
-     共通JavaScript
-================================= -->
-
-<script src="/kotoba-prototype/assets/common.js"></script>
-
-
-<!-- =================================
-     動画ページ専用JavaScript
-================================= -->
-
-<script>
-
-/* =================================
-   1. 動画データ
-   ================================= */
-
-const videos = [
-
-  { title: "Hima醬知道的日文「ぬ」", url: "https://youtu.be/sz_O1CPEl5E" },
-  { title: "Hima醬知道的日文「に」", url: "https://youtu.be/G3cXOvIMUjM" },
-  { title: "Hima醬知道的日文「な」", url: "https://youtu.be/wcXVxqLhhms" },
-  { title: "Hima醬知道的日文「と」", url: "https://youtu.be/mfWoD2jGE-U" },
-  { title: "Hima醬知道的日文「て」", url: "https://youtu.be/BhjC6m2UjLs" },
-  { title: "Hima醬知道的日文「つ」", url: "https://youtu.be/T5odhNNT214" },
-  { title: "Hima醬知道的日文「ち」", url: "https://youtu.be/waDomniStqM" },
-  { title: "Hima醬知道的日文「た」", url: "https://youtu.be/7LSRN9yf8V8" },
-  { title: "Hima醬知道的日文「そ」", url: "https://youtu.be/_qwxoCHONfk" },
-  { title: "Hima醬知道的日文「せ」", url: "https://youtu.be/K-5q9CWLE5Y" },
-  { title: "Hima醬知道的日文「す」", url: "https://youtu.be/Rjsc7REsjeo" },
-  { title: "Hima醬知道的日文「し」", url: "https://youtu.be/YwsA-QZijnA" },
-  { title: "Hima醬知道的日文「さ」", url: "https://youtu.be/8uJuUVCtNNQ" },
-  { title: "Hima醬知道的日文「こ」", url: "https://youtu.be/7OkBoC6FuN8" },
-  { title: "Hima醬知道的日文「け」", url: "https://youtu.be/feQ_VSlioyw" },
-  { title: "Hima醬知道的日文「く」", url: "https://youtu.be/Y-ubwd-kLtY" },
-  { title: "Hima醬知道的日文「き」", url: "https://youtu.be/8qJxcelbeaA" },
-  { title: "Hima醬知道的日文「か」", url: "https://youtu.be/5pFeWqfleUI" },
-  { title: "Hima醬知道的日文「お」", url: "https://youtu.be/c0Tu7FzWup4" },
-  { title: "Hima醬知道的日文「え」", url: "https://youtu.be/pNWC5XM3UKQ" },
-  { title: "Hima醬知道的日文「う」", url: "https://youtu.be/GRJI3I496rE" },
-  { title: "Hima醬知道的日文「い」", url: "https://youtu.be/gds1YznpOs0" },
-  { title: "Hima醬知道的日文「あ」", url: "https://youtu.be/dq8lptwdzsU" }
-
-];
+    ];
 
 
-/* =================================
-   2. YouTube動画IDの取得
-   ================================= */
+    /* =================================
+       3. Get YouTube video ID
+    ================================= */
 
-function getVideoId(url) {
+    function getVideoId(url) {
 
-  if (!url) return "";
+      if (!url) return "";
 
-  try {
+      try {
 
-    const parsedUrl = new URL(url);
+        const parsedUrl = new URL(url);
 
-    if (parsedUrl.hostname.includes("youtu.be")) {
-      return parsedUrl.pathname.split("/").filter(Boolean)[0] || "";
+        if (parsedUrl.hostname.includes("youtu.be")) {
+          return parsedUrl.pathname.split("/").filter(Boolean)[0] || "";
+        }
+
+        if (parsedUrl.pathname.includes("/shorts/")) {
+          return parsedUrl.pathname.split("/shorts/")[1].split("/")[0];
+        }
+
+        if (parsedUrl.pathname.includes("/embed/")) {
+          return parsedUrl.pathname.split("/embed/")[1].split("/")[0];
+        }
+
+        return parsedUrl.searchParams.get("v") || "";
+
+      } catch {
+        return "";
+      }
+
     }
 
-    if (parsedUrl.pathname.includes("/shorts/")) {
-      return parsedUrl.pathname.split("/shorts/")[1].split("/")[0];
+
+    /* =================================
+       4. Display video cards
+    ================================= */
+
+    const grid = document.getElementById("videoGrid");
+    const count = document.getElementById("count");
+
+    function createVideoCard(video, index) {
+
+      const id = getVideoId(video.url);
+
+      const card = document.createElement("button");
+      card.className = "video-card";
+      card.type = "button";
+      card.setAttribute(
+        "aria-label",
+        `播放影片：${video.title || `動画 ${index + 1}`}`
+      );
+
+      // Thumbnail
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+
+      const img = document.createElement("img");
+
+      img.src =
+        `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+
+      img.alt = "";
+      img.loading = "lazy";
+
+      img.onerror = () => {
+        img.style.display = "none";
+      };
+
+      // Play icon
+
+      const play = document.createElement("span");
+      play.className = "play";
+      play.textContent = "▶";
+      play.setAttribute("aria-hidden", "true");
+
+      thumb.append(img, play);
+
+      // Video title
+
+      const title = document.createElement("div");
+      title.className = "card-title";
+
+      title.append(
+        document.createTextNode(
+          video.title || `動画 ${String(index + 1).padStart(2, "0")}`
+        )
+      );
+
+      const sub = document.createElement("small");
+      sub.textContent = "YouTube Shorts";
+
+      title.append(sub);
+
+      card.append(thumb, title);
+
+      // Open video
+
+      card.addEventListener("click", () => {
+        openVideo(id, card);
+      });
+
+      return card;
+
     }
 
-    if (parsedUrl.pathname.includes("/embed/")) {
-      return parsedUrl.pathname.split("/embed/")[1].split("/")[0];
+
+    function displayVideos() {
+
+      const activeVideos = videos.filter(
+        video => getVideoId(video.url)
+      );
+
+      count.textContent = `${activeVideos.length} 本`;
+
+      if (activeVideos.length === 0) {
+
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent =
+          "動画URLを登録すると、ここに一覧が表示されます。";
+
+        grid.append(empty);
+        return;
+
+      }
+
+      activeVideos.forEach((video, index) => {
+        grid.append(createVideoCard(video, index));
+      });
+
     }
 
-    return parsedUrl.searchParams.get("v") || "";
 
-  } catch {
-    return "";
-  }
+    /* =================================
+       5. Play YouTube video
+    ================================= */
 
-}
+    const modal = document.getElementById("modal");
+    const player = document.getElementById("player");
+    const closeButton = document.getElementById("close");
 
+    let previousFocus = null;
 
-/* =================================
-   3. 動画一覧の表示
-   ================================= */
+    function openVideo(id, triggerElement) {
 
-const grid = document.getElementById("videoGrid");
-const count = document.getElementById("count");
+      if (!id) return;
 
-function createVideoCard(video, index) {
+      previousFocus = triggerElement;
 
-  const id = getVideoId(video.url);
+      player.src =
+        `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1`;
 
-  const card = document.createElement("button");
-  card.className = "video-card";
-  card.type = "button";
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
 
-  // サムネイル
-  const thumb = document.createElement("div");
-  thumb.className = "thumb";
+      document.body.style.overflow = "hidden";
 
-  const img = document.createElement("img");
-  img.src = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
-  img.alt = "";
-  img.loading = "lazy";
+      closeButton.focus();
 
-  img.onerror = () => {
-    img.style.display = "none";
-  };
-
-  // 再生マーク
-  const play = document.createElement("span");
-  play.className = "play";
-  play.textContent = "▶";
-
-  thumb.append(img, play);
-
-  // タイトル
-  const title = document.createElement("div");
-  title.className = "card-title";
-
-  title.append(
-    document.createTextNode(
-      video.title || `動画 ${String(index + 1).padStart(2, "0")}`
-    )
-  );
-
-  const sub = document.createElement("small");
-  sub.textContent = "YouTube Shorts";
-
-  title.append(sub);
-
-  card.append(thumb, title);
-
-  // クリックで動画再生
-  card.addEventListener("click", () => {
-    openVideo(id);
-  });
-
-  return card;
-
-}
+    }
 
 
-function displayVideos() {
+    /* =================================
+       6. Close video
+    ================================= */
 
-  const activeVideos = videos.filter(video => getVideoId(video.url));
+    function closeVideo() {
 
-  count.textContent = `${activeVideos.length} 本`;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
 
-  if (activeVideos.length === 0) {
+      // Stop video playback
 
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "動画URLを登録すると、ここに一覧が表示されます。";
+      player.src = "";
 
-    grid.append(empty);
-    return;
+      document.body.style.overflow = "";
 
-  }
+      // Return focus to the video card
 
-  activeVideos.forEach((video, index) => {
-    grid.append(createVideoCard(video, index));
-  });
+      if (previousFocus) {
+        previousFocus.focus();
+        previousFocus = null;
+      }
 
-}
-
-
-/* =================================
-   4. YouTube動画の再生・終了
-   ================================= */
-
-const modal = document.getElementById("modal");
-const player = document.getElementById("player");
-
-function openVideo(id) {
-
-  player.src =
-    `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1`;
-
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
-
-}
+    }
 
 
-function closeVideo() {
+    // Close button
 
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-
-  // 動画を停止
-  player.src = "";
-
-}
+    closeButton.addEventListener("click", closeVideo);
 
 
-// 閉じるボタン
-document.getElementById("close").addEventListener("click", closeVideo);
+    // Close by clicking the background
+
+    modal.addEventListener("click", (event) => {
+
+      if (event.target === modal) {
+        closeVideo();
+      }
+
+    });
 
 
-// 背景をクリックして閉じる
-modal.addEventListener("click", event => {
+    // Close with ESC key
 
-  if (event.target === modal) {
-    closeVideo();
-  }
+    document.addEventListener("keydown", (event) => {
 
-});
+      if (event.key === "Escape" && modal.classList.contains("open")) {
+        closeVideo();
+      }
 
-
-// ESCキーで閉じる
-document.addEventListener("keydown", event => {
-
-  if (event.key === "Escape") {
-    closeVideo();
-  }
-
-});
+    });
 
 
-/* =================================
-   5. 初期表示
-   ================================= */
+    /* =================================
+       7. Initial display
+    ================================= */
 
-displayVideos();
+    displayVideos();
 
-</script>
+  </script>
 
 </body>
 </html>
+

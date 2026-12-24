@@ -1,52 +1,599 @@
+
 <!doctype html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>聯絡我們｜Hima醬知道的日文</title>
-  <meta name="description" content="聯絡 Hima醬知道的日文網站管理者。">
+
+  <meta name="description" content="聯絡 Hima醬知道的日文網站管理者，歡迎詢問網站內容、日文學習、作文批改、會話練習及合作事宜。">
+  <meta name="theme-color" content="#fbf8f1">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="Hima醬知道的日文">
+  <meta property="og:title" content="聯絡我們｜Hima醬知道的日文">
+  <meta property="og:description" content="歡迎聯絡 Hima醬知道的日文網站管理者。">
+  <meta property="og:url" content="https://hima-nihongo.com/contact.html">
+
   <style>
-    :root { color-scheme: light; --ink:#292929; --muted:#666; --accent:#527b72; --paper:#fff; --line:#e7e7e7; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui,-apple-system,"Noto Sans TC",sans-serif; color:var(--ink); background:#f7f8f6; line-height:1.85; }
-    main { width:min(880px, calc(100% - 32px)); margin:48px auto; padding:clamp(24px,5vw,48px); background:var(--paper); border:1px solid var(--line); border-radius:16px; }
-    h1 { margin:0 0 8px; font-size:clamp(1.7rem,4vw,2.2rem); }
-    .site { color:var(--muted); margin:0 0 28px; }
-    h2 { margin:28px 0 8px; font-size:1.15rem; color:var(--accent); }
-    .note { padding:16px 18px; border-radius:12px; background:#f2f6f3; }
-    a { color:var(--accent); }
-    footer { margin-top:36px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    :root {
+      --ink: #38382f;
+      --muted: #77766d;
+      --paper: #fffefa;
+      --cream: #f8f3e9;
+      --yellow: #f2d879;
+      --green: #74866f;
+      --pink: #e9c9bd;
+      --line: #eae4d8;
+      --white: #fff;
+      --shadow: 0 14px 38px rgba(69, 58, 38, .08);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Noto Sans TC",
+        "Microsoft JhengHei",
+        sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 44px));
+      margin: 0 auto;
+    }
+
+    /* ===== Header ===== */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 254, 250, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      width: min(1120px, calc(100% - 44px));
+      min-height: 78px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+
+    .brand-jp {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
+
+    .brand-cn {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: .72rem;
+      letter-spacing: .04em;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .main-nav a {
+      padding: 8px 11px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+
+    .main-nav a:hover {
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    .main-nav a[aria-current="page"] {
+      color: var(--ink);
+      background: #f6edcf;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    /* ===== Main ===== */
+
+    .page {
+      width: min(880px, calc(100% - 44px));
+      margin: 64px auto 80px;
+    }
+
+    .page-heading {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--green);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.35;
+      letter-spacing: .02em;
+    }
+
+    .site-name {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .contact-card {
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-intro {
+      margin: 0 0 30px;
+      padding: 20px 22px;
+      background: var(--cream);
+      border-radius: 16px;
+      font-size: .98rem;
+    }
+
+    .contact-section {
+      margin-top: 32px;
+    }
+
+    .contact-section:first-of-type {
+      margin-top: 0;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: 1.12rem;
+      line-height: 1.5;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 99px;
+      background: var(--yellow);
+    }
+
+    p,
+    li {
+      font-size: .96rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.5em;
+    }
+
+    li {
+      padding: 3px 0;
+    }
+
+    li::marker {
+      color: var(--green);
+    }
+
+    /* Contact information */
+
+    .contact-info {
+      padding: 22px 24px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .contact-person {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 750;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-weight: 750;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-email:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .contact-email::before {
+      content: "✉";
+      font-size: 1.1rem;
+    }
+
+    .contact-note {
+      margin-top: 32px;
+      padding: 20px 22px;
+      background: #f7f5ee;
+      border-radius: 16px;
+    }
+
+    .contact-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ===== Footer ===== */
+
+    .site-footer {
+      padding: 30px 0;
+      background: var(--cream);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      width: min(1120px, calc(100% - 44px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      font-size: .84rem;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .copyright {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    /* ===== Responsive ===== */
+
+    @media (max-width: 800px) {
+      .header-inner {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 12px 22px 18px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 12px 20px rgba(69, 58, 38, .06);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+      }
+
+      .main-nav.open {
+        display: flex;
+      }
+
+      .main-nav a {
+        padding: 10px 14px;
+      }
+
+      .page {
+        margin: 42px auto 60px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner,
+      .footer-inner {
+        width: calc(100% - 32px);
+      }
+
+      .page {
+        width: calc(100% - 32px);
+        margin-top: 32px;
+      }
+
+      .contact-card {
+        padding: 24px 20px;
+        border-radius: 20px;
+      }
+
+      .contact-intro,
+      .contact-note {
+        padding: 16px;
+      }
+
+      .contact-info {
+        padding: 18px;
+      }
+
+      .contact-section {
+        margin-top: 28px;
+      }
+
+      p,
+      li {
+        font-size: .93rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
+
 <body>
-<main>
-  <h1>聯絡我們</h1>
-  <p class="site">Hima醬知道的日文（ひまちゃんのしっているにほんご）</p>
 
-  <p>感謝您造訪「Hima醬知道的日文」！如果您對網站內容有任何問題、建議，或有日文學習方面的需求，歡迎與管理者聯繫。</p>
+  <!-- ===== Header ===== -->
 
-  <h2>可以詢問的內容</h2>
-  <ul>
-    <li>網站內容或教材相關問題</li>
-    <li>日文作文批改／寫作指導</li>
-    <li>日文會話練習／線上課程</li>
-    <li>其他合作或一般詢問</li>
-  </ul>
+  <header class="site-header">
+    <div class="header-inner">
 
-  <h2>聯絡資訊</h2>
-  <div class="note">
-    <p><strong>50先生（居住於台灣的日本人）
-		<br>電子郵件：himajiang@gmail.com</strong></p>
-     </div>
+      <a class="brand" href="/">
+        <span class="brand-jp">ひまちゃんのしっているにほんご</span>
+        <span class="brand-cn">Hima醬知道的日文</span>
+      </a>
 
-  <h2>來信時的小提醒</h2>
-  <p>為了方便管理者回覆，請在訊息中簡單說明您的問題或需求。若是詢問作文批改或會話練習，也可以一併說明目前的日文程度、希望練習的內容及方便聯絡的時間。</p>
-  <p>管理者收到訊息後，會在可處理的時間內回覆。請留意，寄送詢問不代表已完成課程預約或服務委託；具體內容與安排將另行確認。</p>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="開啟選單"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        ☰
+      </button>
 
-  <footer>
-    <p><a href="privacy.html">隱私權政策</a></p>
-    <p><a href="index.html">返回首頁</a></p>
+      <nav class="main-nav" id="mainNav">
+        <a href="/kotoba-prototype/">ことば</a>
+        <a href="/reorder/">ならべる</a>
+        <a href="/create/">つくる</a>
+        <a href="/speak/">はなせる</a>
+        <a href="/movies/">動画</a>
+        <a href="/contact.html" aria-current="page">聯絡我們</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- ===== Main ===== -->
+
+  <main class="page">
+
+    <div class="page-heading">
+      <span class="eyebrow">CONTACT</span>
+      <h1>聯絡我們</h1>
+      <p class="site-name">
+        Hima醬知道的日文（ひまちゃんのしっているにほんご）
+      </p>
+    </div>
+
+    <article class="contact-card">
+
+      <p class="contact-intro">
+        感謝您造訪「Hima醬知道的日文」！如果您對網站內容有任何問題、建議，或有日文學習方面的需求，歡迎與管理者聯繫。
+      </p>
+
+      <section class="contact-section">
+        <h2>可以詢問的內容</h2>
+
+        <ul>
+          <li>網站內容或教材相關問題</li>
+          <li>日文作文批改／寫作指導</li>
+          <li>日文會話練習／線上課程</li>
+          <li>其他合作或一般詢問</li>
+        </ul>
+      </section>
+
+      <section class="contact-section">
+        <h2>聯絡資訊</h2>
+
+        <div class="contact-info">
+          <p class="contact-person">
+            50先生（居住於台灣的日本人）
+          </p>
+
+          <a
+            class="contact-email"
+            href="mailto:himajiang@gmail.com"
+          >
+            himajiang@gmail.com
+          </a>
+        </div>
+      </section>
+
+      <section class="contact-section">
+        <h2>來信時的小提醒</h2>
+
+        <p>
+          為了方便管理者回覆，請在訊息中簡單說明您的問題或需求。若是詢問作文批改或會話練習，也可以一併說明目前的日文程度、希望練習的內容及方便聯絡的時間。
+        </p>
+
+        <div class="contact-note">
+          <p>
+            管理者收到訊息後，會在可處理的時間內回覆。請留意，寄送詢問不代表已完成課程預約或服務委託；具體內容與安排將另行確認。
+          </p>
+        </div>
+      </section>
+
+    </article>
+
+  </main>
+
+
+  <!-- ===== Footer ===== -->
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <a class="footer-brand" href="/">
+        ひまちゃんのしっているにほんご
+      </a>
+
+      <nav class="footer-links">
+        <a href="/">回到首頁 ↑</a>
+        <a href="/contact.html" aria-current="page">聯絡我們</a>
+        <a href="/privacy.html">隱私權政策</a>
+      </nav>
+
+    </div>
+
+    <p class="copyright">
+      © Hima醬知道的日文
+    </p>
   </footer>
-</main>
+
+
+  <!-- ===== Mobile Menu ===== -->
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector("#mainNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "關閉選單" : "開啟選單"
+      );
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "開啟選單");
+        menuToggle.textContent = "☰";
+      });
+    });
+  </script>
+
 </body>
 </html>

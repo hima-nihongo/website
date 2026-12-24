@@ -1,60 +1,587 @@
+
 <!doctype html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>隱私權政策｜Hima醬知道的日文</title>
-  <meta name="description" content="Hima醬知道的日文的隱私權政策。">
+
+  <meta name="description" content="Hima醬知道的日文的隱私權政策，說明本網站個人資料的蒐集、使用及保護方式。">
+  <meta name="theme-color" content="#fbf8f1">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="Hima醬知道的日文">
+  <meta property="og:title" content="隱私權政策｜Hima醬知道的日文">
+  <meta property="og:description" content="Hima醬知道的日文的隱私權政策。">
+  <meta property="og:url" content="https://hima-nihongo.com/privacy.html">
+
   <style>
-    :root { color-scheme: light; --ink:#292929; --muted:#666; --accent:#527b72; --paper:#fff; --line:#e7e7e7; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui,-apple-system,"Noto Sans TC",sans-serif; color:var(--ink); background:#f7f8f6; line-height:1.85; }
-    main { width:min(880px, calc(100% - 32px)); margin:48px auto; padding:clamp(24px,5vw,48px); background:var(--paper); border:1px solid var(--line); border-radius:16px; }
-    h1 { margin:0 0 8px; font-size:clamp(1.7rem,4vw,2.2rem); }
-    .site { color:var(--muted); margin:0 0 28px; }
-    h2 { margin:30px 0 8px; font-size:1.15rem; color:var(--accent); }
-    p, li { font-size:1rem; }
-    a { color:var(--accent); }
-    footer { margin-top:36px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    :root {
+      --ink: #38382f;
+      --muted: #77766d;
+      --paper: #fffefa;
+      --cream: #f8f3e9;
+      --yellow: #f2d879;
+      --green: #74866f;
+      --pink: #e9c9bd;
+      --line: #eae4d8;
+      --white: #fff;
+      --shadow: 0 14px 38px rgba(69, 58, 38, .08);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Noto Sans TC",
+        "Microsoft JhengHei",
+        sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 44px));
+      margin: 0 auto;
+    }
+
+    /* ===== Header ===== */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 254, 250, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      width: min(1120px, calc(100% - 44px));
+      min-height: 78px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+
+    .brand-jp {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
+
+    .brand-cn {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: .72rem;
+      letter-spacing: .04em;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .main-nav a {
+      padding: 8px 11px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+
+    .main-nav a:hover {
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    .main-nav a[aria-current="page"] {
+      color: var(--ink);
+      background: #f6edcf;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    /* ===== Main ===== */
+
+    .page {
+      width: min(880px, calc(100% - 44px));
+      margin: 64px auto 80px;
+    }
+
+    .page-heading {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--green);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.35;
+      letter-spacing: .02em;
+    }
+
+    .site-name {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .policy-card {
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .policy-intro {
+      margin: 0 0 30px;
+      padding: 20px 22px;
+      background: var(--cream);
+      border-radius: 16px;
+      font-size: .98rem;
+    }
+
+    .policy-section {
+      margin-top: 30px;
+    }
+
+    .policy-section:first-of-type {
+      margin-top: 0;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 1.12rem;
+      line-height: 1.5;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 99px;
+      background: var(--yellow);
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: .96rem;
+    }
+
+    .policy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section a {
+      color: var(--green);
+      text-underline-offset: 3px;
+    }
+
+    .policy-section a:hover {
+      opacity: .75;
+    }
+
+    .update-date {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+      text-align: center;
+    }
+
+    /* ===== Footer ===== */
+
+    .site-footer {
+      padding: 30px 0;
+      background: var(--cream);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      width: min(1120px, calc(100% - 44px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      font-size: .84rem;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .copyright {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    /* ===== Responsive ===== */
+
+    @media (max-width: 800px) {
+      .header-inner {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 12px 22px 18px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 12px 20px rgba(69, 58, 38, .06);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+      }
+
+      .main-nav.open {
+        display: flex;
+      }
+
+      .main-nav a {
+        padding: 10px 14px;
+      }
+
+      .page {
+        margin: 42px auto 60px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap,
+      .header-inner,
+      .footer-inner {
+        width: calc(100% - 32px);
+      }
+
+      .page {
+        width: calc(100% - 32px);
+        margin-top: 32px;
+      }
+
+      .policy-card {
+        padding: 24px 20px;
+        border-radius: 20px;
+      }
+
+      .policy-intro {
+        padding: 16px;
+      }
+
+      .policy-section {
+        margin-top: 26px;
+      }
+
+      p {
+        font-size: .93rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
+
 <body>
-<main>
-  <h1>隱私權政策</h1>
-  <p class="site">Hima醬知道的日文（ひまちゃんのしっているにほんご）</p>
 
-  <p>「Hima醬知道的日文」（以下簡稱「本網站」）尊重訪客的隱私。本政策說明本網站可能蒐集哪些資訊，以及這些資訊的使用方式。</p>
+  <!-- ===== Header ===== -->
 
-  <h2>一、個人資料的蒐集</h2>
-  <p>本網站目前不提供會員註冊或付費功能。一般瀏覽網站內容時，原則上不需要提供姓名、電子郵件地址等個人資料。</p>
-  <p>若您透過電子郵件或其他聯絡方式主動聯繫管理者，管理者可能會取得您在訊息中提供的姓名、聯絡資訊及訊息內容，以便回覆您的問題或處理您的需求。</p>
+  <header class="site-header">
+    <div class="header-inner">
 
-  <h2>二、資料使用目的</h2>
-  <p>透過聯絡方式取得的資料，僅用於回覆詢問、提供您要求的資訊，以及處理與本網站服務相關的聯繫事宜。未經您的同意，不會將這些資料出售或出租給第三方。</p>
+      <a class="brand" href="/">
+        <span class="brand-jp">ひまちゃんのしっているにほんご</span>
+        <span class="brand-cn">Hima醬知道的日文</span>
+      </a>
 
-  <h2>三、伺服器紀錄與第三方服務</h2>
-  <p>本網站使用 Cloudflare Workers 提供網站服務。為了網站連線、安全防護及維持服務正常運作，Cloudflare 等服務提供者可能依其服務機制處理技術性資訊，例如 IP 位址、瀏覽器資訊、連線時間及請求紀錄。相關資料的處理方式，請參閱 Cloudflare 的隱私權政策。</p>
-  <p>若本網站日後加入 YouTube 等外部網站的影片、連結或其他第三方服務，當您使用這些功能時，該第三方可能依其自身的隱私權政策蒐集或處理資料。請另行參閱該第三方的政策。</p>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="開啟選單"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        ☰
+      </button>
 
-  <h2>四、Cookie 及類似技術</h2>
-  <p>本網站目前不以會員登入或個人化追蹤為目的建立使用者帳戶。網站平台或日後加入的第三方功能，仍可能使用 Cookie 或類似技術，以維持服務、安全或提供其功能。您可以透過瀏覽器設定管理 Cookie；停用部分 Cookie 可能影響相關功能。</p>
+      <nav class="main-nav" id="mainNav">
+        <a href="/kotoba-prototype/">ことば</a>
+        <a href="/reorder/">ならべる</a>
+        <a href="/create/">つくる</a>
+        <a href="/speak/">はなせる</a>
+        <a href="/movies/">動画</a>
+        <a href="/contact.html">聯絡我們</a>
+      </nav>
 
-  <h2>五、資料保存與安全</h2>
-  <p>管理者會在處理聯繫事項所需的期間內，合理保存您主動提供的資料，並採取適當措施避免資料遭到未經授權的存取、外洩或不當使用。若無繼續保存的必要，將在合理範圍內刪除或停止使用。</p>
+    </div>
+  </header>
 
-  <h2>六、您的權利</h2>
-  <p>若您曾向管理者提供個人資料，並希望詢問資料內容、要求更正或刪除，請透過本網站的聯絡方式提出。管理者將在確認身分及可行範圍後處理。</p>
 
-  <h2>七、政策修訂</h2>
-  <p>本網站可能因服務內容或相關法令變更而修訂本政策。修訂後的內容將公布於本頁，並自公布時起生效。</p>
+  <!-- ===== Main ===== -->
 
-  <h2>八、聯絡方式</h2>
-  <p>若您對本隱私權政策有任何疑問，請透過本網站的「聯絡我們」頁面與管理者聯繫。</p>
+  <main class="page">
 
-  <footer>
-    <p>最後更新日期：2027 年 1 月 1 日</p>
-    <p><a href="index.html">返回首頁</a></p>
+    <div class="page-heading">
+      <span class="eyebrow">PRIVACY POLICY</span>
+      <h1>隱私權政策</h1>
+      <p class="site-name">
+        Hima醬知道的日文（ひまちゃんのしっているにほんご）
+      </p>
+    </div>
+
+    <article class="policy-card">
+
+      <p class="policy-intro">
+        「Hima醬知道的日文」（以下簡稱「本網站」）尊重訪客的隱私。本政策說明本網站可能蒐集哪些資訊，以及這些資訊的使用方式。
+      </p>
+
+      <section class="policy-section">
+        <h2>一、個人資料的蒐集</h2>
+
+        <p>
+          本網站目前不提供會員註冊或付費功能。一般瀏覽網站內容時，原則上不需要提供姓名、電子郵件地址等個人資料。
+        </p>
+
+        <p>
+          若您透過電子郵件或其他聯絡方式主動聯繫管理者，管理者可能會取得您在訊息中提供的姓名、聯絡資訊及訊息內容，以便回覆您的問題或處理您的需求。
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>二、資料使用目的</h2>
+
+        <p>
+          透過聯絡方式取得的資料，僅用於回覆詢問、提供您要求的資訊，以及處理與本網站服務相關的聯繫事宜。未經您的同意，不會將這些資料出售或出租給第三方。
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>三、伺服器紀錄與第三方服務</h2>
+
+        <p>
+          本網站使用 Cloudflare Workers 提供網站服務。為了網站連線、安全防護及維持服務正常運作，Cloudflare 等服務提供者可能依其服務機制處理技術性資訊，例如 IP 位址、瀏覽器資訊、連線時間及請求紀錄。相關資料的處理方式，請參閱 Cloudflare 的隱私權政策。
+        </p>
+
+        <p>
+          若本網站日後加入 YouTube 等外部網站的影片、連結或其他第三方服務，當您使用這些功能時，該第三方可能依其自身的隱私權政策蒐集或處理資料。請另行參閱該第三方的政策。
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>四、Cookie 及類似技術</h2>
+
+        <p>
+          本網站目前不以會員登入或個人化追蹤為目的建立使用者帳戶。網站平台或日後加入的第三方功能，仍可能使用 Cookie 或類似技術，以維持服務、安全或提供其功能。您可以透過瀏覽器設定管理 Cookie；停用部分 Cookie 可能影響相關功能。
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>五、資料保存與安全</h2>
+
+        <p>
+          管理者會在處理聯繫事項所需的期間內，合理保存您主動提供的資料，並採取適當措施避免資料遭到未經授權的存取、外洩或不當使用。若無繼續保存的必要，將在合理範圍內刪除或停止使用。
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>六、您的權利</h2>
+
+        <p>
+          若您曾向管理者提供個人資料，並希望詢問資料內容、要求更正或刪除，請透過本網站的聯絡方式提出。管理者將在確認身分及可行範圍後處理。
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>七、政策修訂</h2>
+
+        <p>
+          本網站可能因服務內容或相關法令變更而修訂本政策。修訂後的內容將公布於本頁，並自公布時起生效。
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>八、聯絡方式</h2>
+
+        <p>
+          若您對本隱私權政策有任何疑問，請透過本網站的「聯絡我們」頁面與管理者聯繫。
+        </p>
+      </section>
+
+      <p class="update-date">
+        最後更新日期：2027 年 1 月 1 日
+      </p>
+
+    </article>
+
+  </main>
+
+
+  <!-- ===== Footer ===== -->
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <a class="footer-brand" href="/">
+        ひまちゃんのしっているにほんご
+      </a>
+
+      <nav class="footer-links">
+        <a href="/">回到首頁 ↑</a>
+        <a href="/contact.html">聯絡我們</a>
+        <a href="/privacy.html" aria-current="page">隱私權政策</a>
+      </nav>
+
+    </div>
+
+    <p class="copyright">
+      © Hima醬知道的日文
+    </p>
   </footer>
-</main>
+
+
+  <!-- ===== Mobile Menu ===== -->
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector("#mainNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "關閉選單" : "開啟選單"
+      );
+
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "開啟選單");
+        menuToggle.textContent = "☰";
+      });
+    });
+  </script>
+
 </body>
 </html>
