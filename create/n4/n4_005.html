@@ -300,6 +300,45 @@ textarea {
   color:var(--bad-text);
 }
 
+/* 參考答案 */
+
+.answer-toggle {
+  display:inline-block;
+  margin-top:10px;
+  padding:7px 13px;
+  border:1px solid #ead9c8;
+  border-radius:20px;
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  font:inherit;
+  font-size:.82rem;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.answer-toggle:hover {
+  background:#ecddcd;
+}
+
+.reference-answer {
+  display:none;
+  margin-top:10px;
+  padding:11px 13px;
+  border-radius:9px;
+  background:var(--good);
+  color:var(--good-text);
+  font-size:.9rem;
+}
+
+.reference-answer.show {
+  display:block;
+}
+
+.reference-answer strong {
+  display:block;
+  margin-bottom:4px;
+}
+
 /* 比較カード */
 
 .compare-grid {
@@ -519,7 +558,9 @@ button.light:hover {
   .hint,
   .result,
   .score,
-  .preview {
+  .preview,
+  .answer-toggle,
+  .reference-answer {
     display:none !important;
   }
 
@@ -669,7 +710,9 @@ button.light:hover {
     break-inside:avoid;
   }
 
-  #step3 .print-instruction .jp-example {
+  /* 文法例文は印刷しない */
+
+  .jp-example {
     display:none !important;
   }
 
@@ -768,11 +811,11 @@ button.light:hover {
   <div class="teacher-image">
     <img
       src="https://hima-nihongo.com/image/hima.jpeg"
-      alt="ひまちゃん">
+      alt="日語學習夥伴">
   </div>
 
   <div class="teacher-message">
-    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <div class="teacher-name">🌻 日語學習夥伴</div>
     <p>你好！我是ひまちゃん！</p>
     <p>今天一起練習如何用日文說明理由和原因吧！</p>
     <p>先確認文法，再一步一步練習，最後試著自己造句喔！</p>
@@ -926,6 +969,14 @@ button.light:hover {
     </div>
     <p>B：＿＿＿＿＿＿＿＿＿＿ので、このレストランへ行きます。</p>
     <textarea id="q1" placeholder="請輸入完整的日文句子"></textarea>
+
+    <button class="answer-toggle" onclick="toggleReference('answer1', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer1">
+      <strong>參考答案</strong>
+      料理がおいしいので、このレストランへ行きます。
+    </div>
   </div>
 
   <div class="question">
@@ -934,6 +985,14 @@ button.light:hover {
     </div>
     <p>B：＿＿＿＿＿＿＿＿＿＿ので、日本語を勉強しています。</p>
     <textarea id="q2" placeholder="請輸入完整的日文句子"></textarea>
+
+    <button class="answer-toggle" onclick="toggleReference('answer2', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer2">
+      <strong>參考答案</strong>
+      日本語が好きなので、日本語を勉強しています。
+    </div>
   </div>
 
   <div class="question">
@@ -942,6 +1001,14 @@ button.light:hover {
     </div>
     <p>B：＿＿＿＿＿＿＿＿＿＿ので、会社へ行きません。</p>
     <textarea id="q3" placeholder="請輸入完整的日文句子"></textarea>
+
+    <button class="answer-toggle" onclick="toggleReference('answer3', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer3">
+      <strong>參考答案</strong>
+      明日は休みなので、会社へ行きません。
+    </div>
   </div>
 
   <div class="question">
@@ -950,6 +1017,14 @@ button.light:hover {
     </div>
     <p>B：＿＿＿＿＿＿＿＿＿＿ので、大きいかばんを買いました。</p>
     <textarea id="q4" placeholder="請輸入完整的日文句子"></textarea>
+
+    <button class="answer-toggle" onclick="toggleReference('answer4', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer4">
+      <strong>參考答案</strong>
+      荷物が多いので、大きいかばんを買いました。
+    </div>
   </div>
 
   <div class="question">
@@ -958,6 +1033,14 @@ button.light:hover {
     </div>
     <p>B：＿＿＿＿＿＿＿＿＿＿ので、このかばんを買いません。</p>
     <textarea id="q5" placeholder="請輸入完整的日文句子"></textarea>
+
+    <button class="answer-toggle" onclick="toggleReference('answer5', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer5">
+      <strong>參考答案</strong>
+      値段が高いので、このかばんを買いません。
+    </div>
   </div>
 
   <div class="question">
@@ -966,6 +1049,14 @@ button.light:hover {
     </div>
     <p>B：＿＿＿＿＿＿＿＿＿＿ので、タクシーに乗りました。</p>
     <textarea id="q6" placeholder="請輸入完整的日文句子"></textarea>
+
+    <button class="answer-toggle" onclick="toggleReference('answer6', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer6">
+      <strong>參考答案</strong>
+      急いでいたので、タクシーに乗りました。
+    </div>
   </div>
 
   <div class="question">
@@ -974,6 +1065,14 @@ button.light:hover {
     </div>
     <p>B：＿＿＿＿＿＿＿＿＿＿ので、日本へ行きたいです。</p>
     <textarea id="q7" placeholder="請輸入完整的日文句子"></textarea>
+
+    <button class="answer-toggle" onclick="toggleReference('answer7', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer7">
+      <strong>參考答案</strong>
+      日本の文化に興味があるので、日本へ行きたいです。
+    </div>
   </div>
 
   <div class="tip">
@@ -1030,18 +1129,48 @@ button.light:hover {
     <div class="question-title">(8)</div>
     <textarea id="q8" placeholder="請寫出日文句子"></textarea>
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer8', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer8">
+      <strong>參考答案（例）</strong>
+      外は暑いので、家にいたいです。
+      <br>
+      ※這只是其中一種寫法。只要文法正確、句子自然，其他答案也可以。
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(9)</div>
     <textarea id="q9" placeholder="請寫出日文句子"></textarea>
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer9', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer9">
+      <strong>參考答案（例）</strong>
+      明日は仕事があるので、早く寝ます。
+      <br>
+      ※這只是其中一種寫法。只要文法正確、句子自然，其他答案也可以。
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(10)</div>
     <textarea id="q10" placeholder="請寫出日文句子"></textarea>
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer10', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer10">
+      <strong>參考答案（例）</strong>
+      この町は静かなので、とても住みやすいです。
+      <br>
+      ※這只是其中一種寫法。只要文法正確、句子自然，其他答案也可以。
+    </div>
   </div>
 
   <div class="tip">
@@ -1076,7 +1205,9 @@ button.light:hover {
 
 <footer class="common-footer">
   <div class="common-footer-inner">
-    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <a class="common-footer-brand" href="/">
+      ひまちゃんのしっているにほんご
+    </a>
     <nav class="common-footer-links" aria-label="頁尾導覽">
       <a href="/contact.html">聯絡我們</a>
       <a href="/privacy.html">隱私權政策</a>
@@ -1088,6 +1219,19 @@ button.light:hover {
 <script src="/kotoba-prototype/assets/common.js"></script>
 
 <script>
+
+// 參考答案の表示・非表示
+function toggleReference(id, button) {
+
+  const answer = document.getElementById(id);
+  const isVisible = answer.classList.toggle("show");
+
+  button.textContent = isVisible
+    ? "隱藏參考答案"
+    : "表示參考答案";
+
+  button.setAttribute("aria-expanded", isVisible);
+}
 
 // STEP 切換
 function goStep(n) {

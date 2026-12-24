@@ -72,7 +72,7 @@ h1 {
   margin-top:15px;
 }
 
-/* ひまちゃん先生 */
+/* ひまちゃん */
 
 .teacher-guide {
   display:flex;
@@ -276,6 +276,39 @@ textarea {
   margin-top:6px;
 }
 
+/* 參考答案 */
+
+.answer-toggle {
+  display:inline-block;
+  margin-top:10px;
+  padding:7px 13px;
+  border:1px solid #ead9c8;
+  border-radius:20px;
+  background:#fff7eb;
+  color:var(--accent-dark);
+  font:inherit;
+  font-size:.82rem;
+  cursor:pointer;
+}
+
+.answer-toggle:hover {
+  background:var(--accent-soft);
+}
+
+.reference-answer {
+  margin-top:9px;
+  padding:10px 13px;
+  border:1px solid var(--line);
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  background:var(--panel);
+  font-size:.9rem;
+}
+
+.reference-answer p {
+  margin:4px 0;
+}
+
 /* TIP */
 
 .tip {
@@ -415,7 +448,10 @@ button.secondary:hover {
   .step-icon,
   .note,
   .hint,
-  .preview {
+  .preview,
+  .answer-toggle,
+  .reference-answer,
+  .jp-example {
     display:none !important;
   }
 
@@ -590,17 +626,17 @@ button.secondary:hover {
   </div>
 </section>
 
-<!-- ひまちゃん先生 -->
+<!-- ひまちゃん -->
 
 <div class="teacher-guide">
   <div class="teacher-image">
     <img
       src="https://hima-nihongo.com/image/hima.jpeg"
-      alt="ひまちゃん">
+      alt="日語學習夥伴">
   </div>
 
   <div class="teacher-message">
-    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <div class="teacher-name">🌻 日語學習夥伴</div>
     <p>你好！我是ひまちゃん！</p>
     <p>今天一起練習「～と」的用法吧！</p>
     <p>先確認文法，再完成基本練習，最後試著用自己的話回答問題喔！</p>
@@ -699,6 +735,14 @@ button.secondary:hover {
       (1) 秋に（　　　）と、涼しくなります。
     </div>
     <input id="q1" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref1"
+      onclick="toggleReference('ref1', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref1">
+      <p>① なります</p>
+      <p>完整句子：秋になると、涼しくなります。</p>
+    </div>
   </div>
 
   <div class="question">
@@ -706,6 +750,14 @@ button.secondary:hover {
       (2) この道を（　　　）と、駅があります。
     </div>
     <input id="q2" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref2"
+      onclick="toggleReference('ref2', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref2">
+      <p>① まっすぐ行く</p>
+      <p>完整句子：この道をまっすぐ行くと、駅があります。</p>
+    </div>
   </div>
 
   <div class="question">
@@ -713,6 +765,14 @@ button.secondary:hover {
       (3) 彼が（　　　）と、みんな喜びます。
     </div>
     <input id="q3" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref3"
+      onclick="toggleReference('ref3', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref3">
+      <p>① 来る</p>
+      <p>完整句子：彼が来ると、みんな喜びます。</p>
+    </div>
   </div>
 
   <div class="question">
@@ -720,6 +780,14 @@ button.secondary:hover {
       (4) 説明書を（　　　）と、この機械の使い方が分かります。
     </div>
     <input id="q4" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref4"
+      onclick="toggleReference('ref4', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref4">
+      <p>① 読む</p>
+      <p>完整句子：説明書を読むと、この機械の使い方が分かります。</p>
+    </div>
   </div>
 
   <div class="question">
@@ -727,6 +795,14 @@ button.secondary:hover {
       (5) この電車に（　　　）と、会社に早く着きます。
     </div>
     <input id="q5" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref5"
+      onclick="toggleReference('ref5', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref5">
+      <p>① 乗る</p>
+      <p>完整句子：この電車に乗ると、会社に早く着きます。</p>
+    </div>
   </div>
 
   <div class="tip">
@@ -770,6 +846,14 @@ button.secondary:hover {
     <p>花很多錢的話，會怎麼樣？</p>
     <textarea id="q6" placeholder="請寫出日文答案"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref6"
+      onclick="toggleReference('ref6', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref6">
+      <p>參考答案：お金がなくなります。</p>
+      <p class="note">以下僅為參考答案之一，其他文法正確且自然的句子也可以。</p>
+    </div>
   </div>
 
   <div class="question">
@@ -779,6 +863,14 @@ button.secondary:hover {
     <p>每天運動的話，會有什麼變化？</p>
     <textarea id="q7" placeholder="請寫出日文答案"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref7"
+      onclick="toggleReference('ref7', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref7">
+      <p>參考答案：健康になります。</p>
+      <p class="note">以下僅為參考答案之一，其他文法正確且自然的句子也可以。</p>
+    </div>
   </div>
 
   <div class="question">
@@ -788,6 +880,14 @@ button.secondary:hover {
     <p>晚上很晚睡的話，會怎麼樣？</p>
     <textarea id="q8" placeholder="請寫出日文答案"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref8"
+      onclick="toggleReference('ref8', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref8">
+      <p>參考答案：朝、起きるのが大変になります。</p>
+      <p class="note">以下僅為參考答案之一，其他文法正確且自然的句子也可以。</p>
+    </div>
   </div>
 
   <div class="question">
@@ -797,6 +897,14 @@ button.secondary:hover {
     <p>每天讀日文的話，會有什麼變化？</p>
     <textarea id="q9" placeholder="請寫出日文答案"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref9"
+      onclick="toggleReference('ref9', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref9">
+      <p>參考答案：日本語が上手になります。</p>
+      <p class="note">以下僅為參考答案之一，其他文法正確且自然的句子也可以。</p>
+    </div>
   </div>
 
   <div class="question">
@@ -806,6 +914,14 @@ button.secondary:hover {
     <p>長時間使用智慧型手機的話，會怎麼樣？</p>
     <textarea id="q10" placeholder="請寫出日文答案"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref10"
+      onclick="toggleReference('ref10', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref10">
+      <p>參考答案：目が疲れます。</p>
+      <p class="note">以下僅為參考答案之一，其他文法正確且自然的句子也可以。</p>
+    </div>
   </div>
 
   <div class="tip">
@@ -840,7 +956,9 @@ button.secondary:hover {
 
 <footer class="common-footer">
   <div class="common-footer-inner">
-    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <a class="common-footer-brand" href="/">
+      ひまちゃんのしっているにほんご
+    </a>
     <nav class="common-footer-links" aria-label="頁尾導覽">
       <a href="/contact.html">聯絡我們</a>
       <a href="/privacy.html">隱私權政策</a>
@@ -873,6 +991,20 @@ function goStep(n) {
 document.querySelectorAll(".step-link").forEach(b => {
   b.addEventListener("click", () => goStep(Number(b.dataset.step)));
 });
+
+// 參考答案の表示・非表示
+function toggleReference(id, button) {
+
+  const answer = document.getElementById(id);
+
+  const isNowHidden = answer.classList.toggle("hidden");
+
+  button.textContent = isNowHidden
+    ? "顯示參考答案"
+    : "隱藏參考答案";
+
+  button.setAttribute("aria-expanded", String(!isNowHidden));
+}
 
 // STEP 3 作答預覽
 function makePreview() {
@@ -908,6 +1040,16 @@ function makePreview() {
     div.appendChild(answer);
 
     previewContent.appendChild(div);
+  });
+
+  // 更新 PDF 列印用的作答內容
+  document.querySelectorAll("#step3 .question").forEach(question => {
+    const textarea = question.querySelector("textarea");
+    const printAnswer = question.querySelector(".print-answer");
+
+    if (textarea && printAnswer) {
+      printAnswer.textContent = textarea.value;
+    }
   });
 
   document.getElementById("preview").classList.remove("hidden");

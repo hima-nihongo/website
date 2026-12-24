@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -300,6 +300,45 @@ textarea {
   color:var(--bad-text);
 }
 
+/* 參考答案 */
+
+.answer-toggle {
+  display:inline-block;
+  margin-top:10px;
+  padding:7px 13px;
+  border:1px solid #ead9c8;
+  border-radius:20px;
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  font:inherit;
+  font-size:.82rem;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.answer-toggle:hover {
+  background:#ecddcd;
+}
+
+.reference-answer {
+  display:none;
+  margin-top:10px;
+  padding:11px 13px;
+  border-radius:9px;
+  background:var(--good);
+  color:var(--good-text);
+  font-size:.9rem;
+}
+
+.reference-answer.show {
+  display:block;
+}
+
+.reference-answer strong {
+  display:block;
+  margin-bottom:4px;
+}
+
 /* TIP */
 
 .tip {
@@ -466,7 +505,9 @@ button.light:hover {
   .hint,
   .result,
   .score,
-  .preview {
+  .preview,
+  .answer-toggle,
+  .reference-answer {
     display:none !important;
   }
 
@@ -595,7 +636,9 @@ button.light:hover {
     break-inside:avoid;
   }
 
-  #step3 .print-instruction .jp-example {
+  /* 文法例文は印刷しない */
+
+  .jp-example {
     display:none !important;
   }
 
@@ -696,11 +739,11 @@ button.light:hover {
   <div class="teacher-image">
     <img
       src="https://hima-nihongo.com/image/hima.jpeg"
-      alt="ひまちゃん">
+      alt="日語學習夥伴">
   </div>
 
   <div class="teacher-message">
-    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <div class="teacher-name">🌻 日語學習夥伴</div>
     <p>你好！我是ひまちゃん！</p>
     <p>今天一起學習如何表達自己會做的事情，以及可以做的事情吧！</p>
     <p>例如：會說日文、會做料理，或是在某個地方可以拍照喔！</p>
@@ -926,6 +969,14 @@ button.light:hover {
 
     <div class="result" id="r1"></div>
 
+    <button class="answer-toggle" onclick="toggleReference('answer1', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer1">
+      <strong>參考答案</strong>
+      話すことができます
+    </div>
+
   </div>
 
   <div class="question">
@@ -940,6 +991,14 @@ button.light:hover {
 
     <div class="result" id="r2"></div>
 
+    <button class="answer-toggle" onclick="toggleReference('answer2', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer2">
+      <strong>參考答案</strong>
+      撮ることができます
+    </div>
+
   </div>
 
   <div class="question">
@@ -953,6 +1012,14 @@ button.light:hover {
     <div class="hint">提示：運転します → ？</div>
 
     <div class="result" id="r3"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer3', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer3">
+      <strong>參考答案</strong>
+      運転することができます
+    </div>
 
   </div>
 
@@ -978,6 +1045,14 @@ button.light:hover {
 
     <div class="result" id="r4"></div>
 
+    <button class="answer-toggle" onclick="toggleReference('answer4', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer4">
+      <strong>參考答案</strong>
+      使うことができます
+    </div>
+
   </div>
 
   <div class="question">
@@ -993,6 +1068,14 @@ button.light:hover {
     </div>
 
     <div class="result" id="r5"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer5', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer5">
+      <strong>參考答案</strong>
+      作ることができます
+    </div>
 
   </div>
 
@@ -1010,6 +1093,14 @@ button.light:hover {
 
     <div class="result" id="r6"></div>
 
+    <button class="answer-toggle" onclick="toggleReference('answer6', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer6">
+      <strong>參考答案</strong>
+      することができます
+    </div>
+
   </div>
 
   <div class="question">
@@ -1025,6 +1116,14 @@ button.light:hover {
     </div>
 
     <div class="result" id="r7"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer7', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer7">
+      <strong>參考答案</strong>
+      できます
+    </div>
 
   </div>
 
@@ -1101,6 +1200,16 @@ button.light:hover {
 
     <div class="print-answer"></div>
 
+    <button class="answer-toggle" onclick="toggleReference('answer8', this)">
+     表示參考答案
+    </button>
+    <div class="reference-answer" id="answer8">
+      <strong>參考答案（例）</strong>
+      私はピアノをひくことができます。
+      <br>
+      ※這只是其中一種寫法。只要文法正確、句子自然，其他答案也可以。
+    </div>
+
   </div>
 
   <div class="question">
@@ -1111,6 +1220,16 @@ button.light:hover {
 
     <div class="print-answer"></div>
 
+    <button class="answer-toggle" onclick="toggleReference('answer9', this)">
+     表示參考答案
+    </button>
+    <div class="reference-answer" id="answer9">
+      <strong>參考答案（例）</strong>
+      私は料理ができます。
+      <br>
+      ※這只是其中一種寫法。只要文法正確、句子自然，其他答案也可以。
+    </div>
+
   </div>
 
   <div class="question">
@@ -1120,6 +1239,16 @@ button.light:hover {
     <textarea id="q10" placeholder="請寫出日文句子"></textarea>
 
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer10', this)">
+      表示參考答案
+    </button>
+    <div class="reference-answer" id="answer10">
+      <strong>參考答案（例）</strong>
+      私は自転車に乗ることができます。
+      <br>
+      ※這只是其中一種寫法。只要文法正確、句子自然，其他答案也可以。
+    </div>
 
   </div>
 
@@ -1171,9 +1300,9 @@ button.light:hover {
 
   <div class="common-footer-inner">
 
-    <div class="common-footer-brand">
+    <a class="common-footer-brand" href="/">
       ひまちゃんのしっているにほんご
-    </div>
+    </a>
 
     <nav class="common-footer-links" aria-label="頁尾導覽">
       <a href="/contact.html">聯絡我們</a>
@@ -1191,6 +1320,21 @@ button.light:hover {
 <script src="/kotoba-prototype/assets/common.js"></script>
 
 <script>
+
+// 參考答案の表示・非表示
+
+function toggleReference(id, button) {
+
+  const answer = document.getElementById(id);
+  const isVisible = answer.classList.toggle("show");
+
+  button.textContent = isVisible
+    ? "隱藏參考答案"
+    : "表示參考答案";
+
+  button.setAttribute("aria-expanded", isVisible);
+
+}
 
 // STEP 切換
 

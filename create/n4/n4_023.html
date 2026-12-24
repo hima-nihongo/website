@@ -76,7 +76,7 @@ h1 {
   margin-top:15px;
 }
 
-/* ひまちゃん先生 */
+/* ひまちゃん */
 
 .teacher-guide {
   display:flex;
@@ -300,6 +300,39 @@ textarea {
   color:var(--bad-text);
 }
 
+/* 參考答案 */
+
+.answer-toggle {
+  display:inline-block;
+  margin-top:10px;
+  padding:7px 13px;
+  border:1px solid #ead9c8;
+  border-radius:20px;
+  background:#fff7eb;
+  color:var(--accent-dark);
+  font:inherit;
+  font-size:.82rem;
+  cursor:pointer;
+}
+
+.answer-toggle:hover {
+  background:var(--accent-soft);
+}
+
+.reference-answer {
+  margin-top:9px;
+  padding:10px 13px;
+  border:1px solid var(--line);
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  background:var(--panel);
+  font-size:.9rem;
+}
+
+.reference-answer p {
+  margin:4px 0;
+}
+
 /* 比較カード */
 
 .compare-grid {
@@ -486,9 +519,7 @@ button.light:hover {
   }
 }
 
-/* =================================
-   PDF 印刷設定
-================================= */
+/* PDF 印刷設定 */
 
 @page {
   size:A4;
@@ -504,8 +535,6 @@ button.light:hover {
     line-height:1.65;
   }
 
-  /* 共通ヘッダー・フッターなどを非表示 */
-
   .site-header,
   .common-footer,
   .teacher-guide,
@@ -519,7 +548,10 @@ button.light:hover {
   .hint,
   .result,
   .score,
-  .preview {
+  .preview,
+  .answer-toggle,
+  .reference-answer,
+  .jp-example {
     display:none !important;
   }
 
@@ -529,13 +561,9 @@ button.light:hover {
     padding:0;
   }
 
-  /* STEP 1は印刷しない */
-
   #step1 {
     display:none !important;
   }
-
-  /* STEP 2・STEP 3を印刷 */
 
   .step-panel {
     display:block !important;
@@ -549,8 +577,6 @@ button.light:hover {
   #step3 {
     display:block !important;
   }
-
-  /* 印刷タイトル */
 
   .print-header {
     display:block !important;
@@ -589,8 +615,6 @@ button.light:hover {
     padding-bottom:4px;
   }
 
-  /* 問題 */
-
   h3 {
     color:#222 !important;
     font-size:13pt;
@@ -621,13 +645,9 @@ button.light:hover {
     display:none !important;
   }
 
-  /* STEP 2の文法説明は印刷しない */
-
   #step2 .screen-only-explanation {
     display:none !important;
   }
-
-  /* STEP 2の選択問題は印刷する */
 
   #step2 .choice-question {
     display:block !important;
@@ -688,8 +708,6 @@ button.light:hover {
     min-height:190px;
   }
 
-  /* STEP 2には解答スペースを表示しない */
-
   #step2 .print-answer {
     display:none !important;
   }
@@ -740,8 +758,6 @@ button.light:hover {
   </div>
 </div>
 
-<!-- 標題 --></div>
-
 <!-- 標題 -->
 
 <section class="hero">
@@ -758,19 +774,17 @@ button.light:hover {
   </div>
 </section>
 
-<!-- ひまちゃん先生 --></section>
-
-<!-- ひまちゃん先生 -->
+<!-- ひまちゃん -->
 
 <div class="teacher-guide">
   <div class="teacher-image">
     <img
       src="https://hima-nihongo.com/image/hima.jpeg"
-      alt="ひまちゃん">
+      alt="日語學習夥伴">
   </div>
 
   <div class="teacher-message">
-    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <div class="teacher-name">🌻 日語學習夥伴</div>
     <p>你好！我是ひまちゃん！</p>
     <p>今天一起練習「疑問詞＋普通形＋か」</p>
     <p>先確認文法，再一步一步練習，最後試著自己造句喔！</p>
@@ -831,8 +845,6 @@ button.light:hover {
   </div>
 </section>
 
-<!-- STEP 2：基本練習 --></section>
-
 <!-- STEP 2：基本練習 -->
 
 <section class="panel step-panel hidden" id="step2">
@@ -840,7 +852,7 @@ button.light:hover {
     <div class="step-icon">✏️</div>
     <div>
       <h2>STEP 2｜基本練習</h2>
-      <p class="lead">適當な疑問詞や言葉を入れて、文を完成させましょう。</p>
+      <p class="lead">適当な疑問詞や言葉を入れて、文を完成させましょう。</p>
     </div>
   </div>
 
@@ -850,26 +862,75 @@ button.light:hover {
   <div class="question">
     <div class="question-title">(1) 会議が（　　　）始まるか、教えてください。</div>
     <input id="q1" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref1"
+      onclick="toggleReference('ref1', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref1">
+      <p>參考答案：いつ</p>
+      <p>完整句子：会議がいつ始まるか、教えてください。</p>
+    </div>
+
     <div class="result" id="r1"></div>
   </div>
+
   <div class="question">
     <div class="question-title">(2) 田中さんが（　　　）来るか、知っていますか。</div>
     <input id="q2" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref2"
+      onclick="toggleReference('ref2', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref2">
+      <p>參考答案：いつ</p>
+      <p>完整句子：田中さんがいつ来るか、知っていますか。</p>
+    </div>
+
     <div class="result" id="r2"></div>
   </div>
+
   <div class="question">
     <div class="question-title">(3) 鈴木さんが（　　　）引っ越したか、分かりません。</div>
     <input id="q3" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref3"
+      onclick="toggleReference('ref3', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref3">
+      <p>參考答案：どこに</p>
+      <p>完整句子：鈴木さんがどこに引っ越したか、分かりません。</p>
+    </div>
+
     <div class="result" id="r3"></div>
   </div>
+
   <div class="question">
     <div class="question-title">(4) 彼が（　　　）休んだか、知っていますか。</div>
     <input id="q4" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref4"
+      onclick="toggleReference('ref4', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref4">
+      <p>參考答案：どうして</p>
+      <p>完整句子：彼がどうして休んだか、知っていますか。</p>
+    </div>
+
     <div class="result" id="r4"></div>
   </div>
+
   <div class="question">
     <div class="question-title">(5) これを（　　　）使うか、教えてください。</div>
     <input id="q5" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref5"
+      onclick="toggleReference('ref5', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref5">
+      <p>參考答案：どうやって</p>
+      <p>完整句子：これをどうやって使うか、教えてください。</p>
+    </div>
+
     <div class="result" id="r5"></div>
   </div>
 
@@ -879,18 +940,44 @@ button.light:hover {
   <div class="question">
     <div class="question-title">(6) A：彼は、どうして（　　　）か知っていますか。<br>B：いいえ、知りません。</div>
     <input id="q6" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref6"
+      onclick="toggleReference('ref6', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref6">
+      <p>參考答案：休んだ</p>
+      <p>完整句子：彼は、どうして休んだか知っていますか。</p>
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(7) A：試合がいつ（　　　）か、分かりますか。<br>B：7時に（　　　）そうです。</div>
     <input id="q7a" type="text" placeholder="Aの答え">
     <input id="q7b" type="text" placeholder="Bの答え" style="margin-top:8px">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref7"
+      onclick="toggleReference('ref7', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref7">
+      <p>① 始まる</p>
+      <p>② 始まる</p>
+      <p>完整句子：試合がいつ始まるか、分かりますか。7時に始まるそうです。</p>
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(8) A：今日のパーティーに、誰が（　　　）か知っていますか。<br>B：さあ、誰が（　　　）か、私も知らないんです。</div>
     <input id="q8a" type="text" placeholder="Aの答え">
     <input id="q8b" type="text" placeholder="Bの答え" style="margin-top:8px">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref8"
+      onclick="toggleReference('ref8', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref8">
+      <p>① 来る</p>
+      <p>② 来る</p>
+      <p>完整句子：今日のパーティーに、誰が来るか知っていますか。さあ、誰が来るか、私も知らないんです。</p>
+    </div>
   </div>
 
   <div class="tip">
@@ -899,13 +986,12 @@ button.light:hover {
 
   <div class="actions">
     <button class="action secondary" onclick="goStep(1)">← 上一步：文法確認</button>
-    <button class="action" onclick="checkAnswers()">確認答案（1）～（5）</button>
+ 
     <button class="action" onclick="goStep(3)">下一步：練習造句 →</button>
   </div>
+
   <div class="score" id="choiceScore"></div>
 </section>
-
-<!-- STEP 3：練習造句 --></section>
 
 <!-- STEP 3：練習造句 -->
 
@@ -928,11 +1014,28 @@ button.light:hover {
     <div class="question-title">(9)</div>
     <textarea id="q9" placeholder="請寫出日文句子"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref9"
+      onclick="toggleReference('ref9', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref9">
+      <p>參考答案：駅までどうやって行くか、教えてください。</p>
+      <p class="note">以下僅為參考答案之一，其他文法正確且自然的句子也可以。</p>
+    </div>
   </div>
+
   <div class="question">
     <div class="question-title">(10)</div>
     <textarea id="q10" placeholder="請寫出日文句子"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref10"
+      onclick="toggleReference('ref10', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref10">
+      <p>參考答案：田中さんがどこに住んでいるか、知っていますか。</p>
+      <p class="note">以下僅為參考答案之一，其他文法正確且自然的句子也可以。</p>
+    </div>
   </div>
 
   <div class="actions">
@@ -948,15 +1051,15 @@ button.light:hover {
   </div>
 </section>
 
-</main></section>
-
 </main>
 
 <!-- 共通フッター -->
 
 <footer class="common-footer">
   <div class="common-footer-inner">
-    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <a class="common-footer-brand" href="/">
+      ひまちゃんのしっているにほんご
+    </a>
     <nav class="common-footer-links" aria-label="頁尾導覽">
       <a href="/contact.html">聯絡我們</a>
       <a href="/privacy.html">隱私權政策</a>
@@ -973,9 +1076,11 @@ button.light:hover {
 function goStep(n) {
   document.querySelectorAll(".step-panel").forEach(p => p.classList.add("hidden"));
   document.getElementById("step" + n).classList.remove("hidden");
+
   document.querySelectorAll(".step-link").forEach(b => {
     b.classList.toggle("active", Number(b.dataset.step) === n);
   });
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -983,14 +1088,26 @@ document.querySelectorAll(".step-link").forEach(b => {
   b.addEventListener("click", () => goStep(Number(b.dataset.step)));
 });
 
+// 參考答案の表示・非表示
+function toggleReference(id, button) {
+  const answer = document.getElementById(id);
+  const isNowHidden = answer.classList.toggle("hidden");
+
+  button.textContent = isNowHidden
+    ? "顯示參考答案"
+    : "隱藏參考答案";
+
+  button.setAttribute("aria-expanded", String(!isNowHidden));
+}
+
 // 答案格式整理
 function normalizeAnswer(value) {
-  return value.trim().replace(/\\s+/g,"").replace(/[。、]/g,"");
+  return value.trim().replace(/\s+/g,"").replace(/[。、]/g,"");
 }
 
 // (1)～(5) 疑問詞の自動確認
 function checkAnswers() {
-  const answers = ["いつ","いつ","どこ","どうして","どうやって"];
+  const answers = ["いつ","いつ","どこに","どうして","どうやって"];
   let correct = 0;
 
   answers.forEach((answer,index) => {
@@ -1024,25 +1141,43 @@ function makePreview() {
   ];
 
   previewContent.innerHTML = "";
+
   items.forEach(item => {
     const value = document.getElementById("q" + item.number).value.trim();
+
     const div = document.createElement("div");
     div.className = "preview-item";
+
     const title = document.createElement("strong");
     title.textContent = "(" + item.number + ") " + item.label;
+
     const answer = document.createElement("div");
     answer.textContent = value || "（尚未填寫）";
+
     div.appendChild(title);
     div.appendChild(answer);
     previewContent.appendChild(div);
   });
 
+  // 更新 PDF 列印用的作答內容
+  document.querySelectorAll("#step3 .question").forEach(question => {
+    const textarea = question.querySelector("textarea");
+    const printAnswer = question.querySelector(".print-answer");
+
+    if (textarea && printAnswer) {
+      printAnswer.textContent = textarea.value;
+    }
+  });
+
   document.getElementById("preview").classList.remove("hidden");
-  document.getElementById("preview").scrollIntoView({behavior:"smooth",block:"start"});
+
+  document.getElementById("preview").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 }
 
 </script>
 
 </body>
 </html>
-

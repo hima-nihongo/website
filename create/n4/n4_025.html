@@ -300,6 +300,46 @@ textarea {
   color:var(--bad-text);
 }
 
+/* 參考答案 */
+
+.answer-toggle {
+  display:inline-block;
+  margin-top:10px;
+  padding:7px 13px;
+  border:1px solid #ead9c8;
+  border-radius:20px;
+  background:#fff7eb;
+  color:var(--accent-dark);
+  font:inherit;
+  font-size:.82rem;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.answer-toggle:hover {
+  background:var(--accent-soft);
+}
+
+.reference-answer {
+  margin-top:9px;
+  padding:10px 13px;
+  border:1px solid var(--line);
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  background:var(--panel);
+  font-size:.9rem;
+}
+
+.reference-answer strong {
+  color:var(--accent-dark);
+}
+
+.reference-note {
+  margin-top:6px;
+  color:var(--muted);
+  font-size:.8rem;
+}
+
 /* TIP */
 
 .tip {
@@ -464,7 +504,10 @@ button.light:hover {
   .hint,
   .result,
   .score,
-  .preview {
+  .preview,
+  .answer-toggle,
+  .reference-answer,
+  .jp-example {
     display:none !important;
   }
 
@@ -571,10 +614,6 @@ button.light:hover {
     break-inside:avoid;
   }
 
-  #step3 .print-instruction .jp-example {
-    display:none !important;
-  }
-
   #step3 .print-answer {
     display:block !important;
     min-height:65px;
@@ -655,11 +694,11 @@ button.light:hover {
 <div class="teacher-guide">
   <div class="teacher-image">
     <img src="https://hima-nihongo.com/image/hima.jpeg"
-      alt="ひまちゃん">
+      alt="日語學習夥伴">
   </div>
 
   <div class="teacher-message">
-    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <div class="teacher-name">🌻 日語學習夥伴</div>
     <p>你好！我是ひまちゃん！</p>
     <p>今天一起練習如何比較兩個事物吧！</p>
     <p>先確認文法，再一步一步練習，最後試著自己造句喔！</p>
@@ -741,28 +780,63 @@ button.light:hover {
   <div class="question">
     <div class="question-title">(1) 高雄は台北より（　　　　　）。</div>
     <input id="q1" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref1"
+      onclick="toggleReference('ref1', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref1">
+      <strong>參考答案：</strong> 暖かいです
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(2) 私は兄より（　　　　　）です。</div>
     <input id="q2" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref2"
+      onclick="toggleReference('ref2', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref2">
+      <strong>參考答案：</strong> 背が低い
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(3) 台湾の人口は（　　　　　）より少ないです。[国]</div>
     <input id="q3" type="text" placeholder="請輸入答案">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref3"
+      onclick="toggleReference('ref3', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref3">
+      <strong>參考答案：</strong> 日本
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(4) 台湾の面積は（　　　　　）より（　　　　　）です。[国]</div>
     <input id="q4a" type="text" placeholder="國名">
     <input id="q4b" type="text" placeholder="形容詞" style="margin-top:8px">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref4"
+      onclick="toggleReference('ref4', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref4">
+      <strong>參考答案：</strong> 日本、狭い
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(5) 東京スカイツリーは（　　　　　）より（　　　　　）です。[建築物]</div>
     <input id="q5a" type="text" placeholder="建築物">
     <input id="q5b" type="text" placeholder="形容詞" style="margin-top:8px">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref5"
+      onclick="toggleReference('ref5', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref5">
+      <strong>參考答案：</strong> 東京タワー、高い
+    </div>
   </div>
 
   <div class="question">
@@ -770,6 +844,16 @@ button.light:hover {
     <input id="q6a" type="text" placeholder="言語①">
     <input id="q6b" type="text" placeholder="言語②" style="margin-top:8px">
     <input id="q6c" type="text" placeholder="形容詞" style="margin-top:8px">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref6"
+      onclick="toggleReference('ref6', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref6">
+      <strong>參考答案：</strong> 日本、中国、難しい
+      <div class="reference-note">
+        這是其中一種表達方式。語言難易度因人而異，也可以使用其他合理的比較內容。
+      </div>
+    </div>
   </div>
 
   <div class="question">
@@ -779,6 +863,13 @@ button.light:hover {
     </div>
     <input id="q7a" type="text" placeholder="交通手段①">
     <input id="q7b" type="text" placeholder="交通手段②" style="margin-top:8px">
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref7"
+      onclick="toggleReference('ref7', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref7">
+      <strong>參考答案：</strong> 新幹線、夜行バス
+    </div>
   </div>
 
   <div class="tip">
@@ -824,18 +915,51 @@ button.light:hover {
     <div class="question-title">(8)</div>
     <textarea id="q8" placeholder="請寫出日文句子"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref8"
+      onclick="toggleReference('ref8', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref8">
+      <strong>參考答案：</strong>
+      台湾は日本より暖かいです。
+      <div class="reference-note">
+        以下僅為參考答案之一，其他文法正確且自然的句子也可以。
+      </div>
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(9)</div>
     <textarea id="q9" placeholder="請寫出日文句子"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref9"
+      onclick="toggleReference('ref9', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref9">
+      <strong>參考答案：</strong>
+      電車はバスより速いです。
+      <div class="reference-note">
+        以下僅為參考答案之一，其他文法正確且自然的句子也可以。
+      </div>
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(10)</div>
     <textarea id="q10" placeholder="請寫出日文句子"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" aria-controls="ref10"
+      onclick="toggleReference('ref10', this)">顯示參考答案</button>
+    <div class="reference-answer hidden" id="ref10">
+      <strong>參考答案：</strong>
+      日本語は英語より難しいです。
+      <div class="reference-note">
+        以下僅為參考答案之一，其他文法正確且自然的句子也可以。
+      </div>
+    </div>
   </div>
 
   <div class="actions">
@@ -864,7 +988,9 @@ button.light:hover {
 
 <footer class="common-footer">
   <div class="common-footer-inner">
-    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <a class="common-footer-brand" href="/">
+      ひまちゃんのしっているにほんご
+    </a>
     <nav class="common-footer-links" aria-label="頁尾導覽">
       <a href="/contact.html">聯絡我們</a>
       <a href="/privacy.html">隱私權政策</a>
@@ -877,7 +1003,22 @@ button.light:hover {
 
 <script>
 
+// 參考答案顯示／隱藏
+
+function toggleReference(id, button) {
+
+  const answer = document.getElementById(id);
+  const isNowHidden = answer.classList.toggle("hidden");
+
+  button.textContent = isNowHidden
+    ? "顯示參考答案"
+    : "隱藏參考答案";
+
+  button.setAttribute("aria-expanded", String(!isNowHidden));
+}
+
 // STEP 切換
+
 function goStep(n) {
 
   document.querySelectorAll(".step-panel").forEach(p => {
@@ -894,11 +1035,13 @@ function goStep(n) {
 }
 
 // STEP 按鈕事件
+
 document.querySelectorAll(".step-link").forEach(b => {
   b.addEventListener("click", () => goStep(Number(b.dataset.step)));
 });
 
 // STEP 3 作答預覽
+
 function makePreview() {
 
   const previewContent = document.getElementById("previewContent");
@@ -930,6 +1073,18 @@ function makePreview() {
     div.appendChild(answer);
 
     previewContent.appendChild(div);
+  });
+
+  // 將學生輸入的內容同步到 PDF 印刷區
+
+  document.querySelectorAll("#step3 .question").forEach(question => {
+
+    const textarea = question.querySelector("textarea");
+    const printAnswer = question.querySelector(".print-answer");
+
+    if (textarea && printAnswer) {
+      printAnswer.textContent = textarea.value;
+    }
   });
 
   document.getElementById("preview").classList.remove("hidden");
