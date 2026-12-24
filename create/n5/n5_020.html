@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -23,14 +22,13 @@
   --gold:#d7a64b;
 }
 
-* {box-sizing:border-box}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
   background:var(--cream);
   color:var(--ink);
-  font-family:system-ui,-apple-system,"Noto Sans TC",
-  "PingFang TC",sans-serif;
+  font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;
   line-height:1.7;
 }
 
@@ -73,7 +71,7 @@ h1 {
   margin-top:15px;
 }
 
-/* ひまちゃん先生 */
+/* ひまちゃん */
 
 .teacher-guide {
   display:flex;
@@ -248,7 +246,7 @@ h3 {
   margin-bottom:8px;
 }
 
-.question input[type=text],
+.question input[type="text"],
 textarea {
   width:100%;
   border:1px solid #ddcbbb;
@@ -260,7 +258,7 @@ textarea {
   outline:none;
 }
 
-.question input[type=text]:focus,
+.question input[type="text"]:focus,
 textarea:focus {
   border-color:var(--accent);
   box-shadow:0 0 0 3px #bd79401c;
@@ -284,6 +282,45 @@ textarea {
   padding:11px 14px;
   font-weight:bold;
   margin:22px 0 12px;
+}
+
+/* 参考答案 */
+
+.answer-toggle {
+  display:inline-block;
+  margin-top:12px;
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+  border-radius:20px;
+  padding:6px 15px;
+  cursor:pointer;
+  font:inherit;
+  font-size:.85rem;
+  font-weight:bold;
+}
+
+.answer-toggle:hover {
+  background:#ecddcd;
+}
+
+.reference-answer {
+  display:none;
+  background:#fff7eb;
+  border:1px solid #ecd8bd;
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  padding:12px 14px;
+  margin-top:10px;
+  font-size:.9rem;
+}
+
+.reference-answer.show {
+  display:block;
+}
+
+.reference-answer strong {
+  color:var(--accent-dark);
 }
 
 /* TIP */
@@ -406,7 +443,6 @@ button.secondary:hover {
 }
 
 @media print {
-
   body {
     background:white !important;
     color:#222 !important;
@@ -425,7 +461,9 @@ button.secondary:hover {
   .step-icon,
   .note,
   .hint,
-  .preview {
+  .preview,
+  .answer-toggle,
+  .reference-answer {
     display:none !important;
   }
 
@@ -453,6 +491,7 @@ button.secondary:hover {
   }
 
   /* 印刷時はSTEP 2・STEP 3の「例」だけを非表示 */
+
   #step2 .grammar-card,
   #step3 .grammar-card {
     display:none !important;
@@ -524,7 +563,7 @@ button.secondary:hover {
     font-size:11pt;
   }
 
-  #step2 input[type=text],
+  #step2 input[type="text"],
   #step3 textarea {
     display:none !important;
   }
@@ -611,17 +650,17 @@ button.secondary:hover {
   </div>
 </section>
 
-<!-- ひまちゃん先生 -->
+<!-- ひまちゃん -->
 
 <div class="teacher-guide">
   <div class="teacher-image">
     <img
       src="https://hima-nihongo.com/image/hima.jpeg"
-      alt="ひまちゃん">
+      alt="日語學習夥伴">
   </div>
 
   <div class="teacher-message">
-    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <div class="teacher-name">🌻 日語學習夥伴：ひまちゃん</div>
     <p>你好！我是ひまちゃん！</p>
     <p>今天一起學習「～というところ」吧！</p>
     <p>先確認「AというB」的用法，再練習介紹台灣的城市和山，最後試著介紹自己知道的地方喔！</p>
@@ -631,7 +670,6 @@ button.secondary:hover {
 <!-- STEP 導覽 -->
 
 <div class="steps">
-
   <button class="step-link active" data-step="1">
     <strong>📖</strong>文法確認
   </button>
@@ -643,7 +681,6 @@ button.secondary:hover {
   <button class="step-link" data-step="3">
     <strong>📄</strong>練習造句
   </button>
-
 </div>
 
 <!-- STEP 1：文法確認 -->
@@ -661,7 +698,6 @@ button.secondary:hover {
   </div>
 
   <div class="grammar-card">
-
     <h3>① 「AというB」の意味</h3>
 
     <p>
@@ -674,20 +710,16 @@ button.secondary:hover {
     </div>
 
     <div class="jp-example">
-      例：台南という町<br>
-      叫作台南的城鎮
-      <br><br>
-      京都というところ<br>
-      叫作京都的地方
+      例：嘉義という町<br>
+      叫作嘉義的城鎮
+
       <br><br>
       田中さんという人<br>
       叫作田中的人
     </div>
-
   </div>
 
   <div class="grammar-card">
-
     <h3>② 場所の名前を紹介する</h3>
 
     <p>
@@ -700,20 +732,15 @@ button.secondary:hover {
     </div>
 
     <div class="jp-example">
-      例：台湾の台南というところで生まれました。<br>
-      我出生在台灣一個叫作台南的地方。
-      <br><br>
-      日本の京都というところへ旅行に行きたいです。<br>
-      我想去日本一個叫作京都的地方旅行。
+      例：台湾の南投というところで生まれました。<br>
+      我出生在台灣一個叫作南投的地方。
       <br><br>
       台湾に、九份というところがあります。<br>
       台灣有一個叫作九份的地方。
     </div>
-
   </div>
 
   <div class="grammar-card">
-
     <h3>③ 「という」は場所だけではありません</h3>
 
     <p>
@@ -731,7 +758,6 @@ button.secondary:hover {
       私は安平という町に住んでいます。<br>
       我住在一個叫作安平的城鎮。
     </div>
-
   </div>
 
   <div class="tip">
@@ -775,6 +801,13 @@ button.secondary:hover {
     <p>私は（　　　　　　）というところで生まれました。</p>
     <input id="q1" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer1')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer1">
+      <strong>參考答案：</strong> 台南
+    </div>
   </div>
 
   <div class="question">
@@ -782,6 +815,13 @@ button.secondary:hover {
     <p>来週、（　　　　　　）というところへ旅行に行きます。</p>
     <input id="q2" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer2')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer2">
+      <strong>參考答案：</strong> 京都
+    </div>
   </div>
 
   <div class="question">
@@ -789,6 +829,13 @@ button.secondary:hover {
     <p>私は（　　　　　　）という会社で働いています。</p>
     <input id="q3" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer3')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer3">
+      <strong>參考答案：</strong> ABC
+    </div>
   </div>
 
   <div class="question">
@@ -796,6 +843,13 @@ button.secondary:hover {
     <p>私の友達に、（　　　　　　）という人がいます。</p>
     <input id="q4" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer4')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer4">
+      <strong>參考答案：</strong> 田中さん
+    </div>
   </div>
 
   <div class="question">
@@ -803,6 +857,13 @@ button.secondary:hover {
     <p>私は（　　　　　　）という町に住んでいます。</p>
     <input id="q5" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer5')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer5">
+      <strong>參考答案：</strong> 安平
+    </div>
   </div>
 
   <div class="question-group-title">
@@ -824,6 +885,7 @@ button.secondary:hover {
     <div class="question-title">① 都市</div>
     <p>A：台湾の（6）　　　　　　　　という都市を知っていますか。</p>
     <input id="q6" type="text" placeholder="請輸入都市名稱">
+    <div class="print-answer"></div>
 
     <p style="margin-top:12px;">
       B：いいえ、知りません。どこにありますか。
@@ -832,12 +894,21 @@ button.secondary:hover {
     <p>A：（7）</p>
     <input id="q7" type="text" placeholder="請介紹這個城市的位置">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer6')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer6">
+      <strong>(6) 參考答案：</strong> 台中<br>
+      <strong>(7) 參考答案：</strong> 台湾の中部にあります。
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">② 山</div>
     <p>A：台湾の（8）　　　　　　　　という山を知っていますか。</p>
     <input id="q8" type="text" placeholder="請輸入山的名稱">
+    <div class="print-answer"></div>
 
     <p style="margin-top:12px;">
       B：いいえ、知りません。どこにありますか。
@@ -846,6 +917,14 @@ button.secondary:hover {
     <p>A：（9）</p>
     <input id="q9" type="text" placeholder="請介紹這座山的位置">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer8')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer8">
+      <strong>(8) 參考答案：</strong> 玉山<br>
+      <strong>(9) 參考答案：</strong> 台湾の中央部にあります。
+    </div>
   </div>
 
   <div class="tip">
@@ -859,10 +938,6 @@ button.secondary:hover {
       ← 上一步：文法確認
     </button>
 
-    <button class="action secondary" onclick="toggleAnswers()">
-      參考答案
-    </button>
-
     <button class="action secondary" onclick="clearAnswers()">
       清除答案
     </button>
@@ -870,51 +945,6 @@ button.secondary:hover {
     <button class="action" onclick="goStep(3)">
       下一步：練習造句 →
     </button>
-  </div>
-
-  <div class="preview hidden" id="answerArea">
-    <h3>🌻 参考答案（範例）</h3>
-
-    <div class="preview-item">
-      <b>(1)</b> 台南
-    </div>
-
-    <div class="preview-item">
-      <b>(2)</b> 京都
-    </div>
-
-    <div class="preview-item">
-      <b>(3)</b> ABC
-    </div>
-
-    <div class="preview-item">
-      <b>(4)</b> 田中さん
-    </div>
-
-    <div class="preview-item">
-      <b>(5)</b> 安平
-    </div>
-
-    <div class="preview-item">
-      <b>(6)</b> 台中
-    </div>
-
-    <div class="preview-item">
-      <b>(7)</b> 台湾の中部にあります。
-    </div>
-
-    <div class="preview-item">
-      <b>(8)</b> 玉山
-    </div>
-
-    <div class="preview-item">
-      <b>(9)</b> 台湾の中央部にあります。
-    </div>
-
-    <p class="note">
-      ※（1）～（5）は自分に合った名前を入れてください。<br>
-      ※（6）～（9）はほかの都市や山を使って紹介してもかまいません。
-    </p>
   </div>
 
 </section>
@@ -1002,7 +1032,9 @@ button.secondary:hover {
 
 <footer class="common-footer">
   <div class="common-footer-inner">
-    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <a class="common-footer-brand" href="/">
+      ひまちゃんのしっているにほんご
+    </a>
     <nav class="common-footer-links" aria-label="頁尾導覽">
       <a href="/contact.html">聯絡我們</a>
       <a href="/privacy.html">隱私權政策</a>
@@ -1014,10 +1046,8 @@ button.secondary:hover {
 <script src="/kotoba-prototype/assets/common.js"></script>
 
 <script>
-
-// STEP 切換
+// STEP 切替
 function goStep(n) {
-
   document.querySelectorAll(".step-panel").forEach(p => {
     p.classList.add("hidden");
   });
@@ -1031,14 +1061,14 @@ function goStep(n) {
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// STEP 按鈕事件
+// STEP ボタンイベント
 document.querySelectorAll(".step-link").forEach(b => {
   b.addEventListener("click", () => goStep(Number(b.dataset.step)));
 });
 
-// 参考答案の表示・非表示
-function toggleAnswers() {
-  document.getElementById("answerArea").classList.toggle("hidden");
+// 各問題の参考答案を表示・非表示
+function toggleReference(id) {
+  document.getElementById(id).classList.toggle("show");
 }
 
 // STEP 2の入力内容を消去
@@ -1050,7 +1080,6 @@ function clearAnswers() {
 
 // STEP 3 作答預覽
 function makePreview() {
-
   const previewContent = document.getElementById("previewContent");
 
   const items = [
@@ -1069,7 +1098,6 @@ function makePreview() {
   previewContent.innerHTML = "";
 
   items.forEach(item => {
-
     const value = document.getElementById(
       "q" + item.number
     ).value.trim();
@@ -1096,7 +1124,6 @@ function makePreview() {
     block:"start"
   });
 }
-
 </script>
 
 </body>

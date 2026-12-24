@@ -285,6 +285,45 @@ textarea {
   margin:22px 0 12px;
 }
 
+/* 参考答案 */
+
+.answer-toggle {
+  display:inline-block;
+  margin-top:12px;
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+  border-radius:20px;
+  padding:6px 15px;
+  cursor:pointer;
+  font:inherit;
+  font-size:.85rem;
+  font-weight:bold;
+}
+
+.answer-toggle:hover {
+  background:#ecddcd;
+}
+
+.reference-answer {
+  display:none;
+  background:#fff7eb;
+  border:1px solid #ecd8bd;
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  padding:12px 14px;
+  margin-top:10px;
+  font-size:.9rem;
+}
+
+.reference-answer.show {
+  display:block;
+}
+
+.reference-answer strong {
+  color:var(--accent-dark);
+}
+
 /* TIP */
 
 .tip {
@@ -424,7 +463,10 @@ button.secondary:hover {
   .step-icon,
   .note,
   .hint,
-  .preview {
+  .preview,
+  .answer-toggle,
+  .reference-answer,
+  .screen-example {
     display:none !important;
   }
 
@@ -610,11 +652,11 @@ button.secondary:hover {
   <div class="teacher-image">
     <img
       src="https://hima-nihongo.com/image/hima.jpeg"
-      alt="ひまちゃん">
+      alt="日語學習夥伴">
   </div>
 
   <div class="teacher-message">
-    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <div class="teacher-name">🌻 日語學習夥伴：ひまちゃん</div>
     <p>你好！我是ひまちゃん！</p>
     <p>今天一起練習「て形」和「ですが」吧！</p>
     <p>先確認形容詞和名詞的接續方式，再完成基本練習，最後試著自己造句喔！</p>
@@ -697,9 +739,7 @@ button.secondary:hover {
     <div class="jp-example">
       例：私の部屋はきれいで、広いです。<br>
       我的房間又乾淨又寬敞。
-      <br><br>
-      私の先生は日本人で、とても親切です。<br>
-      我的老師是日本人，而且非常親切。
+ 
     </div>
 
   </div>
@@ -720,9 +760,7 @@ button.secondary:hover {
     <div class="jp-example">
       例：このパソコンは便利ですが、値段が高いです。<br>
       這台電腦很方便，但是價格很高。
-      <br><br>
-      この店は小さいですが、きれいです。<br>
-      這家店雖然很小，但是很漂亮。
+
     </div>
 
   </div>
@@ -767,30 +805,65 @@ button.secondary:hover {
     <div class="question-title">(1) いいです</div>
     <input id="q1" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer1')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer1">
+      <strong>參考答案：</strong> よくて
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(2) 大きいです</div>
     <input id="q2" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer2')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer2">
+      <strong>參考答案：</strong> 大きくて
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(3) 小さくないです</div>
     <input id="q3" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer3')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer3">
+      <strong>參考答案：</strong> 小さくなくて
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(4) しずかです</div>
     <input id="q4" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer4')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer4">
+      <strong>參考答案：</strong> しずかで
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(5) しずかじゃありません</div>
     <input id="q5" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer5')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer5">
+      <strong>參考答案：</strong> しずかじゃなくて
+    </div>
   </div>
 
   <div class="question-group-title">
@@ -801,7 +874,9 @@ button.secondary:hover {
     請使用「て形」或「ですが」，將兩個句子合併成一個句子。
   </p>
 
-  <div class="grammar-card">
+  <!-- この例は画面上だけ表示 -->
+
+  <div class="grammar-card screen-example">
     <b>例：</b><br>
     佐藤さんは明るいです。親切な人です。
     <div class="jp-example">
@@ -815,6 +890,15 @@ button.secondary:hover {
     </div>
     <input id="q6" type="text" placeholder="請輸入合併後的句子">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer6')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer6">
+      <strong>參考答案：</strong><br>
+      このかばんは軽くて、丈夫です。<br>
+      （這個包包又輕又耐用。）
+    </div>
   </div>
 
   <div class="question">
@@ -823,6 +907,15 @@ button.secondary:hover {
     </div>
     <input id="q7" type="text" placeholder="請輸入合併後的句子">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer7')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer7">
+      <strong>參考答案：</strong><br>
+      私の部屋はきれいで、広いです。<br>
+      （我的房間又乾淨又寬敞。）
+    </div>
   </div>
 
   <div class="question">
@@ -831,6 +924,15 @@ button.secondary:hover {
     </div>
     <input id="q8" type="text" placeholder="請輸入合併後的句子">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer8')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer8">
+      <strong>參考答案：</strong><br>
+      このパソコンは便利ですが、値段が高いです。<br>
+      （這台電腦很方便，但是價格很高。）
+    </div>
   </div>
 
   <div class="question">
@@ -839,6 +941,15 @@ button.secondary:hover {
     </div>
     <input id="q9" type="text" placeholder="請輸入合併後的句子">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer9')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer9">
+      <strong>參考答案：</strong><br>
+      私の先生は日本人で、とても親切です。<br>
+      （我的老師是日本人，而且非常親切。）
+    </div>
   </div>
 
   <div class="tip">
@@ -877,7 +988,9 @@ button.secondary:hover {
     請使用「て形」或「ですが」，自己造一個句子。
   </p>
 
-  <div class="grammar-card">
+  <!-- この例は画面上だけ表示 -->
+
+  <div class="grammar-card screen-example">
     <b>例：</b><br>
     佐藤さんは明るくて、親切な人です。
   </div>
@@ -897,6 +1010,16 @@ button.secondary:hover {
 
     <textarea id="q10" placeholder="請用日文寫出自己的句子"></textarea>
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer10')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer10">
+      <strong>參考答案（例）：</strong><br>
+      私の母は明るくて、親切な人です。<br>
+      （我的媽媽個性開朗，而且很親切。）<br><br>
+      ※自由造句沒有唯一答案。只要文法正確、句子自然，也可以使用自己的內容。
+    </div>
   </div>
 
   <div class="tip">
@@ -933,7 +1056,9 @@ button.secondary:hover {
 
 <footer class="common-footer">
   <div class="common-footer-inner">
-    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <a class="common-footer-brand" href="/">
+      ひまちゃんのしっているにほんご
+    </a>
     <nav class="common-footer-links" aria-label="頁尾導覽">
       <a href="/contact.html">聯絡我們</a>
       <a href="/privacy.html">隱私權政策</a>
@@ -966,6 +1091,11 @@ function goStep(n) {
 document.querySelectorAll(".step-link").forEach(b => {
   b.addEventListener("click", () => goStep(Number(b.dataset.step)));
 });
+
+// 各問題の参考答案を表示・非表示
+function toggleReference(id) {
+  document.getElementById(id).classList.toggle("show");
+}
 
 // STEP 3 作答預覽
 function makePreview() {

@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -73,7 +72,7 @@ h1 {
   margin-top:15px;
 }
 
-/* ひまちゃん先生 */
+/* ひまちゃん */
 
 .teacher-guide {
   display:flex;
@@ -286,6 +285,45 @@ textarea {
   margin:22px 0 12px;
 }
 
+/* 参考答案 */
+
+.answer-toggle {
+  display:inline-block;
+  margin-top:12px;
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+  border-radius:20px;
+  padding:6px 15px;
+  cursor:pointer;
+  font:inherit;
+  font-size:.85rem;
+  font-weight:bold;
+}
+
+.answer-toggle:hover {
+  background:#ecddcd;
+}
+
+.reference-answer {
+  display:none;
+  background:#fff7eb;
+  border:1px solid #ecd8bd;
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  padding:12px 14px;
+  margin-top:10px;
+  font-size:.9rem;
+}
+
+.reference-answer.show {
+  display:block;
+}
+
+.reference-answer strong {
+  color:var(--accent-dark);
+}
+
 /* TIP */
 
 .tip {
@@ -425,7 +463,10 @@ button.secondary:hover {
   .step-icon,
   .note,
   .hint,
-  .preview {
+  .preview,
+  .jp-example,
+  .answer-toggle,
+  .reference-answer {
     display:none !important;
   }
 
@@ -606,17 +647,17 @@ button.secondary:hover {
   </div>
 </section>
 
-<!-- ひまちゃん先生 -->
+<!-- ひまちゃん -->
 
 <div class="teacher-guide">
   <div class="teacher-image">
     <img
       src="https://hima-nihongo.com/image/hima.jpeg"
-      alt="ひまちゃん">
+      alt="日語學習夥伴">
   </div>
 
   <div class="teacher-message">
-    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <div class="teacher-name">🌻 日語學習夥伴</div>
     <p>你好！我是ひまちゃん！</p>
     <p>今天一起練習「～くなります」和「～になります」吧！</p>
     <p>先確認形容詞和名詞的變化方式，再完成基本練習，最後試著自己造句喔！</p>
@@ -699,11 +740,9 @@ button.secondary:hover {
       例：日本語の勉強が好きになりました。<br>
       我變得喜歡日文學習了。
       <br><br>
-      私は30歳になりました。<br>
-      我滿30歲了。
-      <br><br>
-      日本語が上手になります。<br>
-      日文會變得更好。
+      私は20歳になりました。<br>
+      我滿20歲了。
+
     </div>
 
   </div>
@@ -775,6 +814,12 @@ button.secondary:hover {
     </div>
     <input id="q1" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer1')">參考答案</button>
+    <div class="reference-answer" id="answer1">
+      <strong>參考答案：</strong> おもしろく<br>
+      完整句子：日本語の勉強がおもしろくなりました。
+    </div>
   </div>
 
   <div class="question">
@@ -783,6 +828,12 @@ button.secondary:hover {
     </div>
     <input id="q2" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer2')">參考答案</button>
+    <div class="reference-answer" id="answer2">
+      <strong>參考答案：</strong> 好きに<br>
+      完整句子：日本語の勉強が好きになりました。
+    </div>
   </div>
 
   <div class="question">
@@ -791,6 +842,13 @@ button.secondary:hover {
     </div>
     <input id="q3" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer3')">參考答案</button>
+    <div class="reference-answer" id="answer3">
+      <strong>參考答案：</strong> よく<br>
+      完整句子：天気がよくなりました。<br>
+      ※「いいです」變化時要使用「よく」。
+    </div>
   </div>
 
   <div class="question">
@@ -799,6 +857,12 @@ button.secondary:hover {
     </div>
     <input id="q4" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer4')">參考答案</button>
+    <div class="reference-answer" id="answer4">
+      <strong>參考答案：</strong> 悪く<br>
+      完整句子：天気が悪くなりました。
+    </div>
   </div>
 
   <div class="question-group-title">
@@ -816,6 +880,12 @@ button.secondary:hover {
     </div>
     <input id="q5" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer5')">參考答案</button>
+    <div class="reference-answer" id="answer5">
+      <strong>參考答案：</strong> 低くなります<br>
+      完整句子：雨がふると、気温が低くなります。
+    </div>
   </div>
 
   <div class="question">
@@ -825,6 +895,12 @@ button.secondary:hover {
     </div>
     <input id="q6" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer6')">參考答案</button>
+    <div class="reference-answer" id="answer6">
+      <strong>參考答案：</strong> 日本語が上手になります<br>
+      完整句子：日本語をたくさん話すと、日本語が上手になります。
+    </div>
   </div>
 
   <div class="question">
@@ -834,6 +910,12 @@ button.secondary:hover {
     </div>
     <input id="q7" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer7')">參考答案</button>
+    <div class="reference-answer" id="answer7">
+      <strong>參考答案：</strong> 忙しくなりました<br>
+      完整句子：最近、仕事が忙しくなりました。
+    </div>
   </div>
 
   <div class="question">
@@ -843,6 +925,12 @@ button.secondary:hover {
     </div>
     <input id="q8" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer8')">參考答案</button>
+    <div class="reference-answer" id="answer8">
+      <strong>參考答案：</strong> になりました<br>
+      完整句子：今年、私は30歳になりました。
+    </div>
   </div>
 
   <div class="question">
@@ -853,6 +941,12 @@ button.secondary:hover {
     </div>
     <input id="q9" type="text" placeholder="請輸入答案">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer9')">參考答案</button>
+    <div class="reference-answer" id="answer9">
+      <strong>參考答案：</strong> きれいにします<br>
+      完整句子：部屋をきれいにします。
+    </div>
   </div>
 
   <div class="tip">
@@ -891,7 +985,6 @@ button.secondary:hover {
     請使用「～くします」或「～にします」自己造一個句子。
   </p>
 
- 
   <div class="question">
     <div class="question-title">
       (10)「～くします」または「～にします」を使って一文を作りなさい。
@@ -903,6 +996,15 @@ button.secondary:hover {
 
     <textarea id="q10" placeholder="請用日文寫出自己的句子"></textarea>
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer10')">參考答案</button>
+    <div class="reference-answer" id="answer10">
+      <strong>參考例：</strong><br>
+      ・部屋を明るくします。（把房間弄亮。）<br>
+      ・音を小さくします。（把音量調小。）<br>
+      ・部屋をきれいにします。（把房間整理乾淨。）<br>
+      ※自由造句題，答案不只一種。只要文法和句子意思正確即可。
+    </div>
   </div>
 
   <div class="tip">
@@ -939,7 +1041,9 @@ button.secondary:hover {
 
 <footer class="common-footer">
   <div class="common-footer-inner">
-    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <a class="common-footer-brand" href="/">
+      ひまちゃんのしっているにほんご
+    </a>
     <nav class="common-footer-links" aria-label="頁尾導覽">
       <a href="/contact.html">聯絡我們</a>
       <a href="/privacy.html">隱私權政策</a>
@@ -951,6 +1055,11 @@ button.secondary:hover {
 <script src="/kotoba-prototype/assets/common.js"></script>
 
 <script>
+
+// 参考答案の表示・非表示
+function toggleReference(id) {
+  document.getElementById(id).classList.toggle("show");
+}
 
 // STEP 切替
 function goStep(n) {
@@ -980,7 +1089,7 @@ const worksheetItems = [
   {number:3,label:"天気がよくなりました。"},
   {number:4,label:"天気が悪くなりました。"},
   {number:5,label:"雨がふると、気温が低くなります。"},
-  {number:6,label:"日本語をたくさん話すと、上手になります。"},
+  {number:6,label:"日本語をたくさん話すと、日本語が上手になります。"},
   {number:7,label:"最近、仕事が忙しくなりました。"},
   {number:8,label:"今年、私は30歳になりました。"},
   {number:9,label:"部屋をきれいにします。"},

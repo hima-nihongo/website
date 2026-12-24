@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -73,7 +72,7 @@ h1 {
   margin-top:15px;
 }
 
-/* ひまちゃん先生 */
+/* ひまちゃん */
 
 .teacher-guide {
   display:flex;
@@ -286,6 +285,45 @@ textarea {
   margin:22px 0 12px;
 }
 
+/* 参考答案 */
+
+.answer-toggle {
+  display:inline-block;
+  margin-top:12px;
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+  border-radius:20px;
+  padding:6px 15px;
+  cursor:pointer;
+  font:inherit;
+  font-size:.85rem;
+  font-weight:bold;
+}
+
+.answer-toggle:hover {
+  background:#ecddcd;
+}
+
+.reference-answer {
+  display:none;
+  background:#fff7eb;
+  border:1px solid #ecd8bd;
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  padding:12px 14px;
+  margin-top:10px;
+  font-size:.9rem;
+}
+
+.reference-answer.show {
+  display:block;
+}
+
+.reference-answer strong {
+  color:var(--accent-dark);
+}
+
 /* TIP */
 
 .tip {
@@ -425,7 +463,9 @@ button.secondary:hover {
   .step-icon,
   .note,
   .hint,
-  .preview {
+  .preview,
+  .answer-toggle,
+  .reference-answer {
     display:none !important;
   }
 
@@ -611,17 +651,17 @@ button.secondary:hover {
   </div>
 </section>
 
-<!-- ひまちゃん先生 -->
+<!-- ひまちゃん -->
 
 <div class="teacher-guide">
   <div class="teacher-image">
     <img
       src="https://hima-nihongo.com/image/hima.jpeg"
-      alt="ひまちゃん">
+      alt="日語學習夥伴">
   </div>
 
   <div class="teacher-message">
-    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <div class="teacher-name">🌻 日語學習夥伴：ひまちゃん</div>
     <p>你好！我是ひまちゃん！</p>
     <p>今天一起學習「AはBが～です」吧！</p>
     <p>先確認句型的意思和用法，再練習介紹自己的公司、家，以及台灣的特色，最後試著自己造句喔！</p>
@@ -736,14 +776,8 @@ button.secondary:hover {
       台湾は食べ物がおいしいです。<br>
       台灣的食物很好吃。
       <br><br>
-      台湾はコンビニが多いです。<br>
-      台灣的便利商店很多。
-      <br><br>
-      台湾は夜市が有名です。<br>
-      台灣的夜市很有名。
-      <br><br>
-      台湾は交通が便利です。<br>
-      台灣的交通很方便。
+      東京は交通が便利です。<br>
+      東京的交通很方便。
     </div>
 
   </div>
@@ -787,17 +821,31 @@ button.secondary:hover {
   <div class="question">
     <div class="question-title">(1)</div>
     <p>台南 ＋ 食べ物 ＋ おいしいです</p>
-    <p>→ __________________________________________。</p>
+    <p>→ __________________________________。</p>
     <input id="q1" type="text" placeholder="請寫出完整句子">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer1')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer1">
+      <strong>參考答案：</strong> 台南は食べ物がおいしいです。
+    </div>
   </div>
 
   <div class="question">
     <div class="question-title">(2)</div>
-    <p>この会社 ＋ 社員 ＋ 多いです</p>
-    <p>→ __________________________________________。</p>
+    <p>私の会社 ＋ 外国人 ＋ 多いです</p>
+    <p>→ __________________________________。</p>
     <input id="q2" type="text" placeholder="請寫出完整句子">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer2')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer2">
+      <strong>參考答案：</strong> 私の会社は外国人が多いです。
+    </div>
   </div>
 
   <div class="question-group-title">
@@ -820,6 +868,15 @@ button.secondary:hover {
     <p>私の会社は（　　　　　　）が（　　　　　　）です。</p>
     <input id="q3" type="text" placeholder="請填入兩個詞語，例如：社員、親切">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer3')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer3">
+      <strong>參考答案：</strong> 私の会社は社員が親切です。
+      <br>
+      ※自分の会社に合った言葉を入れてください。
+    </div>
   </div>
 
   <div class="question">
@@ -828,6 +885,15 @@ button.secondary:hover {
     <p>私の家は（　　　　　　）が（　　　　　　）です。</p>
     <input id="q4" type="text" placeholder="請填入兩個詞語，例如：部屋、広い">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer4')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer4">
+      <strong>參考答案：</strong> 私の家は部屋が広いです。
+      <br>
+      ※自分の家に合った言葉を入れてください。
+    </div>
   </div>
 
   <div class="question-group-title">
@@ -844,6 +910,15 @@ button.secondary:hover {
     <p>台灣的食物很＿＿＿＿。</p>
     <input id="q5" type="text" placeholder="請填入適當的形容詞">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer5')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer5">
+      <strong>參考答案：</strong> おいしい
+      <br>
+      ※ほかの適切な形容詞でもかまいません。
+    </div>
   </div>
 
   <div class="question">
@@ -852,6 +927,15 @@ button.secondary:hover {
     <p>台灣的便利商店很＿＿＿＿。</p>
     <input id="q6" type="text" placeholder="請填入適當的形容詞">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer6')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer6">
+      <strong>參考答案：</strong> 多い
+      <br>
+      ※ほかの適切な形容詞でもかまいません。
+    </div>
   </div>
 
   <div class="question">
@@ -860,6 +944,15 @@ button.secondary:hover {
     <p>台灣的＿＿＿＿很有名。</p>
     <input id="q7" type="text" placeholder="請填入適當的名詞">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer7')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer7">
+      <strong>參考答案：</strong> 夜市
+      <br>
+      ※ほかの適切な名詞でもかまいません。
+    </div>
   </div>
 
   <div class="question">
@@ -868,6 +961,15 @@ button.secondary:hover {
     <p>台灣的＿＿＿＿很方便。</p>
     <input id="q8" type="text" placeholder="請填入適當的名詞">
     <div class="print-answer"></div>
+
+    <button class="answer-toggle" type="button" onclick="toggleReference('answer8')">
+      參考答案
+    </button>
+    <div class="reference-answer" id="answer8">
+      <strong>參考答案：</strong> 交通
+      <br>
+      ※ほかの適切な名詞でもかまいません。
+    </div>
   </div>
 
   <div class="tip">
@@ -881,10 +983,6 @@ button.secondary:hover {
       ← 上一步：文法確認
     </button>
 
-    <button class="action secondary" onclick="toggleAnswers()">
-      參考答案
-    </button>
-
     <button class="action secondary" onclick="clearAnswers()">
       清除答案
     </button>
@@ -892,47 +990,6 @@ button.secondary:hover {
     <button class="action" onclick="goStep(3)">
       下一步：練習造句 →
     </button>
-  </div>
-
-  <div class="preview hidden" id="answerArea">
-    <h3>🌻 参考答案（範例）</h3>
-
-    <div class="preview-item">
-      <b>(1)</b> 台南は食べ物がおいしいです。
-    </div>
-
-    <div class="preview-item">
-      <b>(2)</b> この会社は社員が多いです。
-    </div>
-
-    <div class="preview-item">
-      <b>(3)</b> 私の会社は社員が親切です。
-    </div>
-
-    <div class="preview-item">
-      <b>(4)</b> 私の家は部屋が広いです。
-    </div>
-
-    <div class="preview-item">
-      <b>(5)</b> おいしい
-    </div>
-
-    <div class="preview-item">
-      <b>(6)</b> 多い
-    </div>
-
-    <div class="preview-item">
-      <b>(7)</b> 夜市
-    </div>
-
-    <div class="preview-item">
-      <b>(8)</b> 交通
-    </div>
-
-    <p class="note">
-      ※（3）・（4）は自分の会社や家に合った言葉を入れてください。<br>
-      ※（5）～（8）は、ほかの言葉を使って説明してもかまいません。
-    </p>
   </div>
 
 </section>
@@ -1040,7 +1097,9 @@ button.secondary:hover {
 
 <footer class="common-footer">
   <div class="common-footer-inner">
-    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <a class="common-footer-brand" href="/">
+      ひまちゃんのしっているにほんご
+    </a>
     <nav class="common-footer-links" aria-label="頁尾導覽">
       <a href="/contact.html">聯絡我們</a>
       <a href="/privacy.html">隱私權政策</a>
@@ -1074,9 +1133,9 @@ document.querySelectorAll(".step-link").forEach(b => {
   b.addEventListener("click", () => goStep(Number(b.dataset.step)));
 });
 
-// 参考答案の表示・非表示
-function toggleAnswers() {
-  document.getElementById("answerArea").classList.toggle("hidden");
+// 各問題の参考答案を表示・非表示
+function toggleReference(id) {
+  document.getElementById(id).classList.toggle("show");
 }
 
 // STEP 2の入力内容を消去
