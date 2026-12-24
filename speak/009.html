@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はなせる｜旅行に役立つ会話</title>
+
+<link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#f5f1ec;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;
+  line-height:1.7;
+}
+
+button { font:inherit; }
+
+.wrap {
+  max-width:900px;
+  margin:28px auto;
+  padding:0 16px;
+}
+
+.page {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 8px 30px #4d38200c;
+}
+
+.hero {
+  padding:28px 30px;
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+}
+
+.pill {
+  display:inline-block;
+  padding:4px 11px;
+  border-radius:99px;
+  background:#985d30;
+  color:white;
+  font-size:12px;
+}
+
+h1 {
+  font-size:34px;
+  line-height:1.2;
+  margin:20px 0 8px;
+  color:#593b2b;
+}
+
+.cn {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:400;
+  line-height:1.6;
+  margin-top:3px;
+}
+
+.content {
+  padding:28px 30px;
+}
+
+h2 {
+  font-size:20px;
+  margin:0 0 14px;
+  color:#593b2b;
+}
+
+.hima-intro {
+  display:flex;
+  gap:18px;
+  align-items:center;
+  padding:18px;
+  margin:20px 0;
+  background:#fff7eb;
+  border:1px solid #f0dfca;
+  border-radius:15px;
+}
+
+.hima-avatar {
+  width:100px;
+  height:100px;
+  object-fit:contain;
+  background:white;
+  border-radius:14px;
+  border:1px solid var(--line);
+}
+
+.hima-intro-text { flex:1; }
+
+.hima-name {
+  color:#985d30;
+  font-weight:700;
+}
+
+.progress {
+  display:flex;
+  gap:6px;
+  margin:18px 0;
+}
+
+.progress span {
+  height:7px;
+  background:#eadfd4;
+  flex:1;
+  border-radius:10px;
+}
+
+.progress span.active {
+  background:#bd7940;
+}
+
+.counter {
+  text-align:right;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.question-number {
+  color:#805b3b;
+  font-size:13px;
+  font-weight:700;
+  margin-top:18px;
+}
+
+.hima-question {
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  margin:22px 0;
+}
+
+.hima-question .hima-avatar {
+  width:76px;
+  height:76px;
+}
+
+.speech-bubble {
+  position:relative;
+  flex:1;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:15px 18px;
+}
+
+.speech-bubble:before {
+  content:"";
+  position:absolute;
+  left:-9px;
+  top:20px;
+  border-width:8px 9px 8px 0;
+  border-style:solid;
+  border-color:transparent white transparent transparent;
+}
+
+.speech-name {
+  color:#985d30;
+  font-size:13px;
+  font-weight:700;
+}
+
+.question {
+  font-size:25px;
+  font-weight:700;
+  color:#593b2b;
+  margin:8px 0 0;
+}
+
+.question .cn {
+  font-size:15px;
+  color:#8b7564;
+  font-weight:400;
+  margin-top:7px;
+}
+
+.think-box {
+  background:#fff6e9;
+  border:1px solid #f0dfca;
+  padding:16px;
+  border-radius:12px;
+  margin-bottom:18px;
+}
+
+.answer-box {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:12px;
+}
+
+.section-title {
+  font-weight:700;
+  font-size:16px;
+  margin-bottom:8px;
+  color:#593b2b;
+}
+
+.section-title .cn {
+  font-size:12px;
+}
+
+textarea {
+  width:100%;
+  min-height:105px;
+  padding:13px;
+  border:1px solid #d9c8b8;
+  border-radius:10px;
+  font-size:16px;
+  resize:vertical;
+  font-family:inherit;
+  color:var(--ink);
+  background:#fff;
+}
+
+textarea:focus {
+  outline:2px solid #e3bb92;
+  border-color:#bd7940;
+}
+
+textarea::placeholder {
+  color:#b2a59a;
+}
+
+.hima-reply {
+  display:none;
+  align-items:flex-start;
+  gap:14px;
+  margin-top:18px;
+  padding:16px;
+  background:#fff7eb;
+  border:1px solid #f0dfca;
+  border-radius:14px;
+}
+
+.hima-reply.show {
+  display:flex;
+}
+
+.hima-reply .hima-avatar {
+  width:76px;
+  height:76px;
+}
+
+.reply-content { flex:1; }
+
+.reply-content p { margin:5px 0; }
+
+.reply-title {
+  color:#985d30;
+  font-size:13px;
+  font-weight:750;
+}
+
+.hint {
+  background:#f1f7ee;
+  border:1px solid #dce9d6;
+  border-left:4px solid #83a77c;
+  padding:16px;
+  margin-top:16px;
+  border-radius:10px;
+  display:none;
+}
+
+.hint.show { display:block; }
+
+.hint .section-title { color:#496d43; }
+
+.hint p { margin:5px 0 15px; }
+
+.hint .cn { margin-top:4px; }
+
+.hint small { color:var(--muted); }
+
+.buttons {
+  display:flex;
+  gap:10px;
+  margin-top:22px;
+  flex-wrap:wrap;
+}
+
+.buttons button {
+  border:0;
+  padding:11px 18px;
+  border-radius:10px;
+  font-size:14px;
+  cursor:pointer;
+  font-weight:650;
+  transition:.15s;
+}
+
+.buttons button:hover { opacity:.85; }
+
+.primary {
+  background:#a96732;
+  color:white;
+}
+
+.secondary {
+  background:#eee5db;
+  color:#695344;
+}
+
+.hint-btn {
+  background:#e5f2e7;
+  color:#376744;
+}
+
+.send-btn {
+  background:#985d30;
+  color:white;
+}
+
+.buttons button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.final-box {
+  display:none;
+  margin:0 30px 28px;
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--panel);
+}
+
+.final-box.show { display:block; }
+
+.final-box li { margin-bottom:7px; }
+
+.final-box .think-box { background:#fff6e9; }
+
+.final-box textarea { min-height:180px; }
+
+.conversation-box {
+  margin-top:22px;
+  padding:18px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+
+.conversation-box p { margin:8px 0; }
+
+.footnote {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:16px;
+}
+
+@media(max-width:560px) {
+  .wrap {
+    margin:12px auto;
+    padding:0 10px;
+  }
+
+  .hero,.content {
+    padding:22px 18px;
+  }
+
+  h1 { font-size:29px; }
+
+  .question { font-size:22px; }
+
+  .buttons button { flex:1; }
+
+  .final-box {
+    margin:0 16px 20px;
+    padding:18px;
+  }
+
+  .hima-intro {
+    align-items:flex-start;
+    padding:14px;
+    gap:12px;
+  }
+
+  .hima-intro .hima-avatar {
+    width:76px;
+    height:76px;
+  }
+
+  .hima-question .hima-avatar,
+  .hima-reply .hima-avatar {
+    width:60px;
+    height:60px;
+  }
+}
+
+/* A4印刷 */
+@page {
+  size:A4;
+  margin:18mm;
+}
+
+@media print {
+  body {
+    background:white;
+    color:#333;
+  }
+
+  .site-header,
+  .common-footer {
+    display:none !important;
+  }
+
+  .wrap {
+    max-width:none;
+    margin:0;
+    padding:0;
+  }
+
+  .page {
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    overflow:visible;
+  }
+
+  .hero,
+  .content {
+    display:none !important;
+  }
+
+  .final-box {
+    display:block !important;
+    margin:0;
+    padding:0;
+    border:0;
+    background:white;
+  }
+
+  .final-box .hima-intro,
+  .final-box .conversation-box,
+  .final-box > p,
+  .final-box .buttons {
+    display:none !important;
+  }
+
+  .final-box textarea {
+    border:1px solid #999;
+    min-height:180px;
+    resize:none;
+    color:#333;
+  }
+
+  .final-box .think-box {
+    break-inside:avoid;
+  }
+
+  .final-box h2 { margin-top:12px; }
+
+  .pill {
+    background:#eee;
+    color:#333;
+  }
+
+  .cn { color:#666; }
+
+  .hima-avatar { display:none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="common-nav">
+    <a class="common-brand" href="/" aria-label="首頁">
+      <strong>ひまちゃんのしっているにほんご</strong>
+      <span>Hima醬知道的日文</span>
+    </a>
+
+    <button class="common-menu-toggle" id="menuToggle" type="button"
+      aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks">☰</button>
+
+    <nav class="common-nav-links" id="navLinks" aria-label="主要導覽">
+      <a href="/kotoba-prototype/">ことば</a>
+      <a href="/reorder/">ならべる</a>
+      <a href="/create/">つくる</a>
+      <a href="/speak/">はなせる</a>
+      <a href="/movies.html">動画</a>
+      <a class="nav-contact" href="/contact.html">聯絡我們</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main class="page">
+
+<header class="hero">
+  <span class="pill">訓練會話</span>
+  <h1>はなせる 🗣️</h1>
+</header>
+
+<section class="content" id="content">
+
+  <h2>
+    ひまちゃんと旅行の会話を練習しましょう！
+    <span class="cn">和Hima醬一起練習旅行會話吧！</span>
+  </h2>
+
+  <div class="hima-intro">
+    <img class="hima-avatar"
+      src="https://hima-nihongo.com/image/hima.jpeg"
+      alt="ひまちゃん">
+
+    <div class="hima-intro-text">
+      <div class="hima-name">🌸 ひまちゃん</div>
+      <p>
+        日本へ旅行したとき、駅やレストラン、ホテル、お店などで使う日本語を練習しましょう。
+      </p>
+      <span class="cn">
+        練習去日本旅行時，在車站、餐廳、飯店和商店等地方會用到的日文吧！
+      </span>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <div class="counter" id="counter"></div>
+  <div class="question-number" id="questionNumber"></div>
+
+  <div class="hima-question">
+    <img class="hima-avatar"
+      src="https://hima-nihongo.com/image/hima.jpeg"
+      alt="ひまちゃん">
+
+    <div class="speech-bubble">
+      <div class="speech-name">🌸 ひまちゃんからの質問</div>
+      <div class="question" id="question"></div>
+    </div>
+  </div>
+
+  <div class="think-box">
+    <div class="section-title">
+      💭 まずは考えてみましょう
+      <span class="cn">先想一想怎麼回答</span>
+    </div>
+
+    旅行中の場面を想像して、どんなことを伝えたいか考えてみましょう。
+
+    <span class="cn">
+      想像自己正在旅行，思考一下想要向對方表達什麼。
+    </span>
+  </div>
+
+  <div class="answer-box">
+    <div class="section-title">
+      🗣️ 日本語で答えてみましょう
+      <span class="cn">試著用日文回答</span>
+    </div>
+
+    <p>
+      自分の答えを日本語で入力してください。
+      <span class="cn">請用日文輸入自己的答案。</span>
+    </p>
+
+    <textarea id="answer"
+      placeholder="旅行中に使う日本語を考えて、入力してみましょう。"></textarea>
+
+    <p class="footnote">
+      書いた答えを声に出して読んでみましょう！
+      <span class="cn">也試著大聲說出自己寫的答案吧！</span>
+    </p>
+  </div>
+
+  <div class="hima-reply" id="himaReply">
+    <img class="hima-avatar"
+      src="https://hima-nihongo.com/image/hima.jpeg"
+      alt="ひまちゃん">
+
+    <div class="reply-content">
+      <div class="reply-title">🌸 ひまちゃんからのメッセージ</div>
+      <p id="replyText"></p>
+      <p class="cn" id="replyCn"></p>
+    </div>
+  </div>
+
+  <div class="hint" id="hint">
+    <div class="section-title">
+      💡 提示
+      <span class="cn">提示</span>
+    </div>
+
+    <p id="hintText"></p>
+    <p class="cn" id="hintCn"></p>
+
+    <div class="section-title">
+      📝 參考答案
+      <span class="cn">參考答案</span>
+    </div>
+
+    <p id="sampleText"></p>
+    <p class="cn" id="sampleCn"></p>
+
+    <small>
+      ※ 自分に合った内容に変えて答えましょう。
+      <span class="cn">※ 請依照自己的情況修改答案。</span>
+    </small>
+  </div>
+
+  <div class="buttons">
+    <button class="secondary" id="prevButton"
+      type="button" onclick="changeQuestion(-1)">上一題</button>
+
+    <button class="hint-btn" type="button"
+      onclick="toggleHint()">💡提示</button>
+
+    <button class="send-btn" type="button"
+      onclick="sendToHima()">完成回答</button>
+
+    <button class="primary" id="nextButton"
+      type="button" onclick="changeQuestion(1)">下一題 →</button>
+  </div>
+
+</section>
+
+<section class="final-box" id="finalBox">
+
+  <div class="hima-intro">
+    <img class="hima-avatar"
+      src="https://hima-nihongo.com/image/hima.jpeg"
+      alt="ひまちゃん">
+
+    <div class="hima-intro-text">
+      <div class="hima-name">🌸 ひまちゃん</div>
+      <p>最後までよく頑張りましたね！今度は日本旅行で使いたい会話をまとめて練習してみましょう。</p>
+      <span class="cn">你很努力地完成所有問題了呢！接下來試著整理並練習在日本旅行時想使用的對話吧！</span>
+    </div>
+  </div>
+
+  <span class="pill">FINAL CHALLENGE</span>
+
+  <h2>
+    🎤 日本旅行の会話に挑戦しよう！
+    <span class="cn">挑戰日本旅行會話吧！</span>
+  </h2>
+
+  <p>
+    日本旅行の場面を一つ選び、相手に何を伝えたいか、日本語で会話を考えてみましょう。
+  </p>
+
+  <p class="cn">
+    選擇一個日本旅行時會遇到的場景，想一想要向對方說什麼，並試著用日文組成對話。
+  </p>
+
+  <div class="think-box">
+    <div class="section-title">
+      話すときのポイント
+      <span class="cn">對話時可以參考的重點</span>
+    </div>
+
+    <ul>
+      <li>
+        どこで話しているか
+        <span class="cn">自己正在什麼地方</span>
+      </li>
+      <li>
+        相手に何を聞きたいか
+        <span class="cn">想向對方詢問什麼</span>
+      </li>
+      <li>
+        自分の希望やお願い
+        <span class="cn">自己的希望或請求</span>
+      </li>
+      <li>
+        相手の答えを聞いて、どう返事をするか
+        <span class="cn">聽了對方的回答後，該如何回應</span>
+      </li>
+      <li>
+        最後にお礼を伝える
+        <span class="cn">最後向對方道謝</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section-title">
+    🗣️ 旅行で使う会話を作ってみましょう
+    <span class="cn">試著編寫旅行時會使用的對話吧</span>
+  </div>
+
+  <textarea id="finalAnswer"
+    placeholder="例：すみません。駅はどこですか。&#10;駅はあそこです。&#10;ありがとうございます。"></textarea>
+
+  <p>
+    🌸 書いた会話を声に出して練習してみましょう！
+    <span class="cn">試著大聲朗讀並練習自己寫的對話吧！</span>
+  </p>
+
+  <div class="conversation-box">
+    <div class="section-title">
+      💬 ひまちゃんと会話してみましょう
+      <span class="cn">和Hima醬練習對話吧！</span>
+    </div>
+
+    <p>
+      ひまちゃん：すみません。駅はどこですか。
+    </p>
+    <p class="cn">
+      Hima醬：不好意思，請問車站在哪裡？
+    </p>
+
+    <p>
+      あなた：あの建物の隣です。
+    </p>
+    <p class="cn">
+      你：在那棟建築物的旁邊。
+    </p>
+
+    <p>
+      ひまちゃん：ありがとうございます。
+    </p>
+    <p class="cn">
+      Hima醬：謝謝你。
+    </p>
+
+    <p>
+      あなた：どういたしまして。
+    </p>
+    <p class="cn">
+      你：不客氣。
+    </p>
+  </div>
+
+  <div class="hima-intro">
+    <img class="hima-avatar"
+      src="https://hima-nihongo.com/image/hima.jpeg"
+      alt="ひまちゃん">
+
+    <div class="hima-intro-text">
+      <div class="hima-name">🌸 ひまちゃん</div>
+      <p>よく頑張りましたね！日本へ旅行したとき、ぜひ今日練習した日本語を使ってみてくださいね！</p>
+      <span class="cn">你很努力喔！去日本旅行時，請一定要試著使用今天練習的日文喔！</span>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="primary" type="button" onclick="window.print()">
+      印刷 PDF
+    </button>
+
+    <button class="secondary" type="button" onclick="restart()">
+      もう一度練習する
+      <span class="cn">重新練習</span>
+    </button>
+  </div>
+
+</section>
+
+</main>
+</div>
+
+<footer class="common-footer">
+  <div class="common-footer-inner">
+    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <nav class="common-footer-links" aria-label="頁尾導覽">
+      <a href="/contact.html">聯絡我們</a>
+      <a href="/privacy.html">隱私權政策</a>
+    </nav>
+    <div class="common-copyright">© Hima醬知道的日文</div>
+  </div>
+</footer>
+
+<script>
+const questions = [
+  {
+    q:"駅で、行きたい場所を伝えましょう。どこへ行きたいですか。",
+    qCn:"在車站告訴對方自己想去的地方。你想去哪裡？",
+    hint:"行きたい場所を言ってみましょう。「～へ行きたいです」を使うことができます。",
+    hintCn:"試著說出自己想去的地方。可以使用「～へ行きたいです」（想去～）。",
+    sample:"すみません。東京駅へ行きたいです。",
+    sampleCn:"不好意思，我想去東京車站。",
+    reply:"行きたい場所を伝えることができましたね！",
+    replyCn:"你已經能夠告訴對方自己想去的地方了呢！"
+  },
+  {
+    q:"電車の乗り方がわかりません。駅員さんに何と聞きますか。",
+    qCn:"你不知道怎麼搭電車。你會怎麼詢問站務人員？",
+    hint:"乗り場や電車について質問してみましょう。「～はどこですか」「何番線ですか」などが使えます。",
+    hintCn:"試著詢問搭車的月台或電車資訊。可以使用「～はどこですか」（～在哪裡）、「何番線ですか」（第幾月台）。",
+    sample:"すみません。大阪へ行く電車は何番線ですか。",
+    sampleCn:"不好意思，請問前往大阪的電車在第幾月台？",
+    reply:"駅で質問する日本語を練習できましたね！",
+    replyCn:"你練習了在車站詢問問題時會用到的日文呢！"
+  },
+  {
+    q:"道がわかりません。近くの人に何と聞きますか。",
+    qCn:"你不認識路。你會怎麼詢問附近的人？",
+    hint:"探している場所の名前を言って、場所を尋ねてみましょう。「～はどこですか」が便利です。",
+    hintCn:"說出自己正在找的地方，並詢問位置。「～はどこですか」是很方便的句型。",
+    sample:"すみません。コンビニはどこですか。",
+    sampleCn:"不好意思，請問便利商店在哪裡？",
+    reply:"道を聞くときの表現が使えましたね！",
+    replyCn:"你已經會使用問路時的表達方式了呢！"
+  },
+  {
+    q:"レストランに来ました。店員さんに何を注文しますか。",
+    qCn:"你來到餐廳了。你會向店員點什麼餐？",
+    hint:"食べたいものや飲みたいものを注文してみましょう。「～をください」が使えます。",
+    hintCn:"試著點自己想吃或想喝的東西。可以使用「～をください」（請給我～）。",
+    sample:"ラーメンを一つと、水を一つください。",
+    sampleCn:"請給我一碗拉麵和一杯水。",
+    reply:"レストランで注文する表現ができましたね！",
+    replyCn:"你已經會使用在餐廳點餐的表達方式了呢！"
+  },
+  {
+    q:"メニューにわからない料理があります。店員さんに何と聞きますか。",
+    qCn:"菜單上有你不認識的料理。你會怎麼詢問店員？",
+    hint:"料理の名前や材料について質問してみましょう。「これは何ですか」「何が入っていますか」が使えます。",
+    hintCn:"試著詢問料理的名稱或材料。可以使用「これは何ですか」（這是什麼）、「何が入っていますか」（裡面有什麼）。",
+    sample:"すみません。これは何ですか。何が入っていますか。",
+    sampleCn:"不好意思，請問這是什麼？裡面有什麼？",
+    reply:"料理について質問することができましたね！",
+    replyCn:"你已經能夠詢問料理相關的事情了呢！"
+  },
+  {
+    q:"ホテルに着きました。チェックインするとき、何と言いますか。",
+    qCn:"你抵達飯店了。辦理入住時，你會怎麼說？",
+    hint:"予約していることや、自分の名前を伝えてみましょう。「予約しています」が使えます。",
+    hintCn:"試著告訴對方自己有預約，以及自己的姓名。可以使用「予約しています」（我有預約）。",
+    sample:"こんにちは。予約しています。名前は田中です。",
+    sampleCn:"你好，我有預約。我的名字是田中。",
+    reply:"ホテルでチェックインするときの表現ができましたね！",
+    replyCn:"你已經練習了在飯店辦理入住時會用到的表達方式呢！"
+  },
+  {
+    q:"ホテルの部屋にタオルがありません。フロントに何とお願いしますか。",
+    qCn:"飯店房間裡沒有毛巾。你會怎麼向櫃檯提出請求？",
+    hint:"必要なものを伝えて、お願いしてみましょう。「～をお願いします」が使えます。",
+    hintCn:"告訴對方自己需要的東西，並提出請求。可以使用「～をお願いします」（麻煩給我～）。",
+    sample:"すみません。タオルをもう一枚お願いします。",
+    sampleCn:"不好意思，麻煩再給我一條毛巾。",
+    reply:"ホテルでお願いをする表現を練習できましたね！",
+    replyCn:"你練習了在飯店提出請求時會用到的表達方式呢！"
+  },
+  {
+    q:"お店でかばんを見つけました。値段を聞きたいとき、何と言いますか。",
+    qCn:"你在商店看到一個包包。想詢問價格時，你會怎麼說？",
+    hint:"値段を聞いてみましょう。「いくらですか」が使えます。色や大きさについても質問できます。",
+    hintCn:"試著詢問價格。可以使用「いくらですか」（多少錢）。也可以詢問顏色或大小。",
+    sample:"すみません。このかばんはいくらですか。",
+    sampleCn:"不好意思，請問這個包包多少錢？",
+    reply:"買い物で使う質問ができましたね！",
+    replyCn:"你已經會使用購物時的詢問方式了呢！"
+  },
+  {
+    q:"観光地に着きました。写真を撮ってもいいか聞きたいです。何と言いますか。",
+    qCn:"你來到觀光景點了。想詢問能不能拍照，你會怎麼說？",
+    hint:"写真を撮ってもいいか、許可を聞いてみましょう。「～てもいいですか」が使えます。",
+    hintCn:"試著詢問是否可以拍照。可以使用「～てもいいですか」（可以～嗎）。",
+    sample:"すみません。ここで写真を撮ってもいいですか。",
+    sampleCn:"不好意思，請問可以在這裡拍照嗎？",
+    reply:"観光地で許可を聞く表現ができましたね！",
+    replyCn:"你已經會使用在觀光景點詢問許可的表達方式了呢！"
+  },
+  {
+    q:"日本旅行はどうでしたか。旅行の感想を話してみましょう。",
+    qCn:"日本旅行感覺如何？試著說說旅行的感想吧！",
+    hint:"楽しかったことや、おいしかったもの、また行きたい場所などを話してみましょう。",
+    hintCn:"試著說說旅行中開心的事情、好吃的食物，或是還想再去的地方。",
+    sample:"日本旅行はとても楽しかったです。食べ物がおいしかったです。また日本へ行きたいです。",
+    sampleCn:"日本旅行非常開心。食物很好吃。我還想再去日本。",
+    reply:"旅行の感想まで日本語で話せましたね！よく頑張りました！",
+    replyCn:"你已經能用日文說明旅行的感想了呢！做得很好！"
+  }
+];
+
+let current = 0;
+const answers = new Array(questions.length).fill("");
+const submitted = new Array(questions.length).fill(false);
+
+const answerInput = document.getElementById("answer");
+const hintBox = document.getElementById("hint");
+const himaReply = document.getElementById("himaReply");
+
+function showHimaReply() {
+  const item = questions[current];
+
+  if (submitted[current]) {
+    document.getElementById("replyText").textContent = item.reply;
+    document.getElementById("replyCn").textContent = item.replyCn;
+    himaReply.classList.add("show");
+  } else {
+    himaReply.classList.remove("show");
+  }
+}
+
+function render() {
+  const item = questions[current];
+
+  document.getElementById("questionNumber").textContent =
+    "QUESTION " + (current + 1);
+
+  const question = document.getElementById("question");
+  question.replaceChildren();
+
+  const japanese = document.createElement("span");
+  japanese.textContent = item.q;
+
+  const chinese = document.createElement("span");
+  chinese.className = "cn";
+  chinese.textContent = item.qCn;
+
+  question.append(japanese, chinese);
+
+  document.getElementById("counter").textContent =
+    (current + 1) + " / " + questions.length;
+
+  answerInput.value = answers[current];
+
+  document.getElementById("hintText").textContent = item.hint;
+  document.getElementById("hintCn").textContent = item.hintCn;
+  document.getElementById("sampleText").textContent = item.sample;
+  document.getElementById("sampleCn").textContent = item.sampleCn;
+
+  hintBox.classList.remove("show");
+
+  const progress = document.getElementById("progress");
+  progress.replaceChildren();
+
+  questions.forEach((item,index) => {
+    const bar = document.createElement("span");
+    if (index <= current) {
+      bar.classList.add("active");
+    }
+    progress.appendChild(bar);
+  });
+
+  document.getElementById("prevButton").disabled = current === 0;
+
+  document.getElementById("nextButton").textContent =
+    current === questions.length - 1
+      ? "まとめ 總結 →"
+      : "下一題 →";
+
+  showHimaReply();
+}
+
+answerInput.addEventListener("input", function() {
+  answers[current] = this.value;
+  submitted[current] = false;
+  himaReply.classList.remove("show");
+});
+
+function toggleHint() {
+  hintBox.classList.toggle("show");
+}
+
+function sendToHima() {
+  answers[current] = answerInput.value.trim();
+
+  if (!answers[current]) {
+    alert("先に答えを入力してください。\n請先輸入答案。");
+    answerInput.focus();
+    return;
+  }
+
+  submitted[current] = true;
+  showHimaReply();
+}
+
+function changeQuestion(direction) {
+  answers[current] = answerInput.value;
+
+  if (direction === 1) {
+    if (current < questions.length - 1) {
+      current++;
+    } else {
+      document.getElementById("content").style.display = "none";
+      document.getElementById("finalBox").classList.add("show");
+      window.scrollTo({top:0,behavior:"smooth"});
+      return;
+    }
+  } else {
+    if (current > 0) {
+      current--;
+    }
+  }
+
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function restart() {
+  current = 0;
+  answers.fill("");
+  submitted.fill(false);
+
+  answerInput.value = "";
+  document.getElementById("finalAnswer").value = "";
+
+  document.getElementById("finalBox").classList.remove("show");
+  document.getElementById("content").style.display = "block";
+
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+render();
+</script>
+
+<script src="/kotoba-prototype/assets/common.js"></script>
+
+</body>
+</html>

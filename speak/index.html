@@ -75,36 +75,12 @@ h1 {
   line-height:1.2;
 }
 
-.lead {
-  margin:0;
-  color:#805b3b;
-  font-size:17px;
-  font-weight:650;
-}
-
-.lead-zh {
-  margin:5px 0 0;
-  color:#806b58;
-  font-size:15px;
-}
-
 /* =========================
    メイン
 ========================= */
 
 .content {
   padding:26px 30px 32px;
-}
-
-h2 {
-  margin:0 0 7px;
-  font-size:20px;
-}
-
-.subheading {
-  margin:0 0 16px;
-  color:var(--muted);
-  font-size:13px;
 }
 
 /* =========================
@@ -152,63 +128,128 @@ h2 {
 }
 
 /* =========================
+   カテゴリー
+========================= */
+
+.category {
+  margin-top:25px;
+}
+
+.category:first-of-type {
+  margin-top:0;
+}
+
+.category-heading {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+
+.category-number {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:29px;
+  height:29px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#fff0dc;
+  color:#805b3b;
+  font-size:12px;
+  font-weight:700;
+}
+
+.category-title {
+  font-size:17px;
+  font-weight:700;
+}
+
+.category-note {
+  margin:0 0 10px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* =========================
    テーマ一覧
 ========================= */
 
 .topic-list {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+  display:flex;
+  flex-direction:column;
 }
 
 .topic {
   display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  min-height:175px;
-  padding:16px;
+  align-items:center;
+  width:100%;
+  gap:12px;
+  padding:11px 12px;
   background:white;
-  border:1px solid var(--line);
-  border-radius:13px;
+  border:1px solid transparent;
+  border-bottom:1px solid var(--line);
   color:var(--ink);
   text-align:left;
   cursor:pointer;
   transition:.15s;
 }
 
+.topic:first-child {
+  border-top:1px solid var(--line);
+}
+
 .topic:hover {
-  border-color:#d6a06e;
   background:#fffaf4;
+  border-color:#ead5bf;
+  border-radius:9px;
 }
 
 .topic-number {
-  display:inline-block;
-  margin-bottom:8px;
-  padding:3px 9px;
-  border-radius:99px;
-  background:#fff0dc;
-  color:#805b3b;
-  font-size:11px;
+  flex:0 0 35px;
+  color:#a96732;
+  font-size:12px;
+  font-weight:700;
+  text-align:center;
+}
+
+.topic-info {
+  flex:1;
+  min-width:0;
 }
 
 .topic strong {
   display:block;
-  font-size:17px;
-  line-height:1.45;
+  font-size:15px;
+  line-height:1.4;
 }
 
 .topic-zh {
-  margin-top:4px;
+  display:block;
+  margin-top:2px;
   color:var(--muted);
-  font-size:13px;
+  font-size:12px;
 }
 
 .topic-arrow {
-  margin-top:auto;
-  padding-top:10px;
+  flex:0 0 auto;
   color:#a96732;
-  font-size:13px;
-  font-weight:650;
+  font-size:16px;
+}
+
+/* =========================
+   今後追加予定
+========================= */
+
+.future-note {
+  padding:12px 14px;
+  background:#faf7f3;
+  border:1px dashed #d9c9b9;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:12px;
 }
 
 /* =========================
@@ -249,12 +290,25 @@ h2 {
     font-size:13px;
   }
 
-  .topic-list {
-    grid-template-columns:1fr;
+  .category {
+    margin-top:22px;
   }
 
   .topic {
-    min-height:145px;
+    gap:8px;
+    padding:10px 7px;
+  }
+
+  .topic-number {
+    flex-basis:30px;
+  }
+
+  .topic strong {
+    font-size:14px;
+  }
+
+  .topic-zh {
+    font-size:11px;
   }
 }
 </style>
@@ -306,7 +360,6 @@ h2 {
 
     <h1>はなせる 🗣️</h1>
 
- 
   </header>
 
   <section class="content">
@@ -343,15 +396,91 @@ h2 {
 
     </div>
 
-    <!-- テーマ一覧 -->
+    <!-- 01 自分と日常生活 -->
 
-    <h2>請選擇想練習的主題</h2>
+    <section class="category">
 
-    <p class="subheading">
-      話したいテーマを選んでください。
-    </p>
+      <div class="category-heading">
+        <span class="category-number">01</span>
+        <span class="category-title">自分と日常生活</span>
+      </div>
 
-    <div class="topic-list" id="topicList"></div>
+      <p class="category-note">
+        自分のことや、毎日の生活について話しましょう。
+      </p>
+
+      <div class="topic-list" id="category01"></div>
+
+    </section>
+
+    <!-- 02 予定と経験 -->
+
+    <section class="category">
+
+      <div class="category-heading">
+        <span class="category-number">02</span>
+        <span class="category-title">予定と経験</span>
+      </div>
+
+      <p class="category-note">
+        日々の出来事や予定、過去の経験について話しましょう。
+      </p>
+
+      <div class="topic-list" id="category02"></div>
+
+    </section>
+
+    <!-- 03 考えと将来 -->
+
+    <section class="category">
+
+      <div class="category-heading">
+        <span class="category-number">03</span>
+        <span class="category-title">考えと将来</span>
+      </div>
+
+      <p class="category-note">
+        自分の意見や希望、将来について話しましょう。
+      </p>
+
+      <div class="topic-list" id="category03"></div>
+
+    </section>
+
+    <!-- 04 仕事と職場 -->
+
+    <section class="category">
+
+      <div class="category-heading">
+        <span class="category-number">04</span>
+        <span class="category-title">仕事と職場</span>
+      </div>
+
+      <p class="category-note">
+        仕事の紹介や、職場でのコミュニケーションについて話しましょう。
+      </p>
+
+        <div class="topic-list" id="category04"></div>
+
+
+    </section>
+
+    <!-- 05 旅行と外出 -->
+
+    <section class="category">
+
+      <div class="category-heading">
+        <span class="category-number">05</span>
+        <span class="category-title">旅行と外出</span>
+      </div>
+
+      <p class="category-note">
+        旅行先や外出先で使う日本語を練習しましょう。
+      </p>
+
+      <div class="topic-list" id="category05"></div>
+
+    </section>
 
   </section>
 
@@ -390,58 +519,87 @@ const topics = [
   {
     title:"自己紹介",
     zh:"自我介紹",
-    description:"名前、出身、仕事、趣味など",
-    link:"001.html"
+    link:"001.html",
+    category:"category01"
   },
 
   {
     title:"毎日の生活",
     zh:"每天的生活",
-    description:"毎日のスケジュールや生活習慣",
-    link:"002.html"
+    link:"002.html",
+    category:"category01"
   },
 
   {
     title:"今日のできごと",
     zh:"今天發生的事情",
-    description:"今日したことや、起きた出来事",
-    link:"003.html"
+    link:"003.html",
+    category:"category02"
   },
 
   {
     title:"週末の計画",
     zh:"週末計畫",
-    description:"予定、行きたい場所、やってみたいこと",
-    link:"004.html"
+    link:"004.html",
+    category:"category02"
   },
 
   {
     title:"最近の経験",
     zh:"最近的經驗",
-    description:"最近経験したことや、印象に残ったこと",
-    link:"005.html"
+    link:"005.html",
+    category:"category02"
   },
 
   {
     title:"習慣について",
     zh:"自己的習慣",
-    description:"自分の習慣や、新しく始めたこと。",
-    link:"006.html"
+    link:"006.html",
+    category:"category01"
   },
 
   {
     title:"理由と考え",
     zh:"理由與想法",
-    description:"好きな理由や、自分の意見",
-    link:"007.html"
+    link:"007.html",
+    category:"category03"
   },
 
   {
     title:"これからの目標",
     zh:"未來的目標",
-    description:"将来の希望や、挑戦したいこと",
-    link:"008.html"
+    link:"008.html",
+    category:"category03"
+  },
+
+  {
+    title:"旅行に役立つ会話",
+    zh:"旅行實用會話",
+    link:"009.html",
+    category:"category05"
+  },
+
+  {
+    title:"旅行中に困ったとき",
+    zh:"旅行時遇到困難",
+    link:"010.html",
+    category:"category05"
+  },
+
+  {
+    title:"自分の仕事",
+    zh:"自己的工作",
+    link:"011.html",
+    category:"category04"
+  },
+
+  {
+    title:"仕事の一日",
+    zh:"工作的一天",
+    link:"012.html",
+    category:"category04"
   }
+
 
 ];
 
@@ -449,9 +607,9 @@ const topics = [
    テーマ表示
 ========================= */
 
-const topicList = document.getElementById("topicList");
+topics.forEach((item) => {
 
-topics.forEach((item,index) => {
+  const topicList = document.getElementById(item.category);
 
   const button = document.createElement("button");
 
@@ -460,7 +618,10 @@ topics.forEach((item,index) => {
 
   const number = document.createElement("span");
   number.className = "topic-number";
-  number.textContent = String(index + 1).padStart(2,"0");
+  number.textContent = item.link.replace(".html","");
+
+  const info = document.createElement("span");
+  info.className = "topic-info";
 
   const title = document.createElement("strong");
   title.textContent = item.title;
@@ -469,19 +630,15 @@ topics.forEach((item,index) => {
   zh.className = "topic-zh";
   zh.textContent = item.zh;
 
-  const description = document.createElement("span");
-  description.className = "topic-zh";
-  description.textContent = item.description;
+  info.append(title,zh);
 
   const arrow = document.createElement("span");
   arrow.className = "topic-arrow";
-  arrow.textContent = "開始練習 →";
+  arrow.textContent = "›";
 
   button.append(
     number,
-    title,
-    zh,
-    description,
+    info,
     arrow
   );
 
