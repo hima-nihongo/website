@@ -295,6 +295,103 @@ textarea:focus {
   accent-color:var(--accent);
 }
 
+/* STEP 2：正誤判定 */
+
+.score-box {
+  background:var(--accent-soft);
+  border:1px solid #ead4bd;
+  border-radius:12px;
+  padding:12px 15px;
+  margin:12px 0 18px;
+  font-weight:bold;
+  color:var(--accent-dark);
+}
+
+.feedback {
+  display:none;
+  margin-top:12px;
+  padding:11px 13px;
+  border-radius:10px;
+  font-size:.9rem;
+}
+
+.feedback.correct {
+  display:block;
+  background:#edf7ed;
+  border:1px solid #b9d9b9;
+  color:#286238;
+}
+
+.feedback.incorrect {
+  display:block;
+  background:#fff1ed;
+  border:1px solid #e8c1b8;
+  color:#984333;
+}
+
+.feedback strong {
+  display:block;
+  margin-bottom:3px;
+}
+
+/* STEP 3：参考答案 */
+
+.answer-toggle {
+  display:inline-block;
+  margin-top:12px;
+  padding:8px 15px;
+  border:1px solid #ead9c8;
+  border-radius:22px;
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  font:inherit;
+  font-size:.88rem;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.answer-toggle:hover {
+  background:#ecddcd;
+}
+
+.model-answer {
+  display:none;
+  background:#f8f4ef;
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:10px;
+  padding:12px 15px;
+  margin-top:12px;
+  font-size:.9rem;
+}
+
+.model-answer.show {
+  display:block;
+}
+
+.model-answer-title {
+  color:var(--accent-dark);
+  font-weight:bold;
+  margin-bottom:6px;
+}
+
+.model-answer-jp {
+  font-weight:bold;
+  font-size:1rem;
+  margin:4px 0;
+}
+
+.model-answer-cn {
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.model-answer-note {
+  color:var(--muted);
+  font-size:.82rem;
+  margin-top:7px;
+}
+
 .actions {
   display:flex;
   flex-wrap:wrap;
@@ -398,7 +495,8 @@ button.secondary:hover {
   .tip,
   .panel-head,
   .step-icon,
-  .lead {
+  .lead,
+  .answer-toggle {
     display:none !important;
   }
 
@@ -516,10 +614,28 @@ button.secondary:hover {
     color:#222 !important;
   }
 
+  /* Q4～Q10の参考答案は印刷時に非表示 */
+  .model-answer {
+    display:none !important;
+  }
+
+  .model-answer-title,
+  .model-answer-jp,
+  .model-answer-cn,
+  .model-answer-note {
+    color:#222 !important;
+  }
+
+  .feedback,
+  .score-box {
+    display:none !important;
+  }
+
   .rule-grid {
     grid-template-columns:repeat(2,1fr);
   }
 }
+
 </style>
 </head>
 
@@ -570,16 +686,16 @@ button.secondary:hover {
   </p>
 </section>
 
-<!-- ひまちゃん先生 -->
+<!-- ひまちゃん -->
 <div class="teacher-guide">
   <div class="teacher-image">
     <img
       src="https://hima-nihongo.com/image/hima.jpeg"
-      alt="助手:ひまちゃん">
+      alt="日語學習夥伴:ひまちゃん">
   </div>
 
   <div class="teacher-message">
-    <div class="teacher-name">🌻 助手:ひまちゃん</div>
+    <div class="teacher-name">🌻 日語學習夥伴:ひまちゃん</div>
     <p>你好！我是ひまちゃん！</p>
     <p>一起學習「あります」和「います」的用法，練習說明人和物品的存在吧！</p>
     <p>先確認文法，再一步一步練習，最後試著自己造句喔！</p>
@@ -720,6 +836,10 @@ button.secondary:hover {
 
   <h3>「あります」和「います」</h3>
 
+  <div class="score-box" id="scoreBox" aria-live="polite">
+    請選擇答案。答題後會立即顯示正誤。
+  </div>
+
   <div class="question">
     <div class="qtitle">Q1｜正しい言葉を選びましょう。</div>
     <p class="qjp">机の上に本が（　　　）。</p>
@@ -735,6 +855,8 @@ button.secondary:hover {
         います
       </label>
     </div>
+
+    <div class="feedback" id="feedback-q1" aria-live="polite"></div>
   </div>
 
   <div class="question">
@@ -752,6 +874,8 @@ button.secondary:hover {
         います
       </label>
     </div>
+
+    <div class="feedback" id="feedback-q2" aria-live="polite"></div>
   </div>
 
   <div class="question">
@@ -769,6 +893,8 @@ button.secondary:hover {
         います
       </label>
     </div>
+
+    <div class="feedback" id="feedback-q3" aria-live="polite"></div>
   </div>
 
   <div class="tip">
@@ -809,6 +935,17 @@ button.secondary:hover {
     <p class="translation">請使用指定的單字造句。</p>
     <textarea id="q4" placeholder="請寫出日文句子"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer4',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer4">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">教室に学生がいます。</div>
+      <div class="model-answer-cn">教室裡有學生。</div>
+    </div>
   </div>
 
   <div class="question">
@@ -817,6 +954,17 @@ button.secondary:hover {
     <p class="translation">請使用指定的單字造句。</p>
     <textarea id="q5" placeholder="請寫出日文句子"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer5',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer5">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">公園に木があります。</div>
+      <div class="model-answer-cn">公園裡有樹。</div>
+    </div>
   </div>
 
   <div class="question">
@@ -825,6 +973,17 @@ button.secondary:hover {
     <p class="translation">請使用指定的單字造句。</p>
     <textarea id="q6" placeholder="請寫出日文句子"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer6',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer6">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">家に犬がいます。</div>
+      <div class="model-answer-cn">家裡有狗。</div>
+    </div>
   </div>
 
   <div class="question">
@@ -833,6 +992,17 @@ button.secondary:hover {
     <p class="translation">請使用指定的單字造句。</p>
     <textarea id="q7" placeholder="請寫出日文句子"></textarea>
     <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer7',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer7">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">部屋にテレビがあります。</div>
+      <div class="model-answer-cn">房間裡有電視。</div>
+    </div>
   </div>
 
   <h3>② 自分で考えて文を作りましょう</h3>
@@ -845,6 +1015,21 @@ button.secondary:hover {
     </div>
     <textarea id="q8" placeholder="請寫出自己的日文句子"></textarea>
     <div class="print-answer large"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer8',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer8">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">図書館に本があります。</div>
+      <div class="model-answer-cn">圖書館裡有書。</div>
+      <div class="model-answer-note">
+        其他例句：公園に花があります。<br>
+        公園裡有花。
+      </div>
+    </div>
   </div>
 
   <div class="question">
@@ -855,6 +1040,21 @@ button.secondary:hover {
     </div>
     <textarea id="q9" placeholder="請寫出自己的日文句子"></textarea>
     <div class="print-answer large"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer9',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer9">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">教室に先生がいます。</div>
+      <div class="model-answer-cn">教室裡有老師。</div>
+      <div class="model-answer-note">
+        其他例句：公園に犬がいます。<br>
+        公園裡有狗。
+      </div>
+    </div>
   </div>
 
   <div class="question">
@@ -869,6 +1069,26 @@ button.secondary:hover {
     </div>
     <textarea id="q10" placeholder="請寫出自己的日文句子"></textarea>
     <div class="print-answer large"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer10',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer10">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">
+        公園に木があります。<br>
+        公園に子どもがいます。
+      </div>
+      <div class="model-answer-cn">
+        公園裡有樹。<br>
+        公園裡有小孩。
+      </div>
+      <div class="model-answer-note">
+        第一句使用「あります」表示有樹；第二句使用「います」表示有人。
+      </div>
+    </div>
   </div>
 
   <div class="tip">
@@ -876,6 +1096,7 @@ button.secondary:hover {
     <br>① 物品、植物使用「あります」。
     <br>② 人、動物使用「います」。
     <br>③ 地點使用「に」。
+    <br>④ Q8〜Q10是自由造句，請參考模範解答，也可以使用其他正確的句子。
   </div>
 
   <div class="actions">
@@ -894,7 +1115,9 @@ button.secondary:hover {
 <!-- 共通フッター -->
 <footer class="common-footer">
   <div class="common-footer-inner">
-    <div class="common-footer-brand">ひまちゃんのしっているにほんご</div>
+    <a class="common-footer-brand" href="/">
+      ひまちゃんのしっているにほんご
+    </a>
     <nav class="common-footer-links" aria-label="頁尾導覽">
       <a href="/contact.html">聯絡我們</a>
       <a href="/privacy.html">隱私權政策</a>
@@ -931,7 +1154,104 @@ document.querySelectorAll(".step-link").forEach(button => {
   });
 });
 
-// 基本練習をクリア
+// STEP 2：正解データ
+const correctAnswers = {
+  q1: {
+    answer: "あります",
+    explanation: "「本」是物品，沒有生命，因此使用「あります」。"
+  },
+  q2: {
+    answer: "います",
+    explanation: "「先生」是人，因此使用「います」。"
+  },
+  q3: {
+    answer: "います",
+    explanation: "「猫」是動物，因此使用「います」。"
+  }
+};
+
+// STEP 2：回答を判定
+function checkAnswer(questionName) {
+  const selected = document.querySelector(
+    'input[name="' + questionName + '"]:checked'
+  );
+
+  const feedback = document.getElementById(
+    "feedback-" + questionName
+  );
+
+  const correct = correctAnswers[questionName];
+
+  if (!selected) {
+    feedback.className = "feedback";
+    feedback.textContent = "";
+    updateScore();
+    return;
+  }
+
+  if (selected.value === correct.answer) {
+    feedback.className = "feedback correct";
+    feedback.innerHTML =
+      "<strong>⭕ 答對了！</strong>" +
+      correct.explanation;
+  } else {
+    feedback.className = "feedback incorrect";
+    feedback.innerHTML =
+      "<strong>❌ 再想一想吧！</strong>" +
+      "正確答案是「" + correct.answer + "」。<br>" +
+      correct.explanation;
+  }
+
+  updateScore();
+}
+
+// STEP 2：正解数を表示
+function updateScore() {
+  let answered = 0;
+  let correct = 0;
+
+  Object.keys(correctAnswers).forEach(questionName => {
+    const selected = document.querySelector(
+      'input[name="' + questionName + '"]:checked'
+    );
+
+    if (selected) {
+      answered++;
+
+      if (selected.value === correctAnswers[questionName].answer) {
+        correct++;
+      }
+    }
+  });
+
+  const scoreBox = document.getElementById("scoreBox");
+
+  if (answered === 0) {
+    scoreBox.textContent =
+      "請選擇答案。答題後會立即顯示正誤。";
+  } else {
+    scoreBox.textContent =
+      "已回答：" + answered + "／3 題　｜　答對：" +
+      correct + " 題";
+  }
+
+  if (answered === 3 && correct === 3) {
+    scoreBox.textContent += "　🎉 全部答對了！";
+  } else if (answered === 3) {
+    scoreBox.textContent += "　繼續加油！";
+  }
+}
+
+// 選択肢を選んだらすぐに判定
+document.querySelectorAll(
+  '#step2 input[type="radio"]'
+).forEach(input => {
+  input.addEventListener("change", () => {
+    checkAnswer(input.name);
+  });
+});
+
+// STEP 2：回答をクリア
 function clearStep2() {
   ["q1","q2","q3"].forEach(name => {
     document.querySelectorAll(
@@ -939,7 +1259,24 @@ function clearStep2() {
     ).forEach(input => {
       input.checked = false;
     });
+
+    const feedback = document.getElementById("feedback-" + name);
+    feedback.className = "feedback";
+    feedback.textContent = "";
   });
+
+  updateScore();
+}
+
+// STEP 3：参考答案を開閉
+function toggleAnswer(answerId, button) {
+  const answer = document.getElementById(answerId);
+  const isOpen = answer.classList.toggle("show");
+
+  button.setAttribute("aria-expanded", String(isOpen));
+  button.textContent = isOpen
+    ? "收起參考答案"
+    : "查看參考答案";
 }
 </script>
 
