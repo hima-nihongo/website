@@ -287,6 +287,67 @@
       font-size: 1.1rem;
     }
 
+    /* LINE Contact */
+
+    .contact-divider {
+      height: 1px;
+      margin: 22px 0;
+      background: var(--line);
+    }
+
+    .line-contact-title {
+      margin: 0 0 8px;
+      font-size: .98rem;
+      font-weight: 750;
+    }
+
+    .line-contact-description {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .line-contact-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: #06c755;
+      color: var(--white);
+      font-size: .95rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: opacity .2s, transform .2s;
+    }
+
+    .line-contact-button:hover {
+      opacity: .88;
+      transform: translateY(-2px);
+    }
+
+    .line-contact-button::before {
+      content: "LINE";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 23px;
+      border-radius: 7px;
+      background: var(--white);
+      color: #06c755;
+      font-size: .68rem;
+      font-weight: 900;
+    }
+
+    .line-contact-note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
     .contact-note {
       margin-top: 32px;
       padding: 20px 22px;
@@ -428,6 +489,10 @@
       li {
         font-size: .93rem;
       }
+
+      .line-contact-button {
+        width: 100%;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -498,20 +563,10 @@
       </p>
 
       <section class="contact-section">
-        <h2>可以詢問的內容</h2>
-
-        <ul>
-          <li>網站內容或教材相關問題</li>
-          <li>日文作文批改／寫作指導</li>
-          <li>日文會話練習／線上課程</li>
-          <li>其他合作或一般詢問</li>
-        </ul>
-      </section>
-
-      <section class="contact-section">
         <h2>聯絡資訊</h2>
 
         <div class="contact-info">
+
           <p class="contact-person">
             50先生（居住於台灣的日本人）
           </p>
@@ -522,6 +577,37 @@
           >
             himajiang@gmail.com
           </a>
+
+          <div class="contact-divider"></div>
+
+          <p class="line-contact-title">
+            LINE 官方帳號
+          </p>
+
+          <p class="line-contact-description">
+            如果您有以下方面的問題或需求，也歡迎透過 LINE 官方帳號與網站管理者聯繫：
+          </p>
+
+          <ul>
+            <li>網站內容或教材相關問題</li>
+            <li>日文作文批改／寫作指導</li>
+            <li>日文會話練習／線上課程</li>
+            <li>其他合作或一般詢問</li>
+          </ul>
+
+          <p style="margin-top: 16px;">
+            透過 LINE 傳送訊息後，網站管理者會盡快回覆您。
+          </p>
+
+          <a
+            class="line-contact-button"
+            href="https://line.me/R/ti/p/@577wrgqe"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            加入 LINE 好友
+          </a>
+
         </div>
       </section>
 
