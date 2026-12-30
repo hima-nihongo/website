@@ -1,5 +1,6 @@
 
 
+
 <!doctype html>
 <html lang="zh-Hant">
 
@@ -8,25 +9,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- 基本情報 -->
-  <meta name="description" content="Hima醬知道的日文。和ひまちゃん這位日語學習夥伴一起，從單字、句子排列、造句到自然會話，逐步學習日文。">
+  <title>ひまちゃんのしっているにほんご｜Hima醬知道的日文</title>
+
+  <meta name="description" content="Hima醬知道的日文。和ひまちゃん這位日語學習夥伴一起，從日文單字、句子排列、造句到自然會話，逐步學習並練習使用日文。">
   <meta name="theme-color" content="#fbf8f1">
+  <link rel="canonical" href="https://hima-nihongo.com/">
 
   <!-- OGP：社群分享預覽 -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="Hima醬知道的日文">
   <meta property="og:title" content="ひまちゃんのしっているにほんご｜Hima醬知道的日文">
-  <meta property="og:description" content="和ひまちゃん這位日語學習夥伴一起，從單字、句子排列、造句到自然會話，逐步學習日文。">
+  <meta property="og:description" content="和ひまちゃん這位日語學習夥伴一起，從日文單字、句子排列、造句到自然會話，逐步學習並練習使用日文。">
   <meta property="og:url" content="https://hima-nihongo.com/">
   <meta property="og:image" content="https://hima-nihongo.com/image/hima.jpeg">
+  <meta property="og:image:alt" content="ひまちゃん｜日語學習夥伴">
 
   <!-- X（Twitter）分享預覽 -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ひまちゃんのしっているにほんご｜Hima醬知道的日文">
-  <meta name="twitter:description" content="和ひまちゃん這位日語學習夥伴一起，逐步學習日文。">
+  <meta name="twitter:description" content="和ひまちゃん這位日語學習夥伴一起，從單字、句子排列、造句到自然會話，逐步學習日文。">
   <meta name="twitter:image" content="https://hima-nihongo.com/image/hima.jpeg">
-
-  <title>ひまちゃんのしっているにほんご｜Hima醬知道的日文</title>
 
   <style>
     /* ========================================
@@ -713,7 +716,7 @@
         <a href="/reorder/">ならべる</a>
         <a href="/create/">つくる</a>
         <a href="/speak/">はなせる</a>
-        <a href="/movies/">動画</a>
+        <a href="/movies.html">動画</a>
         <a class="nav-contact" href="/contact.html">聯絡我們</a>
 
       </nav>
@@ -752,7 +755,8 @@
           </p>
 
           <p class="hero-copy">
-            從排列句子開始，練習自己造句，再學會自然地用日文表達想法。
+            從學習日文單字開始，透過句子排列、文法與造句練習，
+            逐步學會用日文表達自己的想法。
             一步一步累積，讓日文不只是課本上的知識，而是自己真正能使用的語言。
             ひまちゃん也會作為你的日語學習夥伴，陪伴你一起學習與練習。
           </p>
@@ -791,6 +795,8 @@
           <img
             class="mascot-image"
             src="/image/hima.jpeg"
+            width="330"
+            height="290"
             alt="ひまちゃん｜日語學習夥伴"
             onerror="this.style.display='none';document.getElementById('mascotFallback').style.display='grid';"
           >
@@ -832,7 +838,7 @@
           </h2>
 
           <p class="section-desc">
-            選擇適合自己的方式，慢慢把日文變成自己的語言。
+            從單字開始，依照自己的程度與需求，選擇句子排列、造句及會話練習，慢慢把日文變成自己的語言。
           </p>
 
         </div>
@@ -902,8 +908,8 @@
             </span>
 
             <p>
-              從文法與例句開始，練習自己組成句子。
-              也可以進一步詢問作文批改服務。
+              從文法與例句開始，練習自己組成句子，
+              再逐步挑戰更完整的日文表達。
             </p>
 
             <span class="service-link">
@@ -995,7 +1001,7 @@
 
           </div>
 
-          <a class="video-link" href="/movies/">
+          <a class="video-link" href="/movies.html">
             觀看所有影片　→
           </a>
 
@@ -1074,6 +1080,8 @@
         isOpen ? '關閉選單' : '開啟選單'
       );
 
+      menuToggle.textContent = isOpen ? '×' : '☰';
+
     });
 
 
@@ -1088,7 +1096,27 @@
 
         menuToggle.setAttribute('aria-label', '開啟選單');
 
+        menuToggle.textContent = '☰';
+
       });
+
+    });
+
+
+    // Escキーでメニューを閉じる
+    document.addEventListener('keydown', event => {
+
+      if (event.key === 'Escape') {
+
+        navLinks.classList.remove('open');
+
+        menuToggle.setAttribute('aria-expanded', 'false');
+
+        menuToggle.setAttribute('aria-label', '開啟選單');
+
+        menuToggle.textContent = '☰';
+
+      }
 
     });
 
