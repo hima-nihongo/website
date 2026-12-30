@@ -157,6 +157,7 @@ h2 {
 
 .hima-question {
   display:flex;
+  scroll-margin-top:20px;
   align-items:flex-start;
   gap:14px;
   margin:22px 0;
@@ -215,92 +216,6 @@ h2 {
   color:#8b7564;
   font-weight:400;
   margin-top:7px;
-}
-
-/* 思考エリア */
-
-.think-box {
-  background:#fff6e9;
-  border:1px solid #f0dfca;
-  padding:16px;
-  border-radius:12px;
-  margin-bottom:18px;
-}
-
-.answer-box {
-  background:var(--panel);
-  border:1px solid var(--line);
-  padding:16px;
-  border-radius:12px;
-}
-
-.section-title {
-  font-weight:700;
-  font-size:16px;
-  margin-bottom:8px;
-  color:#593b2b;
-}
-
-.section-title .cn {
-  font-size:12px;
-}
-
-textarea {
-  width:100%;
-  min-height:105px;
-  padding:13px;
-  border:1px solid #d9c8b8;
-  border-radius:10px;
-  font-size:16px;
-  resize:vertical;
-  font-family:inherit;
-  color:var(--ink);
-  background:#fff;
-}
-
-textarea:focus {
-  outline:2px solid #e3bb92;
-  border-color:#bd7940;
-}
-
-textarea::placeholder {
-  color:#b2a59a;
-}
-
-/* ひまちゃんからのメッセージ */
-
-.hima-reply {
-  display:none;
-  align-items:flex-start;
-  gap:14px;
-  margin-top:18px;
-  padding:16px;
-  background:#fff7eb;
-  border:1px solid #f0dfca;
-  border-radius:14px;
-}
-
-.hima-reply.show {
-  display:flex;
-}
-
-.hima-reply .hima-avatar {
-  width:76px;
-  height:76px;
-}
-
-.reply-content {
-  flex:1;
-}
-
-.reply-content p {
-  margin:4px 0;
-}
-
-.reply-title {
-  color:#985d30;
-  font-size:13px;
-  font-weight:750;
 }
 
 /* ヒント */
@@ -373,11 +288,6 @@ button:hover {
   color:#376744;
 }
 
-.send-btn {
-  background:#985d30;
-  color:white;
-}
-
 button:disabled {
   opacity:.4;
   cursor:not-allowed;
@@ -426,6 +336,49 @@ button:disabled {
   font-size:12px;
   color:var(--muted);
   margin-top:16px;
+}
+
+.section-title {
+  font-weight:700;
+  font-size:16px;
+  margin-bottom:8px;
+  color:#593b2b;
+}
+
+.section-title .cn {
+  font-size:12px;
+}
+
+/* 思考エリア */
+
+.think-box {
+  background:#fff6e9;
+  border:1px solid #f0dfca;
+  padding:16px;
+  border-radius:12px;
+  margin-bottom:18px;
+}
+
+textarea {
+  width:100%;
+  min-height:105px;
+  padding:13px;
+  border:1px solid #d9c8b8;
+  border-radius:10px;
+  font-size:16px;
+  resize:vertical;
+  font-family:inherit;
+  color:var(--ink);
+  background:#fff;
+}
+
+textarea:focus {
+  outline:2px solid #e3bb92;
+  border-color:#bd7940;
+}
+
+textarea::placeholder {
+  color:#b2a59a;
 }
 
 /* スマートフォン */
@@ -493,7 +446,6 @@ button:disabled {
     display:none !important;
   }
 
-  /* ひまちゃんの画像は印刷しない */
   .hima-avatar {
     display:none !important;
   }
@@ -524,17 +476,14 @@ button:disabled {
     background:white;
   }
 
-  /* 最終チャレンジ内のひまちゃんの紹介を非表示 */
   .final-box .hima-intro {
     display:none !important;
   }
 
-  /* 会話を楽しみましょうの部分を非表示 */
   .final-box .conversation-box {
     display:none !important;
   }
 
-  /* 文章を声に出して読む案内を非表示 */
   .final-box > p {
     display:none !important;
   }
@@ -626,11 +575,11 @@ button:disabled {
 
   <div class="hima-intro">
     <img class="hima-avatar"
-      src="https://hima-nihongo.com/image/hima.jpeg"
+      src="https://hima-nihongo.com/image/hima2.jpg"
       alt="ひまちゃん">
 
     <div class="hima-intro-text">
-      <div class="hima-name">🌸 ひまちゃん</div>
+      <div class="hima-name">🌻 日語學習夥伴:ひまちゃん</div>
       <p>
         こんにちは！ひまちゃんです。
         今日は一緒に自己紹介の練習をしましょう！
@@ -651,64 +600,14 @@ button:disabled {
 
   <!-- ひまちゃんからの質問 -->
 
-  <div class="hima-question">
+  <div class="hima-question" id="questionAnchor">
     <img class="hima-avatar"
-      src="https://hima-nihongo.com/image/hima.jpeg"
+      src="https://hima-nihongo.com/image/hima2.jpg"
       alt="ひまちゃん">
 
     <div class="speech-bubble">
-      <div class="speech-name">🌸 ひまちゃんからの質問</div>
+      <div class="speech-name">🌻 ひまちゃんからの質問</div>
       <div class="question" id="question"></div>
-    </div>
-  </div>
-
-  <!-- 考える -->
-
-  <div class="think-box">
-    <div class="section-title">
-      💭 まずは考えてみましょう
-      <span class="cn">先想一想怎麼回答</span>
-    </div>
-
-    ひまちゃんの質問に、自分だったらどう答えるか考えてみましょう。
-    <span class="cn">
-      想一想，如果是自己，會怎麼回答Hima醬的問題。
-    </span>
-  </div>
-
-  <!-- 答えを入力 -->
-
-  <div class="answer-box">
-    <div class="section-title">
-      🗣️ 日本語で答えてみましょう
-      <span class="cn">試著用日文回答</span>
-    </div>
-
-    <p>
-      自分の答えを日本語で入力してください。
-      <span class="cn">請用日文輸入自己的答案。</span>
-    </p>
-
-    <textarea id="answer"
-      placeholder="ここに日本語で答えを書いてみましょう。"></textarea>
-
-    <p class="footnote">
-      書いた答えを声に出して読んでみましょう！
-      <span class="cn">也試著大聲說出自己寫的答案吧！</span>
-    </p>
-  </div>
-
-  <!-- ひまちゃんからのメッセージ -->
-
-  <div class="hima-reply" id="himaReply">
-    <img class="hima-avatar"
-      src="https://hima-nihongo.com/image/hima.jpeg"
-      alt="ひまちゃん">
-
-    <div class="reply-content">
-      <div class="reply-title">🌸 ひまちゃんからのメッセージ</div>
-      <p id="replyText"></p>
-      <p class="cn" id="replyCn"></p>
     </div>
   </div>
 
@@ -742,10 +641,7 @@ button:disabled {
       onclick="changeQuestion(-1)">上一題</button>
 
     <button class="hint-btn"
-      onclick="toggleHint()">💡提示</button>
-
-    <button class="send-btn"
-      onclick="sendToHima()">完成回答</button>
+      onclick="toggleHint()">💡提示・参考答案</button>
 
     <button class="primary" id="nextBtn"
       onclick="changeQuestion(1)">下一題 →</button>
@@ -761,11 +657,11 @@ button:disabled {
 
   <div class="hima-intro">
     <img class="hima-avatar"
-      src="https://hima-nihongo.com/image/hima.jpeg"
+      src="https://hima-nihongo.com/image/hima2.jpg"
       alt="ひまちゃん">
 
     <div class="hima-intro-text">
-      <div class="hima-name">🌸 ひまちゃん</div>
+      <div class="hima-name">🌻 ひまちゃん</div>
       <p>
         10問の練習、お疲れさまでした！
         最後に、自分のことをまとめて紹介してみましょう！
@@ -847,11 +743,11 @@ button:disabled {
 
   <div class="hima-intro">
     <img class="hima-avatar"
-      src="https://hima-nihongo.com/image/hima.jpeg"
+      src="https://hima-nihongo.com/image/hima2.jpg"
       alt="ひまちゃん">
 
     <div class="hima-intro-text">
-      <div class="hima-name">🌸 ひまちゃん</div>
+      <div class="hima-name">🌻 ひまちゃん</div>
       <p>
         よく頑張りましたね！
         これからも一緒に日本語を練習しましょう！
@@ -1006,10 +902,10 @@ const questions = [
 
 let current = 0;
 
-const answers = new Array(questions.length).fill("");
-const submitted = new Array(questions.length).fill(false);
+/* 質問を表示 */
 
 function render() {
+
   const item = questions[current];
 
   document.getElementById("questionNumber").textContent =
@@ -1031,8 +927,6 @@ function render() {
   document.getElementById("counter").textContent =
     (current + 1) + " / " + questions.length;
 
-  document.getElementById("answer").value = answers[current];
-
   document.getElementById("hintText").textContent = item.hint;
   document.getElementById("hintCn").textContent = item.hintCn;
 
@@ -1045,95 +939,99 @@ function render() {
   progress.innerHTML = "";
 
   questions.forEach((q,index) => {
+
     const bar = document.createElement("span");
-    if(index <= current) bar.classList.add("active");
+
+    if(index <= current) {
+      bar.classList.add("active");
+    }
+
     progress.appendChild(bar);
+
   });
 
-  document.getElementById("prevBtn").disabled = current === 0;
+  document.getElementById("prevBtn").disabled =
+    current === 0;
 
   document.getElementById("nextBtn").textContent =
     current === questions.length - 1
       ? "まとめ 總結 →"
       : "下一題 →";
 
-  showHimaReply();
 }
 
-function showHimaReply() {
-  const reply = document.getElementById("himaReply");
-  const item = questions[current];
-
-  if (submitted[current]) {
-    document.getElementById("replyText").textContent = item.reply;
-    document.getElementById("replyCn").textContent = item.replyCn;
-    reply.classList.add("show");
-  } else {
-    reply.classList.remove("show");
-  }
-}
-
-document.getElementById("answer").addEventListener("input",function() {
-  answers[current] = this.value;
-  submitted[current] = false;
-  document.getElementById("himaReply").classList.remove("show");
-});
-
-function sendToHima() {
-  const answer = document.getElementById("answer").value.trim();
-
-  if (!answer) {
-    alert("まずは日本語で答えを書いてみましょう！");
-    return;
-  }
-
-  answers[current] = answer;
-  submitted[current] = true;
-
-  const item = questions[current];
-
-  document.getElementById("replyText").textContent = item.reply;
-  document.getElementById("replyCn").textContent = item.replyCn;
-  document.getElementById("himaReply").classList.add("show");
-}
+/* ヒントの表示・非表示 */
 
 function toggleHint() {
+
   document.getElementById("hint").classList.toggle("show");
+
 }
 
+/* 前の質問・次の質問 */
+
 function changeQuestion(direction) {
-  answers[current] = document.getElementById("answer").value;
 
   if(direction === 1) {
+
     if(current < questions.length - 1) {
+
       current++;
+
     } else {
+
       document.querySelector(".content").style.display = "none";
+
       document.getElementById("finalBox").classList.add("show");
-      window.scrollTo({top:0,behavior:"smooth"});
+
+      window.scrollTo({
+        top:0,
+        behavior:"smooth"
+      });
+
       return;
+
     }
+
   } else {
-    if(current > 0) current--;
+
+    if(current > 0) {
+      current--;
+    }
+
   }
 
   render();
-  window.scrollTo({top:0,behavior:"smooth"});
+
+  document.getElementById("questionAnchor").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
 }
 
+/* 最初から練習する */
+
 function restart() {
+
   current = 0;
-  answers.fill("");
-  submitted.fill(false);
 
   document.getElementById("finalAnswer").value = "";
 
   document.getElementById("finalBox").classList.remove("show");
+
   document.querySelector(".content").style.display = "block";
 
   render();
-  window.scrollTo({top:0,behavior:"smooth"});
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
 }
+
+/* 初期表示 */
 
 render();
 
