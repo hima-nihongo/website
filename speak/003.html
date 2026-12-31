@@ -1,11 +1,10 @@
 
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>はなせる｜今日のできごと</title>
+<title>はなせる｜週末の予定</title>
 
 <link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
 
@@ -158,10 +157,10 @@ h2 {
 
 .hima-question {
   display:flex;
+  scroll-margin-top:20px;
   align-items:flex-start;
   gap:14px;
   margin:22px 0;
-  scroll-margin-top:20px;
 }
 
 .hima-question .hima-avatar {
@@ -217,27 +216,6 @@ h2 {
   color:#8b7564;
   font-weight:400;
   margin-top:7px;
-}
-
-/* 最終チャレンジ用の思考エリア */
-
-.think-box {
-  background:#fff6e9;
-  border:1px solid #f0dfca;
-  padding:16px;
-  border-radius:12px;
-  margin-bottom:18px;
-}
-
-.section-title {
-  font-weight:700;
-  font-size:16px;
-  margin-bottom:8px;
-  color:#593b2b;
-}
-
-.section-title .cn {
-  font-size:12px;
 }
 
 /* ヒント */
@@ -339,25 +317,7 @@ button:disabled {
 }
 
 .final-box textarea {
-  width:100%;
   min-height:180px;
-  padding:13px;
-  border:1px solid #d9c8b8;
-  border-radius:10px;
-  font-size:16px;
-  resize:vertical;
-  font-family:inherit;
-  color:var(--ink);
-  background:#fff;
-}
-
-.final-box textarea:focus {
-  outline:2px solid #e3bb92;
-  border-color:#bd7940;
-}
-
-.final-box textarea::placeholder {
-  color:#b2a59a;
 }
 
 .conversation-box {
@@ -376,6 +336,49 @@ button:disabled {
   font-size:12px;
   color:var(--muted);
   margin-top:16px;
+}
+
+.section-title {
+  font-weight:700;
+  font-size:16px;
+  margin-bottom:8px;
+  color:#593b2b;
+}
+
+.section-title .cn {
+  font-size:12px;
+}
+
+/* 思考エリア */
+
+.think-box {
+  background:#fff6e9;
+  border:1px solid #f0dfca;
+  padding:16px;
+  border-radius:12px;
+  margin-bottom:18px;
+}
+
+textarea {
+  width:100%;
+  min-height:105px;
+  padding:13px;
+  border:1px solid #d9c8b8;
+  border-radius:10px;
+  font-size:16px;
+  resize:vertical;
+  font-family:inherit;
+  color:var(--ink);
+  background:#fff;
+}
+
+textarea:focus {
+  outline:2px solid #e3bb92;
+  border-color:#bd7940;
+}
+
+textarea::placeholder {
+  color:#b2a59a;
 }
 
 /* スマートフォン */
@@ -442,7 +445,6 @@ button:disabled {
     display:none !important;
   }
 
-  /* ひまちゃんの画像は印刷しない */
   .hima-avatar {
     display:none !important;
   }
@@ -473,17 +475,14 @@ button:disabled {
     background:white;
   }
 
-  /* 最終チャレンジ内のひまちゃんの紹介を非表示 */
   .final-box .hima-intro {
     display:none !important;
   }
 
-  /* 会話を楽しみましょうの部分を非表示 */
   .final-box .conversation-box {
     display:none !important;
   }
 
-  /* 文章を声に出して読む案内を非表示 */
   .final-box > p {
     display:none !important;
   }
@@ -582,13 +581,13 @@ button:disabled {
       <div class="hima-name">🌻 日語學習夥伴:ひまちゃん</div>
       <p>
         こんにちは！ひまちゃんです。
-        今日は一緒に今日のできごとについて話しましょう！
-        今日したことや行った場所などを日本語で話してみましょう。
+        今日は一緒に週末の予定について話しましょう！
+        土曜日と日曜日に何をするか、どこへ行くか、誰と会うかなどを日本語で話してみましょう。
       </p>
       <span class="cn">
         你好！我是Hima醬。
-        今天一起來聊聊今天發生的事情吧！
-        試著用日文說說今天做過的事情、去過的地方等經歷吧！
+        今天一起來聊聊週末的計畫吧！
+        試著用日文說說星期六和星期日要做什麼、去哪裡，以及會和誰見面吧！
       </span>
     </div>
   </div>
@@ -664,51 +663,52 @@ button:disabled {
       <div class="hima-name">🌻 ひまちゃん</div>
       <p>
         10問の練習、お疲れさまでした！
-        最後に、今日のできごとをまとめて話してみましょう！
+        最後に、週末の予定をまとめて日本語で話してみましょう！
       </p>
       <span class="cn">
-        10題練習辛苦了！最後試著完整介紹今天發生的事情吧！
+        10題練習辛苦了！
+        最後試著用日文完整介紹自己的週末計畫吧！
       </span>
     </div>
   </div>
 
   <h2>
-    🎤 今日のできごとを話そう！
-    <span class="cn">來聊聊今天發生的事情吧！</span>
+    🎤 週末の予定を話してみましょう！
+    <span class="cn">試著介紹自己的週末計畫吧！</span>
   </h2>
 
   <p>
     今まで練習したことを使って、
-    今日したことを日本語で紹介してみましょう！
+    土曜日と日曜日の予定を日本語で紹介してみましょう！
 
     <span class="cn">
-      運用剛才練習的內容，試著用日文介紹今天做過的事情吧！
+      運用剛才練習的內容，試著用日文介紹星期六和星期日的計畫吧！
     </span>
   </p>
 
   <div class="think-box">
     <div class="section-title">
       話す内容のヒント
-      <span class="cn">可以介紹的內容</span>
+      <span class="cn">介紹週末計畫可以包含的內容</span>
     </div>
 
     <ul>
-      <li>起きた時間 <span class="cn">起床的時間</span></li>
-      <li>朝ごはんに食べたもの <span class="cn">早餐吃了什麼</span></li>
-      <li>行った場所 <span class="cn">去過的地方</span></li>
-      <li>会った人 <span class="cn">見過的人</span></li>
-      <li>したこと・買ったもの <span class="cn">做過的事情、買過的東西</span></li>
-      <li>今日の感想 <span class="cn">今天的感想</span></li>
+      <li>週末の予定 <span class="cn">週末的安排</span></li>
+      <li>土曜日にすること <span class="cn">星期六要做的事</span></li>
+      <li>行く場所 <span class="cn">要去的地方</span></li>
+      <li>一緒に過ごす人 <span class="cn">一起度過的人</span></li>
+      <li>日曜日にすること <span class="cn">星期日要做的事</span></li>
+      <li>一番楽しみにしていること <span class="cn">最期待的事情</span></li>
     </ul>
   </div>
 
   <div class="section-title">
-    🗣️ 今日のできごとを書いてみましょう
-    <span class="cn">試著寫下今天發生的事情</span>
+    🗣️ 週末の予定を書いてみましょう
+    <span class="cn">試著寫下自己的週末計畫</span>
   </div>
 
   <textarea id="finalAnswer"
-    placeholder="今日は7時に起きました。朝ごはんを食べて……"></textarea>
+    placeholder="週末は、友達と出かけます。土曜日は……"></textarea>
 
   <p>
     🌸 書いた文章を声に出して読んでみましょう！
@@ -722,21 +722,21 @@ button:disabled {
     </div>
 
     <p>
-      今日のできごとを紹介したら、相手にも質問してみましょう。
+      自分の週末の予定を話したら、相手にも質問してみましょう。
       <span class="cn">
-        介紹完今天發生的事情後，也試著問對方問題。
+        介紹完自己的週末計畫後，也試著問問對方吧。
       </span>
     </p>
 
     <p>
-      例：「今日は何をしましたか。」
-      <span class="cn">例：「你今天做了什麼？」</span>
+      例：「週末は、何をしますか。」
+      <span class="cn">例：「週末要做什麼？」</span>
     </p>
 
     <p>
-      相手の答えを聞いて、さらに質問してみましょう。
+      相手の予定を聞いて、さらに質問してみましょう。
       <span class="cn">
-        聽完對方的回答後，再試著問下一個問題。
+        聽完對方的安排後，再試著問下一個問題。
       </span>
     </p>
   </div>
@@ -750,10 +750,13 @@ button:disabled {
       <div class="hima-name">🌻 ひまちゃん</div>
       <p>
         よく頑張りましたね！
+        楽しい週末を過ごしてくださいね！
         これからも一緒に日本語を練習しましょう！
       </p>
       <span class="cn">
-        你很努力喔！今後也一起練習日文吧！
+        你很努力喔！
+        祝你度過愉快的週末！
+        今後也一起練習日文吧！
       </span>
     </div>
   </div>
@@ -799,90 +802,93 @@ button:disabled {
 
 const questions = [
   {
-    q:"今日は何時に起きましたか。",
-    qCn:"你今天幾點起床？",
-    hint:"「～時に起きました。」を使ってみましょう。",
-    hintCn:"試著使用「～時に起きました。」（～點起床。）",
-    sample:"今日は7時に起きました。",
-    sampleCn:"我今天7點起床。"
+    q:"週末は、何か予定がありますか。",
+    qCn:"週末有什麼安排嗎？",
+    hint:"「はい、～ます。」または「いいえ、特にありません。」を使ってみましょう。",
+    hintCn:"試著使用「はい、～ます。」（有，我會～。）或「いいえ、特にありません。」（沒有，沒有特別的安排。）",
+    sample:"はい、友達と出かける予定があります。",
+    sampleCn:"有，我計畫和朋友一起出門。"
   },
   {
-    q:"朝ごはんに何を食べましたか。",
-    qCn:"你早餐吃了什麼？",
-    hint:"「～を食べました。」を使ってみましょう。",
-    hintCn:"試著使用「～を食べました。」（吃了～。）",
-    sample:"朝ごはんにパンと卵を食べました。",
-    sampleCn:"我早餐吃了麵包和雞蛋。"
+    q:"土曜日、何をしますか。",
+    qCn:"星期六要做什麼？",
+    hint:"「土曜日は～ます。」を使ってみましょう。",
+    hintCn:"試著使用「土曜日は～ます。」（星期六會～。）",
+    sample:"土曜日は、買い物をします。",
+    sampleCn:"星期六我會去買東西。"
   },
   {
-    q:"今日はどこへ行きましたか。",
-    qCn:"你今天去了哪裡？",
-    hint:"「～へ行きました。」を使ってみましょう。",
-    hintCn:"試著使用「～へ行きました。」（去了～。）",
-    sample:"今日は学校へ行きました。",
-    sampleCn:"我今天去了學校。"
+    q:"土曜日、どこかへ行きますか。",
+    qCn:"星期六會去哪裡嗎？",
+    hint:"「～へ行きます。」または「どこへも行きません。」を使ってみましょう。",
+    hintCn:"試著使用「～へ行きます。」（去～。）或「どこへも行きません。」（哪裡都不去。）",
+    sample:"はい、デパートへ行きます。",
+    sampleCn:"會，我要去百貨公司。"
   },
   {
-    q:"そこで何をしましたか。",
-    qCn:"你在那裡做了什麼？",
-    hint:"「～をしました。」を使ってみましょう。",
-    hintCn:"試著使用「～をしました。」（做了～。）",
-    sample:"そこで友達と日本語を勉強しました。",
-    sampleCn:"我在那裡和朋友一起學日文。"
+    q:"土曜日、誰かと会いますか。",
+    qCn:"星期六會和誰見面嗎？",
+    hint:"「友達に会います。」や「家族に会います。」を使ってみましょう。",
+    hintCn:"試著使用「友達に会います。」（和朋友見面。）或「家族に会います。」（和家人見面。）",
+    sample:"はい、友達に会います。",
+    sampleCn:"會，我會和朋友見面。"
   },
   {
-    q:"誰と会いましたか。",
-    qCn:"你和誰見面了？",
-    hint:"「～に会いました。」を使ってみましょう。",
-    hintCn:"試著使用「～に会いました。」（和～見面了。）",
-    sample:"友達に会いました。",
-    sampleCn:"我和朋友見面了。"
+    q:"土曜日、どこで誰と何をしますか。",
+    qCn:"星期六在哪裡、和誰、做什麼？（請試著整合回答）",
+    hint:"「～で、～と、～をします。」を使って、場所・一緒にする人・活動をまとめて話してみましょう。",
+    hintCn:"試著使用「～で、～と、～をします。」將地點、一起活動的人和做的事情整合起來回答。",
+    sample:"土曜日は、デパートで友達と買い物をします。",
+    sampleCn:"星期六我會在百貨公司和朋友一起購物。"
   },
   {
-    q:"昼ごはんに何を食べましたか。",
-    qCn:"你午餐吃了什麼？",
-    hint:"「～を食べました。」を使ってみましょう。",
-    hintCn:"試著使用「～を食べました。」（吃了～。）",
-    sample:"昼ごはんにラーメンを食べました。",
-    sampleCn:"我午餐吃了拉麵。"
+    q:"日曜日、何をしますか。",
+    qCn:"星期日要做什麼？",
+    hint:"「日曜日は～ます。」を使ってみましょう。",
+    hintCn:"試著使用「日曜日は～ます。」（星期日會～。）",
+    sample:"日曜日は、家でテレビを見ます。",
+    sampleCn:"星期日我會在家看電視。"
   },
   {
-    q:"今日、何を買いましたか。",
-    qCn:"你今天買了什麼？",
-    hint:"「～を買いました。」を使ってみましょう。",
-    hintCn:"試著使用「～を買いました。」（買了～。）",
-    sample:"今日は本を買いました。",
-    sampleCn:"我今天買了書。"
+    q:"日曜日、どこかへ行きますか。",
+    qCn:"星期日會去哪裡嗎？",
+    hint:"「～へ行きます。」または「どこへも行きません。」を使ってみましょう。",
+    hintCn:"試著使用「～へ行きます。」（去～。）或「どこへも行きません。」（哪裡都不去。）",
+    sample:"はい、レストランへ行きます。",
+    sampleCn:"會，我要去餐廳。"
   },
   {
-    q:"今日、何を勉強しましたか。",
-    qCn:"你今天學了什麼？",
-    hint:"「～を勉強しました。」を使ってみましょう。",
-    hintCn:"試著使用「～を勉強しました。」（學了～。）",
-    sample:"今日は日本語を勉強しました。",
-    sampleCn:"我今天學了日文。"
+    q:"日曜日、誰かと会いますか。",
+    qCn:"星期日會和誰見面嗎？",
+    hint:"「～と会います。」を使ってみましょう。",
+    hintCn:"試著使用「～と会います。」（和～見面。）",
+    sample:"はい、家族と会います。",
+    sampleCn:"會，我會和家人見面。"
   },
   {
-    q:"今日、テレビを見ましたか。",
-    qCn:"你今天看電視了嗎？",
-    hint:"「はい、見ました。」または「いいえ、見ませんでした。」を使ってみましょう。",
-    hintCn:"試著使用「はい、見ました。」（有，看了。）或「いいえ、見ませんでした。」（沒有，沒看。）",
-    sample:"はい、テレビを見ました。",
-    sampleCn:"有，我看了電視。"
+    q:"日曜日、どこで誰と何をしますか。",
+    qCn:"星期日在哪裡、和誰、做什麼？（請試著整合回答）",
+    hint:"「～で、～と、～をします。」を使って、場所・一緒にする人・活動をまとめて話してみましょう。",
+    hintCn:"試著使用「～で、～と、～をします。」將地點、一起活動的人和做的事情整合起來回答。",
+    sample:"日曜日は、レストランで家族と食事をします。",
+    sampleCn:"星期日我會在餐廳和家人一起吃飯。"
   },
   {
-    q:"今日は楽しかったですか。どうしてですか。",
-    qCn:"你今天過得愉快嗎？為什麼？",
-    hint:"「楽しかったです。」と「～からです。」などを使ってみましょう。",
-    hintCn:"試著使用「楽しかったです。」（很愉快。）和「～からです。」（因為～。）等句型。",
-    sample:"はい、楽しかったです。友達と会ったからです。",
-    sampleCn:"是的，很愉快。因為我和朋友見面了。"
+    q:"週末、何をするのが一番楽しみですか。",
+    qCn:"週末最期待做什麼？",
+    hint:"「～するのが楽しみです。」を使ってみましょう。",
+    hintCn:"試著使用「～するのが楽しみです。」（我很期待做～。）",
+    sample:"週末は、友達と食事をするのが一番楽しみです。",
+    sampleCn:"週末我最期待和朋友一起吃飯。"
   }
 ];
 
 let current = 0;
 
+/* 質問を表示 */
+
 function render() {
+
   const item = questions[current];
 
   document.getElementById("questionNumber").textContent =
@@ -916,35 +922,66 @@ function render() {
   progress.innerHTML = "";
 
   questions.forEach((q,index) => {
+
     const bar = document.createElement("span");
-    if(index <= current) bar.classList.add("active");
+
+    if(index <= current) {
+      bar.classList.add("active");
+    }
+
     progress.appendChild(bar);
+
   });
 
-  document.getElementById("prevBtn").disabled = current === 0;
+  document.getElementById("prevBtn").disabled =
+    current === 0;
 
   document.getElementById("nextBtn").textContent =
     current === questions.length - 1
       ? "まとめ 總結 →"
       : "下一題 →";
+
 }
+
+/* ヒントの表示・非表示 */
 
 function toggleHint() {
+
   document.getElementById("hint").classList.toggle("show");
+
 }
 
+/* 前の質問・次の質問 */
+
 function changeQuestion(direction) {
+
   if(direction === 1) {
+
     if(current < questions.length - 1) {
+
       current++;
+
     } else {
+
       document.querySelector(".content").style.display = "none";
+
       document.getElementById("finalBox").classList.add("show");
-      window.scrollTo({top:0,behavior:"smooth"});
+
+      window.scrollTo({
+        top:0,
+        behavior:"smooth"
+      });
+
       return;
+
     }
+
   } else {
-    if(current > 0) current--;
+
+    if(current > 0) {
+      current--;
+    }
+
   }
 
   render();
@@ -953,14 +990,19 @@ function changeQuestion(direction) {
     behavior:"smooth",
     block:"start"
   });
+
 }
 
+/* 最初から練習する */
+
 function restart() {
+
   current = 0;
 
   document.getElementById("finalAnswer").value = "";
 
   document.getElementById("finalBox").classList.remove("show");
+
   document.querySelector(".content").style.display = "block";
 
   render();
@@ -969,7 +1011,10 @@ function restart() {
     top:0,
     behavior:"smooth"
   });
+
 }
+
+/* 初期表示 */
 
 render();
 
