@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>はなせる｜習慣について</title>
+<title>はなせる｜仕事の一日</title>
+
 <link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
 
 <style>
@@ -49,16 +49,6 @@ button { font:inherit; }
   background:linear-gradient(135deg,#fff0dc,#fff8ef);
 }
 
-.topline {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  color:#805b3b;
-  font-size:13px;
-  font-weight:600;
-}
-
 .pill {
   display:inline-block;
   padding:4px 11px;
@@ -94,6 +84,33 @@ h2 {
   color:#593b2b;
 }
 
+.hima-intro {
+  display:flex;
+  gap:18px;
+  align-items:center;
+  padding:18px;
+  margin:20px 0;
+  background:#fff7eb;
+  border:1px solid #f0dfca;
+  border-radius:15px;
+}
+
+.hima-avatar {
+  width:100px;
+  height:100px;
+  object-fit:contain;
+  background:white;
+  border-radius:14px;
+  border:1px solid var(--line);
+}
+
+.hima-intro-text { flex:1; }
+
+.hima-name {
+  color:#985d30;
+  font-weight:700;
+}
+
 .progress {
   display:flex;
   gap:6px;
@@ -117,40 +134,6 @@ h2 {
   font-size:13px;
 }
 
-.hima-intro {
-  display:flex;
-  align-items:center;
-  gap:18px;
-  padding:18px;
-  margin:20px 0;
-  background:#fff7eb;
-  border:1px solid #f0dfca;
-  border-radius:15px;
-}
-
-.hima-avatar {
-  width:100px;
-  height:100px;
-  object-fit:contain;
-  background:white;
-  border-radius:14px;
-  border:1px solid var(--line);
-  flex-shrink:0;
-}
-
-.hima-intro-text {
-  flex:1;
-}
-
-.hima-name {
-  color:#985d30;
-  font-weight:700;
-}
-
-.hima-intro-text p {
-  margin:5px 0;
-}
-
 .question-number {
   color:#805b3b;
   font-size:13px;
@@ -163,6 +146,7 @@ h2 {
   align-items:flex-start;
   gap:14px;
   margin:22px 0;
+  scroll-margin-top:20px;
 }
 
 .hima-question .hima-avatar {
@@ -173,37 +157,33 @@ h2 {
 .speech-bubble {
   position:relative;
   flex:1;
-  padding:15px 18px;
   background:white;
   border:1px solid var(--line);
   border-radius:15px;
+  padding:15px 18px;
 }
 
 .speech-bubble:before {
   content:"";
   position:absolute;
   left:-9px;
-  top:22px;
-  width:16px;
-  height:16px;
-  background:white;
-  border-left:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  transform:rotate(45deg);
+  top:20px;
+  border-width:8px 9px 8px 0;
+  border-style:solid;
+  border-color:transparent white transparent transparent;
 }
 
 .speech-name {
   color:#985d30;
   font-size:13px;
   font-weight:700;
-  margin-bottom:5px;
 }
 
 .question {
   font-size:25px;
   font-weight:700;
   color:#593b2b;
-  line-height:1.6;
+  margin:8px 0 0;
 }
 
 .question .cn {
@@ -221,13 +201,6 @@ h2 {
   margin-bottom:18px;
 }
 
-.answer-box {
-  background:var(--panel);
-  border:1px solid var(--line);
-  padding:16px;
-  border-radius:12px;
-}
-
 .section-title {
   font-weight:700;
   font-size:16px;
@@ -237,62 +210,6 @@ h2 {
 
 .section-title .cn {
   font-size:12px;
-}
-
-textarea {
-  width:100%;
-  min-height:105px;
-  padding:13px;
-  border:1px solid #d9c8b8;
-  border-radius:10px;
-  font-size:16px;
-  resize:vertical;
-  font-family:inherit;
-  color:var(--ink);
-  background:white;
-}
-
-textarea:focus {
-  outline:2px solid #e3bb92;
-  border-color:#bd7940;
-}
-
-textarea::placeholder {
-  color:#b2a59a;
-}
-
-.hima-reply {
-  display:none;
-  align-items:flex-start;
-  gap:14px;
-  margin-top:18px;
-  padding:16px;
-  background:#fff7eb;
-  border:1px solid #f0dfca;
-  border-radius:14px;
-}
-
-.hima-reply.show {
-  display:flex;
-}
-
-.hima-reply .hima-avatar {
-  width:76px;
-  height:76px;
-}
-
-.reply-content {
-  flex:1;
-}
-
-.reply-content p {
-  margin:5px 0;
-}
-
-.reply-title {
-  color:#985d30;
-  font-size:13px;
-  font-weight:750;
 }
 
 .hint {
@@ -305,25 +222,15 @@ textarea::placeholder {
   display:none;
 }
 
-.hint.show {
-  display:block;
-}
+.hint.show { display:block; }
 
-.hint .section-title {
-  color:#496d43;
-}
+.hint .section-title { color:#496d43; }
 
-.hint p {
-  margin:5px 0 15px;
-}
+.hint p { margin:5px 0 15px; }
 
-.hint .cn {
-  margin-top:4px;
-}
+.hint .cn { margin-top:4px; }
 
-.hint small {
-  color:var(--muted);
-}
+.hint small { color:var(--muted); }
 
 .buttons {
   display:flex;
@@ -342,9 +249,7 @@ textarea::placeholder {
   transition:.15s;
 }
 
-.buttons button:hover {
-  opacity:.85;
-}
+.buttons button:hover { opacity:.85; }
 
 .primary {
   background:#a96732;
@@ -361,11 +266,6 @@ textarea::placeholder {
   color:#376744;
 }
 
-.send-btn {
-  background:#985d30;
-  color:white;
-}
-
 .buttons button:disabled {
   opacity:.4;
   cursor:not-allowed;
@@ -380,20 +280,32 @@ textarea::placeholder {
   background:var(--panel);
 }
 
-.final-box.show {
-  display:block;
-}
+.final-box.show { display:block; }
 
-.final-box h2 {
-  margin:14px 0 12px;
-}
+.final-box li { margin-bottom:7px; }
 
-.final-box li {
-  margin-bottom:7px;
-}
+.final-box .think-box { background:#fff6e9; }
 
 .final-box textarea {
+  width:100%;
   min-height:180px;
+  padding:13px;
+  border:1px solid #d9c8b8;
+  border-radius:10px;
+  font-size:16px;
+  resize:vertical;
+  font-family:inherit;
+  color:var(--ink);
+  background:#fff;
+}
+
+.final-box textarea:focus {
+  outline:2px solid #e3bb92;
+  border-color:#bd7940;
+}
+
+.final-box textarea::placeholder {
+  color:#b2a59a;
 }
 
 .conversation-box {
@@ -404,15 +316,7 @@ textarea::placeholder {
   border-radius:12px;
 }
 
-.conversation-box p {
-  margin:8px 0;
-}
-
-.footnote {
-  font-size:12px;
-  color:var(--muted);
-  margin-top:16px;
-}
+.conversation-box p { margin:8px 0; }
 
 @media(max-width:560px) {
   .wrap {
@@ -420,26 +324,15 @@ textarea::placeholder {
     padding:0 10px;
   }
 
-  .hero,
-  .content {
+  .hero,.content {
     padding:22px 18px;
   }
 
-  h1 {
-    font-size:29px;
-  }
+  h1 { font-size:29px; }
 
-  .question {
-    font-size:22px;
-  }
+  .question { font-size:22px; }
 
-  .topline {
-    align-items:flex-start;
-  }
-
-  .buttons button {
-    flex:1;
-  }
+  .buttons button { flex:1; }
 
   .final-box {
     margin:0 16px 20px;
@@ -457,13 +350,13 @@ textarea::placeholder {
     height:76px;
   }
 
-  .hima-question .hima-avatar,
-  .hima-reply .hima-avatar {
+  .hima-question .hima-avatar {
     width:60px;
     height:60px;
   }
 }
 
+/* A4印刷 */
 @page {
   size:A4;
   margin:18mm;
@@ -477,10 +370,6 @@ textarea::placeholder {
 
   .site-header,
   .common-footer {
-    display:none !important;
-  }
-
-  .hima-avatar {
     display:none !important;
   }
 
@@ -528,18 +417,16 @@ textarea::placeholder {
     break-inside:avoid;
   }
 
-  .final-box h2 {
-    margin-top:12px;
-  }
+  .final-box h2 { margin-top:12px; }
 
   .pill {
     background:#eee;
     color:#333;
   }
 
-  .cn {
-    color:#666;
-  }
+  .cn { color:#666; }
+
+  .hima-avatar { display:none !important; }
 }
 </style>
 </head>
@@ -552,8 +439,10 @@ textarea::placeholder {
       <strong>ひまちゃんのしっているにほんご</strong>
       <span>Hima醬知道的日文</span>
     </a>
+
     <button class="common-menu-toggle" id="menuToggle" type="button"
       aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks">☰</button>
+
     <nav class="common-nav-links" id="navLinks" aria-label="主要導覽">
       <a href="/kotoba-prototype/">ことば</a>
       <a href="/reorder/">ならべる</a>
@@ -569,86 +458,63 @@ textarea::placeholder {
 <main class="page">
 
 <header class="hero">
-  <div class="topline">
-    <span class="pill">訓練會話</span>
-  </div>
+  <span class="pill">訓練會話</span>
   <h1>はなせる 🗣️</h1>
 </header>
 
 <section class="content" id="content">
 
   <h2>
-    ひまちゃんと話してみましょう！
-    <span class="cn">和Hima醬一起練習對話吧！</span>
+    ひまちゃんと仕事の一日について話す練習をしましょう！
+    <span class="cn">和Hima醬一起練習介紹工作的一天吧！</span>
   </h2>
 
   <div class="hima-intro">
-    <img class="hima-avatar" src="https://hima-nihongo.com/image/hima.jpeg" alt="ひまちゃん">
+    <img class="hima-avatar"
+      src="https://hima-nihongo.com/image/hima2.jpg"
+      alt="ひまちゃん">
+
     <div class="hima-intro-text">
-      <div class="hima-name">🌸 ひまちゃん</div>
-      <p>自分が始めた習慣や、その理由、生活の変化について日本語で話してみましょう！</p>
-      <span class="cn">試著用日文聊聊自己開始的習慣、開始的原因，以及生活上的變化吧！</span>
+      <div class="hima-name">🌻 日語學習夥伴:ひまちゃん</div>
+      <p>
+        みなさんは、朝から仕事が終わるまで、どんな一日を過ごしていますか。何時に仕事を始めますか。昼休みには何をしますか。仕事中の一日の流れを、日本語で説明する練習をしましょう！
+      </p>
+      <span class="cn">
+        大家從早上到下班為止，都過著怎麼樣的一天呢？幾點開始工作？午休時會做什麼呢？一起練習用日文介紹工作一天的生活流程吧！
+      </span>
     </div>
   </div>
 
   <div class="progress" id="progress"></div>
+
   <div class="counter" id="counter"></div>
   <div class="question-number" id="questionNumber"></div>
 
-  <div class="hima-question">
-    <img class="hima-avatar" src="https://hima-nihongo.com/image/hima.jpeg" alt="ひまちゃん">
+  <div class="hima-question" id="questionAnchor">
+    <img class="hima-avatar"
+      src="https://hima-nihongo.com/image/hima2.jpg"
+      alt="ひまちゃん">
+
     <div class="speech-bubble">
-      <div class="speech-name">🌸 ひまちゃんからの質問</div>
+      <div class="speech-name">🌻 ひまちゃんからの質問</div>
       <div class="question" id="question"></div>
-    </div>
-  </div>
-
-  <div class="think-box">
-    <div class="section-title">
-      💭 まずは考えてみましょう
-      <span class="cn">先想一想怎麼回答</span>
-    </div>
-    <p>いつ始めたのか、どうして始めたのか、続けてみて何が変わったのかを考えてみましょう。</p>
-    <span class="cn">想一想自己是什麼時候開始的、為什麼開始，以及持續之後有了什麼改變。</span>
-  </div>
-
-  <div class="answer-box">
-    <div class="section-title">
-      🗣️ 日本語で答えてみましょう
-      <span class="cn">試著用日文回答</span>
-    </div>
-    <p>
-      自分の答えを日本語で入力してください。
-      <span class="cn">請用日文輸入自己的答案。</span>
-    </p>
-    <textarea id="answer" placeholder="ここに日本語で答えを書いてみましょう。"></textarea>
-    <p class="footnote">
-      書いた答えを声に出して読んでみましょう！
-      <span class="cn">也試著大聲說出自己寫的答案吧！</span>
-    </p>
-  </div>
-
-  <div class="hima-reply" id="himaReply">
-    <img class="hima-avatar" src="https://hima-nihongo.com/image/hima.jpeg" alt="ひまちゃん">
-    <div class="reply-content">
-      <div class="reply-title">🌸 ひまちゃんからのメッセージ</div>
-      <p id="replyText"></p>
-      <p class="cn" id="replyCn"></p>
     </div>
   </div>
 
   <div class="hint" id="hint">
     <div class="section-title">
-      💡 ヒント
+      💡 提示
       <span class="cn">提示</span>
     </div>
+
     <p id="hintText"></p>
     <p class="cn" id="hintCn"></p>
 
     <div class="section-title">
-      📝 参考答案
+      📝 參考答案
       <span class="cn">參考答案</span>
     </div>
+
     <p id="sampleText"></p>
     <p class="cn" id="sampleCn"></p>
 
@@ -659,95 +525,175 @@ textarea::placeholder {
   </div>
 
   <div class="buttons">
-    <button class="secondary" id="prevButton" onclick="changeQuestion(-1)">上一題</button>
-    <button class="hint-btn" onclick="toggleHint()">💡提示</button>
-    <button class="send-btn" onclick="sendToHima()">完成回答</button>
-    <button class="primary" id="nextButton" onclick="changeQuestion(1)">下一題 →</button>
+    <button class="secondary" id="prevBtn"
+      type="button" onclick="changeQuestion(-1)">上一題</button>
+
+    <button class="hint-btn" type="button"
+      onclick="toggleHint()">💡提示・参考答案</button>
+
+    <button class="primary" id="nextBtn"
+      type="button" onclick="changeQuestion(1)">下一題 →</button>
   </div>
 
 </section>
 
 <section class="final-box" id="finalBox">
 
-  <span class="pill">FINAL CHALLENGE</span>
-
   <div class="hima-intro">
-    <img class="hima-avatar" src="https://hima-nihongo.com/image/hima.jpeg" alt="ひまちゃん">
+    <img class="hima-avatar"
+      src="https://hima-nihongo.com/image/hima2.jpg"
+      alt="ひまちゃん">
+
     <div class="hima-intro-text">
-      <div class="hima-name">🌸 ひまちゃん</div>
-      <p>今度は、自分の習慣について詳しく紹介してみましょう！</p>
-      <span class="cn">接下來，試著詳細介紹自己的習慣吧！</span>
+      <div class="hima-name">🌻 ひまちゃん</div>
+      <p>最後までよく頑張りましたね！今度は、朝から仕事が終わるまでの一日を、順番に説明してみましょう。</p>
+      <span class="cn">你很努力地完成所有問題了呢！接下來試著按照順序，介紹從早上到下班為止的一天吧！</span>
     </div>
   </div>
 
+  <span class="pill">FINAL CHALLENGE</span>
+
   <h2>
-    🎤 自分の習慣について話そう！
-    <span class="cn">聊聊自己的習慣吧！</span>
+    🎤 仕事の一日を紹介してみよう！
+    <span class="cn">挑戰介紹工作的一天吧！</span>
   </h2>
 
   <p>
-    自分が始めた習慣について、始めた理由や続けるための工夫、そして生活の変化を日本語で紹介してみましょう！
-    <span class="cn">試著用日文介紹自己開始的習慣、開始的原因、為了持續所做的努力，以及生活上的變化吧！</span>
+    朝起きてから仕事が終わるまで、何時に何をするか、どんな仕事をするかなどを順番に説明してみましょう。
+  </p>
+
+  <p class="cn">
+    試著按照順序，介紹從早上起床到工作結束，自己幾點做什麼，以及工作時會做哪些事情。
   </p>
 
   <div class="think-box">
     <div class="section-title">
       話すときのポイント
-      <span class="cn">說明時可以參考的重點</span>
+      <span class="cn">介紹時可以參考的重點</span>
     </div>
+
     <ul>
-      <li>新しく始めた習慣<span class="cn">新開始的習慣</span></li>
-      <li>始めた時期やきっかけ<span class="cn">開始的時間與契機</span></li>
-      <li>始めようと思った理由<span class="cn">想要開始的原因</span></li>
-      <li>続けるために工夫していること<span class="cn">為了持續所做的努力</span></li>
-      <li>習慣を始めてから変わったこと<span class="cn">開始這個習慣後的變化</span></li>
-      <li>これから続けたいこと<span class="cn">今後想繼續做的事</span></li>
+      <li>
+        朝、何時に起きるか
+        <span class="cn">早上幾點起床</span>
+      </li>
+      <li>
+        何時に仕事を始めるか
+        <span class="cn">幾點開始工作</span>
+      </li>
+      <li>
+        仕事で何をするか
+        <span class="cn">工作時會做什麼</span>
+      </li>
+      <li>
+        昼休みに何をするか
+        <span class="cn">午休時會做什麼</span>
+      </li>
+      <li>
+        何時に仕事が終わるか
+        <span class="cn">幾點下班</span>
+      </li>
+      <li>
+        仕事の後、何をするか
+        <span class="cn">下班後會做什麼</span>
+      </li>
     </ul>
   </div>
 
   <div class="section-title">
-    🗣️ 自分の習慣について紹介してみましょう
-    <span class="cn">試著介紹自己的習慣吧</span>
+    🗣️ 仕事の一日を紹介してみましょう
+    <span class="cn">試著介紹工作的一天吧</span>
   </div>
 
-  <textarea id="finalAnswer" placeholder="私は最近、毎朝早く起きるようにしました。健康のために始めたのですが、続けているうちに……"></textarea>
+  <textarea id="finalAnswer"
+    placeholder="例：私は毎朝7時に起きます。&#10;8時に家を出て、9時に会社に着きます。"></textarea>
 
   <p>
-    🌸 書いた文章を声に出して読んでみましょう！
-    <span class="cn">試著大聲朗讀自己寫的文章吧！</span>
+    🌸 書いた文章を声に出して練習してみましょう！
+    <span class="cn">試著大聲朗讀並練習自己寫的文章吧！</span>
   </p>
 
   <div class="conversation-box">
     <div class="section-title">
-      💬 会話を楽しみましょう
-      <span class="cn">和別人一起練習對話吧</span>
+      💬 ひまちゃんと会話してみましょう
+      <span class="cn">和Hima醬練習對話吧！</span>
     </div>
+
     <p>
-      自分の習慣について話したら、相手にも質問してみましょう。
-      <span class="cn">介紹完自己的習慣後，也試著問對方問題。</span>
+      ひまちゃん：毎朝、何時に起きますか。
     </p>
-    <p>
-      例：「毎日続けるのは大変じゃないですか。」
-      <span class="cn">例：「每天持續做不會很辛苦嗎？」</span>
+    <p class="cn">
+      Hima醬：你每天早上幾點起床呢？
     </p>
+
     <p>
-      相手の答えを聞いて、さらに質問してみましょう。
-      <span class="cn">聽完對方的回答後，再試著問下一個問題。</span>
+      あなた：毎朝7時に起きます。
+    </p>
+    <p class="cn">
+      你：我每天早上7點起床。
+    </p>
+
+    <p>
+      ひまちゃん：何時に仕事を始めますか。
+    </p>
+    <p class="cn">
+      Hima醬：你幾點開始工作呢？
+    </p>
+
+    <p>
+      あなた：9時に仕事を始めます。
+    </p>
+    <p class="cn">
+      你：我9點開始工作。
+    </p>
+
+    <p>
+      ひまちゃん：昼休みは何をしますか。
+    </p>
+    <p class="cn">
+      Hima醬：午休時會做什麼呢？
+    </p>
+
+    <p>
+      あなた：同僚と一緒に昼ご飯を食べます。
+    </p>
+    <p class="cn">
+      你：我和同事一起吃午餐。
+    </p>
+
+    <p>
+      ひまちゃん：仕事は何時に終わりますか。
+    </p>
+    <p class="cn">
+      Hima醬：幾點下班呢？
+    </p>
+
+    <p>
+      あなた：午後6時に終わります。
+    </p>
+    <p class="cn">
+      你：下午6點下班。
     </p>
   </div>
 
   <div class="hima-intro">
-    <img class="hima-avatar" src="https://hima-nihongo.com/image/hima.jpeg" alt="ひまちゃん">
+    <img class="hima-avatar"
+      src="https://hima-nihongo.com/image/hima2.jpg"
+      alt="ひまちゃん">
+
     <div class="hima-intro-text">
-      <div class="hima-name">🌸 ひまちゃん</div>
-      <p>よく頑張りましたね！これからも一緒に日本語を練習しましょう！</p>
-      <span class="cn">你很努力喔！今後也一起練習日文吧！</span>
+      <div class="hima-name">🌻 ひまちゃん</div>
+      <p>よく頑張りましたね！仕事の一日の流れを、日本語で順番に説明できましたね。これからも、毎日の生活についていろいろな人と話してみてくださいね！</p>
+      <span class="cn">做得很好！你已經能按照順序用日文介紹工作的一天了呢！今後也試著和不同的人聊聊每天的生活吧！</span>
     </div>
   </div>
 
   <div class="buttons">
-    <button class="primary" onclick="window.print()">印刷 PDF</button>
-    <button class="secondary" onclick="restart()">
+    <button class="primary" type="button" onclick="window.print()">
+      印刷 PDF
+    </button>
+
+    <button class="secondary" type="button" onclick="restart()">
       もう一度練習する
       <span class="cn">重新練習</span>
     </button>
@@ -772,267 +718,175 @@ textarea::placeholder {
 <script>
 const questions = [
   {
-    q:"最近、新しく始めた習慣はありますか。",
-    qCn:"最近有開始什麼新的習慣嗎？",
-    hint:"最近始めたことを紹介しましょう。「～ようになりました」や「～ことにしました」を使ってみましょう。",
-    hintCn:"介紹最近開始做的事。試著使用「～ようになりました」或「～ことにしました」。",
-    sample:"最近、毎朝30分歩くようになりました。健康のために始めました。",
-    sampleCn:"最近，我開始每天早上走路30分鐘。這是為了健康而開始的。",
-    reply:"新しく始めた習慣を教えてくれてありがとう！",
-    replyCn:"謝謝你告訴我最近開始的新習慣！"
+    q:"朝、何時に起きますか。",
+    qCn:"你早上幾點起床呢？",
+    hint:"朝起きる時間を言ってみましょう。「7時に起きます」のように答えられます。",
+    hintCn:"試著說出早上起床的時間。可以像「7時に起きます」（7點起床）這樣回答。",
+    sample:"毎朝7時に起きます。",
+    sampleCn:"我每天早上7點起床。"
   },
   {
-    q:"その習慣を始めようと思ったきっかけは何ですか。",
-    qCn:"是什麼契機讓你想開始這個習慣的呢？",
-    hint:"何があったから始めようと思ったのか、きっかけを具体的に説明してみましょう。",
-    hintCn:"具體說明是因為發生了什麼事，才讓你想開始這個習慣。",
-    sample:"友達が毎朝運動していると聞いて、私も健康に気をつけたいと思ったのがきっかけです。",
-    sampleCn:"聽說朋友每天早上都運動，讓我也想開始注意健康，這就是我開始的契機。",
-    reply:"習慣を始めたきっかけを説明できましたね！",
-    replyCn:"你已經能說明開始這個習慣的契機了呢！"
+    q:"家を何時に出ますか。会社までどうやって行きますか。",
+    qCn:"你幾點出門呢？怎麼去公司呢？",
+    hint:"家を出る時間と、会社までの交通手段を話してみましょう。「8時に家を出ます」「電車で行きます」などが使えます。",
+    hintCn:"試著說明出門的時間，以及去公司的交通方式。可以使用「8時に家を出ます」（8點出門）、「電車で行きます」（搭電車去）等說法。",
+    sample:"8時に家を出ます。電車で会社へ行きます。",
+    sampleCn:"我8點出門，搭電車去公司。"
   },
   {
-    q:"その習慣を始める前と後で、何か変わったことがありますか。",
-    qCn:"開始這個習慣前後，有什麼改變嗎？",
-    hint:"始める前と後を比べてみましょう。「～ようになりました」を使うと変化を説明できます。",
-    hintCn:"比較開始習慣前後的情況。使用「～ようになりました」可以說明變化。",
-    sample:"運動を始める前は疲れやすかったですが、今は前より元気に過ごせるようになりました。",
-    sampleCn:"開始運動之前，我很容易感到疲累，但現在變得比以前更有精神了。",
-    reply:"習慣を始めてからの変化を話せましたね！",
-    replyCn:"你已經能說明開始這個習慣後的變化了呢！"
+    q:"何時に仕事を始めますか。",
+    qCn:"你幾點開始工作呢？",
+    hint:"仕事を始める時間を言ってみましょう。「9時から仕事を始めます」のように答えられます。",
+    hintCn:"試著說明開始工作的時間。可以像「9時から仕事を始めます」（從9點開始工作）這樣回答。",
+    sample:"毎朝9時から仕事を始めます。",
+    sampleCn:"我每天早上9點開始工作。"
   },
   {
-    q:"毎日続けるために、どんな工夫をしていますか。",
-    qCn:"為了每天持續下去，你做了哪些努力呢？",
-    hint:"続けるために決めているルールや、気をつけていることを話してみましょう。「～ようにしています」が使えます。",
-    hintCn:"說說看自己為了持續下去所訂的規則，或特別注意的事情。可以使用「～ようにしています」。",
-    sample:"毎日続けるために、朝起きたらすぐに運動するようにしています。",
-    sampleCn:"為了每天持續下去，我盡量在早上起床後馬上運動。",
-    reply:"続けるための工夫を教えてくれてありがとう！",
-    replyCn:"謝謝你告訴我為了持續下去所做的努力！"
+    q:"午前中は、どんな仕事をしますか。",
+    qCn:"上午通常會做什麼工作呢？",
+    hint:"午前中にする仕事を説明してみましょう。「メールを読みます」「会議をします」「お客さんと話します」などが使えます。",
+    hintCn:"試著介紹上午會做的工作。可以使用「メールを読みます」（看電子郵件）、「会議をします」（開會）、「お客さんと話します」（和客人交談）等說法。",
+    sample:"午前中はメールを読んだり、資料を作ったりします。",
+    sampleCn:"上午我會看電子郵件、製作資料等。"
   },
   {
-    q:"その習慣を続けるのが難しいと感じたことはありますか。",
-    qCn:"你曾經覺得要持續這個習慣很困難嗎？",
-    hint:"難しかったときのことと、どうやって続けられるようにしたのかを説明してみましょう。",
-    hintCn:"說明曾經遇到的困難，以及你是如何想辦法繼續下去的。",
-    sample:"雨の日は外を歩くのが難しいと感じました。それから、雨の日は家で体操をすることにしました。",
-    sampleCn:"下雨天時，我覺得很難在外面走路。因此，我決定下雨天就在家裡做體操。",
-    reply:"難しかったことと、その解決方法を話せましたね！",
-    replyCn:"你已經能說明遇到的困難和解決方法了呢！"
+    q:"昼休みは何時から何時までですか。",
+    qCn:"你的午休時間是從幾點到幾點呢？",
+    hint:"昼休みの時間を言ってみましょう。「12時から1時までです」のように答えられます。",
+    hintCn:"試著說明午休的時間。可以像「12時から1時までです」（從12點到1點）這樣回答。",
+    sample:"12時から1時まで昼休みです。",
+    sampleCn:"我的午休時間是從12點到1點。"
   },
   {
-    q:"習慣を始めてから、時間の使い方は変わりましたか。",
-    qCn:"開始這個習慣之後，你使用時間的方式有改變嗎？",
-    hint:"一日の生活の中で、時間の使い方がどう変わったかを具体的に話してみましょう。",
-    hintCn:"具體說明在一天的生活中，你使用時間的方式有什麼改變。",
-    sample:"朝早く起きるようになったので、仕事や勉強を始める前に、自分の時間を作れるようになりました。",
-    sampleCn:"因為開始早起，所以在工作或讀書之前，我能夠安排自己的時間了。",
-    reply:"時間の使い方の変化を説明できましたね！",
-    replyCn:"你已經能說明使用時間方式的變化了呢！"
+    q:"昼休みは何をしますか。どこで昼ご飯を食べますか。",
+    qCn:"午休時會做什麼呢？在哪裡吃午餐呢？",
+    hint:"昼休みの過ごし方を話してみましょう。「同僚と食堂で食べます」「会社の近くの店で食べます」などが使えます。",
+    hintCn:"試著介紹午休時的生活。可以使用「同僚と食堂で食べます」（和同事在員工餐廳吃飯）、「会社の近くの店で食べます」（在公司附近的店吃飯）等說法。",
+    sample:"同僚と一緒に会社の近くの店で昼ご飯を食べます。",
+    sampleCn:"我和同事一起在公司附近的店裡吃午餐。"
   },
   {
-    q:"家族や友達と一緒に続けている習慣はありますか。",
-    qCn:"有沒有和家人或朋友一起持續的習慣呢？",
-    hint:"誰と何をしているのか、いつから続けているのかを説明してみましょう。",
-    hintCn:"說明和誰一起做什麼，以及從什麼時候開始持續這個習慣。",
-    sample:"家族と毎晩一緒に夕食を食べるようにしています。そのとき、一日の出来事について話しています。",
-    sampleCn:"我盡量每天晚上和家人一起吃晚餐。吃飯時，我們會聊聊一天發生的事情。",
-    reply:"家族や友達と続けている習慣を紹介できましたね！",
-    replyCn:"你已經能介紹和家人或朋友一起持續的習慣了呢！"
+    q:"午後はどんな仕事をしますか。",
+    qCn:"下午通常會做什麼工作呢？",
+    hint:"午後にする仕事を話してみましょう。「会議に出ます」「お客さんに電話します」「商品を売ります」などが使えます。",
+    hintCn:"試著介紹下午會做的工作。可以使用「会議に出ます」（參加會議）、「お客さんに電話します」（打電話給客人）、「商品を売ります」（販售商品）等說法。",
+    sample:"午後は会議に出たり、お客さんに電話したりします。",
+    sampleCn:"下午我會參加會議，也會打電話給客人。"
   },
   {
-    q:"習慣を続けることで、考え方や気持ちに変化がありましたか。",
-    qCn:"持續這個習慣之後，你的想法或心情有改變嗎？",
-    hint:"気持ちや考え方がどう変わったのかを説明してみましょう。「～ようになりました」を使ってみましょう。",
-    hintCn:"說明自己的心情或想法有什麼改變。試著使用「～ようになりました」。",
-    sample:"毎日日記を書くようになってから、自分の気持ちをよく考えるようになりました。小さなことにも感謝できるようになりました。",
-    sampleCn:"開始每天寫日記之後，我變得更常思考自己的心情，也開始懂得感謝生活中的小事。",
-    reply:"習慣による気持ちの変化を伝えられましたね！",
-    replyCn:"你已經能表達這個習慣帶來的心情變化了呢！"
+    q:"何時に仕事が終わりますか。",
+    qCn:"你幾點下班呢？",
+    hint:"仕事が終わる時間を言ってみましょう。「午後6時に終わります」のように答えられます。",
+    hintCn:"試著說明下班的時間。可以像「午後6時に終わります」（下午6點下班）這樣回答。",
+    sample:"毎日、午後6時に仕事が終わります。",
+    sampleCn:"我每天晚上6點下班。"
   },
   {
-    q:"これから新しく身につけたい習慣は何ですか。",
-    qCn:"今後你想培養什麼新的習慣呢？",
-    hint:"これから始めたい習慣と、その理由を話してみましょう。「～ために」や「～ようにしたいです」が使えます。",
-    hintCn:"說說看今後想開始的習慣，以及這麼做的理由。可以使用「～ために」或「～ようにしたいです」。",
-    sample:"これから、毎日少しずつ本を読む習慣を身につけたいです。日本語の表現をもっと覚えるためです。",
-    sampleCn:"今後，我想培養每天讀一點書的習慣。這是為了記住更多日文表達方式。",
-    reply:"これから身につけたい習慣を話せましたね！",
-    replyCn:"你已經能說出今後想培養的習慣了呢！"
+    q:"仕事が終わってから、何をしますか。",
+    qCn:"下班之後會做什麼呢？",
+    hint:"仕事の後の過ごし方を話してみましょう。「家に帰ります」「買い物をします」「友達と食事をします」などが使えます。",
+    hintCn:"試著介紹下班後的生活。可以使用「家に帰ります」（回家）、「買い物をします」（購物）、「友達と食事をします」（和朋友吃飯）等說法。",
+    sample:"仕事が終わってから、家に帰って晩ご飯を食べます。",
+    sampleCn:"下班後，我會回家吃晚餐。"
   },
   {
-    q:"今続けている習慣を、これからも続けたいですか。どうしてですか。",
-    qCn:"你想今後也繼續現在的習慣嗎？為什麼呢？",
-    hint:"続けたいかどうかと、その理由、これからの目標を説明してみましょう。",
-    hintCn:"說明自己是否想繼續這個習慣、原因，以及今後的目標。",
-    sample:"はい、これからも続けたいです。毎日運動するようになってから、体の調子がよくなったので、健康のために続けたいと思います。",
-    sampleCn:"是的，我今後也想繼續。開始每天運動之後，身體狀況變好了，所以我想為了健康繼續下去。",
-    reply:"これからも続けたい理由を説明できましたね！",
-    replyCn:"你已經能說明今後也想繼續的理由了呢！"
+    q:"仕事のある日は忙しいですか。一日の中で、いつが一番忙しいですか。",
+    qCn:"工作日很忙嗎？一天當中什麼時候最忙呢？",
+    hint:"仕事の忙しさについて話してみましょう。「午前中が一番忙しいです」「月曜日は忙しいです」などが使えます。",
+    hintCn:"試著聊聊工作的忙碌程度。可以使用「午前中が一番忙しいです」（上午最忙）、「月曜日は忙しいです」（星期一很忙）等說法。",
+    sample:"仕事のある日は忙しいです。特に、午前中が一番忙しいです。",
+    sampleCn:"工作日很忙。尤其是上午最忙。"
   }
 ];
 
 let current = 0;
-const answers = new Array(questions.length).fill("");
-const submitted = new Array(questions.length).fill(false);
 
-const content = document.getElementById("content");
-const questionElement = document.getElementById("question");
-const questionNumberElement = document.getElementById("questionNumber");
-const counterElement = document.getElementById("counter");
-const answerElement = document.getElementById("answer");
-
-const hintElement = document.getElementById("hint");
-const hintTextElement = document.getElementById("hintText");
-const hintCnElement = document.getElementById("hintCn");
-const sampleTextElement = document.getElementById("sampleText");
-const sampleCnElement = document.getElementById("sampleCn");
-
-const progressElement = document.getElementById("progress");
-const prevButton = document.getElementById("prevButton");
-const nextButton = document.getElementById("nextButton");
-
-const finalBox = document.getElementById("finalBox");
-const himaReply = document.getElementById("himaReply");
-const replyText = document.getElementById("replyText");
-const replyCn = document.getElementById("replyCn");
-
-/* ひまちゃんのメッセージ */
-
-function showHimaReply() {
-  const item = questions[current];
-
-  if (submitted[current]) {
-    replyText.textContent = item.reply;
-    replyCn.textContent = item.replyCn;
-    himaReply.classList.add("show");
-  } else {
-    himaReply.classList.remove("show");
-  }
-}
-
-/* 問題表示 */
+const hintBox = document.getElementById("hint");
 
 function render() {
   const item = questions[current];
 
-  questionNumberElement.textContent = "QUESTION " + (current + 1);
-  counterElement.textContent = (current + 1) + " / " + questions.length;
+  document.getElementById("questionNumber").textContent =
+    "QUESTION " + (current + 1);
 
-  questionElement.replaceChildren();
+  const question = document.getElementById("question");
+  question.replaceChildren();
 
-  const japanese = document.createElement("div");
+  const japanese = document.createElement("span");
   japanese.textContent = item.q;
 
   const chinese = document.createElement("span");
   chinese.className = "cn";
   chinese.textContent = item.qCn;
 
-  questionElement.append(japanese, chinese);
+  question.append(japanese, chinese);
 
-  answerElement.value = answers[current];
+  document.getElementById("counter").textContent =
+    (current + 1) + " / " + questions.length;
 
-  hintTextElement.textContent = item.hint;
-  hintCnElement.textContent = item.hintCn;
-  sampleTextElement.textContent = item.sample;
-  sampleCnElement.textContent = item.sampleCn;
+  document.getElementById("hintText").textContent = item.hint;
+  document.getElementById("hintCn").textContent = item.hintCn;
+  document.getElementById("sampleText").textContent = item.sample;
+  document.getElementById("sampleCn").textContent = item.sampleCn;
 
-  progressElement.replaceChildren();
+  hintBox.classList.remove("show");
 
-  questions.forEach((question,index) => {
+  const progress = document.getElementById("progress");
+  progress.replaceChildren();
+
+  questions.forEach((item,index) => {
     const bar = document.createElement("span");
 
     if (index <= current) {
       bar.classList.add("active");
     }
 
-    progressElement.appendChild(bar);
+    progress.appendChild(bar);
   });
 
-  prevButton.disabled = current === 0;
+  document.getElementById("prevBtn").disabled = current === 0;
 
-  nextButton.textContent =
+  document.getElementById("nextBtn").textContent =
     current === questions.length - 1
       ? "まとめ 總結 →"
       : "下一題 →";
-
-  hintElement.classList.remove("show");
-
-  showHimaReply();
 }
-
-/* 回答保存 */
-
-answerElement.addEventListener("input",function() {
-  answers[current] = this.value;
-  submitted[current] = false;
-  himaReply.classList.remove("show");
-});
-
-/* 回答を送る */
-
-function sendToHima() {
-  answers[current] = answerElement.value;
-
-  if (!answers[current].trim()) {
-    alert("答えを入力してください。");
-    answerElement.focus();
-    return;
-  }
-
-  submitted[current] = true;
-  showHimaReply();
-}
-
-/* ヒント表示 */
 
 function toggleHint() {
-  hintElement.classList.toggle("show");
+  hintBox.classList.toggle("show");
 }
 
-/* 問題切り替え */
-
 function changeQuestion(direction) {
-  answers[current] = answerElement.value;
-
-  if (current === questions.length - 1 && direction === 1) {
-    content.style.display = "none";
-    finalBox.classList.add("show");
-
-    finalBox.scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
-
-    return;
+  if (direction === 1) {
+    if (current < questions.length - 1) {
+      current++;
+    } else {
+      document.getElementById("content").style.display = "none";
+      document.getElementById("finalBox").classList.add("show");
+      window.scrollTo({top:0,behavior:"smooth"});
+      return;
+    }
+  } else {
+    if (current > 0) {
+      current--;
+    }
   }
-
-  current += direction;
-
-  if (current < 0) current = 0;
-  if (current >= questions.length) current = questions.length - 1;
 
   render();
 
-  content.scrollIntoView({
+  document.getElementById("questionAnchor").scrollIntoView({
     behavior:"smooth",
     block:"start"
   });
 }
 
-/* 最初からやり直す */
-
 function restart() {
   current = 0;
-  answers.fill("");
-  submitted.fill(false);
 
-  answerElement.value = "";
   document.getElementById("finalAnswer").value = "";
 
-  content.style.display = "block";
-  finalBox.classList.remove("show");
+  document.getElementById("finalBox").classList.remove("show");
+  document.getElementById("content").style.display = "block";
 
   render();
 
@@ -1041,8 +895,6 @@ function restart() {
     behavior:"smooth"
   });
 }
-
-/* 初期表示 */
 
 render();
 </script>
