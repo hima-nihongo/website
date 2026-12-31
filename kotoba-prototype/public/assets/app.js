@@ -20,6 +20,34 @@ function setHimachanLine(message) {
 }
 
 // =====================================
+// 日本語の音声再生
+// =====================================
+
+function speakJapanese(text) {
+  if (!("speechSynthesis" in window) ||
+      !("SpeechSynthesisUtterance" in window)) {
+
+    alert("このブラウザでは音声読み上げに対応していません。");
+    return;
+  }
+
+  if (!text) {
+    return;
+  }
+
+  // 前の音声が残っていたら停止
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+
+  utterance.lang = "ja-JP";
+  utterance.rate = 0.85;
+  utterance.pitch = 1;
+
+  window.speechSynthesis.speak(utterance);
+}
+
+// =====================================
 // かなグループ
 // =====================================
 
@@ -50,6 +78,21 @@ let introduced = [];
 let introducedWords = [];
 let current = null;
 let dataLoaded = false;
+
+// =====================================
+// 音声ボタンの設定
+// =====================================
+
+const audioButton = $("play-audio");
+
+if (audioButton) {
+  audioButton.addEventListener("click", () => {
+    if (current) {
+      // 読み仮名を使って発音する
+      speakJapanese(current.reading);
+    }
+  });
+}
 
 // =====================================
 // タイマー
@@ -265,6 +308,9 @@ function choose(letter) {
 function startLesson() {
   stopTimer();
 
+  // 再生中の音声を停止
+  window.speechSynthesis?.cancel();
+
   if (!dataLoaded) {
     setHimachanLine("単語データがまだ読み込まれていません。");
     return;
@@ -326,6 +372,9 @@ $("hello").addEventListener("click", () => {
 
 function showThanksScreen() {
   stopTimer();
+
+  // 再生中の音声を停止
+  window.speechSynthesis?.cancel();
 
   setHimachanLine("ありがとうございました！謝謝！");
 
@@ -413,6 +462,22 @@ function createWordHistory() {
     reading.textContent = `（${word.reading}）`;
     reading.style.marginLeft = "6px";
 
+    // 単語ごとの音声ボタン
+    const audio = document.createElement("button");
+
+    audio.type = "button";
+    audio.className = "audio-button audio-button-small";
+    audio.textContent = "🔊";
+
+    audio.setAttribute(
+      "aria-label",
+      `${word.reading} の発音を聞く`
+    );
+
+    audio.addEventListener("click", () => {
+      speakJapanese(word.reading);
+    });
+
     const meaning = document.createElement("p");
 
     meaning.textContent = word.meaning;
@@ -420,7 +485,7 @@ function createWordHistory() {
     meaning.style.color = "#78685d";
     meaning.style.fontSize = "14px";
 
-    item.append(number, written, reading, meaning);
+    item.append(number, written, reading, audio, meaning);
 
     list.append(item);
   });
@@ -495,6 +560,9 @@ function showCompletionChoices() {
 function finish(message) {
   stopTimer();
 
+  // 再生中の音声を停止
+  window.speechSynthesis?.cancel();
+
   setHimachanLine(message);
 
   $("word-card").classList.add("hidden");
@@ -508,6 +576,9 @@ function finish(message) {
 // =====================================
 
 function nextWord() {
+  // 前の単語の音声を停止
+  window.speechSynthesis?.cancel();
+
   // タイマーが終了していたら学習終了
   if (
     remainingSeconds <= 0 ||
@@ -618,5 +689,3 @@ async function initialize() {
 }
 
 initialize();
-
-
