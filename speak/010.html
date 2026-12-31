@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -147,6 +148,7 @@ h2 {
   align-items:flex-start;
   gap:14px;
   margin:22px 0;
+  scroll-margin-top:20px;
 }
 
 .hima-question .hima-avatar {
@@ -201,13 +203,6 @@ h2 {
   margin-bottom:18px;
 }
 
-.answer-box {
-  background:var(--panel);
-  border:1px solid var(--line);
-  padding:16px;
-  border-radius:12px;
-}
-
 .section-title {
   font-weight:700;
   font-size:16px;
@@ -239,36 +234,6 @@ textarea:focus {
 
 textarea::placeholder {
   color:#b2a59a;
-}
-
-.hima-reply {
-  display:none;
-  align-items:flex-start;
-  gap:14px;
-  margin-top:18px;
-  padding:16px;
-  background:#fff7eb;
-  border:1px solid #f0dfca;
-  border-radius:14px;
-}
-
-.hima-reply.show {
-  display:flex;
-}
-
-.hima-reply .hima-avatar {
-  width:76px;
-  height:76px;
-}
-
-.reply-content { flex:1; }
-
-.reply-content p { margin:5px 0; }
-
-.reply-title {
-  color:#985d30;
-  font-size:13px;
-  font-weight:750;
 }
 
 .hint {
@@ -323,11 +288,6 @@ textarea::placeholder {
 .hint-btn {
   background:#e5f2e7;
   color:#376744;
-}
-
-.send-btn {
-  background:#985d30;
-  color:white;
 }
 
 .buttons button:disabled {
@@ -400,8 +360,7 @@ textarea::placeholder {
     height:76px;
   }
 
-  .hima-question .hima-avatar,
-  .hima-reply .hima-avatar {
+  .hima-question .hima-avatar {
     width:60px;
     height:60px;
   }
@@ -516,22 +475,22 @@ textarea::placeholder {
 <section class="content" id="content">
 
   <h2>
-    ひまちゃんと旅行中のトラブル会話を練習しましょう！
-    <span class="cn">和Hima醬一起練習旅行時遇到問題的對話吧！</span>
+    ひまちゃんと旅行中に困ったときの日本語を練習しましょう！
+    <span class="cn">和Hima醬一起練習旅行時遇到困難時會用到的日文吧！</span>
   </h2>
 
   <div class="hima-intro">
     <img class="hima-avatar"
-      src="https://hima-nihongo.com/image/hima.jpeg"
+      src="https://hima-nihongo.com/image/hima2.jpg"
       alt="ひまちゃん">
 
     <div class="hima-intro-text">
-      <div class="hima-name">🌸 ひまちゃん</div>
+      <div class="hima-name">🌻 日語學習夥伴:ひまちゃん</div>
       <p>
-        日本へ旅行したとき、困ったことがあったら、どう伝えればいいでしょうか。財布をなくしたときや、道に迷ったときなど、助けを求める日本語を練習しましょう。
+        日本へ旅行に行ったとき、電車に乗り遅れたり、道に迷ったり、ホテルやお店で困ったりすることがありますね。そんなときに使える日本語を練習してみましょう！
       </p>
       <span class="cn">
-        去日本旅行時，如果遇到困難，該怎麼用日文表達呢？練習在遺失錢包、迷路等情況下，如何用日文尋求幫助吧！
+        去日本旅行時，有時可能會錯過電車、迷路，或是在飯店和商店遇到困難。一起練習這些時候能用到的日文吧！
       </span>
     </div>
   </div>
@@ -541,59 +500,14 @@ textarea::placeholder {
   <div class="counter" id="counter"></div>
   <div class="question-number" id="questionNumber"></div>
 
-  <div class="hima-question">
+  <div class="hima-question" id="questionAnchor">
     <img class="hima-avatar"
-      src="https://hima-nihongo.com/image/hima.jpeg"
+      src="https://hima-nihongo.com/image/hima2.jpg"
       alt="ひまちゃん">
 
     <div class="speech-bubble">
-      <div class="speech-name">🌸 ひまちゃんからの質問</div>
+      <div class="speech-name">🌻 ひまちゃんからの質問</div>
       <div class="question" id="question"></div>
-    </div>
-  </div>
-
-  <div class="think-box">
-    <div class="section-title">
-      💭 まずは考えてみましょう
-      <span class="cn">先想一想怎麼回答</span>
-    </div>
-
-    旅行中に困った場面を想像して、相手に何を伝えたいか考えてみましょう。
-
-    <span class="cn">
-      想像自己在旅行時遇到困難，思考一下想向對方表達什麼。
-    </span>
-  </div>
-
-  <div class="answer-box">
-    <div class="section-title">
-      🗣️ 日本語で答えてみましょう
-      <span class="cn">試著用日文回答</span>
-    </div>
-
-    <p>
-      自分の答えを日本語で入力してください。
-      <span class="cn">請用日文輸入自己的答案。</span>
-    </p>
-
-    <textarea id="answer"
-      placeholder="困ったときに使う日本語を考えて、入力してみましょう。"></textarea>
-
-    <p class="footnote">
-      書いた答えを声に出して読んでみましょう！
-      <span class="cn">也試著大聲說出自己寫的答案吧！</span>
-    </p>
-  </div>
-
-  <div class="hima-reply" id="himaReply">
-    <img class="hima-avatar"
-      src="https://hima-nihongo.com/image/hima.jpeg"
-      alt="ひまちゃん">
-
-    <div class="reply-content">
-      <div class="reply-title">🌸 ひまちゃんからのメッセージ</div>
-      <p id="replyText"></p>
-      <p class="cn" id="replyCn"></p>
     </div>
   </div>
 
@@ -621,16 +535,13 @@ textarea::placeholder {
   </div>
 
   <div class="buttons">
-    <button class="secondary" id="prevButton"
+    <button class="secondary" id="prevBtn"
       type="button" onclick="changeQuestion(-1)">上一題</button>
 
     <button class="hint-btn" type="button"
-      onclick="toggleHint()">💡提示</button>
+      onclick="toggleHint()">💡提示・参考答案</button>
 
-    <button class="send-btn" type="button"
-      onclick="sendToHima()">完成回答</button>
-
-    <button class="primary" id="nextButton"
+    <button class="primary" id="nextBtn"
       type="button" onclick="changeQuestion(1)">下一題 →</button>
   </div>
 
@@ -640,72 +551,72 @@ textarea::placeholder {
 
   <div class="hima-intro">
     <img class="hima-avatar"
-      src="https://hima-nihongo.com/image/hima.jpeg"
+      src="https://hima-nihongo.com/image/hima2.jpg"
       alt="ひまちゃん">
 
     <div class="hima-intro-text">
-      <div class="hima-name">🌸 ひまちゃん</div>
-      <p>最後までよく頑張りましたね！今度は旅行中に困ったとき、どのように助けを求めるか、会話を考えてみましょう。</p>
-      <span class="cn">你很努力地完成所有問題了呢！接下來試著思考旅行時遇到困難，該如何用日文尋求幫助吧！</span>
+      <div class="hima-name">🌻 ひまちゃん</div>
+      <p>最後までよく頑張りましたね！今度は、今日練習した日本語を使って、旅行中に困ったときのことを考えながら話してみましょう。</p>
+      <span class="cn">你很努力地完成所有問題了呢！接下來試著運用今天練習的日文，想像旅行時遇到困難的情況並說說看吧！</span>
     </div>
   </div>
 
   <span class="pill">FINAL CHALLENGE</span>
 
   <h2>
-    🎤 旅行中のトラブル会話に挑戦しよう！
-    <span class="cn">挑戰旅行時遇到問題的對話吧！</span>
+    🎤 旅行中に困ったとき、何と言いますか。
+    <span class="cn">旅行時遇到困難時，該怎麼說呢？</span>
   </h2>
 
   <p>
-    旅行中に困った場面を一つ選び、相手に何が起きたのか、何をしてほしいのか、日本語で伝えてみましょう。
+    日本へ旅行に行ったとき、困ったことがあったらどうしますか。駅やホテル、レストラン、お店などで、どんな日本語を使うか考えて話してみましょう。
   </p>
 
   <p class="cn">
-    選擇一個旅行時遇到困難的場景，試著用日文告訴對方發生了什麼事，以及希望對方怎麼幫助你。
+    去日本旅行時，如果遇到困難會怎麼辦呢？想想看在車站、飯店、餐廳或商店等地方，可以使用哪些日文，並試著說說看。
   </p>
 
   <div class="think-box">
     <div class="section-title">
       話すときのポイント
-      <span class="cn">對話時可以參考的重點</span>
+      <span class="cn">說話時可以參考的重點</span>
     </div>
 
     <ul>
       <li>
-        何が起きたか
-        <span class="cn">發生了什麼事情</span>
+        駅で電車やバスについて聞くとき
+        <span class="cn">在車站詢問電車或公車時</span>
       </li>
       <li>
-        今、何に困っているか
-        <span class="cn">現在遇到了什麼困難</span>
+        ホテルで困ったとき
+        <span class="cn">在飯店遇到困難時</span>
       </li>
       <li>
-        相手に何をしてほしいか
-        <span class="cn">希望對方如何幫助自己</span>
+        道に迷ったとき
+        <span class="cn">迷路時</span>
       </li>
       <li>
-        相手の説明を聞いて返事をする
-        <span class="cn">聽完對方的說明後做出回應</span>
+        体の具合が悪くなったとき
+        <span class="cn">身體不舒服時</span>
       </li>
       <li>
-        最後にお礼を伝える
-        <span class="cn">最後向對方道謝</span>
+        お店やレストランで困ったとき
+        <span class="cn">在商店或餐廳遇到困難時</span>
       </li>
     </ul>
   </div>
 
   <div class="section-title">
-    🗣️ 困ったときの会話を作ってみましょう
-    <span class="cn">試著編寫遇到困難時的對話吧</span>
+    🗣️ 旅行中に困ったときの会話を作ってみましょう
+    <span class="cn">試著編寫旅行時遇到困難時的對話吧</span>
   </div>
 
   <textarea id="finalAnswer"
-    placeholder="例：すみません。財布をなくしました。&#10;いつ、どこでなくしましたか。&#10;駅でなくしました。&#10;わかりました。一緒に探しましょう。&#10;ありがとうございます。"></textarea>
+    placeholder="例：すみません。電車に乗り遅れました。&#10;次の電車は何時ですか。&#10;ホテルの鍵をなくしました。&#10;どうしたらいいですか。"></textarea>
 
   <p>
-    🌸 書いた会話を声に出して練習してみましょう！
-    <span class="cn">試著大聲朗讀並練習自己寫的對話吧！</span>
+    🌸 書いた文章を声に出して練習してみましょう！
+    <span class="cn">試著大聲朗讀並練習自己寫的文章吧！</span>
   </p>
 
   <div class="conversation-box">
@@ -714,44 +625,34 @@ textarea::placeholder {
       <span class="cn">和Hima醬練習對話吧！</span>
     </div>
 
-    <p>
-      あなた：すみません。財布をなくしました。
-    </p>
-    <p class="cn">
-      你：不好意思，我把錢包弄丟了。
-    </p>
+    <p>ひまちゃん：旅行中に電車に乗り遅れたら、何と言いますか。</p>
+    <p class="cn">Hima醬：旅行時如果錯過電車，該怎麼說呢？</p>
 
-    <p>
-      ひまちゃん：それは大変ですね。どこでなくしましたか。
-    </p>
-    <p class="cn">
-      Hima醬：那真是糟糕呢。你在哪裡弄丟的？
-    </p>
+    <p>あなた：すみません。次の電車は何時ですか。</p>
+    <p class="cn">你：不好意思，請問下一班電車是幾點？</p>
 
-    <p>
-      あなた：駅でなくしました。
-    </p>
-    <p class="cn">
-      你：我在車站弄丟的。
-    </p>
+    <p>ひまちゃん：ホテルの鍵をなくしたときは？</p>
+    <p class="cn">Hima醬：如果弄丟飯店的鑰匙呢？</p>
 
-    <p>
-      ひまちゃん：駅の人に聞いてみましょう。
-    </p>
-    <p class="cn">
-      Hima醬：我們去問問車站的工作人員吧。
-    </p>
+    <p>あなた：すみません。部屋の鍵をなくしました。</p>
+    <p class="cn">你：不好意思，我把房間的鑰匙弄丟了。</p>
+
+    <p>ひまちゃん：レストランで料理が来ないときは？</p>
+    <p class="cn">Hima醬：如果在餐廳點的餐點一直沒送來呢？</p>
+
+    <p>あなた：すみません。注文した料理はまだですか。</p>
+    <p class="cn">你：不好意思，請問我點的餐點還沒好嗎？</p>
   </div>
 
   <div class="hima-intro">
     <img class="hima-avatar"
-      src="https://hima-nihongo.com/image/hima.jpeg"
+      src="https://hima-nihongo.com/image/hima2.jpg"
       alt="ひまちゃん">
 
     <div class="hima-intro-text">
-      <div class="hima-name">🌸 ひまちゃん</div>
-      <p>よく頑張りましたね！旅行中に困ったときも、今日練習した日本語を使って、落ち着いて伝えてみてくださいね！</p>
-      <span class="cn">你很努力喔！旅行時遇到困難，也請試著使用今天練習的日文，冷靜地向別人表達喔！</span>
+      <div class="hima-name">🌻 ひまちゃん</div>
+      <p>よく頑張りましたね！旅行中に困ったときに使える日本語をたくさん練習できましたね。日本へ行ったとき、今日の日本語をぜひ使ってみてくださいね！</p>
+      <span class="cn">做得很好！你練習了許多旅行時遇到困難時能使用的日文。去日本旅行時，記得試著使用今天練習的日文喔！</span>
     </div>
   </div>
 
@@ -785,126 +686,90 @@ textarea::placeholder {
 <script>
 const questions = [
   {
-    q:"旅行中に財布をなくしました。近くの人に何と言いますか。",
-    qCn:"旅行時你把錢包弄丟了。你會怎麼向附近的人求助？",
-    hint:"財布をなくしたことを伝えてみましょう。「財布をなくしました」が使えます。",
-    hintCn:"試著告訴對方自己弄丟了錢包。可以使用「財布をなくしました」（我把錢包弄丟了）。",
-    sample:"すみません。財布をなくしました。どうしたらいいですか。",
-    sampleCn:"不好意思，我把錢包弄丟了。請問我該怎麼辦？",
-    reply:"困っていることを日本語で伝えられましたね！",
-    replyCn:"你已經能用日文告訴別人自己遇到的困難了呢！"
+    q:"電車やバスの乗り方がわかりません。駅の人や近くの人に何と言いますか。",
+    qCn:"我不知道電車或公車的搭乘方式。該怎麼向車站的人或附近的人詢問呢？",
+    hint:"乗り方を聞きたいときは、「この電車は東京へ行きますか」や「東京へ行くには、どうしたらいいですか」と言うことができます。",
+    hintCn:"想詢問搭乘方式時，可以說「この電車は東京へ行きますか」（這班電車有到東京嗎？）或「東京へ行くには、どうしたらいいですか」（要去東京的話，該怎麼搭呢？）。",
+    sample:"すみません。東京へ行きたいですが、どの電車に乗ればいいですか。",
+    sampleCn:"不好意思，我想去東京，請問應該搭哪一班電車呢？"
   },
   {
-    q:"電車に乗り遅れました。駅員さんに次の電車について何と聞きますか。",
-    qCn:"你錯過了電車。你會怎麼詢問站務人員下一班電車的資訊？",
-    hint:"次の電車の時間を聞いてみましょう。「次の電車は何時ですか」が使えます。",
-    hintCn:"試著詢問下一班電車的時間。可以使用「次の電車は何時ですか」（下一班電車是幾點？）。",
-    sample:"すみません。次の電車は何時ですか。",
-    sampleCn:"不好意思，請問下一班電車是幾點？",
-    reply:"駅で必要な情報を聞くことができましたね！",
-    replyCn:"你已經能在車站詢問需要的資訊了呢！"
+    q:"電車に乗り遅れました。駅の人に何と言いますか。",
+    qCn:"我錯過電車了。該怎麼向車站的人說呢？",
+    hint:"次の電車について聞きたいときは、「次の電車は何時ですか」と言うことができます。",
+    hintCn:"想詢問下一班電車的時間時，可以說「次の電車は何時ですか」（下一班電車是幾點？）。",
+    sample:"すみません。電車に乗り遅れました。次の電車は何時ですか。",
+    sampleCn:"不好意思，我錯過電車了。請問下一班電車是幾點？"
   },
   {
-    q:"ホテルの部屋の鍵をなくしました。フロントに何と言いますか。",
-    qCn:"你弄丟了飯店房間的鑰匙。你會怎麼向櫃檯說？",
-    hint:"鍵をなくしたことを伝えて、助けをお願いしましょう。「鍵をなくしました」が使えます。",
-    hintCn:"告訴對方自己弄丟了鑰匙，並請求協助。可以使用「鍵をなくしました」（我把鑰匙弄丟了）。",
-    sample:"すみません。部屋の鍵をなくしました。どうすればいいですか。",
-    sampleCn:"不好意思，我把房間的鑰匙弄丟了。請問該怎麼辦？",
-    reply:"ホテルで困ったときの伝え方を練習できましたね！",
-    replyCn:"你練習了在飯店遇到困難時的表達方式呢！"
+    q:"旅行中に道に迷いました。近くの人に何と言いますか。",
+    qCn:"旅行時迷路了。該怎麼向附近的人詢問呢？",
+    hint:"道を聞きたいときは、「ここはどこですか」や「駅はどこですか」と言うことができます。",
+    hintCn:"想問路時，可以說「ここはどこですか」（請問這裡是哪裡？）或「駅はどこですか」（車站在哪裡？）。",
+    sample:"すみません。駅へ行きたいですが、どう行けばいいですか。",
+    sampleCn:"不好意思，我想去車站，請問該怎麼走呢？"
   },
   {
-    q:"レストランで、注文した料理と違う料理が来ました。店員さんに何と言いますか。",
-    qCn:"在餐廳裡，送來的餐點和你點的不一樣。你會怎麼告訴店員？",
-    hint:"注文した料理と違うことを伝えましょう。「注文したものと違います」が使えます。",
-    hintCn:"告訴店員送來的餐點和自己點的不一樣。可以使用「注文したものと違います」（這和我點的不一樣）。",
-    sample:"すみません。注文したものと違います。確認してもらえますか。",
-    sampleCn:"不好意思，這和我點的不一樣。可以麻煩您確認一下嗎？",
-    reply:"お店で問題を伝える表現ができましたね！",
-    replyCn:"你已經會在店裡向店員反映問題了呢！"
+    q:"予約したホテルの名前が見つかりません。近くの人に何と言いますか。",
+    qCn:"我找不到預訂的飯店名稱。該怎麼向附近的人詢問呢？",
+    hint:"ホテルの場所を聞きたいときは、「このホテルはどこですか」と言うことができます。ホテルの名前を見せて聞いてもいいです。",
+    hintCn:"想詢問飯店的位置時，可以說「このホテルはどこですか」（請問這間飯店在哪裡？）。也可以把飯店名稱拿給對方看。",
+    sample:"すみません。このホテルを探しています。場所がわかりますか。",
+    sampleCn:"不好意思，我正在找這間飯店。您知道它在哪裡嗎？"
   },
   {
-    q:"旅行中に道に迷いました。近くの人に何と聞きますか。",
-    qCn:"旅行時你迷路了。你會怎麼向附近的人問路？",
-    hint:"行きたい場所を伝えて、道を聞いてみましょう。「～へ行きたいです」が使えます。",
-    hintCn:"告訴對方自己想去的地方，並詢問路線。可以使用「～へ行きたいです」（我想去～）。",
-    sample:"すみません。駅へ行きたいです。道を教えてください。",
-    sampleCn:"不好意思，我想去車站。請告訴我怎麼走。",
-    reply:"道に迷ったときの質問ができましたね！",
-    replyCn:"你已經會在迷路時向別人詢問了呢！"
+    q:"ホテルの部屋の鍵をなくしました。ホテルの人に何と言いますか。",
+    qCn:"我弄丟飯店房間的鑰匙了。該怎麼向飯店的人說呢？",
+    hint:"鍵をなくしたことを伝えるときは、「部屋の鍵をなくしました」と言うことができます。",
+    hintCn:"想告訴飯店人員自己弄丟鑰匙時，可以說「部屋の鍵をなくしました」（我把房間的鑰匙弄丟了）。",
+    sample:"すみません。部屋の鍵をなくしました。どうしたらいいですか。",
+    sampleCn:"不好意思，我把房間的鑰匙弄丟了。請問該怎麼辦呢？"
   },
   {
     q:"旅行中に気分が悪くなりました。近くの人に何と言いますか。",
-    qCn:"旅行途中你感到身體不舒服。你會怎麼向附近的人求助？",
-    hint:"体調が悪いことを伝えて、助けをお願いしましょう。「気分が悪いです」が使えます。",
-    hintCn:"告訴對方自己身體不舒服，並請求幫助。可以使用「気分が悪いです」（我覺得不舒服）。",
-    sample:"すみません。気分が悪いです。病院へ行きたいです。",
-    sampleCn:"不好意思，我身體不舒服。我想去醫院。",
-    reply:"体調が悪いときの伝え方を練習できましたね！",
-    replyCn:"你練習了身體不舒服時的表達方式呢！"
+    qCn:"旅行時身體不舒服了。該怎麼向附近的人說呢？",
+    hint:"具合が悪いことを伝えるときは、「気分が悪いです」や「少し休みたいです」と言うことができます。",
+    hintCn:"想告訴別人自己身體不舒服時，可以說「気分が悪いです」（我覺得不舒服）或「少し休みたいです」（我想稍微休息一下）。",
+    sample:"すみません。気分が悪いです。少し休める場所はありますか。",
+    sampleCn:"不好意思，我覺得不舒服。請問有可以稍微休息的地方嗎？"
   },
   {
-    q:"空港で自分の荷物が見つかりません。スタッフに何と言いますか。",
-    qCn:"在機場，你找不到自己的行李。你會怎麼向工作人員說？",
-    hint:"荷物が見つからないことを伝えましょう。「荷物がありません」が使えます。",
-    hintCn:"告訴工作人員自己找不到行李。可以使用「荷物がありません」（我的行李不見了）。",
+    q:"空港で自分の荷物が見つかりません。空港の人に何と言いますか。",
+    qCn:"在機場找不到自己的行李。該怎麼向機場的人說呢？",
+    hint:"荷物が見つからないことを伝えるときは、「荷物が見つかりません」と言うことができます。",
+    hintCn:"想告訴機場人員找不到行李時，可以說「荷物が見つかりません」（我找不到行李）。",
     sample:"すみません。私の荷物が見つかりません。どこで聞けばいいですか。",
-    sampleCn:"不好意思，我找不到自己的行李。請問我應該去哪裡詢問？",
-    reply:"空港で困ったときの伝え方ができましたね！",
-    replyCn:"你已經會在機場遇到困難時向工作人員說明了呢！"
+    sampleCn:"不好意思，我找不到自己的行李。請問應該去哪裡詢問呢？"
   },
   {
-    q:"ホテルやレストランの予約を確認したいです。何と言いますか。",
-    qCn:"你想確認飯店或餐廳的預約。你會怎麼說？",
-    hint:"予約していることを伝えて、名前を言ってみましょう。「予約を確認したいです」が使えます。",
-    hintCn:"告訴對方自己有預約，並說出姓名。可以使用「予約を確認したいです」（我想確認預約）。",
-    sample:"すみません。予約を確認したいです。名前は田中です。",
-    sampleCn:"不好意思，我想確認預約。我的名字是田中。",
-    reply:"予約について確認する表現を練習できましたね！",
-    replyCn:"你練習了確認預約時會用到的表達方式呢！"
+    q:"レストランで注文した料理がなかなか来ません。店の人に何と言いますか。",
+    qCn:"在餐廳點的餐點一直沒有送來。該怎麼向店裡的人說呢？",
+    hint:"注文した料理について聞きたいときは、「注文した料理はまだですか」と言うことができます。",
+    hintCn:"想詢問點的餐點時，可以說「注文した料理はまだですか」（我點的餐點還沒好嗎？）或是直接可以說「注文した料理がまだ来ません。（我點的餐點還沒來。）」",
+    sample:"すみません。注文した料理はまだですか。",
+    sampleCn:"不好意思，請問我點的餐點還沒好嗎？"
   },
   {
-    q:"お店でカードが使えるかどうかわかりません。店員さんに何と聞きますか。",
-    qCn:"你不知道商店能不能使用信用卡。你會怎麼詢問店員？",
-    hint:"カードが使えるか聞いてみましょう。「カードは使えますか」が便利です。",
-    hintCn:"試著詢問能不能使用信用卡。「カードは使えますか」（可以使用信用卡嗎？）是很方便的句型。",
+    q:"お店でカードが使えるかどうかわかりません。店の人に何と言いますか。",
+    qCn:"我不知道商店能不能使用信用卡。該怎麼向店裡的人詢問呢？",
+    hint:"カードが使えるか聞きたいときは、「カードは使えますか」と言うことができます。",
+    hintCn:"想詢問能不能使用信用卡時，可以說「カードは使えますか」（可以使用信用卡嗎？）。",
     sample:"すみません。クレジットカードは使えますか。",
-    sampleCn:"不好意思，請問可以使用信用卡嗎？",
-    reply:"支払いについて質問することができましたね！",
-    replyCn:"你已經能夠詢問付款方式了呢！"
+    sampleCn:"不好意思，請問可以使用信用卡嗎？"
   },
   {
-    q:"お店に忘れ物をしました。お店の人に何と言いますか。",
-    qCn:"你把東西忘在商店裡了。你會怎麼向店員詢問？",
-    hint:"忘れ物をしたことを伝えて、確認をお願いしましょう。「忘れ物をしました」が使えます。",
-    hintCn:"告訴店員自己有東西忘在店裡，並請對方幫忙確認。可以使用「忘れ物をしました」（我有東西忘在這裡）。",
-    sample:"すみません。忘れ物をしました。かばんがありませんでしたか。",
-    sampleCn:"不好意思，我有東西忘在這裡。請問有看到一個包包嗎？",
-    reply:"忘れ物について伝えることができましたね！最後までよく頑張りました！",
-    replyCn:"你已經能夠詢問遺失物品了呢！完成所有練習，做得很好！"
+    q:"お店に忘れ物をしました。店の人に何と言いますか。",
+    qCn:"我有東西忘在商店裡了。該怎麼向店裡的人說呢？",
+    hint:"忘れ物をしたことを伝えるときは、「忘れ物をしました」と言うことができます。",
+    hintCn:"想告訴店員自己有東西忘在店裡時，可以說「忘れ物をしました」（我有東西忘在這裡了）。",
+    sample:"すみません。ここに忘れ物をしました。届いていませんか。",
+    sampleCn:"不好意思，我有東西忘在這裡了。請問有人拿來交給您嗎？"
   }
 ];
 
 let current = 0;
-const answers = new Array(questions.length).fill("");
-const submitted = new Array(questions.length).fill(false);
 
-const answerInput = document.getElementById("answer");
 const hintBox = document.getElementById("hint");
-const himaReply = document.getElementById("himaReply");
-
-function showHimaReply() {
-  const item = questions[current];
-
-  if (submitted[current]) {
-    document.getElementById("replyText").textContent = item.reply;
-    document.getElementById("replyCn").textContent = item.replyCn;
-    himaReply.classList.add("show");
-  } else {
-    himaReply.classList.remove("show");
-  }
-}
 
 function render() {
   const item = questions[current];
@@ -927,8 +792,6 @@ function render() {
   document.getElementById("counter").textContent =
     (current + 1) + " / " + questions.length;
 
-  answerInput.value = answers[current];
-
   document.getElementById("hintText").textContent = item.hint;
   document.getElementById("hintCn").textContent = item.hintCn;
   document.getElementById("sampleText").textContent = item.sample;
@@ -941,48 +804,27 @@ function render() {
 
   questions.forEach((item,index) => {
     const bar = document.createElement("span");
+
     if (index <= current) {
       bar.classList.add("active");
     }
+
     progress.appendChild(bar);
   });
 
-  document.getElementById("prevButton").disabled = current === 0;
+  document.getElementById("prevBtn").disabled = current === 0;
 
-  document.getElementById("nextButton").textContent =
+  document.getElementById("nextBtn").textContent =
     current === questions.length - 1
       ? "まとめ 總結 →"
       : "下一題 →";
-
-  showHimaReply();
 }
-
-answerInput.addEventListener("input", function() {
-  answers[current] = this.value;
-  submitted[current] = false;
-  himaReply.classList.remove("show");
-});
 
 function toggleHint() {
   hintBox.classList.toggle("show");
 }
 
-function sendToHima() {
-  answers[current] = answerInput.value.trim();
-
-  if (!answers[current]) {
-    alert("先に答えを入力してください。\n請先輸入答案。");
-    answerInput.focus();
-    return;
-  }
-
-  submitted[current] = true;
-  showHimaReply();
-}
-
 function changeQuestion(direction) {
-  answers[current] = answerInput.value;
-
   if (direction === 1) {
     if (current < questions.length - 1) {
       current++;
@@ -999,22 +841,27 @@ function changeQuestion(direction) {
   }
 
   render();
-  window.scrollTo({top:0,behavior:"smooth"});
+
+  document.getElementById("questionAnchor").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 }
 
 function restart() {
   current = 0;
-  answers.fill("");
-  submitted.fill(false);
 
-  answerInput.value = "";
   document.getElementById("finalAnswer").value = "";
 
   document.getElementById("finalBox").classList.remove("show");
   document.getElementById("content").style.display = "block";
 
   render();
-  window.scrollTo({top:0,behavior:"smooth"});
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 }
 
 render();
