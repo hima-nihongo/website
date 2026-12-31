@@ -20,31 +20,119 @@ function setHimachanLine(message) {
 }
 
 // =====================================
-// 日本語の音声再生
+// 日本語の音声再生（iPhone・PC対応）
 // =====================================
 
+let japaneseVoice = null;
+let voicesReady = false;
+let currentUtterance = null;
+
+// 日本語音声を取得
+function loadJapaneseVoice() {
+
+  if (!("speechSynthesis" in window)) {
+    return;
+  }
+
+  const voices = window.speechSynthesis.getVoices();
+
+  japaneseVoice =
+    voices.find(voice => voice.lang === "ja-JP") ||
+    voices.find(voice => voice.lang.startsWith("ja")) ||
+    null;
+
+  voicesReady = voices.length > 0;
+
+  console.log("日本語音声:", japaneseVoice);
+}
+
+// 音声一覧の読み込み
+if ("speechSynthesis" in window) {
+
+  loadJapaneseVoice();
+
+  window.speechSynthesis.addEventListener(
+    "voiceschanged",
+    loadJapaneseVoice
+  );
+}
+
+// 音声再生を停止
+function stopJapaneseSpeech() {
+
+  if (!("speechSynthesis" in window)) {
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  currentUtterance = null;
+}
+
+// 日本語を読み上げる
 function speakJapanese(text) {
-  if (!("speechSynthesis" in window) ||
-      !("SpeechSynthesisUtterance" in window)) {
+
+  if (!text || !text.trim()) {
+    return;
+  }
+
+  if (
+    !("speechSynthesis" in window) ||
+    !("SpeechSynthesisUtterance" in window)
+  ) {
 
     alert("このブラウザでは音声読み上げに対応していません。");
     return;
   }
 
-  if (!text) {
-    return;
-  }
+  const synth = window.speechSynthesis;
 
-  // 前の音声が残っていたら停止
-  window.speechSynthesis.cancel();
+  // 前の音声を停止
+  synth.cancel();
 
+  currentUtterance = null;
+
+  // 読み上げる文章を作成
   const utterance = new SpeechSynthesisUtterance(text);
 
   utterance.lang = "ja-JP";
   utterance.rate = 0.85;
   utterance.pitch = 1;
 
-  window.speechSynthesis.speak(utterance);
+  // 日本語音声を取得
+  loadJapaneseVoice();
+
+  if (japaneseVoice) {
+    utterance.voice = japaneseVoice;
+  }
+
+  // 音声再生終了
+  utterance.onend = function() {
+
+    if (currentUtterance === utterance) {
+      currentUtterance = null;
+    }
+
+  };
+
+  // 音声再生エラー
+  utterance.onerror = function(event) {
+
+    console.error("音声再生エラー:", event.error);
+
+    if (currentUtterance === utterance) {
+      currentUtterance = null;
+    }
+
+  };
+
+  // iPhoneの音声エンジンを再開
+  synth.resume();
+
+  currentUtterance = utterance;
+
+  // 音声再生
+  synth.speak(utterance);
 }
 
 // =====================================
@@ -52,11 +140,18 @@ function speakJapanese(text) {
 // =====================================
 
 const groups = {
-  "清音": [..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"],
 
-  "濁音": [..."がぎぐげござじずぜぞだぢづでどばびぶべぼ"],
+  "清音": [
+    ..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"
+  ],
 
-  "半濁音": [..."ぱぴぷぺぽ"],
+  "濁音": [
+    ..."がぎぐげござじずぜぞだぢづでどばびぶべぼ"
+  ],
+
+  "半濁音": [
+    ..."ぱぴぷぺぽ"
+  ],
 
   "拗音": [
     "きゃ","きゅ","きょ","しゃ","しゅ","しょ",
@@ -66,6 +161,7 @@ const groups = {
     "じゃ","じゅ","じょ","びゃ","びゅ","びょ",
     "ぴゃ","ぴゅ","ぴょ"
   ]
+
 };
 
 // =====================================
@@ -86,12 +182,15 @@ let dataLoaded = false;
 const audioButton = $("play-audio");
 
 if (audioButton) {
+
   audioButton.addEventListener("click", () => {
+
     if (current) {
-      // 読み仮名を使って発音する
       speakJapanese(current.reading);
     }
+
   });
+
 }
 
 // =====================================
@@ -106,36 +205,48 @@ let timerEndAt = null;
 
 // タイマー停止
 function stopTimer() {
+
   if (timerInterval !== null) {
+
     clearInterval(timerInterval);
     timerInterval = null;
+
   }
 
   timerEndAt = null;
+
 }
 
 // 残り時間と単語数の表示
 function updateCounter() {
+
   const minutes = Math.floor(remainingSeconds / 60);
-  const seconds = String(remainingSeconds % 60).padStart(2, "0");
+
+  const seconds = String(
+    remainingSeconds % 60
+  ).padStart(2, "0");
 
   const display =
     `剩餘時間 ${minutes}:${seconds} / 1:00` +
     `　｜　目前第 ${introducedWords.length} 個單字`;
 
   $("counter").textContent = display;
+
 }
 
 // タイマー開始
 function startTimer() {
+
   stopTimer();
 
   remainingSeconds = LESSON_TIME;
+
   timerEndAt = Date.now() + LESSON_TIME * 1000;
 
   updateCounter();
 
   timerInterval = setInterval(() => {
+
     const remaining = Math.max(
       0,
       Math.ceil((timerEndAt - Date.now()) / 1000)
@@ -146,10 +257,15 @@ function startTimer() {
     updateCounter();
 
     if (remainingSeconds <= 0) {
+
       stopTimer();
+
       finish("もう、おわり(結束)");
+
     }
+
   }, 200);
+
 }
 
 // =====================================
@@ -157,6 +273,7 @@ function startTimer() {
 // =====================================
 
 function validateWords(data) {
+
   if (!Array.isArray(data)) {
     throw new Error("単語データが配列ではありません。");
   }
@@ -166,11 +283,13 @@ function validateWords(data) {
   }
 
   const valid = data.every(word =>
+
     word &&
     typeof word.reading === "string" &&
     typeof word.written === "string" &&
     typeof word.meaning === "string" &&
     typeof word.initial === "string"
+
   );
 
   if (!valid) {
@@ -178,6 +297,7 @@ function validateWords(data) {
   }
 
   return data;
+
 }
 
 // =====================================
@@ -185,6 +305,7 @@ function validateWords(data) {
 // =====================================
 
 async function loadWords() {
+
   const sources = [
     "api/words",
     "assets/seed-words.json"
@@ -193,7 +314,9 @@ async function loadWords() {
   const errors = [];
 
   for (const source of sources) {
+
     try {
+
       const response = await fetch(source, {
         cache: "no-store"
       });
@@ -205,6 +328,7 @@ async function loadWords() {
       const data = await response.json();
 
       words = validateWords(data);
+
       dataLoaded = true;
 
       console.log(
@@ -216,9 +340,13 @@ async function loadWords() {
       return true;
 
     } catch (error) {
+
       console.error(`読み込み失敗: ${source}`, error);
+
       errors.push(`${source}: ${error.message}`);
+
     }
+
   }
 
   dataLoaded = false;
@@ -228,9 +356,11 @@ async function loadWords() {
     errors.join("\n");
 
   console.error(message);
+
   setHimachanLine("単語データを読み込めませんでした。");
 
   return false;
+
 }
 
 // =====================================
@@ -238,16 +368,22 @@ async function loadWords() {
 // =====================================
 
 function show(section) {
+
   ["welcome", "picker", "lesson"].forEach(id => {
+
     const element = $(id);
 
     if (element) {
+
       element.classList.toggle(
         "hidden",
         id !== section
       );
+
     }
+
   });
+
 }
 
 // =====================================
@@ -255,41 +391,57 @@ function show(section) {
 // =====================================
 
 function buildPicker() {
+
   const root = $("kana-groups");
 
   root.replaceChildren();
 
   Object.entries(groups).forEach(([name, letters]) => {
+
     const section = document.createElement("div");
+
     section.className = "kana-group";
 
     const heading = document.createElement("h3");
+
     heading.textContent = name;
 
     const grid = document.createElement("div");
+
     grid.className = "kana-grid";
 
     letters.forEach(letter => {
+
       const item = document.createElement("div");
+
       item.className = "kana-item";
 
       const button = document.createElement("button");
 
       button.type = "button";
+
       button.className = "kana";
+
       button.textContent = letter;
 
       button.addEventListener("click", () => {
+
         choose(letter);
+
       });
 
       item.append(button);
+
       grid.append(item);
+
     });
 
     section.append(heading, grid);
+
     root.append(section);
+
   });
+
 }
 
 // =====================================
@@ -297,8 +449,11 @@ function buildPicker() {
 // =====================================
 
 function choose(letter) {
+
   selected = letter;
+
   startLesson();
+
 }
 
 // =====================================
@@ -306,14 +461,18 @@ function choose(letter) {
 // =====================================
 
 function startLesson() {
+
   stopTimer();
 
   // 再生中の音声を停止
-  window.speechSynthesis?.cancel();
+  stopJapaneseSpeech();
 
   if (!dataLoaded) {
+
     setHimachanLine("単語データがまだ読み込まれていません。");
+
     return;
+
   }
 
   if (!selected) {
@@ -321,8 +480,11 @@ function startLesson() {
   }
 
   introduced = [];
+
   introducedWords = [];
+
   current = null;
+
   remainingSeconds = LESSON_TIME;
 
   show("lesson");
@@ -341,15 +503,21 @@ function startLesson() {
   const start = document.createElement("button");
 
   start.type = "button";
+
   start.className = "primary";
+
   start.textContent = "スタート！開始！";
 
   start.addEventListener("click", () => {
+
     startTimer();
+
     nextWord();
+
   });
 
   actions.append(start);
+
 }
 
 // =====================================
@@ -357,13 +525,19 @@ function startLesson() {
 // =====================================
 
 $("hello").addEventListener("click", () => {
+
   if (!dataLoaded) {
+
     setHimachanLine("単語データを読み込めませんでした。");
+
     return;
+
   }
 
   buildPicker();
+
   show("picker");
+
 });
 
 // =====================================
@@ -371,35 +545,46 @@ $("hello").addEventListener("click", () => {
 // =====================================
 
 function showThanksScreen() {
+
   stopTimer();
 
   // 再生中の音声を停止
-  window.speechSynthesis?.cancel();
+  stopJapaneseSpeech();
 
   setHimachanLine("ありがとうございました！謝謝！");
 
   $("word-card").classList.add("hidden");
+
   $("counter").textContent = "";
 
   const actions = $("lesson-actions");
+
   actions.replaceChildren();
 
   const home = document.createElement("button");
 
   home.type = "button";
+
   home.className = "primary";
+
   home.textContent = "返回首頁";
 
   home.addEventListener("click", () => {
+
     selected = "";
+
     introduced = [];
+
     introducedWords = [];
+
     current = null;
 
     show("welcome");
+
   });
 
   actions.append(home);
+
 }
 
 // =====================================
@@ -407,15 +592,21 @@ function showThanksScreen() {
 // =====================================
 
 function createWordHistory() {
+
   const history = document.createElement("div");
 
   history.className = "word-history";
 
   history.style.margin = "20px 0";
+
   history.style.padding = "18px";
+
   history.style.background = "#fffdfb";
+
   history.style.border = "1px solid #eadfd4";
+
   history.style.borderRadius = "14px";
+
   history.style.textAlign = "left";
 
   const heading = document.createElement("h3");
@@ -423,6 +614,7 @@ function createWordHistory() {
   heading.textContent = "這次學到的單字";
 
   heading.style.marginTop = "0";
+
   heading.style.marginBottom = "8px";
 
   history.append(heading);
@@ -433,6 +625,7 @@ function createWordHistory() {
     `這次學習了 ${introducedWords.length} 個單字。`;
 
   count.style.color = "#78685d";
+
   count.style.fontSize = "14px";
 
   history.append(count);
@@ -440,17 +633,21 @@ function createWordHistory() {
   const list = document.createElement("div");
 
   list.style.display = "grid";
+
   list.style.gap = "12px";
 
   introducedWords.forEach((word, index) => {
+
     const item = document.createElement("div");
 
     item.style.padding = "10px 0";
+
     item.style.borderTop = "1px solid #eadfd4";
 
     const number = document.createElement("span");
 
     number.textContent = `${index + 1}. `;
+
     number.style.color = "#bd7940";
 
     const written = document.createElement("strong");
@@ -460,13 +657,16 @@ function createWordHistory() {
     const reading = document.createElement("span");
 
     reading.textContent = `（${word.reading}）`;
+
     reading.style.marginLeft = "6px";
 
     // 単語ごとの音声ボタン
     const audio = document.createElement("button");
 
     audio.type = "button";
+
     audio.className = "audio-button audio-button-small";
+
     audio.textContent = "🔊";
 
     audio.setAttribute(
@@ -475,24 +675,37 @@ function createWordHistory() {
     );
 
     audio.addEventListener("click", () => {
+
       speakJapanese(word.reading);
+
     });
 
     const meaning = document.createElement("p");
 
     meaning.textContent = word.meaning;
+
     meaning.style.margin = "5px 0 0 0";
+
     meaning.style.color = "#78685d";
+
     meaning.style.fontSize = "14px";
 
-    item.append(number, written, reading, audio, meaning);
+    item.append(
+      number,
+      written,
+      reading,
+      audio,
+      meaning
+    );
 
     list.append(item);
+
   });
 
   history.append(list);
 
   return history;
+
 }
 
 // =====================================
@@ -500,16 +713,20 @@ function createWordHistory() {
 // =====================================
 
 function showCompletionChoices() {
+
   const actions = $("lesson-actions");
 
   actions.replaceChildren();
 
   // 学習した単語の一覧
   if (introducedWords.length > 0) {
+
     actions.append(createWordHistory());
+
   }
 
   const message = document.createElement("p");
+
   message.textContent = "接下來想做什麼呢？";
 
   actions.append(message);
@@ -518,39 +735,51 @@ function showCompletionChoices() {
   const repeat = document.createElement("button");
 
   repeat.type = "button";
+
   repeat.className = "primary";
+
   repeat.textContent = "再學一次";
 
   repeat.addEventListener("click", () => {
+
     startLesson();
+
   });
 
   // 他の頭文字
   const change = document.createElement("button");
 
   change.type = "button";
+
   change.className = "secondary";
+
   change.textContent = "選擇其他假名";
 
   change.addEventListener("click", () => {
+
     stopTimer();
 
     selected = "";
 
     buildPicker();
+
     show("picker");
+
   });
 
   // 終わる
   const end = document.createElement("button");
 
   end.type = "button";
+
   end.className = "secondary";
+
   end.textContent = "結束學習";
 
   end.addEventListener("click", showThanksScreen);
 
   actions.append(repeat, change, end);
+
 }
 
 // =====================================
@@ -558,17 +787,20 @@ function showCompletionChoices() {
 // =====================================
 
 function finish(message) {
+
   stopTimer();
 
   // 再生中の音声を停止
-  window.speechSynthesis?.cancel();
+  stopJapaneseSpeech();
 
   setHimachanLine(message);
 
   $("word-card").classList.add("hidden");
+
   $("counter").textContent = "";
 
   showCompletionChoices();
+
 }
 
 // =====================================
@@ -576,37 +808,49 @@ function finish(message) {
 // =====================================
 
 function nextWord() {
+
   // 前の単語の音声を停止
-  window.speechSynthesis?.cancel();
+  stopJapaneseSpeech();
 
   // タイマーが終了していたら学習終了
   if (
     remainingSeconds <= 0 ||
     (timerEndAt !== null && Date.now() >= timerEndAt)
   ) {
+
     remainingSeconds = 0;
+
     stopTimer();
+
     finish("もう、おわり(結束)");
+
     return;
+
   }
 
   // 選択した頭文字の未表示単語を取得
   const candidates = words.filter(word =>
+
     word.initial === selected &&
     !introduced.includes(
       `${word.reading}|${word.written}`
     )
+
   );
 
   // 表示できる単語がなくなったら終了
   if (!candidates.length) {
+
     finish(
+
       introducedWords.length
         ? "這個假名的單字就到這裡囉！"
         : `「${selected}」ではじまることばは、しらないよ。（不知道～）`
+
     );
 
     return;
+
   }
 
   // ランダムに単語を選択
@@ -620,16 +864,24 @@ function nextWord() {
 
   // 学習した単語を記録
   introducedWords.push({
+
     reading: current.reading,
+
     written: current.written,
+
     meaning: current.meaning
+
   });
 
   // ひまちゃんのセリフ（ランダム3種類）
   const dialogues = [
+
     "うーん……",
+
     "えーと……",
+
     "あとは……"
+
   ];
 
   const randomDialogue =
@@ -639,7 +891,9 @@ function nextWord() {
 
   // 単語を表示
   $("reading").textContent = current.reading;
+
   $("written").textContent = current.written;
+
   $("meaning").textContent = current.meaning;
 
   $("word-card").classList.remove("hidden");
@@ -647,13 +901,16 @@ function nextWord() {
   updateCounter();
 
   const actions = $("lesson-actions");
+
   actions.replaceChildren();
 
   // 次の単語
   const more = document.createElement("button");
 
   more.type = "button";
+
   more.className = "primary";
+
   more.textContent = "繼續(つづける)";
 
   more.addEventListener("click", nextWord);
@@ -662,14 +919,19 @@ function nextWord() {
   const end = document.createElement("button");
 
   end.type = "button";
+
   end.className = "secondary";
+
   end.textContent = "結束(おわる)";
 
   end.addEventListener("click", () => {
+
     finish("ありがとうございました！謝謝！");
+
   });
 
   actions.append(more, end);
+
 }
 
 // =====================================
@@ -677,15 +939,21 @@ function nextWord() {
 // =====================================
 
 async function initialize() {
+
   setHimachanLine("単語データを読み込んでいます……");
 
   const success = await loadWords();
 
   if (success) {
+
     setHimachanLine("準備ができました！");
+
   } else {
+
     setHimachanLine("単語データの読み込みに失敗しました。");
+
   }
+
 }
 
 initialize();
