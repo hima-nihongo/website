@@ -94,25 +94,18 @@ function speakJapanese(text) {
   const synth = window.speechSynthesis;
 
   try {
-    // 前の音声を停止
     synth.cancel();
     currentUtterance = null;
 
-    // 読み上げる文章を作成
     const utterance = new SpeechSynthesisUtterance(text.trim());
 
-    // 日本語を指定
     utterance.lang = "ja-JP";
-
-    // 音声設定
     utterance.rate = 0.90;
     utterance.pitch = 1.15;
     utterance.volume = 1.0;
 
-    // 再生時に音声一覧を確認
     loadJapaneseVoice();
 
-    // 日本語音声が取得できている場合だけ指定
     if (japaneseVoice) {
       utterance.voice = japaneseVoice;
     }
@@ -137,10 +130,7 @@ function speakJapanese(text) {
 
     currentUtterance = utterance;
 
-    // PC・iPhone・iPadでの再開処理を維持
     synth.resume();
-
-    // 音声再生
     synth.speak(utterance);
 
   } catch (error) {
@@ -153,7 +143,6 @@ function speakJapanese(text) {
 // 学習画面の音声ボタン
 // =====================================
 
-// HTMLにあるボタンへ直接イベントを設定
 const playAudioButton = $("play-audio");
 
 if (playAudioButton) {
@@ -271,6 +260,26 @@ function startTimer() {
     }
 
   }, 200);
+}
+
+// =====================================
+// 音声案内の表示切り替え
+// =====================================
+
+function showAudioNotice() {
+  const notice = $("audio-notice");
+
+  if (notice) {
+    notice.classList.remove("hidden");
+  }
+}
+
+function hideAudioNotice() {
+  const notice = $("audio-notice");
+
+  if (notice) {
+    notice.classList.add("hidden");
+  }
 }
 
 // =====================================
@@ -435,8 +444,10 @@ function choose(letter) {
 function startLesson() {
   stopTimer();
 
-  // 再生中の音声を停止
   stopJapaneseSpeech();
+
+  // 音声案内を非表示
+  hideAudioNotice();
 
   if (!dataLoaded) {
     setHimachanLine("単語データがまだ読み込まれていません。");
@@ -463,7 +474,6 @@ function startLesson() {
 
   actions.replaceChildren();
 
-  // スタートボタン
   const start = document.createElement("button");
 
   start.type = "button";
@@ -499,8 +509,10 @@ $("hello").addEventListener("click", () => {
 function showThanksScreen() {
   stopTimer();
 
-  // 再生中の音声を停止
   stopJapaneseSpeech();
+
+  // 音声案内を非表示
+  hideAudioNotice();
 
   setHimachanLine("ありがとうございました！謝謝！");
 
@@ -522,6 +534,8 @@ function showThanksScreen() {
     introduced = [];
     introducedWords = [];
     current = null;
+
+    hideAudioNotice();
 
     show("welcome");
   });
@@ -587,7 +601,6 @@ function createWordHistory() {
     reading.textContent = `（${word.reading}）`;
     reading.style.marginLeft = "6px";
 
-    // 単語ごとの音声ボタン
     const audio = document.createElement("button");
 
     audio.type = "button";
@@ -636,7 +649,9 @@ function showCompletionChoices() {
 
   actions.replaceChildren();
 
-  // 学習した単語の一覧
+  // 音声案内を非表示
+  hideAudioNotice();
+
   if (introducedWords.length > 0) {
     actions.append(createWordHistory());
   }
@@ -647,7 +662,6 @@ function showCompletionChoices() {
 
   actions.append(message);
 
-  // もう一度学ぶ
   const repeat = document.createElement("button");
 
   repeat.type = "button";
@@ -658,7 +672,6 @@ function showCompletionChoices() {
     startLesson();
   });
 
-  // 他の頭文字
   const change = document.createElement("button");
 
   change.type = "button";
@@ -668,13 +681,14 @@ function showCompletionChoices() {
   change.addEventListener("click", () => {
     stopTimer();
 
+    hideAudioNotice();
+
     selected = "";
 
     buildPicker();
     show("picker");
   });
 
-  // 終わる
   const end = document.createElement("button");
 
   end.type = "button";
@@ -693,8 +707,10 @@ function showCompletionChoices() {
 function finish(message) {
   stopTimer();
 
-  // 再生中の音声を停止
   stopJapaneseSpeech();
+
+  // 音声案内を非表示
+  hideAudioNotice();
 
   setHimachanLine(message);
 
@@ -709,10 +725,11 @@ function finish(message) {
 // =====================================
 
 function nextWord() {
-  // 前の単語の音声を停止
   stopJapaneseSpeech();
 
-  // タイマーが終了していたら学習終了
+  // 次の単語表示中は音声案内を非表示
+  hideAudioNotice();
+
   if (
     remainingSeconds <= 0 ||
     (timerEndAt !== null && Date.now() >= timerEndAt)
@@ -723,7 +740,6 @@ function nextWord() {
     return;
   }
 
-  // 選択した頭文字の未表示単語を取得
   const candidates = words.filter(word =>
     word.initial === selected &&
     !introduced.includes(
@@ -731,7 +747,6 @@ function nextWord() {
     )
   );
 
-  // 表示できる単語がなくなったら終了
   if (!candidates.length) {
     finish(
       introducedWords.length
@@ -742,7 +757,6 @@ function nextWord() {
     return;
   }
 
-  // ランダムに単語を選択
   current = candidates[
     Math.floor(Math.random() * candidates.length)
   ];
@@ -751,14 +765,12 @@ function nextWord() {
     `${current.reading}|${current.written}`
   );
 
-  // 学習した単語を記録
   introducedWords.push({
     reading: current.reading,
     written: current.written,
     meaning: current.meaning
   });
 
-  // ひまちゃんのセリフ（ランダム3種類）
   const dialogues = [
     "うーん……",
     "えーと……",
@@ -770,7 +782,6 @@ function nextWord() {
 
   setHimachanLine(randomDialogue);
 
-  // 単語を表示
   $("reading").textContent = current.reading;
   $("written").textContent = current.written;
   $("meaning").textContent = current.meaning;
@@ -783,7 +794,6 @@ function nextWord() {
 
   actions.replaceChildren();
 
-  // 次の単語
   const more = document.createElement("button");
 
   more.type = "button";
@@ -792,7 +802,6 @@ function nextWord() {
 
   more.addEventListener("click", nextWord);
 
-  // 学習終了
   const end = document.createElement("button");
 
   end.type = "button";
@@ -804,6 +813,9 @@ function nextWord() {
   });
 
   actions.append(more, end);
+
+  // ボタン表示後に音声案内を表示
+  showAudioNotice();
 }
 
 // =====================================
@@ -811,6 +823,9 @@ function nextWord() {
 // =====================================
 
 async function initialize() {
+  // 起動時は音声案内を非表示
+  hideAudioNotice();
+
   setHimachanLine("単語データを読み込んでいます……");
 
   const success = await loadWords();
