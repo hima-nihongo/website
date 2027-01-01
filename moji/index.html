@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="zh-Hant">
 
@@ -1376,7 +1377,7 @@
       ['ぴゃ', 'pya'], ['ぴゅ', 'pyu'], ['ぴょ', 'pyo']
     ];
 
-    /* 片假名使用平假名共用的羅馬拼音 */
+    /* 片假名使用平假名共用的讀音 */
 
     const katakanaDakuten = dakuten.map(([kana, romaji]) => [
       String.fromCharCode(kana.charCodeAt(0) + 0x60),
@@ -1398,25 +1399,63 @@
 
     /* ========================================
        AUDIO PLAYER
-       FILE PATH: /moji/audio/<romaji>.mp3
+       FILE PATH: /moji/audio/<hiragana>.mp3
     ======================================== */
 
     let currentAudio = null;
 
     const audioStatus = document.getElementById('audioStatus');
 
-    function playKanaAudio(kana, romaji) {
+    /*
+      音聲檔案名稱使用平假名。
 
-      /* 停止中の音声をリセット */
+      例如：
+      あ → /moji/audio/あ.mp3
+      ア → /moji/audio/あ.mp3
+      ガ → /moji/audio/が.mp3
+
+      ぢ → /moji/audio/じ.mp3
+      づ → /moji/audio/ず.mp3
+    */
+
+    function getAudioKana(kana) {
+
+      /* 片假名轉換成平假名 */
+
+      const hiragana = kana.replace(/[ァ-ヶ]/g, char =>
+        String.fromCharCode(char.charCodeAt(0) - 0x60)
+      );
+
+      /* 同音文字使用共用音聲檔案 */
+
+      const audioAliases = {
+        'ぢ': 'じ',
+        'づ': 'ず',
+        'ぢゃ': 'じゃ',
+        'ぢゅ': 'じゅ',
+        'ぢょ': 'じょ'
+      };
+
+      return audioAliases[hiragana] || hiragana;
+    }
+
+
+    function playKanaAudio(kana) {
+
+      /* 停止之前正在播放的音聲 */
 
       if (currentAudio) {
         currentAudio.pause();
         currentAudio.currentTime = 0;
+        currentAudio = null;
       }
 
-      /* 平假名と片假名で同じ音声ファイルを使用 */
+      /* 取得對應的平假名檔名 */
 
-      const audioPath = '/moji/audio/' + romaji + '.mp3';
+      const audioKana = getAudioKana(kana);
+
+      const audioPath =
+        '/moji/audio/' + encodeURIComponent(audioKana) + '.mp3';
 
       const audio = new Audio(audioPath);
 
@@ -1427,6 +1466,7 @@
       }
 
       audio.addEventListener('ended', () => {
+
         if (currentAudio === audio) {
           currentAudio = null;
         }
@@ -1434,9 +1474,11 @@
         if (audioStatus) {
           audioStatus.textContent = '';
         }
+
       });
 
       audio.addEventListener('error', () => {
+
         if (currentAudio === audio) {
           currentAudio = null;
         }
@@ -1445,9 +1487,11 @@
           audioStatus.textContent =
             '目前找不到「' + kana + '」的音聲檔案，請確認 MP3 檔案是否已上傳。';
         }
+
       });
 
       audio.play().catch(() => {
+
         if (currentAudio === audio) {
           currentAudio = null;
         }
@@ -1456,7 +1500,9 @@
           audioStatus.textContent =
             '無法播放「' + kana + '」的發音，請確認音聲檔案是否存在。';
         }
+
       });
+
     }
 
 
@@ -1491,7 +1537,7 @@
         button.setAttribute('aria-label', kana + ' 的發音');
 
         button.addEventListener('click', () => {
-          playKanaAudio(kana, romaji);
+          playKanaAudio(kana);
         });
 
         card.appendChild(button);
