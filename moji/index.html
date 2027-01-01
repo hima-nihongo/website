@@ -1,1 +1,1708 @@
+<!doctype html>
+<html lang="zh-Hant">
 
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>もじ｜ひまちゃんのしっているにほんご</title>
+
+  <meta name="description" content="ひまちゃんと一緒に平假名、片假名を学習しましょう。日本語初心者向けの文字と発音の練習ページです。">
+  <meta name="theme-color" content="#fbf8f1">
+
+  <link rel="canonical" href="https://hima-nihongo.com/moji/">
+
+  <style>
+    :root {
+      --ink: #38382f;
+      --muted: #77766d;
+      --paper: #fffefa;
+      --cream: #f8f3e9;
+      --yellow: #f2d879;
+      --green: #74866f;
+      --pink: #e9c9bd;
+      --line: #eae4d8;
+      --white: #fff;
+      --shadow: 0 14px 38px rgba(69, 58, 38, .08);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Noto Sans TC",
+        "Microsoft JhengHei",
+        sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #9cae91;
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 44px));
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 254, 250, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+
+    .brand strong {
+      font-size: 16px;
+      letter-spacing: .025em;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .nav-links a:not(.nav-contact):hover,
+    .footer-links a:hover {
+      color: var(--green);
+    }
+
+    .nav-contact {
+      padding: 9px 18px;
+      background: var(--yellow);
+      border-radius: 999px;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* PAGE INTRO */
+
+    .page-hero {
+      padding: 58px 0 55px;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(242, 216, 121, .23), transparent 24%),
+        radial-gradient(circle at 88% 78%, rgba(116, 134, 111, .12), transparent 25%),
+        var(--cream);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 230px;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .eyebrow,
+    .section-kicker {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .19em;
+    }
+
+    h1 {
+      margin: 10px 0;
+      font-size: clamp(34px, 5vw, 48px);
+      line-height: 1.25;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      margin: 12px 0 0;
+      color: #66665d;
+      font-size: 15px;
+    }
+
+    .hero-mascot {
+      display: grid;
+      place-items: center;
+      min-height: 210px;
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 45%;
+      background: rgba(255, 255, 255, .7);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-mascot img {
+      display: block;
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+    }
+
+    /* GENERAL */
+
+    section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      margin-bottom: 27px;
+    }
+
+    .section-head h2 {
+      margin: 7px 0 8px;
+      font-size: clamp(25px, 3.3vw, 34px);
+      line-height: 1.4;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .learning-section:nth-of-type(even) {
+      background: #faf8f2;
+    }
+
+    /* HIMA GUIDE */
+
+    .hima-guide {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      margin: 28px 0;
+      padding: 18px 21px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+    }
+
+    .hima-guide img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .hima-guide strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--green);
+      font-size: 15px;
+    }
+
+    .hima-guide p {
+      margin: 0;
+      color: #68685f;
+      font-size: 14px;
+    }
+
+    /* LEARNING NAV */
+
+    .learning-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 35px;
+    }
+
+    .learning-nav a {
+      padding: 9px 17px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: #65745f;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .learning-nav a:hover {
+      background: #f4f0e5;
+    }
+
+    /* ROW CARDS */
+
+    .row-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .row-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      background: #fff;
+      box-shadow: 0 5px 18px rgba(69, 58, 38, .035);
+    }
+
+    .row-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 7px;
+    }
+
+    .row-heading h3 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .row-label {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .row-explanation {
+      margin: 5px 0 17px;
+      color: #6c6b62;
+      font-size: 14px;
+    }
+
+    .character-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .character-card {
+      min-width: 0;
+      padding: 12px 5px 10px;
+      border: 1px solid #eee8dc;
+      border-radius: 15px;
+      background: #fffefa;
+      text-align: center;
+    }
+
+    .kana {
+      display: block;
+      font-size: 35px;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+
+    .romaji {
+      display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .sound-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 7px;
+      padding: 5px 10px;
+      border: 1px solid #e4dfd3;
+      border-radius: 999px;
+      background: #fff;
+      color: #65745f;
+      font-size: 12px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .sound-button:hover {
+      background: #f4f0e5;
+    }
+
+    .sound-button:active {
+      background: #eee8dc;
+    }
+
+    .sound-button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    /* EXPLANATION BOX */
+
+    .note-box {
+      margin-top: 22px;
+      padding: 19px 21px;
+      border-radius: 17px;
+      background: #f7f3e8;
+      color: #666257;
+      font-size: 14px;
+    }
+
+    .note-box strong {
+      color: #78663e;
+    }
+
+    /* SMALL SOUND GROUPS */
+
+    .special-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .special-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+    }
+
+    .special-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .special-card p {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .special-card .character-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    /* QUIZ */
+
+    .quiz-panel {
+      padding: 27px;
+      border: 1px solid var(--line);
+      border-radius: 23px;
+      background: #fff;
+      box-shadow: 0 6px 22px rgba(69, 58, 38, .04);
+    }
+
+    .quiz-question {
+      margin: 10px 0 20px;
+      font-size: 48px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quiz-option {
+      min-height: 48px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fffefa;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      background: #f7f3e8;
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+      opacity: .75;
+    }
+
+    .quiz-feedback {
+      min-height: 32px;
+      margin-top: 17px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .quiz-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .primary-button {
+      min-height: 45px;
+      padding: 0 23px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .primary-button:hover {
+      filter: brightness(.97);
+    }
+
+    /* AUDIO STATUS */
+
+    .audio-status {
+      min-height: 24px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 31px 0;
+      background: #f2eee5;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-brand {
+      color: var(--ink);
+      font-weight: 750;
+    }
+
+    .footer-brand:hover {
+      color: var(--green);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 23px;
+    }
+
+    .footer-home {
+      font-weight: 750;
+      color: var(--green);
+    }
+
+    .copyright {
+      width: 100%;
+      margin-top: 2px;
+      color: #99958a;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+      .wrap {
+        width: min(100% - 34px, 600px);
+      }
+
+      .nav {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        padding: 18px 24px 22px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-contact {
+        text-align: center;
+      }
+
+      .page-hero {
+        padding: 43px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .hero-mascot {
+        min-height: 175px;
+        max-width: 250px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .hero-mascot img {
+        width: 155px;
+        height: 155px;
+      }
+
+      section {
+        padding: 45px 0;
+      }
+
+      .hima-guide {
+        align-items: flex-start;
+        padding: 15px;
+      }
+
+      .hima-guide img {
+        width: 62px;
+        height: 62px;
+      }
+
+      .row-card {
+        padding: 17px 13px;
+      }
+
+      .character-grid {
+        gap: 6px;
+      }
+
+      .character-card {
+        padding: 9px 2px;
+      }
+
+      .kana {
+        font-size: 29px;
+      }
+
+      .romaji {
+        font-size: 11px;
+      }
+
+      .sound-button {
+        padding: 5px 7px;
+        font-size: 11px;
+      }
+
+      .special-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-panel {
+        padding: 20px 15px;
+      }
+
+      .quiz-options {
+        gap: 8px;
+      }
+
+      .quiz-option {
+        font-size: 14px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .kana {
+        font-size: 25px;
+      }
+
+      .sound-button {
+        font-size: 10px;
+        padding: 4px 5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <!-- HEADER：トップページと共通 -->
+
+  <header class="site-header">
+    <div class="wrap nav">
+
+      <a class="brand" href="/" aria-label="回到首頁">
+        <strong>ひまちゃんのしっているにほんご</strong>
+        <span>Hima醬知道的日文</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="開啟選單"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        ☰
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="主要導覽">
+        <a href="/kotoba-prototype/">ことば</a>
+        <a href="/reorder/">ならべる</a>
+        <a href="/create/">つくる</a>
+        <a href="/speak/">はなせる</a>
+        <a href="/movies.html">動画</a>
+        <a class="nav-contact" href="/contact.html">聯絡我們</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- INTRODUCTION -->
+
+    <section class="page-hero">
+      <div class="wrap hero-grid">
+
+        <div>
+          <div class="eyebrow">00　START WITH JAPANESE</div>
+
+          <h1>もじ</h1>
+
+          <p class="tagline">
+            從日文文字開始學習！
+          </p>
+
+          <p class="hero-description">
+            日文有平假名和片假名。
+            在學習單字與句子之前，先認識每個文字的形狀、讀法和發音吧！
+            不用急著一次全部記住，跟著ひまちゃん，一行一行慢慢學習就可以了。
+          </p>
+        </div>
+
+        <div class="hero-mascot">
+          <img
+            src="https://hima-nihongo.com/image/hima3.jpg"
+            alt="ひまちゃん"
+            width="190"
+            height="190"
+          >
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- LEARNING CONTENT -->
+
+    <section class="learning-section">
+      <div class="wrap">
+
+        <div class="section-head">
+          <div class="section-kicker">LET'S START</div>
+          <h2>開始學習日文文字</h2>
+          <p class="section-desc">
+            先學平假名，再學片假名。點擊每個文字旁邊的喇叭圖示，可以聽發音。
+          </p>
+        </div>
+
+        <div class="hima-guide">
+          <img
+            src="https://hima-nihongo.com/image/hima3.jpg"
+            alt="ひまちゃん"
+            width="76"
+            height="76"
+          >
+          <div>
+            <strong>🌼日語學習夥伴:ひまちゃん</strong>
+            <p>
+              日文的文字有自己的讀音。請一邊看文字，一邊聽發音，
+              再試著自己唸唸看！
+            </p>
+          </div>
+        </div>
+
+        <nav class="learning-nav" aria-label="學習內容">
+          <a href="#hiragana">平假名</a>
+          <a href="#dakuten">濁音・半濁音</a>
+          <a href="#yoon">拗音・促音</a>
+          <a href="#katakana">片假名</a>
+          <a href="#katakana-special">片假名特殊音</a>
+          <a href="#quiz">複習練習</a>
+        </nav>
+
+      </div>
+    </section>
+
+
+    <!-- HIRAGANA -->
+
+    <section class="learning-section" id="hiragana">
+      <div class="wrap">
+
+        <div class="section-head">
+          <div class="section-kicker">01　HIRAGANA</div>
+          <h2>平假名（ひらがな）</h2>
+          <p class="section-desc">
+            平假名是日文最基本的文字之一。
+            日文單字、助詞和文法中都經常會使用平假名。
+          </p>
+        </div>
+
+        <div class="note-box">
+          <strong>先認識平假名：</strong>
+          平假名主要由「あ、か、さ、た、な、は、ま、や、ら、わ」等音組成。
+          每個文字都有固定的讀音。請按照下面的順序，一行一行學習。
+        </div>
+
+        <div id="hiraganaRows" class="row-list"></div>
+
+        <div class="hima-guide">
+          <img
+            src="https://hima-nihongo.com/image/hima3.jpg"
+            alt="ひまちゃん"
+            width="76"
+            height="76"
+          >
+          <div>
+            <strong>🌼日語學習夥伴:ひまちゃん</strong>
+            <p>
+              平假名的基本文字已經學完了。
+              接下來，我們再來看看有濁音和半濁音的文字吧！
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- DAKUTEN -->
+
+    <section class="learning-section" id="dakuten">
+      <div class="wrap">
+
+        <div class="section-head">
+          <div class="section-kicker">02　DAKUTEN</div>
+          <h2>濁音・半濁音</h2>
+          <p class="section-desc">
+            在部分平假名的右上方加上記號，就會變成不同的讀音。
+          </p>
+        </div>
+
+        <div class="special-grid">
+
+          <div class="special-card">
+            <h3>濁音（だくおん）</h3>
+            <p>
+              在文字右上方加上「゛」，讀音會產生變化。
+              例如「か」變成「が」。
+            </p>
+            <div id="hiraganaDakuten"></div>
+          </div>
+
+          <div class="special-card">
+            <h3>半濁音（はんだくおん）</h3>
+            <p>
+              在文字右上方加上「゜」，會變成「ぱ行」的音。
+              例如「は」變成「ぱ」。
+            </p>
+            <div id="hiraganaHandakuten"></div>
+          </div>
+
+        </div>
+
+        <div class="note-box">
+          <strong>記住這個差別：</strong>
+          「か」和「が」的發音不同；
+          「は」和「ぱ」的發音也不同。
+          請多聽幾次，再自己練習發音。
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- YOON -->
+
+    <section class="learning-section" id="yoon">
+      <div class="wrap">
+
+        <div class="section-head">
+          <div class="section-kicker">03　SPECIAL SOUNDS</div>
+          <h2>拗音・促音</h2>
+          <p class="section-desc">
+            有些日文發音是由兩個文字組合而成，
+            也有需要稍微停頓一下的特殊發音。
+          </p>
+        </div>
+
+        <div class="special-card">
+          <h3>拗音（ようおん）</h3>
+          <p>
+            拗音是由「い段」的文字加上小寫的「ゃ、ゅ、ょ」組成。
+            例如「き」加上小寫的「ゃ」，就變成「きゃ」。
+          </p>
+          <div id="hiraganaYoon"></div>
+        </div>
+
+        <div class="note-box">
+          <strong>小提醒：</strong>
+          「きや」和「きゃ」不一樣。
+          「きゃ」中的「ゃ」是小寫，兩個文字要連在一起唸。
+        </div>
+
+        <div class="special-card" style="margin-top:20px;">
+          <h3>促音（そくおん）－小さい「っ」</h3>
+          <p>
+            小寫的「っ」不會單獨唸出來。
+            它表示後面的子音要稍微停頓一下。
+            例如「きって」。
+          </p>
+          <div id="hiraganaSmallTsu"></div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- KATAKANA -->
+
+    <section class="learning-section" id="katakana">
+      <div class="wrap">
+
+        <div class="section-head">
+          <div class="section-kicker">04　KATAKANA</div>
+          <h2>片假名（カタカナ）</h2>
+          <p class="section-desc">
+            片假名也是日文的基本文字。
+            常用於外來語、外國人姓名、外國地名等。
+          </p>
+        </div>
+
+        <div class="hima-guide">
+          <img
+            src="https://hima-nihongo.com/image/hima3.jpg"
+            alt="ひまちゃん"
+            width="76"
+            height="76"
+          >
+          <div>
+            <strong>🌼日語學習夥伴:ひまちゃん</strong>
+            <p>
+              片假名的讀音和平假名基本相同，
+              但是文字的形狀不同。
+              請一邊比較，一邊記住它們！
+            </p>
+          </div>
+        </div>
+
+        <div id="katakanaRows" class="row-list"></div>
+
+      </div>
+    </section>
+
+
+    <!-- KATAKANA SPECIAL -->
+
+    <section class="learning-section" id="katakana-special">
+      <div class="wrap">
+
+        <div class="section-head">
+          <div class="section-kicker">05　KATAKANA SPECIAL SOUNDS</div>
+          <h2>片假名的特殊音</h2>
+          <p class="section-desc">
+            片假名也有濁音、半濁音、拗音和促音。
+            此外，片假名還經常使用長音符號「ー」。
+          </p>
+        </div>
+
+        <div class="special-grid">
+
+          <div class="special-card">
+            <h3>濁音</h3>
+            <p>在文字右上方加上「゛」。</p>
+            <div id="katakanaDakuten"></div>
+          </div>
+
+          <div class="special-card">
+            <h3>半濁音</h3>
+            <p>在文字右上方加上「゜」。</p>
+            <div id="katakanaHandakuten"></div>
+          </div>
+
+        </div>
+
+        <div class="special-card" style="margin-top:20px;">
+          <h3>拗音（ようおん）</h3>
+          <p>
+            片假名也會使用小寫的「ャ、ュ、ョ」來組成拗音。
+          </p>
+          <div id="katakanaYoon"></div>
+        </div>
+
+        <div class="special-grid" style="margin-top:20px;">
+
+          <div class="special-card">
+            <h3>促音－小さい「ッ」</h3>
+            <p>
+              小寫的「ッ」表示後面的子音要稍微停頓。
+              例如「ベッド」。
+            </p>
+            <div id="katakanaSmallTsu"></div>
+          </div>
+
+          <div class="special-card">
+            <h3>長音符號「ー」</h3>
+            <p>
+              「ー」表示前面的母音要延長。
+              例如「コーヒー」。
+            </p>
+            <div id="katakanaLongVowel"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- QUIZ -->
+
+    <section class="learning-section" id="quiz">
+      <div class="wrap">
+
+        <div class="section-head">
+          <div class="section-kicker">06　REVIEW</div>
+          <h2>複習練習</h2>
+          <p class="section-desc">
+            看看自己是否記住文字的讀音。
+            選擇正確的羅馬拼音，練習看看吧！
+          </p>
+        </div>
+
+        <div class="quiz-panel">
+
+          <div class="section-kicker" style="text-align:center;">
+            WHAT IS THE SOUND?
+          </div>
+
+          <div class="quiz-question" id="quizQuestion">あ</div>
+
+          <div class="quiz-options" id="quizOptions"></div>
+
+          <div class="quiz-feedback" id="quizFeedback" aria-live="polite">
+            請選擇正確的讀音。
+          </div>
+
+          <div class="quiz-controls">
+            <button class="primary-button" id="nextQuiz" type="button">
+              下一題
+            </button>
+          </div>
+
+          <div class="audio-status" id="audioStatus" aria-live="polite"></div>
+
+        </div>
+
+        <div class="hima-guide">
+          <img
+            src="https://hima-nihongo.com/image/hima3.jpg"
+            alt="ひまちゃん"
+            width="76"
+            height="76"
+          >
+          <div>
+            <strong>🌼日語學習夥伴:ひまちゃん</strong>
+            <p>
+              今天學習了很多日文文字呢！
+              不用急著全部記住，每天練習一點點，
+              就會慢慢變得熟悉。繼續加油！
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER：トップページと共通 -->
+
+  <footer>
+    <div class="wrap footer-inner">
+
+      <a class="footer-brand" href="/" aria-label="回到首頁">
+        ひまちゃんのしっているにほんご
+      </a>
+
+      <nav class="footer-links" aria-label="頁尾導覽">
+
+        <a class="footer-home" href="/">
+          回到首頁 ↑
+        </a>
+
+        <a href="/contact.html">
+          聯絡我們
+        </a>
+
+        <a href="/privacy.html">
+          隱私權政策
+        </a>
+
+      </nav>
+
+      <div class="copyright">
+        © Hima醬知道的日文
+      </div>
+
+    </div>
+  </footer>
+
+
+  <script>
+    /* ========================================
+       MOBILE MENU
+    ======================================== */
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? '關閉選單' : '開啟選單'
+      );
+
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', '開啟選單');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', '開啟選單');
+        menuToggle.textContent = '☰';
+      }
+    });
+
+
+    /* ========================================
+       KANA DATA
+    ======================================== */
+
+    const hiraganaRows = [
+      {
+        title: 'あ行',
+        label: '母音',
+        explanation: '日文最基本的五個母音。先熟悉「あ、い、う、え、お」的發音。',
+        items: [
+          ['あ', 'a'], ['い', 'i'], ['う', 'u'], ['え', 'e'], ['お', 'o']
+        ]
+      },
+      {
+        title: 'か行',
+        label: 'K 音',
+        explanation: '在五個母音前面加上 K 的音，形成「か、き、く、け、こ」。',
+        items: [
+          ['か', 'ka'], ['き', 'ki'], ['く', 'ku'], ['け', 'ke'], ['こ', 'ko']
+        ]
+      },
+      {
+        title: 'さ行',
+        label: 'S 音',
+        explanation: '這一行是「さ、し、す、せ、そ」。注意「し」的讀音是 shi。',
+        items: [
+          ['さ', 'sa'], ['し', 'shi'], ['す', 'su'], ['せ', 'se'], ['そ', 'so']
+        ]
+      },
+      {
+        title: 'た行',
+        label: 'T 音',
+        explanation: '這一行是「た、ち、つ、て、と」。注意「ち」讀作 chi，「つ」讀作 tsu。',
+        items: [
+          ['た', 'ta'], ['ち', 'chi'], ['つ', 'tsu'], ['て', 'te'], ['と', 'to']
+        ]
+      },
+      {
+        title: 'な行',
+        label: 'N 音',
+        explanation: '這一行是「な、に、ぬ、ね、の」。',
+        items: [
+          ['な', 'na'], ['に', 'ni'], ['ぬ', 'nu'], ['ね', 'ne'], ['の', 'no']
+        ]
+      },
+      {
+        title: 'は行',
+        label: 'H 音',
+        explanation: '這一行是「は、ひ、ふ、へ、ほ」。注意「ふ」的發音是 fu。',
+        items: [
+          ['は', 'ha'], ['ひ', 'hi'], ['ふ', 'fu'], ['へ', 'he'], ['ほ', 'ho']
+        ]
+      },
+      {
+        title: 'ま行',
+        label: 'M 音',
+        explanation: '這一行是「ま、み、む、め、も」。',
+        items: [
+          ['ま', 'ma'], ['み', 'mi'], ['む', 'mu'], ['め', 'me'], ['も', 'mo']
+        ]
+      },
+      {
+        title: 'や行',
+        label: 'Y 音',
+        explanation: 'や行只有三個基本文字：「や、ゆ、よ」。中間沒有「い」和「え」。',
+        items: [
+          ['や', 'ya'], ['ゆ', 'yu'], ['よ', 'yo']
+        ]
+      },
+      {
+        title: 'ら行',
+        label: 'R 音',
+        explanation: '這一行是「ら、り、る、れ、ろ」。日文的 R 音和中文的 ㄌ、英文的 R 都不完全相同。',
+        items: [
+          ['ら', 'ra'], ['り', 'ri'], ['る', 'ru'], ['れ', 're'], ['ろ', 'ro']
+        ]
+      },
+      {
+        title: 'わ行',
+        label: 'W 音',
+        explanation: '現代日文的基本文字主要使用「わ」和「を」。「を」通常在助詞中使用，讀音接近 o。',
+        items: [
+          ['わ', 'wa'], ['を', 'wo']
+        ]
+      },
+      {
+        title: 'ん',
+        label: '鼻音',
+        explanation: '「ん」是日文中特別的鼻音文字，會依照後面的音而稍微改變發音。',
+        items: [
+          ['ん', 'n']
+        ]
+      }
+    ];
+
+    const katakanaRows = [
+      {
+        title: 'ア行',
+        label: '母音',
+        explanation: '片假名的五個母音，讀音和平假名相同。',
+        items: [
+          ['ア', 'a'], ['イ', 'i'], ['ウ', 'u'], ['エ', 'e'], ['オ', 'o']
+        ]
+      },
+      {
+        title: 'カ行',
+        label: 'K 音',
+        explanation: '片假名的 K 音。',
+        items: [
+          ['カ', 'ka'], ['キ', 'ki'], ['ク', 'ku'], ['ケ', 'ke'], ['コ', 'ko']
+        ]
+      },
+      {
+        title: 'サ行',
+        label: 'S 音',
+        explanation: '注意「シ」的讀音是 shi。',
+        items: [
+          ['サ', 'sa'], ['シ', 'shi'], ['ス', 'su'], ['セ', 'se'], ['ソ', 'so']
+        ]
+      },
+      {
+        title: 'タ行',
+        label: 'T 音',
+        explanation: '注意「チ」讀作 chi，「ツ」讀作 tsu。',
+        items: [
+          ['タ', 'ta'], ['チ', 'chi'], ['ツ', 'tsu'], ['テ', 'te'], ['ト', 'to']
+        ]
+      },
+      {
+        title: 'ナ行',
+        label: 'N 音',
+        explanation: '片假名的 N 音。',
+        items: [
+          ['ナ', 'na'], ['ニ', 'ni'], ['ヌ', 'nu'], ['ネ', 'ne'], ['ノ', 'no']
+        ]
+      },
+      {
+        title: 'ハ行',
+        label: 'H 音',
+        explanation: '注意「フ」的讀音是 fu。',
+        items: [
+          ['ハ', 'ha'], ['ヒ', 'hi'], ['フ', 'fu'], ['ヘ', 'he'], ['ホ', 'ho']
+        ]
+      },
+      {
+        title: 'マ行',
+        label: 'M 音',
+        explanation: '片假名的 M 音。',
+        items: [
+          ['マ', 'ma'], ['ミ', 'mi'], ['ム', 'mu'], ['メ', 'me'], ['モ', 'mo']
+        ]
+      },
+      {
+        title: 'ヤ行',
+        label: 'Y 音',
+        explanation: 'ヤ行只有三個基本文字。',
+        items: [
+          ['ヤ', 'ya'], ['ユ', 'yu'], ['ヨ', 'yo']
+        ]
+      },
+      {
+        title: 'ラ行',
+        label: 'R 音',
+        explanation: '片假名的 R 音。',
+        items: [
+          ['ラ', 'ra'], ['リ', 'ri'], ['ル', 'ru'], ['レ', 're'], ['ロ', 'ro']
+        ]
+      },
+      {
+        title: 'ワ行',
+        label: 'W 音',
+        explanation: '現代日文的基本文字主要使用「ワ」和「ヲ」。「ヲ」通常讀作 o。',
+        items: [
+          ['ワ', 'wa'], ['ヲ', 'wo']
+        ]
+      },
+      {
+        title: 'ン',
+        label: '鼻音',
+        explanation: '片假名的「ン」相當於平假名的「ん」。',
+        items: [
+          ['ン', 'n']
+        ]
+      }
+    ];
+
+    const dakuten = [
+      ['が', 'ga'], ['ぎ', 'gi'], ['ぐ', 'gu'], ['げ', 'ge'], ['ご', 'go'],
+      ['ざ', 'za'], ['じ', 'ji'], ['ず', 'zu'], ['ぜ', 'ze'], ['ぞ', 'zo'],
+      ['だ', 'da'], ['ぢ', 'ji'], ['づ', 'zu'], ['で', 'de'], ['ど', 'do'],
+      ['ば', 'ba'], ['び', 'bi'], ['ぶ', 'bu'], ['べ', 'be'], ['ぼ', 'bo']
+    ];
+
+    const handakuten = [
+      ['ぱ', 'pa'], ['ぴ', 'pi'], ['ぷ', 'pu'], ['ぺ', 'pe'], ['ぽ', 'po']
+    ];
+
+    const yoon = [
+      ['きゃ', 'kya'], ['きゅ', 'kyu'], ['きょ', 'kyo'],
+      ['しゃ', 'sha'], ['しゅ', 'shu'], ['しょ', 'sho'],
+      ['ちゃ', 'cha'], ['ちゅ', 'chu'], ['ちょ', 'cho'],
+      ['にゃ', 'nya'], ['にゅ', 'nyu'], ['にょ', 'nyo'],
+      ['ひゃ', 'hya'], ['ひゅ', 'hyu'], ['ひょ', 'hyo'],
+      ['みゃ', 'mya'], ['みゅ', 'myu'], ['みょ', 'myo'],
+      ['りゃ', 'rya'], ['りゅ', 'ryu'], ['りょ', 'ryo'],
+      ['ぎゃ', 'gya'], ['ぎゅ', 'gyu'], ['ぎょ', 'gyo'],
+      ['じゃ', 'ja'], ['じゅ', 'ju'], ['じょ', 'jo'],
+      ['びゃ', 'bya'], ['びゅ', 'byu'], ['びょ', 'byo'],
+      ['ぴゃ', 'pya'], ['ぴゅ', 'pyu'], ['ぴょ', 'pyo']
+    ];
+
+    /* 片假名使用平假名共用的羅馬拼音 */
+
+    const katakanaDakuten = dakuten.map(([kana, romaji]) => [
+      String.fromCharCode(kana.charCodeAt(0) + 0x60),
+      romaji
+    ]);
+
+    const katakanaHandakuten = handakuten.map(([kana, romaji]) => [
+      String.fromCharCode(kana.charCodeAt(0) + 0x60),
+      romaji
+    ]);
+
+    const katakanaYoon = yoon.map(([kana, romaji]) => [
+      kana.replace(/[ぁ-ゖ]/g, char =>
+        String.fromCharCode(char.charCodeAt(0) + 0x60)
+      ),
+      romaji
+    ]);
+
+
+    /* ========================================
+       AUDIO PLAYER
+       FILE PATH: /moji/audio/<romaji>.mp3
+    ======================================== */
+
+    let currentAudio = null;
+
+    const audioStatus = document.getElementById('audioStatus');
+
+    function playKanaAudio(kana, romaji) {
+
+      /* 停止中の音声をリセット */
+
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+
+      /* 平假名と片假名で同じ音声ファイルを使用 */
+
+      const audioPath = '/moji/audio/' + romaji + '.mp3';
+
+      const audio = new Audio(audioPath);
+
+      currentAudio = audio;
+
+      if (audioStatus) {
+        audioStatus.textContent = '正在播放：' + kana;
+      }
+
+      audio.addEventListener('ended', () => {
+        if (currentAudio === audio) {
+          currentAudio = null;
+        }
+
+        if (audioStatus) {
+          audioStatus.textContent = '';
+        }
+      });
+
+      audio.addEventListener('error', () => {
+        if (currentAudio === audio) {
+          currentAudio = null;
+        }
+
+        if (audioStatus) {
+          audioStatus.textContent =
+            '目前找不到「' + kana + '」的音聲檔案，請確認 MP3 檔案是否已上傳。';
+        }
+      });
+
+      audio.play().catch(() => {
+        if (currentAudio === audio) {
+          currentAudio = null;
+        }
+
+        if (audioStatus) {
+          audioStatus.textContent =
+            '無法播放「' + kana + '」的發音，請確認音聲檔案是否存在。';
+        }
+      });
+    }
+
+
+    /* ========================================
+       RENDER CHARACTERS
+    ======================================== */
+
+    function createCharacterCard(kana, romaji, audioEnabled = true) {
+
+      const card = document.createElement('div');
+      card.className = 'character-card';
+
+      const character = document.createElement('span');
+      character.className = 'kana';
+      character.textContent = kana;
+
+      const reading = document.createElement('span');
+      reading.className = 'romaji';
+      reading.textContent = romaji;
+
+      card.append(character, reading);
+
+      /* 需要播放音聲的文字才顯示按鈕 */
+
+      if (audioEnabled) {
+
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'sound-button';
+        button.textContent = '🔊 聽發音';
+        button.setAttribute('aria-label', kana + ' 的發音');
+
+        button.addEventListener('click', () => {
+          playKanaAudio(kana, romaji);
+        });
+
+        card.appendChild(button);
+      }
+
+      return card;
+    }
+
+
+    function renderRows(containerId, rows) {
+
+      const container = document.getElementById(containerId);
+
+      rows.forEach(row => {
+
+        const card = document.createElement('article');
+        card.className = 'row-card';
+
+        const heading = document.createElement('div');
+        heading.className = 'row-heading';
+
+        const title = document.createElement('h3');
+        title.textContent = row.title;
+
+        const label = document.createElement('span');
+        label.className = 'row-label';
+        label.textContent = row.label;
+
+        heading.append(title, label);
+
+        const explanation = document.createElement('p');
+        explanation.className = 'row-explanation';
+        explanation.textContent = row.explanation;
+
+        const grid = document.createElement('div');
+        grid.className = 'character-grid';
+
+        row.items.forEach(([kana, romaji]) => {
+          grid.appendChild(
+            createCharacterCard(kana, romaji, true)
+          );
+        });
+
+        card.append(heading, explanation, grid);
+
+        container.appendChild(card);
+      });
+    }
+
+
+    function renderSpecial(containerId, items, audioEnabled = true) {
+
+      const container = document.getElementById(containerId);
+
+      const grid = document.createElement('div');
+      grid.className = 'character-grid';
+
+      items.forEach(([kana, romaji]) => {
+
+        grid.appendChild(
+          createCharacterCard(kana, romaji, audioEnabled)
+        );
+
+      });
+
+      container.appendChild(grid);
+    }
+
+
+    /* ========================================
+       RENDER ALL LEARNING CONTENT
+    ======================================== */
+
+    /* 平假名基本文字 */
+
+    renderRows('hiraganaRows', hiraganaRows);
+
+    /* 片假名基本文字 */
+
+    renderRows('katakanaRows', katakanaRows);
+
+
+    /* 平假名濁音・半濁音・拗音 */
+
+    renderSpecial('hiraganaDakuten', dakuten);
+
+    renderSpecial('hiraganaHandakuten', handakuten);
+
+    renderSpecial('hiraganaYoon', yoon);
+
+
+    /* 平假名促音：不設置獨立音聲按鈕 */
+
+    renderSpecial(
+      'hiraganaSmallTsu',
+      [['っ', 'small tsu']],
+      false
+    );
+
+
+    /* 片假名濁音・半濁音・拗音 */
+
+    renderSpecial('katakanaDakuten', katakanaDakuten);
+
+    renderSpecial('katakanaHandakuten', katakanaHandakuten);
+
+    renderSpecial('katakanaYoon', katakanaYoon);
+
+
+    /* 片假名促音與長音：不設置獨立音聲按鈕 */
+
+    renderSpecial(
+      'katakanaSmallTsu',
+      [['ッ', 'small tsu']],
+      false
+    );
+
+    renderSpecial(
+      'katakanaLongVowel',
+      [['ー', 'long vowel']],
+      false
+    );
+
+
+    /* ========================================
+       REVIEW QUIZ
+    ======================================== */
+
+    const quizKana = [
+      ...hiraganaRows.flatMap(row => row.items),
+      ...dakuten,
+      ...handakuten
+    ];
+
+    let currentQuestion = null;
+
+    function shuffle(items) {
+      return [...items].sort(() => Math.random() - 0.5);
+    }
+
+    function createQuizQuestion() {
+
+      const questionElement = document.getElementById('quizQuestion');
+      const optionsElement = document.getElementById('quizOptions');
+      const feedbackElement = document.getElementById('quizFeedback');
+
+      currentQuestion = quizKana[
+        Math.floor(Math.random() * quizKana.length)
+      ];
+
+      questionElement.textContent = currentQuestion[0];
+
+      optionsElement.innerHTML = '';
+
+      feedbackElement.textContent = '請選擇正確的讀音。';
+
+      const wrongAnswers = shuffle(
+        quizKana
+          .filter(item => item[1] !== currentQuestion[1])
+          .map(item => item[1])
+      ).slice(0, 3);
+
+      const choices = shuffle([
+        currentQuestion[1],
+        ...wrongAnswers
+      ]);
+
+      choices.forEach(choice => {
+
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'quiz-option';
+        button.textContent = choice;
+
+        button.addEventListener('click', () => {
+
+          if (button.disabled) return;
+
+          optionsElement.querySelectorAll('button').forEach(option => {
+            option.disabled = true;
+          });
+
+          if (choice === currentQuestion[1]) {
+
+            feedbackElement.textContent =
+              '答對了！太棒了！ひまちゃん也為你感到開心！';
+
+          } else {
+
+            feedbackElement.textContent =
+              '再記一次吧！正確答案是 ' + currentQuestion[1] + '。';
+
+          }
+
+        });
+
+        optionsElement.appendChild(button);
+
+      });
+    }
+
+
+    document.getElementById('nextQuiz').addEventListener(
+      'click',
+      createQuizQuestion
+    );
+
+    createQuizQuestion();
+
+  </script>
+
+</body>
+</html>
