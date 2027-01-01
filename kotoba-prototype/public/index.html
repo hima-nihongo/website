@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="zh-Hant">
 
@@ -10,6 +11,15 @@
 
   <link rel="stylesheet" href="assets/common.css">
   <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    .audio-notice {
+      margin: 8px 0 0;
+      color: #78685d;
+      font-size: 12px;
+      text-align: center;
+    }
+  </style>
 </head>
 
 <body>
@@ -95,11 +105,6 @@
         🔊 發音
       </button>
 
-      <p class="audio-notice">
-        <small>目前語音播放功能僅支援電腦版，
-        手機和平板版本暫時無法使用。</small>
-      </p>
-
       <h2 id="written"></h2>
 
       <p class="meaning" id="meaning"></p>
@@ -111,6 +116,11 @@
     <p id="counter" class="counter"></p>
 
     <div id="lesson-actions"></div>
+
+    <!-- 音声機能についての案内 -->
+    <p id="audio-notice" class="audio-notice hidden">
+      <small>目前語音播放功能僅支援電腦版，手機和平板版本暫時無法使用。</small>
+    </p>
 
   </section>
 
