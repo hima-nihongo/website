@@ -1,6 +1,4 @@
 
-
-
 <!doctype html>
 <html lang="zh-Hant">
 
@@ -11,7 +9,7 @@
   <!-- 基本情報 -->
   <title>ひまちゃんのしっているにほんご｜Hima醬知道的日文</title>
 
-  <meta name="description" content="Hima醬知道的日文。和ひまちゃん這位日語學習夥伴一起，從日文單字、句子排列、造句到自然會話，逐步學習並練習使用日文。">
+  <meta name="description" content="Hima醬知道的日文。提供日語課程的預習與複習練習，從平假名、片假名、單字、句子排列、文法造句到日常會話，循序漸進地學習日文。">
   <meta name="theme-color" content="#fbf8f1">
   <link rel="canonical" href="https://hima-nihongo.com/">
 
@@ -20,7 +18,7 @@
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="Hima醬知道的日文">
   <meta property="og:title" content="ひまちゃんのしっているにほんご｜Hima醬知道的日文">
-  <meta property="og:description" content="和ひまちゃん這位日語學習夥伴一起，從日文單字、句子排列、造句到自然會話，逐步學習並練習使用日文。">
+  <meta property="og:description" content="日語課程的預習與複習學習平台。從平假名、片假名、單字、句子排列、造句到日常會話，循序漸進地練習使用日文。">
   <meta property="og:url" content="https://hima-nihongo.com/">
   <meta property="og:image" content="https://hima-nihongo.com/image/hima.jpeg">
   <meta property="og:image:alt" content="ひまちゃん｜日語學習夥伴">
@@ -28,7 +26,7 @@
   <!-- X（Twitter）分享預覽 -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ひまちゃんのしっているにほんご｜Hima醬知道的日文">
-  <meta name="twitter:description" content="和ひまちゃん這位日語學習夥伴一起，從單字、句子排列、造句到自然會話，逐步學習日文。">
+  <meta name="twitter:description" content="日語課程的預習與複習學習平台。從文字、單字、句子排列、造句到自然會話，逐步練習日文。">
   <meta name="twitter:image" content="https://hima-nihongo.com/image/hima.jpeg">
 
   <style>
@@ -382,12 +380,14 @@
       font-size: 15px;
     }
 
-    .service-card:nth-child(2) .service-number {
+    /* 02：ならべる */
+    .service-card:nth-child(3) .service-number {
       background: #f4e7e1;
       color: #9a7162;
     }
 
-    .service-card:nth-child(3) .service-number {
+    /* 03：つくる */
+    .service-card:nth-child(4) .service-number {
       background: #eaf0e6;
       color: #6e8269;
     }
@@ -426,6 +426,35 @@
 
     .service-card:hover .service-link span {
       transform: translateX(4px);
+    }
+
+
+    /* ========================================
+       05-1. 00：もじ
+    ======================================== */
+
+    .service-card-moji {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 20px;
+      min-height: 0;
+      padding: 23px 27px;
+    }
+
+    .service-card-moji h3 {
+      margin: 0 0 2px;
+      font-size: 25px;
+    }
+
+    .service-card-moji p {
+      margin: 5px 0 0;
+    }
+
+    .service-card-moji .service-link {
+      margin-top: 0;
+      white-space: nowrap;
     }
 
 
@@ -641,6 +670,23 @@
         margin-bottom: 15px;
       }
 
+      /* 00：もじ */
+      .service-card-moji {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 24px;
+      }
+
+      .service-card-moji h3 {
+        margin: 0 0 2px;
+      }
+
+      .service-card-moji .service-link {
+        margin-top: 0;
+      }
+
       /* 動画 */
       .videos {
         padding: 0 0 58px;
@@ -755,9 +801,11 @@
           </p>
 
           <p class="hero-copy">
-            從學習日文單字開始，透過句子排列、文法與造句練習，
-            逐步學會用日文表達自己的想法。
-            一步一步累積，讓日文不只是課本上的知識，而是自己真正能使用的語言。
+            本網站是日語學習的輔助平台，讓你可以按照自己的步調，
+            預習與複習日語課堂上學過的內容。
+            從平假名、片假名、單字、句子排列、文法與造句，
+            到實際會話練習，一步一步累積日語能力，
+            練習將學過的日文真正運用出來。
             ひまちゃん也會作為你的日語學習夥伴，陪伴你一起學習與練習。
           </p>
 
@@ -820,7 +868,7 @@
 
 
     <!-- ----------------------------------
-         SERVICES：4つの学習コンテンツ
+         SERVICES：学習コンテンツ
     ----------------------------------- -->
 
     <section class="services" id="services">
@@ -838,7 +886,8 @@
           </h2>
 
           <p class="section-desc">
-            從單字開始，依照自己的程度與需求，選擇句子排列、造句及會話練習，慢慢把日文變成自己的語言。
+            從日文文字開始，接著學習單字、句子排列與造句，
+            最後透過會話練習，逐步將學過的日文運用在生活中。
           </p>
 
         </div>
@@ -846,6 +895,35 @@
 
         <!-- 学習コンテンツカード -->
         <div class="service-grid">
+
+
+          <!-- 00：もじ -->
+          <a class="service-card service-card-moji" href="/moji/">
+
+            <span class="service-number">00</span>
+
+            <div class="service-card-content">
+
+              <h3>もじ</h3>
+
+              <span class="service-subtitle">
+                平假名・片假名
+              </span>
+
+              <p>
+                開始學習日文之前，先從平假名與片假名開始，
+                認識日文文字的讀法與發音，
+                為接下來的單字與句子練習打好基礎。
+              </p>
+
+            </div>
+
+            <span class="service-link">
+              開始學習文字 <span>→</span>
+            </span>
+
+          </a>
+
 
 
           <!-- 01：ことば -->
