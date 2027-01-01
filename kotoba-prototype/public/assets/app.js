@@ -1,3 +1,4 @@
+
 const $ = id => document.getElementById(id);
 
 // =====================================
@@ -19,10 +20,11 @@ function setHimachanLine(message) {
 }
 
 // =====================================
-// 日本語の音声再生（iPhone・PC対応）
+// 日本語の音声再生（元の再生方式に復旧）
 // =====================================
 
 let japaneseVoice = null;
+let voicesReady = false;
 let currentUtterance = null;
 
 // 日本語音声を取得
@@ -39,12 +41,9 @@ function loadJapaneseVoice() {
     voices.find(voice => voice.lang.startsWith("ja")) ||
     null;
 
-  console.log(
-    "利用可能な日本語音声:",
-    voices.filter(voice => voice.lang.startsWith("ja"))
-  );
+  voicesReady = voices.length > 0;
 
-  console.log("選択された日本語音声:", japaneseVoice);
+  console.log("日本語音声:", japaneseVoice);
 }
 
 // 音声一覧の読み込み
@@ -69,7 +68,6 @@ function stopJapaneseSpeech() {
   window.speechSynthesis.cancel();
 
   currentUtterance = null;
-
 }
 
 // 日本語を読み上げる
@@ -86,7 +84,6 @@ function speakJapanese(text) {
 
     alert("このブラウザでは音声読み上げに対応していません。");
     return;
-
   }
 
   const synth = window.speechSynthesis;
@@ -94,14 +91,16 @@ function speakJapanese(text) {
   // 前の音声を停止
   synth.cancel();
 
+  currentUtterance = null;
+
   // 読み上げる文章を作成
   const utterance = new SpeechSynthesisUtterance(text);
 
-  // 優しい音声設定
+  // 音声設定（元の設定に戻す）
   utterance.lang = "ja-JP";
-  utterance.rate = 0.85;
-  utterance.pitch = 1.05;
-  utterance.volume = 0.75;
+  utterance.rate = 0.90;
+  utterance.pitch = 1.15;
+  utterance.volume = 1.0;
 
   // 日本語音声を取得
   loadJapaneseVoice();
@@ -110,17 +109,8 @@ function speakJapanese(text) {
     utterance.voice = japaneseVoice;
   }
 
-  // 再生開始
-  utterance.onstart = function() {
-
-    console.log("音声再生開始:", text);
-
-  };
-
-  // 再生終了
+  // 音声再生終了
   utterance.onend = function() {
-
-    console.log("音声再生終了");
 
     if (currentUtterance === utterance) {
       currentUtterance = null;
@@ -128,7 +118,7 @@ function speakJapanese(text) {
 
   };
 
-  // 再生エラー
+  // 音声再生エラー
   utterance.onerror = function(event) {
 
     console.error("音声再生エラー:", event.error);
@@ -139,24 +129,13 @@ function speakJapanese(text) {
 
   };
 
-  // 再生中の音声を保持
+  // 音声エンジンを再開
+  synth.resume();
+
   currentUtterance = utterance;
 
   // 音声再生
-  try {
-
-    synth.speak(utterance);
-
-    console.log("音声再生を要求しました:", text);
-
-  } catch (error) {
-
-    console.error("音声再生の開始に失敗:", error);
-
-    currentUtterance = null;
-
-  }
-
+  synth.speak(utterance);
 }
 
 // =====================================
@@ -198,6 +177,24 @@ let introduced = [];
 let introducedWords = [];
 let current = null;
 let dataLoaded = false;
+
+// =====================================
+// 音声ボタンの設定
+// =====================================
+
+const audioButton = $("play-audio");
+
+if (audioButton) {
+
+  audioButton.addEventListener("click", () => {
+
+    if (current) {
+      speakJapanese(current.reading);
+    }
+
+  });
+
+}
 
 // =====================================
 // タイマー
