@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="zh-Hant">
 
@@ -543,25 +544,55 @@
     ======================================== */
 
     .line-section {
-      padding: 0 0 55px;
+      padding: 0 0 76px;
     }
 
-    .line-text {
-      margin: 0;
+    .line-panel {
+      padding: 23px 28px;
+      text-align: center;
+      background: #faf8f2;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+    }
+
+    .line-label {
+      display: inline-block;
+      margin-bottom: 5px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+    }
+
+    .line-panel h2 {
+      margin: 0 0 5px;
+      font-size: 19px;
+    }
+
+    .line-panel p {
+      margin: 0 auto 13px;
       color: var(--muted);
       font-size: 13px;
-      text-align: center;
     }
 
-    .line-text a {
-      color: var(--green);
+    .line-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 39px;
+      padding: 0 19px;
+      border: 1px solid #aab8a4;
+      border-radius: 999px;
+      background: #f3f6f0;
+      color: #61765c;
+      font-size: 13px;
       font-weight: 750;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      transition: background .2s, transform .2s;
     }
 
-    .line-text a:hover {
-      opacity: .75;
+    .line-button:hover {
+      background: #eaf0e6;
+      transform: translateY(-1px);
     }
 
 
@@ -727,7 +758,19 @@
 
       /* LINE */
       .line-section {
-        padding: 0 0 45px;
+        padding: 0 0 58px;
+      }
+
+      .line-panel {
+        padding: 21px 18px;
+      }
+
+      .line-panel h2 {
+        font-size: 18px;
+      }
+
+      .line-button {
+        min-height: 39px;
       }
 
       /* フッター */
@@ -1129,15 +1172,31 @@
 
       <div class="wrap">
 
-        <p class="line-text">
-          網站相關問題，歡迎透過
+        <div class="line-panel">
+
+          <span class="line-label">
+            CONTACT
+          </span>
+
+          <h2>
+            網站相關問題？
+          </h2>
+
+          <p>
+            如對網站內容、日文教材或學習方式有任何問題，
+            歡迎透過 LINE 與我們聯繫。
+          </p>
+
           <a
+            class="line-button"
             href="https://line.me/R/ti/p/@577wrgqe"
             target="_blank"
             rel="noopener noreferrer"
-          >LINE 官方帳號</a>
-          與我們聯繫。
-        </p>
+          >
+            LINE 官方帳號　→
+          </a>
+
+        </div>
 
       </div>
 
