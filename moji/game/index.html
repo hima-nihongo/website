@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -18,9 +19,7 @@
   --white:#fff;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -30,13 +29,10 @@ body {
   line-height:1.7;
 }
 
-a {
-  color:inherit;
-  text-decoration:none;
-}
+a { color:inherit; text-decoration:none; }
 
 .wrap {
-  width:min(1100px, calc(100% - 32px));
+  width:min(1100px,calc(100% - 32px));
   margin:auto;
 }
 
@@ -83,9 +79,7 @@ a {
   font-size:14px;
 }
 
-.nav-links a:hover {
-  color:var(--green);
-}
+.nav-links a:hover { color:var(--green); }
 
 .nav-contact {
   padding:8px 16px;
@@ -104,9 +98,7 @@ a {
 
 /* ===== Main ===== */
 
-main {
-  padding:42px 0 72px;
-}
+main { padding:42px 0 72px; }
 
 .page-heading {
   text-align:center;
@@ -198,12 +190,105 @@ main {
   font-size:22px;
 }
 
+/* ===== Board ===== */
+
+.board-title {
+  margin:0 0 12px;
+  font-size:16px;
+}
+
+.board {
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:5px;
+  padding:9px;
+  border-radius:16px;
+  background:#f5f0e6;
+}
+
+.cell {
+  position:relative;
+  aspect-ratio:1 / 1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #e6dfd0;
+  border-radius:7px;
+  background:white;
+  font-size:clamp(8px,1.5vw,12px);
+  color:var(--muted);
+  overflow:hidden;
+}
+
+.cell.start {
+  background:#e4efdf;
+  border-color:#a9bea2;
+  font-weight:700;
+}
+
+.cell.goal {
+  background:#fff0c9;
+  border-color:#e5ca79;
+  font-weight:700;
+}
+
+.cell.player {
+  background:#f7e7dd;
+  border:2px solid #d89c84;
+}
+
+.cell-number {
+  position:absolute;
+  top:1px;
+  left:4px;
+  z-index:1;
+  font-size:clamp(7px,1vw,10px);
+  opacity:.7;
+}
+
+.cell-label {
+  font-size:clamp(7px,1.1vw,10px);
+  font-weight:700;
+}
+
+.player-image {
+  position:absolute;
+  width:88%;
+  height:88%;
+  object-fit:contain;
+  z-index:2;
+  pointer-events:none;
+  animation:himachanJump .55s ease-out;
+  transform-origin:center bottom;
+}
+
+@keyframes himachanJump {
+  0% {
+    transform:translateY(0) scale(.85);
+  }
+  35% {
+    transform:translateY(-13px) scale(1.08);
+  }
+  65% {
+    transform:translateY(0) scale(.96);
+  }
+  82% {
+    transform:translateY(-4px) scale(1.02);
+  }
+  100% {
+    transform:translateY(0) scale(1);
+  }
+}
+
+/* ===== Dice ===== */
+
 .dice-area {
   display:flex;
   align-items:center;
   justify-content:center;
   gap:18px;
-  margin:18px 0 24px;
+  margin:24px 0 12px;
   padding:18px;
   border-radius:18px;
   background:#fff9e8;
@@ -233,75 +318,18 @@ main {
   cursor:pointer;
 }
 
-.dice-button:hover {
-  opacity:.9;
-}
+.dice-button:hover { opacity:.9; }
 
 .dice-button:disabled {
   opacity:.45;
   cursor:not-allowed;
 }
 
-/* ===== Board ===== */
-
-.board-title {
-  margin:0 0 12px;
-  font-size:16px;
-}
-
-.board {
-  display:grid;
-  grid-template-columns:repeat(10,minmax(0,1fr));
-  gap:4px;
-  padding:8px;
-  border-radius:16px;
-  background:#f5f0e6;
-}
-
-.cell {
-  position:relative;
-  aspect-ratio:1 / 1;
-  min-width:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid #e6dfd0;
-  border-radius:6px;
-  background:white;
-  font-size:clamp(8px,1.6vw,12px);
+.game-note {
+  margin:12px 0 0;
+  text-align:center;
   color:var(--muted);
-}
-
-.cell.start {
-  background:#e4efdf;
-  border-color:#a9bea2;
-  font-weight:700;
-}
-
-.cell.goal {
-  background:#fff0c9;
-  border-color:#e5ca79;
-  font-weight:700;
-}
-
-.cell.player {
-  background:#f7d9cc;
-  border:2px solid #d89c84;
-  color:var(--ink);
-  font-weight:800;
-}
-
-.cell-number {
-  position:absolute;
-  top:1px;
-  left:3px;
-  font-size:clamp(6px,1vw,9px);
-  opacity:.7;
-}
-
-.player-token {
-  font-size:clamp(13px,2vw,22px);
-  line-height:1;
+  font-size:12px;
 }
 
 /* ===== Question ===== */
@@ -376,7 +404,7 @@ main {
 
 .answer-button:disabled {
   cursor:default;
-  opacity:.75;
+  opacity:.8;
 }
 
 .feedback {
@@ -386,13 +414,8 @@ main {
   font-weight:700;
 }
 
-.feedback.correct {
-  color:#52734d;
-}
-
-.feedback.wrong {
-  color:#b45f4b;
-}
+.feedback.correct { color:#52734d; }
+.feedback.wrong { color:#b45f4b; }
 
 .next-button {
   display:none;
@@ -407,16 +430,7 @@ main {
   cursor:pointer;
 }
 
-.next-button.show {
-  display:inline-block;
-}
-
-.game-note {
-  margin:18px 0 0;
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-}
+.next-button.show { display:inline-block; }
 
 .restart-button {
   display:block;
@@ -467,9 +481,7 @@ footer {
 /* ===== Responsive ===== */
 
 @media(max-width:760px) {
-  .menu-toggle {
-    display:block;
-  }
+  .menu-toggle { display:block; }
 
   .nav-links {
     display:none;
@@ -485,17 +497,10 @@ footer {
     border-bottom:1px solid var(--line);
   }
 
-  .nav-links.open {
-    display:flex;
-  }
+  .nav-links.open { display:flex; }
+  .nav-contact { text-align:center; }
 
-  .nav-contact {
-    text-align:center;
-  }
-
-  main {
-    padding:28px 0 50px;
-  }
+  main { padding:28px 0 50px; }
 
   .game-card {
     padding:14px;
@@ -512,17 +517,18 @@ footer {
     height:76px;
   }
 
-  .status-area {
-    gap:6px;
+  .status-area { gap:6px; }
+
+  .status-box { padding:9px 4px; }
+
+  .status-box strong { font-size:18px; }
+
+  .board {
+    gap:3px;
+    padding:5px;
   }
 
-  .status-box {
-    padding:9px 4px;
-  }
-
-  .status-box strong {
-    font-size:18px;
-  }
+  .cell { border-radius:4px; }
 
   .dice-area {
     gap:12px;
@@ -540,23 +546,16 @@ footer {
     font-size:14px;
   }
 
-  .board {
-    gap:2px;
-    padding:4px;
-  }
-
-  .cell {
-    border-radius:3px;
-  }
-
-  .question-area {
-    padding:16px 10px;
-  }
+  .question-area { padding:16px 10px; }
 
   .footer-inner {
     flex-direction:column;
     align-items:flex-start;
   }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .player-image { animation:none; }
 }
 </style>
 </head>
@@ -591,7 +590,7 @@ footer {
     <div class="page-heading">
       <div class="eyebrow">00 もじ｜文字</div>
       <h1>🎲 ひまちゃん的五十音大冒險</h1>
-      <p>擲骰子、回答問題，一起挑戰100格的終點吧！</p>
+      <p>擲骰子、回答問題，一起挑戰64格的終點吧！</p>
     </div>
 
     <section class="game-card">
@@ -611,7 +610,7 @@ footer {
       <div class="status-area">
         <div class="status-box">
           <span>目前位置</span>
-          <strong id="position">1 / 100</strong>
+          <strong id="position">1 / 64</strong>
         </div>
         <div class="status-box">
           <span>擲骰結果</span>
@@ -623,21 +622,21 @@ footer {
         </div>
       </div>
 
-      <!-- 骰子：放在盤面上方 -->
+      <!-- 盤面 -->
+      <h2 class="board-title">🗺️ 冒險地圖</h2>
+      <div class="board" id="board" aria-label="64格遊戲地圖"></div>
+
+      <p class="game-note">
+        答對就能留在目前的位置；答錯就會回到第1格重新出發！
+      </p>
+
+      <!-- 骰子：放在盤面下方 -->
       <div class="dice-area">
         <div class="dice" id="dice">🎲</div>
         <button class="dice-button" id="rollButton" type="button">
           🎲 擲骰子！
         </button>
       </div>
-
-      <!-- 盤面 -->
-      <h2 class="board-title">🗺️ 冒險地圖</h2>
-      <div class="board" id="board" aria-label="100格遊戲地圖"></div>
-
-      <p class="game-note">
-        答對就能留在目前的位置；答錯就會回到第1格重新出發！
-      </p>
 
       <!-- 問題 -->
       <section class="question-area" id="questionArea" hidden>
@@ -730,11 +729,14 @@ const kanaData = [
 
 /* ===== Game State ===== */
 
+const GOAL = 64;
+
 let position = 1;
 let correctCount = 0;
 let currentQuestion = null;
 let waitingForAnswer = false;
 let gameCleared = false;
+let currentAudio = null;
 
 const board = document.getElementById('board');
 const positionEl = document.getElementById('position');
@@ -757,16 +759,16 @@ const guideMessage = document.getElementById('guideMessage');
 function createBoard() {
   board.innerHTML = '';
 
-  for (let row = 9; row >= 0; row--) {
+  for (let row = 7; row >= 0; row--) {
     const numbers = [];
 
     if (row % 2 === 1) {
-      for (let col = 0; col < 10; col++) {
-        numbers.push(row * 10 + col + 1);
+      for (let col = 0; col < 8; col++) {
+        numbers.push(row * 8 + col + 1);
       }
     } else {
-      for (let col = 9; col >= 0; col--) {
-        numbers.push(row * 10 + col + 1);
+      for (let col = 7; col >= 0; col--) {
+        numbers.push(row * 8 + col + 1);
       }
     }
 
@@ -776,20 +778,18 @@ function createBoard() {
       cell.id = 'cell-' + number;
 
       if (number === 1) cell.classList.add('start');
-      if (number === 100) cell.classList.add('goal');
+      if (number === GOAL) cell.classList.add('goal');
 
       const numberLabel = document.createElement('span');
       numberLabel.className = 'cell-number';
       numberLabel.textContent = number;
-
       cell.appendChild(numberLabel);
 
-      if (number === 1) {
-        cell.insertAdjacentHTML('beforeend', '<span>起點</span>');
-      }
-
-      if (number === 100) {
-        cell.insertAdjacentHTML('beforeend', '<span>🏁</span>');
+      if (number === 1 || number === GOAL) {
+        const label = document.createElement('span');
+        label.className = 'cell-label';
+        label.textContent = number === 1 ? '起點' : '終點';
+        cell.appendChild(label);
       }
 
       board.appendChild(cell);
@@ -802,8 +802,9 @@ function createBoard() {
 function updateBoard() {
   document.querySelectorAll('.cell').forEach(cell => {
     cell.classList.remove('player');
-    const token = cell.querySelector('.player-token');
-    if (token) token.remove();
+
+    const image = cell.querySelector('.player-image');
+    if (image) image.remove();
   });
 
   const currentCell = document.getElementById('cell-' + position);
@@ -811,30 +812,38 @@ function updateBoard() {
   if (currentCell) {
     currentCell.classList.add('player');
 
-    const token = document.createElement('span');
-    token.className = 'player-token';
-    token.textContent = '🌻';
-    currentCell.appendChild(token);
+    const image = document.createElement('img');
+    image.className = 'player-image';
+    image.src = 'https://hima-nihongo.com/image/hima3.jpg';
+    image.alt = 'ひまちゃん';
+
+    currentCell.appendChild(image);
   }
 
-  positionEl.textContent = position + ' / 100';
+  positionEl.textContent = position + ' / ' + GOAL;
   correctCountEl.textContent = correctCount;
 }
 
 /* ===== Audio ===== */
 
 function getAudioKana(kana) {
-  const katakanaToHiragana = kanaData.find(item => item[1] === kana);
-  return katakanaToHiragana ? katakanaToHiragana[0] : kana;
+  const item = kanaData.find(data => data[1] === kana);
+  return item ? item[0] : kana;
 }
 
 function playKanaAudio(kana) {
   const audioKana = getAudioKana(kana);
-  const audio = new Audio(
+
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+
+  currentAudio = new Audio(
     '/moji/audio/' + encodeURIComponent(audioKana) + '.mp3'
   );
 
-  audio.play().catch(() => {
+  currentAudio.play().catch(() => {
     feedback.textContent = '無法播放音訊，請再試一次。';
     feedback.className = 'feedback wrong';
   });
@@ -849,55 +858,52 @@ replayButton.addEventListener('click', () => {
 /* ===== Question Creation ===== */
 
 function shuffle(array) {
-  return [...array].sort(() => Math.random() - 0.5);
+  const result = [...array];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
 }
 
 function createQuestion() {
   const target = kanaData[Math.floor(Math.random() * kanaData.length)];
   const isAudio = Math.random() < 0.4;
 
-  let correctAnswer;
-  let options;
-
   if (isAudio) {
-    correctAnswer = Math.random() < 0.5 ? target[0] : target[1];
+    const correctAnswer = Math.random() < 0.5 ? target[0] : target[1];
 
-    options = shuffle([
-      correctAnswer,
-      ...shuffle(
-        kanaData
-          .filter(item => item !== target)
-          .map(item => Math.random() < 0.5 ? item[0] : item[1])
-      ).slice(0, 3)
-    ]);
+    const wrongOptions = shuffle(
+      kanaData
+        .filter(item => item !== target)
+        .map(item => Math.random() < 0.5 ? item[0] : item[1])
+    ).slice(0, 3);
 
     return {
       type:'audio',
       kana:correctAnswer,
       answer:correctAnswer,
-      options
+      options:shuffle([correctAnswer,...wrongOptions])
     };
   }
 
   const showKatakana = Math.random() < 0.5;
   const displayedKana = showKatakana ? target[1] : target[0];
+  const correctAnswer = target[2];
 
-  correctAnswer = target[2];
-
-  options = shuffle([
-    correctAnswer,
-    ...shuffle(
-      kanaData
-        .filter(item => item !== target)
-        .map(item => item[2])
-    ).slice(0, 3)
-  ]);
+  const wrongOptions = shuffle(
+    kanaData
+      .filter(item => item !== target)
+      .map(item => item[2])
+  ).slice(0, 3);
 
   return {
     type:'reading',
     kana:displayedKana,
     answer:correctAnswer,
-    options
+    options:shuffle([correctAnswer,...wrongOptions])
   };
 }
 
@@ -907,15 +913,14 @@ rollButton.addEventListener('click', () => {
   if (waitingForAnswer || gameCleared) return;
 
   const dice = Math.floor(Math.random() * 6) + 1;
+
   diceEl.textContent = ['⚀','⚁','⚂','⚃','⚄','⚅'][dice - 1];
   diceResultEl.textContent = dice;
 
-  const nextPosition = Math.min(position + dice, 100);
-
-  position = nextPosition;
+  position = Math.min(position + dice, GOAL);
   updateBoard();
 
-  if (position === 100) {
+  if (position === GOAL) {
     showClear();
     return;
   }
@@ -978,7 +983,13 @@ function checkAnswer(selected, selectedButton) {
 
   waitingForAnswer = false;
 
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+
   const buttons = answersEl.querySelectorAll('button');
+
   buttons.forEach(button => {
     button.disabled = true;
 
@@ -1018,7 +1029,6 @@ function checkAnswer(selected, selectedButton) {
 nextButton.addEventListener('click', () => {
   questionArea.hidden = true;
   rollButton.disabled = false;
-
   currentQuestion = null;
 
   if (position === 1) {
@@ -1040,7 +1050,7 @@ function showClear() {
   answersEl.innerHTML = '';
 
   feedback.textContent =
-    '你成功完成100格的冒險了！答對了 ' + correctCount + ' 題！';
+    '你成功完成64格的冒險了！答對了 ' + correctCount + ' 題！';
   feedback.className = 'feedback correct';
 
   nextButton.classList.remove('show');
@@ -1057,6 +1067,11 @@ function showClear() {
 /* ===== Restart ===== */
 
 document.getElementById('restartButton').addEventListener('click', () => {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+
   position = 1;
   correctCount = 0;
   currentQuestion = null;
