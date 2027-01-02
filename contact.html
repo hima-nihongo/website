@@ -7,14 +7,14 @@
 
   <title>聯絡我們｜Hima醬知道的日文</title>
 
-  <meta name="description" content="聯絡 Hima醬知道的日文網站管理者，歡迎詢問網站內容、日文學習、作文批改、會話練習及合作事宜。">
+  <meta name="description" content="歡迎加入 Hima醬知道的日文 LINE 官方帳號，聯繫網站管理者。也歡迎透過電子郵件詢問網站內容、日文學習、作文批改、會話練習及合作事宜。">
   <meta name="theme-color" content="#fbf8f1">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="Hima醬知道的日文">
   <meta property="og:title" content="聯絡我們｜Hima醬知道的日文">
-  <meta property="og:description" content="歡迎聯絡 Hima醬知道的日文網站管理者。">
+  <meta property="og:description" content="歡迎加入 LINE 官方帳號，或透過電子郵件聯絡 Hima醬知道的日文網站管理者。">
   <meta property="og:url" content="https://hima-nihongo.com/contact.html">
 
   <style>
@@ -267,37 +267,11 @@
       font-weight: 750;
     }
 
-    .contact-email {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--green);
-      font-weight: 750;
-      text-decoration: none;
-      overflow-wrap: anywhere;
-    }
-
-    .contact-email:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .contact-email::before {
-      content: "✉";
-      font-size: 1.1rem;
-    }
-
     /* LINE Contact */
-
-    .contact-divider {
-      height: 1px;
-      margin: 22px 0;
-      background: var(--line);
-    }
 
     .line-contact-title {
       margin: 0 0 8px;
-      font-size: .98rem;
+      font-size: 1rem;
       font-weight: 750;
     }
 
@@ -313,6 +287,7 @@
       justify-content: center;
       gap: 9px;
       min-height: 48px;
+      margin-top: 18px;
       padding: 11px 22px;
       border-radius: 999px;
       background: #06c755;
@@ -346,6 +321,40 @@
       margin: 10px 0 0;
       color: var(--muted);
       font-size: .8rem;
+    }
+
+    /* Email Contact */
+
+    .contact-divider {
+      height: 1px;
+      margin: 26px 0 20px;
+      background: var(--line);
+    }
+
+    .email-contact-title {
+      margin: 0 0 8px;
+      font-size: .96rem;
+      font-weight: 750;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-weight: 750;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-email:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .contact-email::before {
+      content: "✉";
+      font-size: 1.1rem;
     }
 
     .contact-note {
@@ -559,7 +568,7 @@
     <article class="contact-card">
 
       <p class="contact-intro">
-        感謝您造訪「Hima醬知道的日文」！如果您對網站內容有任何問題、建議，或有日文學習方面的需求，歡迎與管理者聯繫。
+        感謝您造訪「Hima醬知道的日文」！如果您對網站內容有任何問題、建議，或有日文學習方面的需求，歡迎加入 LINE 官方帳號，直接與網站管理者聯繫。
       </p>
 
       <section class="contact-section">
@@ -571,21 +580,12 @@
             50先生（居住於台灣的日本人）
           </p>
 
-          <a
-            class="contact-email"
-            href="mailto:info@hima-nihongo.com"
-          >
-            info@hima-nihongo.com
-          </a>
-
-          <div class="contact-divider"></div>
-
           <p class="line-contact-title">
             LINE 官方帳號
           </p>
 
           <p class="line-contact-description">
-            如果您有以下方面的問題或需求，也歡迎透過 LINE 官方帳號與網站管理者聯繫：
+            如果您有以下方面的問題或需求，歡迎加入 LINE 官方帳號，透過 LINE 傳送訊息給網站管理者：
           </p>
 
           <ul>
@@ -596,7 +596,7 @@
           </ul>
 
           <p style="margin-top: 16px;">
-            透過 LINE 傳送訊息後，網站管理者會盡快回覆您。
+            加入好友後，只要傳送訊息即可。網站管理者收到訊息後，會盡快回覆您。
           </p>
 
           <a
@@ -605,7 +605,24 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            加入 LINE 好友
+            加入 LINE 官方帳號好友
+          </a>
+
+          <p class="line-contact-note">
+            LINE 為主要聯絡方式，歡迎先加入好友。
+          </p>
+
+          <div class="contact-divider"></div>
+
+          <p class="email-contact-title">
+            電子郵件（備用聯絡方式）
+          </p>
+
+          <a
+            class="contact-email"
+            href="mailto:info@hima-nihongo.com"
+          >
+            info@hima-nihongo.com
           </a>
 
         </div>
@@ -622,15 +639,15 @@
       </section>
 
       <section class="contact-section">
-        <h2>來信時的小提醒</h2>
+        <h2>聯絡時的小提醒</h2>
 
         <p>
-          為了方便管理者回覆，請在訊息中簡單說明您的問題或需求。若是詢問作文批改或會話練習，也可以一併說明目前的日文程度、希望練習的內容及方便聯絡的時間。
+          為了方便管理者回覆，請在 LINE 訊息或電子郵件中簡單說明您的問題或需求。若是詢問作文批改或會話練習，也可以一併說明目前的日文程度、希望練習的內容及方便聯絡的時間。
         </p>
 
         <div class="contact-note">
           <p>
-            管理者收到訊息後，會在可處理的時間內回覆。請留意，寄送詢問不代表已完成課程預約或服務委託；具體內容與安排將另行確認。
+            管理者收到訊息後，會在可處理的時間內回覆。請留意，傳送詢問不代表已完成課程預約或服務委託；具體內容與安排將另行確認。
           </p>
         </div>
       </section>
