@@ -1,0 +1,1288 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つくる｜N5「物＋の＋場所の言葉」①</title>
+
+<link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-dark:#985d30;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+  --cream:#f5f1ec;
+  --gold:#d7a64b;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;
+  line-height:1.7;
+}
+
+main {
+  max-width:900px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.hero {
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.kicker {
+  color:var(--accent-dark);
+  font-weight:bold;
+  font-size:.85rem;
+}
+
+h1 {
+  font-size:2rem;
+  margin:5px 0;
+  color:#593b2b;
+}
+
+.subtitle {
+  color:var(--muted);
+  margin:5px 0 0;
+}
+
+.goal {
+  background:#ffffffc9;
+  border:1px solid #f0e2d3;
+  border-radius:12px;
+  padding:12px;
+  margin-top:15px;
+}
+
+/* ひまちゃん */
+
+.teacher-guide {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:22px;
+}
+
+.teacher-image {
+  flex:0 0 105px;
+}
+
+.teacher-image img {
+  display:block;
+  width:100%;
+  border-radius:50%;
+}
+
+.teacher-message {
+  flex:1;
+}
+
+.teacher-name {
+  color:var(--accent-dark);
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+.teacher-message p {
+  margin:4px 0;
+  font-size:.92rem;
+}
+
+/* STEP */
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin:20px 0;
+}
+
+.step-link {
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:13px;
+  padding:12px 5px;
+  cursor:pointer;
+  color:var(--muted);
+  font:inherit;
+  font-size:.85rem;
+  transition:.15s;
+}
+
+.step-link strong {
+  display:block;
+  font-size:1.4rem;
+}
+
+.step-link:hover {
+  border-color:#d6a06e;
+  background:#fff8f0;
+}
+
+.step-link.active {
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+  padding:11px 4px;
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+/* パネル */
+
+.panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.panel-head {
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.step-icon {
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  display:grid;
+  place-items:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+
+h2 {
+  font-size:1.25rem;
+  margin:0;
+}
+
+h3 {
+  font-size:1rem;
+  margin:22px 0 10px;
+}
+
+.lead {
+  color:var(--muted);
+  margin:0;
+  font-size:.9rem;
+}
+
+/* 文法カード */
+
+.grammar-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin:14px 0;
+}
+
+.grammar-card h3 {
+  margin:0 0 8px;
+}
+
+.formula {
+  text-align:center;
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  border-radius:10px;
+  padding:12px;
+  font-size:1.05rem;
+  font-weight:bold;
+  margin:12px 0;
+}
+
+.jp-example {
+  background:white;
+  border:1px solid #f0e6dc;
+  border-left:4px solid var(--gold);
+  padding:10px 13px;
+  border-radius:9px;
+  margin-top:10px;
+  font-size:.9rem;
+}
+
+.note {
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+/* 問題 */
+
+.question {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+  margin:12px 0;
+  background:#fffefa;
+}
+
+.question-title {
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.question input[type="text"],
+textarea {
+  width:100%;
+  border:1px solid #ddcbbb;
+  border-radius:9px;
+  padding:10px;
+  font:inherit;
+  color:var(--ink);
+  background:white;
+  outline:none;
+}
+
+.question input[type="text"]:focus,
+textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #bd79401c;
+}
+
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+
+.hint {
+  color:var(--muted);
+  font-size:.8rem;
+  margin-top:6px;
+}
+
+.question-group-title {
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  border-radius:10px;
+  padding:11px 14px;
+  font-weight:bold;
+  margin:22px 0 12px;
+}
+
+/* 参考答案 */
+
+.answer-toggle {
+  display:inline-block;
+  margin-top:12px;
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+  border-radius:20px;
+  padding:6px 15px;
+  cursor:pointer;
+  font:inherit;
+  font-size:.85rem;
+  font-weight:bold;
+}
+
+.answer-toggle:hover {
+  background:#ecddcd;
+}
+
+.reference-answer {
+  display:none;
+  background:#fff7eb;
+  border:1px solid #ecd8bd;
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  padding:12px 14px;
+  margin-top:10px;
+  font-size:.9rem;
+}
+
+.reference-answer.show {
+  display:block;
+}
+
+.reference-answer strong {
+  color:var(--accent-dark);
+}
+
+/* TIP */
+
+.tip {
+  background:#fff7eb;
+  border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:12px;
+  margin-top:16px;
+  font-size:.9rem;
+}
+
+/* ボタン */
+
+button.action {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  font:inherit;
+  font-weight:bold;
+  transition:.15s;
+}
+
+button.action:hover {
+  background:var(--accent-dark);
+}
+
+button.secondary {
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+}
+
+button.secondary:hover {
+  background:#ecddcd;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:20px;
+}
+
+/* 作答預覽 */
+
+.preview {
+  background:var(--panel);
+  border:1px dashed #d6c3b2;
+  border-radius:13px;
+  padding:15px;
+  margin-top:18px;
+}
+
+.preview h3 {
+  margin-top:0;
+}
+
+.preview-item {
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+  white-space:pre-wrap;
+}
+
+.hidden {
+  display:none;
+}
+
+/* 印刷 */
+
+.print-header,
+.print-answer {
+  display:none;
+}
+
+/* 手機版 */
+
+@media(max-width:650px) {
+  .steps {
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .panel {
+    padding:17px;
+  }
+
+  h1 {
+    font-size:1.8rem;
+  }
+
+  main {
+    margin:18px auto;
+    padding:0 12px;
+  }
+
+  .hero {
+    padding:20px;
+  }
+
+  .teacher-guide {
+    align-items:flex-start;
+    gap:12px;
+    padding:14px;
+  }
+
+  .teacher-image {
+    flex:0 0 75px;
+  }
+}
+
+/* PDF 印刷設定 */
+
+@page {
+  size:A4;
+  margin:15mm;
+}
+
+@media print {
+  body {
+    background:white !important;
+    color:#222 !important;
+    font-size:11pt;
+    line-height:1.65;
+  }
+
+  .site-header,
+  .common-footer,
+  .teacher-guide,
+  .steps,
+  .hero,
+  .actions,
+  .tip,
+  .panel-head,
+  .step-icon,
+  .note,
+  .hint,
+  .preview,
+  .answer-toggle,
+  .reference-answer {
+    display:none !important;
+  }
+
+  main {
+    max-width:100%;
+    margin:0;
+    padding:0;
+  }
+
+  #step1 {
+    display:none !important;
+  }
+
+  .step-panel {
+    display:block !important;
+    background:white !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+
+  #step2,
+  #step3 {
+    display:block !important;
+  }
+
+  /* 印刷時はSTEP 2・STEP 3の「例」だけを非表示 */
+
+  #step2 .grammar-card,
+  #step3 .grammar-card {
+    display:none !important;
+  }
+
+  .print-header {
+    display:block !important;
+    margin-bottom:20px;
+    padding-bottom:12px;
+    border-bottom:2px solid #999;
+  }
+
+  .print-header h1 {
+    color:#222;
+    font-size:20pt;
+    margin:5px 0;
+  }
+
+  .print-header h2 {
+    color:#222;
+    font-size:15pt;
+    margin:5px 0;
+  }
+
+  .print-header p {
+    margin:3px 0;
+    font-size:10pt;
+  }
+
+  .print-name {
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    gap:20px;
+  }
+
+  .print-name span {
+    border-bottom:1px solid #555;
+    flex:1;
+    padding-bottom:4px;
+  }
+
+  h3 {
+    color:#222 !important;
+    font-size:13pt;
+    margin:18px 0 8px;
+    break-after:avoid;
+  }
+
+  .question-group-title {
+    color:#222 !important;
+    background:#eee !important;
+    border:1px solid #aaa;
+  }
+
+  .question {
+    display:block !important;
+    background:white !important;
+    border:1px solid #aaa !important;
+    border-radius:5px;
+    padding:12px;
+    margin:10px 0;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+
+  .question-title {
+    color:#222 !important;
+    font-size:11pt;
+  }
+
+  #step2 input[type="text"],
+  #step3 textarea {
+    display:none !important;
+  }
+
+  .print-answer {
+    display:block !important;
+    min-height:35px;
+    border-bottom:1px solid #888;
+    margin-top:8px;
+  }
+
+  #step3 .print-answer {
+    min-height:90px;
+  }
+
+  #step2 .question {
+    margin-bottom:10px;
+  }
+
+  #step3 .question {
+    margin-bottom:14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 共通ヘッダー -->
+
+<header class="site-header">
+  <div class="common-nav">
+    <a class="common-brand" href="/" aria-label="首頁">
+      <strong>ひまちゃんのしっているにほんご</strong>
+      <span>Hima醬知道的日文</span>
+    </a>
+
+    <button class="common-menu-toggle" id="menuToggle"
+      aria-label="開啟選單" aria-expanded="false">☰</button>
+
+    <nav class="common-nav-links" id="navLinks" aria-label="主要導覽">
+      <a href="/kotoba-prototype/">ことば</a>
+      <a href="/reorder/">ならべる</a>
+      <a href="/create/">つくる</a>
+      <a href="/speak/">はなせる</a>
+      <a href="/movies.html">動画</a>
+      <a class="nav-contact" href="/contact.html">聯絡我們</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 印刷時だけ表示 -->
+
+<div class="print-header">
+  <h1>N5・造句</h1>
+  <h2>物＋の＋場所の言葉 </h2>
+  <p>練習講義｜請完成以下練習題。</p>
+
+  <div class="print-name">
+    <span>姓名：</span>
+    <span>日期：</span>
+  </div>
+</div>
+
+<!-- 標題 -->
+
+<section class="hero">
+  <div class="kicker">N5・造句</div>
+
+  <h1>物＋の＋場所の言葉 ①</h1>
+
+  <p class="subtitle">
+    「名詞＋の＋場所の言葉」を使って、物や場所の位置を説明する練習をしましょう。<br>
+    學習使用「名詞＋の＋位置」的表現方式，說明物品或地點的位置。
+  </p>
+
+  <div class="goal">
+    <b>🎯 本課目標</b><br>
+    「机の上」「かばんの中」「会社の前」などの表現を使って、物や場所がどこにあるか説明できるようになりましょう。
+    <br>
+    學會使用「桌子的上面」「包包的裡面」「公司的前面」等表達方式，說明物品或地點的位置。
+  </div>
+</section>
+
+<!-- ひまちゃん -->
+
+<div class="teacher-guide">
+  <div class="teacher-image">
+    <img
+      src="https://hima-nihongo.com/image/hima.jpeg"
+      alt="日語學習夥伴">
+  </div>
+
+  <div class="teacher-message">
+    <div class="teacher-name">🌻 日語學習夥伴：ひまちゃん</div>
+    <p>你好！我是ひまちゃん！</p>
+    <p>今天一起學習如何用日文說明物品和地點的位置吧！</p>
+    <p>先確認「の」的用法，再練習回答位置問題，最後試著自己造句喔！</p>
+  </div>
+</div>
+
+<!-- STEP 導覽 -->
+
+<div class="steps">
+  <button class="step-link active" data-step="1">
+    <strong>📖</strong>文法確認
+  </button>
+
+  <button class="step-link" data-step="2">
+    <strong>✏️</strong>基本練習
+  </button>
+
+  <button class="step-link" data-step="3">
+    <strong>📄</strong>練習造句
+  </button>
+</div>
+
+<!-- STEP 1：文法確認 -->
+
+<section class="panel step-panel" id="step1">
+
+  <div class="panel-head">
+    <div class="step-icon">📖</div>
+    <div>
+      <h2>STEP 1｜文法を確認しましょう</h2>
+      <p class="lead">
+        「名詞＋の＋場所の言葉」の形と、場所を表す言葉を確認しましょう。
+      </p>
+    </div>
+  </div>
+
+  <div class="grammar-card">
+    <h3>① 名詞＋の＋場所の言葉</h3>
+
+    <p>
+      物や場所の位置を説明するときは、「名詞＋の＋場所の言葉」を使います。<br>
+      要說明物品或地點的位置時，使用「名詞＋の＋位置」的形式。
+    </p>
+
+    <div class="formula">
+      名詞 ＋ の ＋ 場所の言葉
+    </div>
+
+    <div class="jp-example">
+      例：机 ＋ の ＋ 上 → 机の上
+      <br>
+      桌子的上面
+      <br><br>
+
+      かばん ＋ の ＋ 中 → かばんの中
+      <br>
+      包包的裡面
+      <br><br>
+
+      会社 ＋ の ＋ 前 → 会社の前
+      <br>
+      公司的前面
+      <br><br>
+
+      駅 ＋ の ＋ 近く → 駅の近く
+      <br>
+      車站附近
+    </div>
+  </div>
+
+  <div class="grammar-card">
+    <h3>② 場所を表す言葉</h3>
+
+    <p>
+      物や人がどこにあるかを説明するときに使う言葉です。<br>
+      以下是用來說明物品或人物位置的日文單字。
+    </p>
+
+    <div class="jp-example">
+      <b>上下・內外・前後</b>
+      <br><br>
+      上（うえ） → 上面
+      <br>
+      下（した） → 下面
+      <br>
+      中（なか） → 裡面
+      <br>
+      前（まえ） → 前面
+      <br>
+      後ろ（うしろ） → 後面
+      <br><br>
+
+      <b>左右・旁邊</b>
+      <br><br>
+      左（ひだり） → 左邊
+      <br>
+      右（みぎ） → 右邊
+      <br>
+      横（よこ） → 旁邊
+      <br>
+      隣（となり） → 隔壁、旁邊
+      <br><br>
+
+      <b>附近・對面・中間</b>
+      <br><br>
+      近く（ちかく） → 附近
+      <br>
+      向こう（むこう） → 對面、另一邊
+      <br>
+      間（あいだ） → 中間、之間
+      <br>
+      奥（おく） → 最裡面
+    </div>
+  </div>
+
+  <div class="grammar-card">
+    <h3>③ 「どこですか」で場所を質問する</h3>
+
+    <p>
+      物や場所がどこにあるかを質問するときは、「～はどこですか」を使います。<br>
+      想詢問物品或地點在哪裡時，使用「～はどこですか」。
+    </p>
+
+    <div class="formula">
+      ～は どこですか。
+    </div>
+
+    <div class="jp-example">
+      パソコンはどこですか。
+      <br>
+      電腦在哪裡？
+      <br><br>
+
+      → 机の上です。
+      <br>
+      在桌子上面。
+      <br><br>
+
+      かぎはどこですか。
+      <br>
+      鑰匙在哪裡？
+      <br><br>
+
+      → かばんの中です。
+      <br>
+      在包包裡面。
+    </div>
+  </div>
+
+  <div class="grammar-card">
+    <h3>④ 方角を表す言葉</h3>
+
+    <p>
+      場所と場所の位置関係を説明するときは、東・西・南・北を使います。<br>
+      要說明不同地點之間的方位關係時，可以使用東、西、南、北。
+    </p>
+
+    <div class="formula">
+      A は B の 方角です。
+    </div>
+
+    <div class="jp-example">
+      東（ひがし） → 東邊
+      <br>
+      西（にし） → 西邊
+      <br>
+      南（みなみ） → 南邊
+      <br>
+      北（きた） → 北邊
+      <br><br>
+
+      例：台中は台北の南です。
+      <br>
+      台中在台北的南邊。
+      <br><br>
+
+      高雄は台南の南です。
+      <br>
+      高雄在台南的南邊。
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 「机の上」「かばんの中」「駅の近く」のように、名詞と場所の言葉の間には「の」を入れます。
+    <br>
+    「桌子的上面」「包包的裡面」「車站附近」等表達方式，都要在名詞和位置之間加上「の」。
+  </div>
+
+  <div class="actions">
+    <button class="action" onclick="goStep(2)">
+      下一步：基本練習 →
+    </button>
+  </div>
+
+</section>
+
+<!-- STEP 2：基本練習 -->
+
+<section class="panel step-panel hidden" id="step2">
+
+  <div class="panel-head">
+    <div class="step-icon">✏️</div>
+    <div>
+      <h2>STEP 2｜基本練習</h2>
+      <p class="lead">
+        次の問題に答えなさい。
+      </p>
+    </div>
+  </div>
+
+  <div class="question-group-title">
+    １ 次の言葉を「名詞＋の＋場所の言葉」の形にしてください。
+  </div>
+
+  <p class="lead">
+    請將下面的詞語用「名詞＋の＋位置」的形式連接起來。
+  </p>
+
+  <div class="question">
+    <div class="question-title">(1)</div>
+    <p>会議室 ＋ 前 →</p>
+    <input id="q1" type="text" placeholder="請輸入答案">
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer1')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer1">
+      <strong>參考答案：</strong> 会議室の前
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">(2)</div>
+    <p>会社 ＋ 近く →</p>
+    <input id="q2" type="text" placeholder="請輸入答案">
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer2')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer2">
+      <strong>參考答案：</strong> 会社の近く
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">(3)</div>
+    <p>引き出し ＋ 中 →</p>
+    <input id="q3" type="text" placeholder="請輸入答案">
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer3')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer3">
+      <strong>參考答案：</strong> 引き出しの中
+    </div>
+  </div>
+
+  <div class="question-group-title">
+    2. 質問に合うように、場所を答えてください。
+  </div>
+
+  <p class="lead">
+    請依照問題，使用「名詞＋の＋位置」回答物品或地點的位置。
+  </p>
+
+  <div class="question">
+    <div class="question-title">(4)</div>
+    <p>A：パソコンはどこですか。</p>
+    <p>B：</p>
+    <input id="q4" type="text" placeholder="請輸入日文答案">
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer4')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer4">
+      <strong>參考答案：</strong> 机の上です。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">(5)</div>
+    <p>A：スマートフォンはどこですか。</p>
+    <p>B：</p>
+    <input id="q5" type="text" placeholder="請輸入日文答案">
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer5')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer5">
+      <strong>參考答案：</strong> かばんの中です。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">(6)</div>
+    <p>A：かぎはどこですか。</p>
+    <p>B：</p>
+    <input id="q6" type="text" placeholder="請輸入日文答案">
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer6')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer6">
+      <strong>參考答案：</strong> 引き出しの中です。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">(7)</div>
+    <p>A：コンビニはどこですか。</p>
+    <p>B：</p>
+    <input id="q7" type="text" placeholder="請輸入日文答案">
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer7')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer7">
+      <strong>參考答案：</strong> 駅の近くです。
+    </div>
+  </div>
+
+  <div class="question-group-title">
+    3. 台湾の地図を見て、方角を答えてください。
+  </div>
+
+  <p class="lead">
+    請參考台灣地圖，回答下面地點的方位。
+  </p>
+
+  <div class="question">
+    <div class="question-title">(8)</div>
+    <p>A：高雄は台南のどちらですか。</p>
+    <p>B：</p>
+    <input id="q8" type="text" placeholder="請輸入日文答案">
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer8')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer8">
+      <strong>參考答案：</strong> 高雄は台南の南です。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">(9)</div>
+    <p>A：花蓮は台中のどちらですか。</p>
+    <p>B：</p>
+    <input id="q9" type="text" placeholder="請輸入日文答案">
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer9')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer9">
+      <strong>參考答案：</strong> 花蓮は台中の東です。
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 「どこですか」と聞かれたら、「～の上です」「～の中です」「～の近くです」のように答えましょう。
+    <br>
+    回答位置問題時，可以使用「在～上面」「在～裡面」「在～附近」等表達方式。
+  </div>
+
+  <div class="actions">
+    <button class="action secondary" onclick="goStep(1)">
+      ← 上一步：文法確認
+    </button>
+
+    <button class="action secondary" onclick="clearAnswers()">
+      清除答案
+    </button>
+
+    <button class="action" onclick="goStep(3)">
+      下一步：練習造句 →
+    </button>
+  </div>
+
+</section>
+
+<!-- STEP 3：練習造句 -->
+
+<section class="panel step-panel hidden" id="step3">
+
+  <div class="panel-head">
+    <div class="step-icon">📄</div>
+    <div>
+      <h2>STEP 3｜自分で文を作りましょう</h2>
+      <p class="lead">
+        学習した表現を使って、自分で文を作ってみましょう。
+      </p>
+    </div>
+  </div>
+
+  <p class="lead">
+    4.　中国語を日本語に直してください。複数の答え方ができます。
+    <br>
+    請將以下中文翻譯成日文。每題可能有不同的表達方式。
+  </p>
+
+  <div class="question">
+    <div class="question-title">
+      (10) ① 手機在桌子的上面。
+    </div>
+
+    <textarea id="q10a" placeholder="請輸入日文答案"></textarea>
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer10a')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer10a">
+      <strong>參考答案：</strong>
+      <br>
+      スマートフォンは机の上です。
+        </div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">
+      ② 鑰匙在包包裡面。
+    </div>
+
+    <textarea id="q10b" placeholder="請輸入日文答案"></textarea>
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer10b')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer10b">
+      <strong>參考答案：</strong>
+      <br>
+      かぎはかばんの中です。
+     </div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">
+      ③ 便利商店在車站附近。
+    </div>
+
+    <textarea id="q10c" placeholder="請輸入日文答案"></textarea>
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer10c')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer10c">
+      <strong>參考答案：</strong>
+      <br>
+      コンビニは駅の近くです。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">
+      ④ 醫院在公司的旁邊。
+    </div>
+
+    <textarea id="q10d" placeholder="請輸入日文答案"></textarea>
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer10d')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer10d">
+      <strong>參考答案：</strong>
+      <br>
+      病院は会社の隣です。
+      <br>
+      病院は会社の横です。
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="question-title">
+      ⑤ 電梯在櫃檯的前面。
+    </div>
+
+    <textarea id="q10e" placeholder="請輸入日文答案"></textarea>
+    <div class="print-answer"></div>
+
+    <button class="answer-toggle" onclick="toggleReference('answer10e')">
+      查看參考答案
+    </button>
+    <div class="reference-answer" id="answer10e">
+      <strong>參考答案：</strong>
+      <br>
+      エレベーターは受付の前です。
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 「名詞＋の＋場所の言葉」を使って、物や場所の位置を説明してみましょう。
+    <br>
+    「の」を忘れないように注意してくださいね！
+    <br><br>
+    請使用「名詞＋の＋位置」來說明物品或地點的位置，別忘了在名詞和位置之間加上「の」喔！
+  </div>
+
+  <div class="actions">
+    <button class="action secondary" onclick="goStep(2)">
+      ← 上一步：基本練習
+    </button>
+
+    <button class="action secondary" onclick="makePreview()">
+      確認作答內容
+    </button>
+
+    <button class="action" onclick="window.print()">
+      📄 列印練習題（PDF）
+    </button>
+  </div>
+
+  <div class="preview hidden" id="preview">
+    <h3>📝 你的作答內容</h3>
+    <p class="note">以下顯示你輸入的答案。</p>
+    <div id="previewContent"></div>
+  </div>
+
+</section>
+
+</main>
+
+<!-- 共通フッター -->
+
+<footer class="common-footer">
+  <div class="common-footer-inner">
+    <a class="common-footer-brand" href="/">
+      ひまちゃんのしっているにほんご
+    </a>
+    <nav class="common-footer-links" aria-label="頁尾導覽">
+      <a href="/contact.html">聯絡我們</a>
+      <a href="/privacy.html">隱私權政策</a>
+    </nav>
+    <div class="common-copyright">© Hima醬知道的日文</div>
+  </div>
+</footer>
+
+<script src="/kotoba-prototype/assets/common.js"></script>
+
+<script>
+// STEP 切替
+function goStep(n) {
+  document.querySelectorAll(".step-panel").forEach(p => {
+    p.classList.add("hidden");
+  });
+
+  document.getElementById("step" + n).classList.remove("hidden");
+
+  document.querySelectorAll(".step-link").forEach(b => {
+    b.classList.toggle("active", Number(b.dataset.step) === n);
+  });
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// STEP ボタンイベント
+document.querySelectorAll(".step-link").forEach(b => {
+  b.addEventListener("click", () => goStep(Number(b.dataset.step)));
+});
+
+// 各問題の参考答案を表示・非表示
+function toggleReference(id) {
+  document.getElementById(id).classList.toggle("show");
+}
+
+// STEP 2の入力内容を消去
+function clearAnswers() {
+  document.querySelectorAll("#step2 input[type=text]").forEach(input => {
+    input.value = "";
+  });
+}
+
+// STEP 3 作答預覽
+function makePreview() {
+  const previewContent = document.getElementById("previewContent");
+
+  const items = [
+    {id:"q10a",label:"① 手機在桌子的上面"},
+    {id:"q10b",label:"② 鑰匙在包包裡面"},
+    {id:"q10c",label:"③ 便利商店在車站附近"},
+    {id:"q10d",label:"④ 醫院在公司的旁邊"},
+    {id:"q10e",label:"⑤ 電梯在櫃檯的前面"}
+  ];
+
+  previewContent.innerHTML = "";
+
+  items.forEach(item => {
+    const value = document.getElementById(item.id).value.trim();
+
+    const div = document.createElement("div");
+    div.className = "preview-item";
+
+    const title = document.createElement("strong");
+    title.textContent = item.label;
+
+    const answer = document.createElement("div");
+    answer.textContent = value || "（尚未填寫）";
+
+    div.appendChild(title);
+    div.appendChild(answer);
+
+    previewContent.appendChild(div);
+  });
+
+  document.getElementById("preview").classList.remove("hidden");
+
+  document.getElementById("preview").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+</script>
+
+</body>
+</html>

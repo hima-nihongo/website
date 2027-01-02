@@ -1,0 +1,1224 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つくる｜N5「～でした・～ました」</title>
+
+<link rel="stylesheet" href="/kotoba-prototype/assets/common.css">
+
+<style>
+:root {
+  --ink:#49382d;
+  --muted:#78685d;
+  --accent:#bd7940;
+  --accent-dark:#985d30;
+  --accent-soft:#fff2e3;
+  --line:#eadfd4;
+  --paper:#fffdfb;
+  --panel:#f8f4ef;
+  --cream:#f5f1ec;
+  --gold:#d7a64b;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans TC",
+  "PingFang TC",sans-serif;
+  line-height:1.7;
+}
+
+main {
+  max-width:900px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.hero {
+  background:linear-gradient(135deg,#fff0dc,#fff8ef);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.kicker {
+  color:var(--accent-dark);
+  font-weight:bold;
+  font-size:.85rem;
+}
+
+h1 {
+  font-size:2rem;
+  margin:5px 0;
+  color:#593b2b;
+}
+
+.subtitle {
+  color:var(--muted);
+  margin:5px 0 0;
+}
+
+.teacher-guide {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:22px;
+}
+
+.teacher-image {
+  flex:0 0 105px;
+}
+
+.teacher-image img {
+  display:block;
+  width:100%;
+  border-radius:50%;
+}
+
+.teacher-message {
+  flex:1;
+}
+
+.teacher-name {
+  color:var(--accent-dark);
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+.teacher-message p {
+  margin:4px 0;
+  font-size:.92rem;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin:20px 0;
+}
+
+.step-link {
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:13px;
+  padding:12px 5px;
+  cursor:pointer;
+  color:var(--muted);
+  font:inherit;
+  font-size:.85rem;
+  transition:.15s;
+}
+
+.step-link strong {
+  display:block;
+  font-size:1.4rem;
+}
+
+.step-link:hover {
+  border-color:#d6a06e;
+  background:#fff8f0;
+}
+
+.step-link.active {
+  background:var(--accent-soft);
+  border:2px solid var(--accent);
+  padding:11px 4px;
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+.panel {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.panel-head {
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.step-icon {
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  display:grid;
+  place-items:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+
+h2 {
+  font-size:1.25rem;
+  margin:0;
+}
+
+h3 {
+  font-size:1rem;
+  margin:22px 0 10px;
+}
+
+.lead {
+  color:var(--muted);
+  margin:0;
+  font-size:.9rem;
+}
+
+.rule-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.rule {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  background:white;
+}
+
+.rule .form {
+  font-weight:bold;
+  color:var(--accent-dark);
+}
+
+.example {
+  background:#f8f4ef;
+  border:1px solid #f0e6dc;
+  padding:10px;
+  border-radius:9px;
+  font-size:.9rem;
+  margin-top:10px;
+}
+
+.rule small {
+  color:var(--muted);
+}
+
+.info-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin-top:14px;
+}
+
+.info-card b {
+  color:var(--accent-dark);
+}
+
+.tip {
+  background:#fff7eb;
+  border-left:4px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  padding:12px;
+  margin-top:16px;
+  font-size:.9rem;
+}
+
+.question {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin:12px 0;
+  background:#fffefa;
+}
+
+.qtitle {
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.qjp {
+  color:var(--accent-dark);
+  font-weight:650;
+  margin:7px 0;
+}
+
+.translation {
+  color:var(--muted);
+  font-size:.85rem;
+  margin:5px 0 10px;
+}
+
+textarea {
+  width:100%;
+  min-height:75px;
+  border:1px solid #ddcbbb;
+  border-radius:9px;
+  padding:10px;
+  font:inherit;
+  color:var(--ink);
+  background:white;
+  outline:none;
+  resize:vertical;
+}
+
+textarea:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #bd79401c;
+}
+
+/* 過去形変換表 */
+
+.conversion-table-wrap {
+  overflow-x:auto;
+  margin:15px 0;
+}
+
+.conversion-table {
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  font-size:.9rem;
+}
+
+.conversion-table th,
+.conversion-table td {
+  border:1px solid var(--line);
+  padding:10px;
+  text-align:center;
+  vertical-align:middle;
+}
+
+.conversion-table th {
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+  font-weight:bold;
+}
+
+.conversion-table td:first-child {
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.conversion-table input {
+  width:100%;
+  min-width:105px;
+  border:1px solid #ddcbbb;
+  border-radius:7px;
+  padding:8px;
+  font:inherit;
+  color:var(--ink);
+  text-align:center;
+  background:white;
+}
+
+.conversion-table input:focus {
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #bd79401c;
+}
+
+/* 選択肢 */
+
+.choice-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+
+.choice {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:#fffaf5;
+  cursor:pointer;
+}
+
+.choice input {
+  accent-color:var(--accent);
+}
+
+/* 参考答案 */
+
+.answer-toggle {
+  display:inline-block;
+  margin-top:12px;
+  padding:8px 15px;
+  border:1px solid #ead9c8;
+  border-radius:22px;
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  font:inherit;
+  font-size:.88rem;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.answer-toggle:hover {
+  background:#ecddcd;
+}
+
+.model-answer {
+  display:none;
+  background:#f8f4ef;
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:10px;
+  padding:12px 15px;
+  margin-top:12px;
+  font-size:.9rem;
+}
+
+.model-answer.show {
+  display:block;
+}
+
+.model-answer-title {
+  color:var(--accent-dark);
+  font-weight:bold;
+  margin-bottom:6px;
+}
+
+.model-answer-jp {
+  font-weight:bold;
+  font-size:1rem;
+  margin:4px 0;
+}
+
+.model-answer-cn {
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.model-answer-note {
+  color:var(--muted);
+  font-size:.82rem;
+  margin-top:7px;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:20px;
+}
+
+button.action {
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:10px 18px;
+  cursor:pointer;
+  font:inherit;
+  font-weight:bold;
+  transition:.15s;
+}
+
+button.action:hover {
+  background:var(--accent-dark);
+}
+
+button.secondary {
+  background:#f4e9dd;
+  color:var(--accent-dark);
+  border:1px solid #ead9c8;
+}
+
+button.secondary:hover {
+  background:#ecddcd;
+}
+
+.hidden {
+  display:none;
+}
+
+/* 印刷用 */
+
+.print-header,
+.print-answer {
+  display:none;
+}
+
+@page {
+  size:A4;
+  margin:15mm;
+}
+
+@media(max-width:650px) {
+  .steps {
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .rule-grid {
+    grid-template-columns:1fr;
+  }
+
+  .panel {
+    padding:17px;
+  }
+
+  h1 {
+    font-size:1.8rem;
+  }
+
+  main {
+    margin:18px auto;
+    padding:0 12px;
+  }
+
+  .hero {
+    padding:20px;
+  }
+
+  .teacher-guide {
+    align-items:flex-start;
+    gap:12px;
+    padding:14px;
+  }
+
+  .teacher-image {
+    flex:0 0 75px;
+  }
+
+  .conversion-table {
+    min-width:580px;
+  }
+}
+
+@media print {
+  body {
+    background:white !important;
+    color:#222 !important;
+    font-size:11pt;
+    line-height:1.65;
+  }
+
+  .site-header,
+  .common-footer,
+  .teacher-guide,
+  .steps,
+  .hero,
+  .actions,
+  .tip,
+  .panel-head,
+  .step-icon,
+  .lead,
+  .answer-toggle {
+    display:none !important;
+  }
+
+  main {
+    max-width:100%;
+    margin:0;
+    padding:0;
+  }
+
+  .step-panel {
+    display:block !important;
+    background:white !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+
+  #step1 {
+    display:none !important;
+  }
+
+  .print-header {
+    display:block !important;
+    margin-bottom:20px;
+    padding-bottom:12px;
+    border-bottom:2px solid #999;
+  }
+
+  .print-header h1 {
+    color:#222;
+    font-size:20pt;
+    margin:5px 0;
+  }
+
+  .print-header p {
+    margin:3px 0;
+    font-size:10pt;
+  }
+
+  .print-name {
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    gap:20px;
+  }
+
+  .print-name span {
+    border-bottom:1px solid #555;
+    flex:1;
+    padding-bottom:4px;
+  }
+
+  h3 {
+    color:#222 !important;
+    font-size:13pt;
+    margin:18px 0 8px;
+    break-after:avoid;
+  }
+
+  .question {
+    background:white !important;
+    border:1px solid #aaa !important;
+    border-radius:5px;
+    padding:12px;
+    margin:10px 0;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+
+  .qtitle,
+  .qjp {
+    color:#222 !important;
+  }
+
+  .translation {
+    color:#444 !important;
+  }
+
+  textarea {
+    display:none !important;
+  }
+
+  .conversion-table-wrap {
+    overflow:visible;
+  }
+
+  .conversion-table {
+    font-size:10pt;
+  }
+
+  .conversion-table th,
+  .conversion-table td {
+    border:1px solid #888 !important;
+    color:#222 !important;
+    padding:8px;
+  }
+
+  .conversion-table th {
+    background:#eee !important;
+  }
+
+  .conversion-table input {
+    display:none !important;
+  }
+
+  .print-answer {
+    display:block !important;
+    min-height:65px;
+    border-bottom:1px solid #888;
+    margin-top:8px;
+  }
+
+  .print-answer.large {
+    min-height:110px;
+  }
+
+  .example,
+  .info-card,
+  .rule {
+    background:white !important;
+    border-color:#bbb !important;
+    color:#222 !important;
+  }
+
+  /* 参考答案は印刷時に非表示 */
+
+  .model-answer {
+    display:none !important;
+  }
+
+  .model-answer-title,
+  .model-answer-jp,
+  .model-answer-cn,
+  .model-answer-note {
+    color:#222 !important;
+  }
+
+  .feedback,
+  .score-box {
+    display:none !important;
+  }
+
+  .rule-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 共通ヘッダー -->
+<header class="site-header">
+  <div class="common-nav">
+    <a class="common-brand" href="/" aria-label="首頁">
+      <strong>ひまちゃんのしっているにほんご</strong>
+      <span>Hima醬知道的日文</span>
+    </a>
+
+    <button class="common-menu-toggle" id="menuToggle"
+      aria-label="開啟選單" aria-expanded="false">☰</button>
+
+    <nav class="common-nav-links" id="navLinks" aria-label="主要導覽">
+      <a href="/kotoba-prototype/">ことば</a>
+      <a href="/reorder/">ならべる</a>
+      <a href="/create/">つくる</a>
+      <a href="/speak/">はなせる</a>
+      <a href="/movies.html">動画</a>
+      <a class="nav-contact" href="/contact.html">聯絡我們</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="print-header">
+  <h1>N5・造句</h1>
+  <h2>「～でした・～ました」</h2>
+  <p>練習プリント｜請完成以下練習題。</p>
+  <div class="print-name"><span>姓名：</span><span>日期：</span></div>
+</div>
+
+<section class="hero">
+  <div class="kicker">N5・造句</div>
+  <h1>「～でした・～ました」</h1>
+  <p class="subtitle">
+    學習過去肯定形與過去否定形，練習描述過去發生的事情。
+  </p>
+</section>
+
+<div class="teacher-guide">
+  <div class="teacher-image">
+    <img src="https://hima-nihongo.com/image/hima.jpeg" alt="日語學習夥伴:ひまちゃん">
+  </div>
+  <div class="teacher-message">
+    <div class="teacher-name">🌻 日語學習夥伴:ひまちゃん</div>
+    <p>你好！我是ひまちゃん！</p>
+    <p>今天我們要學習如何用日文表達過去發生的事情。</p>
+    <p>一起認識動詞、形容詞和名詞的過去肯定形與過去否定形吧！</p>
+  </div>
+</div>
+
+<div class="steps">
+  <button class="step-link active" data-step="1"><strong>📖</strong>確認文法</button>
+  <button class="step-link" data-step="2"><strong>✏️</strong>基本練習</button>
+  <button class="step-link" data-step="3"><strong>💡</strong>練習造句</button>
+</div>
+
+<!-- STEP 1 -->
+<section class="panel step-panel" id="step1">
+  <div class="panel-head">
+    <div class="step-icon">📖</div>
+    <div>
+      <h2>STEP 1｜確認文法</h2>
+      <p class="lead">先了解動詞、形容詞和名詞的過去肯定形與過去否定形。</p>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <b>① 過去形是什麼？</b>
+    <p>
+      「～ました」「～でした」等形式，用來表示過去發生的事情或過去的狀態。
+      <br>
+      日文的過去形可以用來說明昨天、上週、以前等時間發生的事情。
+    </p>
+    <div class="example">
+      昨日、学校へ行きました。<br>
+      昨天去了學校。
+      <br><br>
+      昨日は、ひまでした。<br>
+      昨天很閒。
+    </div>
+  </div>
+
+  <h3>② 動詞｜～ます・～ません</h3>
+  <div class="rule-grid">
+    <article class="rule">
+      <b>過去肯定形</b>
+      <p class="form">ます → ました</p>
+      <div class="example">
+        昨日、本を読みました。<br>
+        昨天看了書。
+      </div>
+      <small>把現在肯定形的「ます」改成「ました」。</small>
+    </article>
+    <article class="rule">
+      <b>過去否定形</b>
+      <p class="form">ません → ませんでした</p>
+      <div class="example">
+        昨日、本を読みませんでした。<br>
+        昨天沒有看書。
+      </div>
+      <small>把現在否定形的「ません」改成「ませんでした」。</small>
+    </article>
+  </div>
+
+  <h3>③ い形容詞｜～いです</h3>
+  <div class="rule-grid">
+    <article class="rule">
+      <b>過去肯定形</b>
+      <p class="form">い → かったです</p>
+      <div class="example">
+        昨日は忙しかったです。<br>
+        昨天很忙。
+      </div>
+      <small>把形容詞最後的「い」改成「かったです」。</small>
+    </article>
+    <article class="rule">
+      <b>過去否定形</b>
+      <p class="form">い → くなかったです</p>
+      <div class="example">
+        昨日は忙しくなかったです。<br>
+        昨天不忙。
+      </div>
+      <small>把形容詞最後的「い」改成「くなかったです」。</small>
+    </article>
+  </div>
+
+  <h3>④ な形容詞｜～です</h3>
+  <div class="rule-grid">
+    <article class="rule">
+      <b>過去肯定形</b>
+      <p class="form">です → でした</p>
+      <div class="example">
+        昨日はひまでした。<br>
+        昨天很閒。
+      </div>
+      <small>把「です」改成「でした」。</small>
+    </article>
+    <article class="rule">
+      <b>過去否定形</b>
+      <p class="form">です → じゃありませんでした</p>
+      <div class="example">
+        昨日はひまじゃありませんでした。<br>
+        昨天不閒。
+      </div>
+      <small>把「です」改成「じゃありませんでした」。</small>
+    </article>
+  </div>
+
+  <h3>⑤ 名詞｜～です</h3>
+  <div class="rule-grid">
+    <article class="rule">
+      <b>過去肯定形</b>
+      <p class="form">です → でした</p>
+      <div class="example">
+        昨日は休みでした。<br>
+        昨天是休假日。
+      </div>
+      <small>把「です」改成「でした」。</small>
+    </article>
+    <article class="rule">
+      <b>過去否定形</b>
+      <p class="form">です → じゃありませんでした</p>
+      <div class="example">
+        昨日は休みじゃありませんでした。<br>
+        昨天不是休假日。
+      </div>
+      <small>把「です」改成「じゃありませんでした」。</small>
+    </article>
+  </div>
+
+  <div class="info-card">
+    <b>⑥ 過去肯定形與過去否定形整理</b>
+    <div class="example">
+      動詞：飲みます → 飲みました → 飲みませんでした
+      <br><br>
+      い形容詞：小さいです → 小さかったです → 小さくなかったです
+      <br><br>
+      な形容詞：しずかです → しずかでした → しずかじゃありませんでした
+      <br><br>
+      名詞：学生です → 学生でした → 学生じゃありませんでした
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 記住：
+    <br>
+    ① 動詞使用「～ました／～ませんでした」。
+    <br>
+    ② い形容詞使用「～かったです／～くなかったです」。
+    <br>
+    ③ な形容詞和名詞使用「～でした／～じゃありませんでした」。
+    <br><br>
+    「ました」主要用於動詞，「でした」用於名詞和な形容詞；い形容詞則需要改變詞尾。
+  </div>
+
+  <div class="actions">
+    <button class="action" onclick="goStep(2)">下一步：基本練習 →</button>
+  </div>
+</section>
+
+<!-- STEP 2 -->
+<section class="panel step-panel hidden" id="step2">
+  <div class="panel-head">
+    <div class="step-icon">✏️</div>
+    <div>
+      <h2>STEP 2｜基本練習</h2>
+      <p class="lead">請將現在肯定形改成過去肯定形與過去否定形。</p>
+    </div>
+  </div>
+
+  <h3>1. 請寫出下列現在肯定形的過去肯定形與過去否定形。</h3>
+
+  <div class="conversion-table-wrap">
+    <table class="conversion-table">
+      <thead>
+        <tr>
+          <th>題目</th>
+          <th>現在肯定形</th>
+          <th>過去肯定形</th>
+          <th>過去否定形</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>例</td>
+          <td>行きます</td>
+          <td>行きました</td>
+          <td>行きませんでした</td>
+        </tr>
+        <tr>
+          <td>(1)</td>
+          <td>飲みます</td>
+          <td><input id="q1a" type="text" aria-label="第1題過去肯定形"></td>
+          <td><input id="q1b" type="text" aria-label="第1題過去否定形"></td>
+        </tr>
+        <tr>
+          <td>(2)</td>
+          <td>小さいです</td>
+          <td><input id="q2a" type="text" aria-label="第2題過去肯定形"></td>
+          <td><input id="q2b" type="text" aria-label="第2題過去否定形"></td>
+        </tr>
+        <tr>
+          <td>(3)</td>
+          <td>おいしいです</td>
+          <td><input id="q3a" type="text" aria-label="第3題過去肯定形"></td>
+          <td><input id="q3b" type="text" aria-label="第3題過去否定形"></td>
+        </tr>
+        <tr>
+          <td>(4)</td>
+          <td>しずかです</td>
+          <td><input id="q4a" type="text" aria-label="第4題過去肯定形"></td>
+          <td><input id="q4b" type="text" aria-label="第4題過去否定形"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <button type="button" class="answer-toggle"
+    aria-expanded="false" onclick="toggleAnswer('answer1',this)">
+    查看參考答案
+  </button>
+
+  <div class="model-answer" id="answer1">
+    <div class="model-answer-title">📝 參考答案</div>
+    <div class="model-answer-jp">
+      (1) 飲みました ／ 飲みませんでした
+      <br>
+      (2) 小さかったです ／ 小さくなかったです
+      <br>
+      (3) おいしかったです ／ おいしくなかったです
+      <br>
+      (4) しずかでした ／ しずかじゃありませんでした
+    </div>
+  </div>
+
+  <h3>2. 請根據問題，選擇正確的過去肯定形或過去否定形。</h3>
+
+  <div class="question">
+    <div class="qtitle">(5) 過去肯定・否定</div>
+    <p class="qjp">A：昨日は、忙しかったですか。</p>
+    <p class="translation">昨天很忙嗎？</p>
+
+    <p>B：はい、（　　　　）。</p>
+    <textarea id="q5a" placeholder="請寫出過去肯定形"></textarea>
+    <div class="print-answer"></div>
+
+    <p>B：いいえ、（　　　　）。</p>
+    <textarea id="q5b" placeholder="請寫出過去否定形"></textarea>
+    <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer5',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer5">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">
+        はい、忙しかったです。
+        <br>
+        いいえ、忙しくなかったです。
+      </div>
+      <div class="model-answer-cn">是的，昨天很忙。／不，昨天不忙。</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">(6) 過去肯定・否定</div>
+    <p class="qjp">A：昨日は、ひまでしたか。</p>
+    <p class="translation">昨天很閒嗎？</p>
+
+    <p>B：はい、（　　　　）。</p>
+    <textarea id="q6a" placeholder="請寫出過去肯定形"></textarea>
+    <div class="print-answer"></div>
+
+    <p>B：いいえ、（　　　　）。</p>
+    <textarea id="q6b" placeholder="請寫出過去否定形"></textarea>
+    <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer6',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer6">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">
+        はい、ひまでした。
+        <br>
+        いいえ、ひまじゃありませんでした。
+      </div>
+      <div class="model-answer-cn">是的，昨天很閒。／不，昨天不閒。</div>
+    </div>
+  </div>
+
+  <h3>3. いつ・どこで・何をしましたか。</h3>
+
+  <div class="question">
+    <div class="qtitle">(7) いつ</div>
+    <p class="qjp">A：いつ、スーパーへ行きましたか。</p>
+    <p class="translation">你什麼時候去了超市？</p>
+    <p>B：（　　　　）、スーパーへ行きました。</p>
+    <textarea id="q7" placeholder="請寫出時間"></textarea>
+    <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer7',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer7">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">昨日、スーパーへ行きました。</div>
+      <div class="model-answer-cn">昨天去了超市。</div>
+      <div class="model-answer-note">也可以使用「先週」「日曜日」等其他正確的時間。</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">(8) どこで</div>
+    <p class="qjp">A：どこで、昼ごはんを買いましたか。</p>
+    <p class="translation">你在哪裡買了午餐？</p>
+    <p>B：（　　　　）で昼ごはんを買いました。</p>
+    <textarea id="q8" placeholder="請寫出地點"></textarea>
+    <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer8',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer8">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">コンビニで昼ごはんを買いました。</div>
+      <div class="model-answer-cn">在便利商店買了午餐。</div>
+      <div class="model-answer-note">也可以使用「スーパー」「デパート」等其他正確的地點。</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="qtitle">(9) 何をしましたか</div>
+    <p class="qjp">A：週末は、何をしましたか。</p>
+    <p class="translation">週末做了什麼？</p>
+    <p>B：週末は、（　　　　）をしました。</p>
+    <textarea id="q9" placeholder="請寫出做的事情"></textarea>
+    <div class="print-answer"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer9',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer9">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">週末は、買い物をしました。</div>
+      <div class="model-answer-cn">週末去購物了。</div>
+      <div class="model-answer-note">也可以使用「勉強」「掃除」等其他正確的答案。</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 回答過去的事情時，請注意動詞要使用「～ました」或「～ませんでした」。
+    <br>
+    回答「いつ」時使用時間，「どこで」時使用地點，「何を」時則回答做了什麼事情。
+  </div>
+
+  <div class="actions">
+    <button class="action secondary" onclick="goStep(1)">
+      ← 上一步：確認文法
+    </button>
+    <button class="action secondary" onclick="clearStep2()">
+      清除重填
+    </button>
+    <button class="action" onclick="goStep(3)">
+      下一步：練習造句 →
+    </button>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section class="panel step-panel hidden" id="step3">
+  <div class="panel-head">
+    <div class="step-icon">💡</div>
+    <div>
+      <h2>STEP 3｜練習造句</h2>
+      <p class="lead">使用學過的句型，自己寫出日文句子。</p>
+    </div>
+  </div>
+
+  <h3>4. 綜合表達｜說明何時、在哪裡、做了什麼</h3>
+
+  <div class="question">
+    <div class="qtitle">(10) 請使用過去形完成句子。</div>
+    <p class="translation">
+      請說明自己在什麼時候、什麼地方，做了什麼事情。
+    </p>
+
+    <div class="example">
+      例：私は、昨日、コンビニで、おにぎりを買いました。
+      <br>
+      我昨天在便利商店買了飯糰。
+    </div>
+
+    <p class="qjp">
+      私は（いつ）、（どこで）、（何をしました）。
+    </p>
+
+    <textarea id="q10" placeholder="請寫出完整的日文句子"></textarea>
+    <div class="print-answer large"></div>
+
+    <button type="button" class="answer-toggle"
+      aria-expanded="false" onclick="toggleAnswer('answer10',this)">
+      查看參考答案
+    </button>
+
+    <div class="model-answer" id="answer10">
+      <div class="model-answer-title">📝 參考答案</div>
+      <div class="model-answer-jp">
+        私は、昨日、コンビニで、おにぎりを買いました。
+      </div>
+      <div class="model-answer-cn">
+        我昨天在便利商店買了飯糰。
+      </div>
+      <div class="model-answer-note">
+        請依照自己的經驗造句。時間、地點和做的事情都可以自由更換。
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 最後再確認一次：
+    <br>
+    ① 動詞的過去肯定形是「～ました」。
+    <br>
+    ② 動詞的過去否定形是「～ませんでした」。
+    <br>
+    ③ い形容詞的過去肯定形是「～かったです」，過去否定形是「～くなかったです」。
+    <br>
+    ④ な形容詞和名詞的過去肯定形是「～でした」，過去否定形是「～じゃありませんでした」。
+    <br><br>
+    請試著運用學過的文法，介紹自己過去做過的事情吧！
+  </div>
+
+  <div class="actions">
+    <button class="action secondary" onclick="goStep(2)">
+      ← 上一步：基本練習
+    </button>
+    <button class="action" onclick="window.print()">
+      📄 列印練習題（PDF）
+    </button>
+  </div>
+</section>
+
+</main>
+
+<!-- 共通フッター -->
+<footer class="common-footer">
+  <div class="common-footer-inner">
+    <a class="common-footer-brand" href="/">
+      ひまちゃんのしっているにほんご
+    </a>
+    <nav class="common-footer-links" aria-label="頁尾導覽">
+      <a href="/contact.html">聯絡我們</a>
+      <a href="/privacy.html">隱私權政策</a>
+    </nav>
+    <div class="common-copyright">© Hima醬知道的日文</div>
+  </div>
+</footer>
+
+<script src="/kotoba-prototype/assets/common.js"></script>
+
+<script>
+// STEP切換
+function goStep(n) {
+  document.querySelectorAll(".step-panel").forEach(panel => {
+    panel.classList.add("hidden");
+  });
+
+  document.getElementById("step" + n).classList.remove("hidden");
+
+  document.querySelectorAll(".step-link").forEach(button => {
+    button.classList.toggle("active", Number(button.dataset.step) === n);
+  });
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+document.querySelectorAll(".step-link").forEach(button => {
+  button.addEventListener("click", () => {
+    goStep(Number(button.dataset.step));
+  });
+});
+
+// STEP 2：清除答案
+function clearStep2() {
+  document.querySelectorAll("#step2 textarea, #step2 input").forEach(input => {
+    input.value = "";
+  });
+}
+
+// 参考答案の表示・非表示
+function toggleAnswer(answerId, button) {
+  const answer = document.getElementById(answerId);
+  const isOpen = answer.classList.toggle("show");
+
+  button.setAttribute("aria-expanded", String(isOpen));
+  button.textContent = isOpen
+    ? "收起參考答案"
+    : "查看參考答案";
+}
+</script>
+
+</body>
+</html>
