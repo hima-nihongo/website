@@ -1,1 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00文字｜ひまちゃん的五十音大冒險</title>
 
+<style>
+:root {
+  --ink:#38382f;
+  --muted:#77766d;
+  --paper:#fffefa;
+  --cream:#f8f3e9;
+  --yellow:#f2d879;
+  --green:#74866f;
+  --pink:#e9c9bd;
+  --line:#eae4d8;
+  --white:#fff;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  color:var(--ink);
+  background:var(--paper);
+  font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;
+  line-height:1.7;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.wrap {
+  width:min(1100px, calc(100% - 32px));
+  margin:auto;
+}
+
+/* ===== 共通 Header ===== */
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,254,250,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(10px);
+}
+
+.nav {
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand {
+  display:flex;
+  flex-direction:column;
+  line-height:1.3;
+}
+
+.brand strong {
+  font-size:16px;
+  letter-spacing:.03em;
+}
+
+.brand span {
+  margin-top:4px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:22px;
+  font-size:14px;
+}
+
+.nav-links a:hover {
+  color:var(--green);
+}
+
+.nav-contact {
+  padding:8px 16px;
+  border-radius:30px;
+  background:var(--yellow);
+}
+
+.menu-toggle {
+  display:none;
+  border:0;
+  background:transparent;
+  font-size:26px;
+  color:var(--ink);
+  cursor:pointer;
+}
+
+/* ===== Main ===== */
+
+main {
+  padding:42px 0 72px;
+}
+
+.page-heading {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.page-heading .eyebrow {
+  color:var(--green);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+
+.page-heading h1 {
+  margin:8px 0;
+  font-size:clamp(25px,5vw,36px);
+}
+
+.page-heading p {
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.game-card {
+  padding:26px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:var(--white);
+  box-shadow:0 8px 28px rgba(70,60,40,.05);
+}
+
+/* ===== ひまちゃん ===== */
+
+.guide {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:16px;
+  margin-bottom:22px;
+  border-radius:18px;
+  background:var(--cream);
+}
+
+.guide img {
+  width:100px;
+  height:100px;
+  object-fit:contain;
+  flex-shrink:0;
+}
+
+.guide-label {
+  font-size:12px;
+  font-weight:700;
+  color:var(--green);
+}
+
+.guide-message {
+  margin:4px 0 0;
+  font-size:15px;
+  font-weight:600;
+}
+
+/* ===== Game Status ===== */
+
+.status-area {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.status-box {
+  padding:12px;
+  text-align:center;
+  border-radius:14px;
+  background:var(--cream);
+}
+
+.status-box span {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.status-box strong {
+  display:block;
+  margin-top:3px;
+  font-size:22px;
+}
+
+.dice-area {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  margin:18px 0 24px;
+  padding:18px;
+  border-radius:18px;
+  background:#fff9e8;
+}
+
+.dice {
+  width:65px;
+  height:65px;
+  display:grid;
+  place-items:center;
+  border:2px solid var(--yellow);
+  border-radius:15px;
+  background:white;
+  font-size:38px;
+  font-weight:700;
+  box-shadow:0 3px 0 #e7d59c;
+}
+
+.dice-button {
+  border:0;
+  border-radius:30px;
+  padding:13px 25px;
+  background:var(--green);
+  color:white;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.dice-button:hover {
+  opacity:.9;
+}
+
+.dice-button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+/* ===== Board ===== */
+
+.board-title {
+  margin:0 0 12px;
+  font-size:16px;
+}
+
+.board {
+  display:grid;
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  gap:4px;
+  padding:8px;
+  border-radius:16px;
+  background:#f5f0e6;
+}
+
+.cell {
+  position:relative;
+  aspect-ratio:1 / 1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #e6dfd0;
+  border-radius:6px;
+  background:white;
+  font-size:clamp(8px,1.6vw,12px);
+  color:var(--muted);
+}
+
+.cell.start {
+  background:#e4efdf;
+  border-color:#a9bea2;
+  font-weight:700;
+}
+
+.cell.goal {
+  background:#fff0c9;
+  border-color:#e5ca79;
+  font-weight:700;
+}
+
+.cell.player {
+  background:#f7d9cc;
+  border:2px solid #d89c84;
+  color:var(--ink);
+  font-weight:800;
+}
+
+.cell-number {
+  position:absolute;
+  top:1px;
+  left:3px;
+  font-size:clamp(6px,1vw,9px);
+  opacity:.7;
+}
+
+.player-token {
+  font-size:clamp(13px,2vw,22px);
+  line-height:1;
+}
+
+/* ===== Question ===== */
+
+.question-area {
+  margin-top:26px;
+  padding:22px;
+  border-radius:18px;
+  background:var(--cream);
+  text-align:center;
+}
+
+.question-type {
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:20px;
+  background:#e5ebdf;
+  color:#52664d;
+  font-size:12px;
+  font-weight:700;
+}
+
+.question-prompt {
+  margin:12px 0;
+  font-size:16px;
+  font-weight:700;
+}
+
+.question-kana {
+  margin:10px 0;
+  font-size:clamp(48px,10vw,68px);
+  font-weight:800;
+  line-height:1.3;
+}
+
+.audio-button {
+  margin:5px 0 14px;
+  padding:9px 18px;
+  border:1px solid var(--green);
+  border-radius:25px;
+  background:white;
+  color:var(--green);
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.answers {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  max-width:500px;
+  margin:18px auto 0;
+}
+
+.answer-button {
+  min-height:58px;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:white;
+  color:var(--ink);
+  font-size:23px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.answer-button:hover:not(:disabled) {
+  border-color:var(--green);
+  background:#f3f7f0;
+}
+
+.answer-button:disabled {
+  cursor:default;
+  opacity:.75;
+}
+
+.feedback {
+  min-height:30px;
+  margin-top:16px;
+  font-size:15px;
+  font-weight:700;
+}
+
+.feedback.correct {
+  color:#52734d;
+}
+
+.feedback.wrong {
+  color:#b45f4b;
+}
+
+.next-button {
+  display:none;
+  margin:14px auto 0;
+  padding:11px 25px;
+  border:0;
+  border-radius:25px;
+  background:var(--yellow);
+  color:var(--ink);
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.next-button.show {
+  display:inline-block;
+}
+
+.game-note {
+  margin:18px 0 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.restart-button {
+  display:block;
+  margin:22px auto 0;
+  padding:9px 20px;
+  border:1px solid var(--line);
+  border-radius:25px;
+  background:white;
+  color:var(--muted);
+  cursor:pointer;
+}
+
+/* ===== Footer ===== */
+
+footer {
+  padding:30px 0;
+  border-top:1px solid var(--line);
+  background:var(--cream);
+}
+
+.footer-inner {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.footer-brand {
+  font-weight:700;
+  font-size:14px;
+}
+
+.footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.copyright {
+  width:100%;
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* ===== Responsive ===== */
+
+@media(max-width:760px) {
+  .menu-toggle {
+    display:block;
+  }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:72px;
+    left:0;
+    right:0;
+    padding:18px 24px 24px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:15px;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav-links.open {
+    display:flex;
+  }
+
+  .nav-contact {
+    text-align:center;
+  }
+
+  main {
+    padding:28px 0 50px;
+  }
+
+  .game-card {
+    padding:14px;
+    border-radius:18px;
+  }
+
+  .guide {
+    gap:10px;
+    padding:12px;
+  }
+
+  .guide img {
+    width:76px;
+    height:76px;
+  }
+
+  .status-area {
+    gap:6px;
+  }
+
+  .status-box {
+    padding:9px 4px;
+  }
+
+  .status-box strong {
+    font-size:18px;
+  }
+
+  .dice-area {
+    gap:12px;
+    padding:13px 8px;
+  }
+
+  .dice {
+    width:55px;
+    height:55px;
+    font-size:32px;
+  }
+
+  .dice-button {
+    padding:11px 17px;
+    font-size:14px;
+  }
+
+  .board {
+    gap:2px;
+    padding:4px;
+  }
+
+  .cell {
+    border-radius:3px;
+  }
+
+  .question-area {
+    padding:16px 10px;
+  }
+
+  .footer-inner {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== 共通 Header ===== -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="回到首頁">
+      <strong>ひまちゃんのしっているにほんご</strong>
+      <span>Hima醬知道的日文</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button"
+      aria-label="開啟選單" aria-expanded="false" aria-controls="navLinks">☰</button>
+
+    <nav class="nav-links" id="navLinks" aria-label="主要導覽">
+      <a href="/kotoba-prototype/">ことば</a>
+      <a href="/reorder/">ならべる</a>
+      <a href="/create/">つくる</a>
+      <a href="/speak/">はなせる</a>
+      <a href="/movies.html">動画</a>
+      <a class="nav-contact" href="/contact.html">聯絡我們</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="page-heading">
+      <div class="eyebrow">00 もじ｜文字</div>
+      <h1>🎲 ひまちゃん的五十音大冒險</h1>
+      <p>擲骰子、回答問題，一起挑戰100格的終點吧！</p>
+    </div>
+
+    <section class="game-card">
+
+      <div class="guide">
+        <img src="https://hima-nihongo.com/image/hima3.jpg"
+          alt="ひまちゃん">
+        <div>
+          <div class="guide-label">🌻 日語學習夥伴：ひまちゃん</div>
+          <p class="guide-message" id="guideMessage">
+            準備好了嗎？我們一起出發吧！答錯的話，就要回到起點囉！
+          </p>
+        </div>
+      </div>
+
+      <!-- 遊戲狀態 -->
+      <div class="status-area">
+        <div class="status-box">
+          <span>目前位置</span>
+          <strong id="position">1 / 100</strong>
+        </div>
+        <div class="status-box">
+          <span>擲骰結果</span>
+          <strong id="diceResult">－</strong>
+        </div>
+        <div class="status-box">
+          <span>答對次數</span>
+          <strong id="correctCount">0</strong>
+        </div>
+      </div>
+
+      <!-- 骰子：放在盤面上方 -->
+      <div class="dice-area">
+        <div class="dice" id="dice">🎲</div>
+        <button class="dice-button" id="rollButton" type="button">
+          🎲 擲骰子！
+        </button>
+      </div>
+
+      <!-- 盤面 -->
+      <h2 class="board-title">🗺️ 冒險地圖</h2>
+      <div class="board" id="board" aria-label="100格遊戲地圖"></div>
+
+      <p class="game-note">
+        答對就能留在目前的位置；答錯就會回到第1格重新出發！
+      </p>
+
+      <!-- 問題 -->
+      <section class="question-area" id="questionArea" hidden>
+        <span class="question-type" id="questionType"></span>
+        <p class="question-prompt" id="questionPrompt"></p>
+
+        <div class="question-kana" id="questionKana"></div>
+
+        <button class="audio-button" id="replayButton" type="button" hidden>
+          🔊 再聽一次
+        </button>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+
+        <button class="next-button" id="nextButton" type="button">
+          繼續冒險！
+        </button>
+      </section>
+
+      <button class="restart-button" id="restartButton" type="button">
+        ↻ 重新開始遊戲
+      </button>
+
+    </section>
+  </div>
+</main>
+
+<!-- ===== 共通 Footer ===== -->
+<footer>
+  <div class="wrap footer-inner">
+    <a class="footer-brand" href="/" aria-label="回到首頁">
+      ひまちゃんのしっているにほんご
+    </a>
+    <nav class="footer-links" aria-label="頁尾導覽">
+      <a class="footer-home" href="/">回到首頁 ↑</a>
+      <a href="/contact.html">聯絡我們</a>
+      <a href="/privacy.html">隱私權政策</a>
+    </nav>
+    <div class="copyright">© Hima醬知道的日文</div>
+  </div>
+</footer>
+
+<script>
+/* ===== Mobile Menu ===== */
+
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? '關閉選單' : '開啟選單');
+  menuToggle.textContent = isOpen ? '×' : '☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', '開啟選單');
+    menuToggle.textContent = '☰';
+  });
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', '開啟選單');
+    menuToggle.textContent = '☰';
+  }
+});
+
+/* ===== Kana Data ===== */
+
+const kanaData = [
+  ['あ','ア','a'],['い','イ','i'],['う','ウ','u'],['え','エ','e'],['お','オ','o'],
+  ['か','カ','ka'],['き','キ','ki'],['く','ク','ku'],['け','ケ','ke'],['こ','コ','ko'],
+  ['さ','サ','sa'],['し','シ','shi'],['す','ス','su'],['せ','セ','se'],['そ','ソ','so'],
+  ['た','タ','ta'],['ち','チ','chi'],['つ','ツ','tsu'],['て','テ','te'],['と','ト','to'],
+  ['な','ナ','na'],['に','ニ','ni'],['ぬ','ヌ','nu'],['ね','ネ','ne'],['の','ノ','no'],
+  ['は','ハ','ha'],['ひ','ヒ','hi'],['ふ','フ','fu'],['へ','ヘ','he'],['ほ','ホ','ho'],
+  ['ま','マ','ma'],['み','ミ','mi'],['む','ム','mu'],['め','メ','me'],['も','モ','mo'],
+  ['や','ヤ','ya'],['ゆ','ユ','yu'],['よ','ヨ','yo'],
+  ['ら','ラ','ra'],['り','リ','ri'],['る','ル','ru'],['れ','レ','re'],['ろ','ロ','ro'],
+  ['わ','ワ','wa'],['を','ヲ','wo'],['ん','ン','n']
+];
+
+/* ===== Game State ===== */
+
+let position = 1;
+let correctCount = 0;
+let currentQuestion = null;
+let waitingForAnswer = false;
+let gameCleared = false;
+
+const board = document.getElementById('board');
+const positionEl = document.getElementById('position');
+const diceEl = document.getElementById('dice');
+const diceResultEl = document.getElementById('diceResult');
+const correctCountEl = document.getElementById('correctCount');
+const rollButton = document.getElementById('rollButton');
+const questionArea = document.getElementById('questionArea');
+const questionType = document.getElementById('questionType');
+const questionPrompt = document.getElementById('questionPrompt');
+const questionKana = document.getElementById('questionKana');
+const answersEl = document.getElementById('answers');
+const feedback = document.getElementById('feedback');
+const nextButton = document.getElementById('nextButton');
+const replayButton = document.getElementById('replayButton');
+const guideMessage = document.getElementById('guideMessage');
+
+/* ===== Board ===== */
+
+function createBoard() {
+  board.innerHTML = '';
+
+  for (let row = 9; row >= 0; row--) {
+    const numbers = [];
+
+    if (row % 2 === 1) {
+      for (let col = 0; col < 10; col++) {
+        numbers.push(row * 10 + col + 1);
+      }
+    } else {
+      for (let col = 9; col >= 0; col--) {
+        numbers.push(row * 10 + col + 1);
+      }
+    }
+
+    numbers.forEach(number => {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.id = 'cell-' + number;
+
+      if (number === 1) cell.classList.add('start');
+      if (number === 100) cell.classList.add('goal');
+
+      const numberLabel = document.createElement('span');
+      numberLabel.className = 'cell-number';
+      numberLabel.textContent = number;
+
+      cell.appendChild(numberLabel);
+
+      if (number === 1) {
+        cell.insertAdjacentHTML('beforeend', '<span>起點</span>');
+      }
+
+      if (number === 100) {
+        cell.insertAdjacentHTML('beforeend', '<span>🏁</span>');
+      }
+
+      board.appendChild(cell);
+    });
+  }
+
+  updateBoard();
+}
+
+function updateBoard() {
+  document.querySelectorAll('.cell').forEach(cell => {
+    cell.classList.remove('player');
+    const token = cell.querySelector('.player-token');
+    if (token) token.remove();
+  });
+
+  const currentCell = document.getElementById('cell-' + position);
+
+  if (currentCell) {
+    currentCell.classList.add('player');
+
+    const token = document.createElement('span');
+    token.className = 'player-token';
+    token.textContent = '🌻';
+    currentCell.appendChild(token);
+  }
+
+  positionEl.textContent = position + ' / 100';
+  correctCountEl.textContent = correctCount;
+}
+
+/* ===== Audio ===== */
+
+function getAudioKana(kana) {
+  const katakanaToHiragana = kanaData.find(item => item[1] === kana);
+  return katakanaToHiragana ? katakanaToHiragana[0] : kana;
+}
+
+function playKanaAudio(kana) {
+  const audioKana = getAudioKana(kana);
+  const audio = new Audio(
+    '/moji/audio/' + encodeURIComponent(audioKana) + '.mp3'
+  );
+
+  audio.play().catch(() => {
+    feedback.textContent = '無法播放音訊，請再試一次。';
+    feedback.className = 'feedback wrong';
+  });
+}
+
+replayButton.addEventListener('click', () => {
+  if (currentQuestion && currentQuestion.type === 'audio') {
+    playKanaAudio(currentQuestion.kana);
+  }
+});
+
+/* ===== Question Creation ===== */
+
+function shuffle(array) {
+  return [...array].sort(() => Math.random() - 0.5);
+}
+
+function createQuestion() {
+  const target = kanaData[Math.floor(Math.random() * kanaData.length)];
+  const isAudio = Math.random() < 0.4;
+
+  let correctAnswer;
+  let options;
+
+  if (isAudio) {
+    correctAnswer = Math.random() < 0.5 ? target[0] : target[1];
+
+    options = shuffle([
+      correctAnswer,
+      ...shuffle(
+        kanaData
+          .filter(item => item !== target)
+          .map(item => Math.random() < 0.5 ? item[0] : item[1])
+      ).slice(0, 3)
+    ]);
+
+    return {
+      type:'audio',
+      kana:correctAnswer,
+      answer:correctAnswer,
+      options
+    };
+  }
+
+  const showKatakana = Math.random() < 0.5;
+  const displayedKana = showKatakana ? target[1] : target[0];
+
+  correctAnswer = target[2];
+
+  options = shuffle([
+    correctAnswer,
+    ...shuffle(
+      kanaData
+        .filter(item => item !== target)
+        .map(item => item[2])
+    ).slice(0, 3)
+  ]);
+
+  return {
+    type:'reading',
+    kana:displayedKana,
+    answer:correctAnswer,
+    options
+  };
+}
+
+/* ===== Dice ===== */
+
+rollButton.addEventListener('click', () => {
+  if (waitingForAnswer || gameCleared) return;
+
+  const dice = Math.floor(Math.random() * 6) + 1;
+  diceEl.textContent = ['⚀','⚁','⚂','⚃','⚄','⚅'][dice - 1];
+  diceResultEl.textContent = dice;
+
+  const nextPosition = Math.min(position + dice, 100);
+
+  position = nextPosition;
+  updateBoard();
+
+  if (position === 100) {
+    showClear();
+    return;
+  }
+
+  startQuestion();
+});
+
+/* ===== Show Question ===== */
+
+function startQuestion() {
+  currentQuestion = createQuestion();
+  waitingForAnswer = true;
+
+  rollButton.disabled = true;
+  questionArea.hidden = false;
+
+  feedback.textContent = '';
+  feedback.className = 'feedback';
+  nextButton.classList.remove('show');
+  answersEl.innerHTML = '';
+
+  if (currentQuestion.type === 'audio') {
+    questionType.textContent = '🔊 聽聲音選文字';
+    questionPrompt.textContent = '請聽發音，選出正確的日文文字。';
+    questionKana.textContent = '？';
+    replayButton.hidden = false;
+
+    setTimeout(() => {
+      if (waitingForAnswer && currentQuestion) {
+        playKanaAudio(currentQuestion.kana);
+      }
+    }, 300);
+
+  } else {
+    questionType.textContent = '🌸 看文字選讀音';
+    questionPrompt.textContent = '請選出這個文字的正確讀音。';
+    questionKana.textContent = currentQuestion.kana;
+    replayButton.hidden = true;
+  }
+
+  currentQuestion.options.forEach(option => {
+    const button = document.createElement('button');
+    button.className = 'answer-button';
+    button.type = 'button';
+    button.textContent = option;
+    button.addEventListener('click', () => checkAnswer(option, button));
+    answersEl.appendChild(button);
+  });
+
+  questionArea.scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+}
+
+/* ===== Check Answer ===== */
+
+function checkAnswer(selected, selectedButton) {
+  if (!waitingForAnswer) return;
+
+  waitingForAnswer = false;
+
+  const buttons = answersEl.querySelectorAll('button');
+  buttons.forEach(button => {
+    button.disabled = true;
+
+    if (button.textContent === currentQuestion.answer) {
+      button.style.borderColor = '#74866f';
+      button.style.background = '#e6efdf';
+    }
+  });
+
+  if (selected === currentQuestion.answer) {
+    correctCount++;
+    correctCountEl.textContent = correctCount;
+
+    feedback.textContent = '🎉 答對了！太棒了！可以繼續前進！';
+    feedback.className = 'feedback correct';
+
+    guideMessage.textContent = '做得好！我們繼續往終點前進吧！🌻';
+
+  } else {
+    selectedButton.style.borderColor = '#d18a75';
+    selectedButton.style.background = '#f9e4dd';
+
+    position = 1;
+    updateBoard();
+
+    feedback.textContent = '哎呀，答錯了！回到起點重新出發吧！';
+    feedback.className = 'feedback wrong';
+
+    guideMessage.textContent = '沒關係！再挑戰一次吧！我會陪著你！🌻';
+  }
+
+  nextButton.classList.add('show');
+}
+
+/* ===== Continue ===== */
+
+nextButton.addEventListener('click', () => {
+  questionArea.hidden = true;
+  rollButton.disabled = false;
+
+  currentQuestion = null;
+
+  if (position === 1) {
+    guideMessage.textContent = '重新出發！這次一定可以的！';
+  }
+});
+
+/* ===== Clear ===== */
+
+function showClear() {
+  gameCleared = true;
+  rollButton.disabled = true;
+  questionArea.hidden = false;
+
+  questionType.textContent = '🏆 遊戲完成！';
+  questionPrompt.textContent = '恭喜你抵達終點！';
+  questionKana.textContent = '🎉';
+  replayButton.hidden = true;
+  answersEl.innerHTML = '';
+
+  feedback.textContent =
+    '你成功完成100格的冒險了！答對了 ' + correctCount + ' 題！';
+  feedback.className = 'feedback correct';
+
+  nextButton.classList.remove('show');
+
+  guideMessage.textContent =
+    '太厲害了！你完成了五十音大冒險！🌻';
+
+  questionArea.scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+}
+
+/* ===== Restart ===== */
+
+document.getElementById('restartButton').addEventListener('click', () => {
+  position = 1;
+  correctCount = 0;
+  currentQuestion = null;
+  waitingForAnswer = false;
+  gameCleared = false;
+
+  diceEl.textContent = '🎲';
+  diceResultEl.textContent = '－';
+
+  questionArea.hidden = true;
+  rollButton.disabled = false;
+
+  guideMessage.textContent =
+    '準備好了嗎？我們一起出發吧！答錯的話，就要回到起點囉！';
+
+  updateBoard();
+});
+
+/* ===== Start ===== */
+
+createBoard();
+</script>
+
+</body>
+</html>
